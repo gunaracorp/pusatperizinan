@@ -109,6 +109,7 @@ const TOOL_LINKS = [
   { label: "Laporan Masa Depan 2126 (Time Traveller)", href: "/masa-depan" },
   { label: "Kalkulator Pajak (PPh 21, UMKM, PPN)", href: "/kalkulator-pajak" },
   { label: "Kalkulator Biaya Layanan", href: "/kalkulator" },
+  { label: "Lacak Progres Pesanan (Real-time)", href: "/lacak" },
   { label: "Database KBLI 2025", href: "/kbli" },
   { label: "AI Cek Dokumen (Upload Foto)", href: "/cek-dokumen" },
   { label: "Cek Izin AI", href: "/cek-izin" },

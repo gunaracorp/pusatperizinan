@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.32.0";
+export const APP_VERSION = "1.34.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "VPS Hostinger";
+export const RELEASE_NAME = "Refund Terpadu Otomatis";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-11-27";
+export const RELEASE_DATE = "2026-12-04";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -42,10 +42,36 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 59 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 61 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+  {
+    version: "1.34.0",
+    date: "2026-12-04",
+    type: "minor",
+    name: "Refund Terpadu Otomatis",
+    taskId: "63",
+    highlights: [
+      "Sistem Refund Terpadu (/sistem-refund.html) dirombak alur datanya: formulir web kirim LANGSUNG ke POST /api/refund — tiket tercatat di server (model RefundTicket ke-19) dengan nomor resmi REF-YYYY-NNN sequence server-side; alur lama email→salin-tempel→'Impor Email' dihapus total, email mailto tinggal salinan opsional",
+      "Dashboard ACC kini data LIVE dari GET /api/admin/refunds (guard cookie admin sama dengan Mission Control): KPI pipeline real-time, polling 30 dtk + tombol Muat Ulang; aksi status (Putusan Tertulis/ACC/Tolak/Pencairan/Dibayar) & Biaya Terpakai tersimpan permanen via PATCH /api/admin/refunds/[id] dengan riwayat hist server-side; penolakan wajib beralasan",
+      "Pertahanan publik: honeypot anti-bot, validasi server-side paritas form 5 langkah (termasuk kebijakan rekening a.n. pemohon), notifikasi admin Telegram/WA non-blocking per pengajuan baru; tombol 'Kirim Data Lokal ke Server' memigrasi tiket lama localStorage perangkat admin (nomor lama dipertahankan, duplikat dilewati); fallback luring: bila server tak terjangkau, formulir tetap menyimpan lokal + memaksa kirim email",
+      "QA: skrip E2E 22/22 PASS (validasi 400, honeypot, bank≠pemohon 400, guard 401, alur AJ→KT→ST→PC→DB, TJ tanpa alasan 400, hist 5 entri, biaya admin, impor + duplikat dilewati); browser: dashboard login→tabel live KPI benar, formulir→tiket REF-2026-002 tanpa email; tsc & eslint 0 temuan; db:verify PASS (19 model)",
+    ],
+  },
+  {
+    version: "1.33.0",
+    date: "2026-12-04",
+    type: "minor",
+    name: "Keranjang & Lacak",
+    taskId: "62",
+    highlights: [
+      "Keranjang multi-layanan (langkah 10 ROADMAP-99): zustand persist localStorage, tombol Tambah ke Keranjang di checkout + halaman detail katalog v2/v3 (1.000 URL) + kartu layanan beranda, checkout multi-item memecah keranjang menjadi N pesanan resmi (harga tetap server-truth per item) dengan panel konfirmasi gabungan total terkunci + penanganan kegagalan parsial",
+      "Progress tracker order (langkah 15): model OrderEvent + API admin POST/GET events + halaman publik /lacak?no=INV-… (timeline dibuat→lunas→deret progres nyata admin, polling 10 dtk) + dialog Progres di Mission Control; /lacak dipasang di footer & mesin internal-linking",
+      "E-signature dokumen kuasa (langkah 14): model SignatureRequest + API admin POST/GET + halaman publik /tanda-tangan/[id] canvas retina-sharp (mouse+touch) → PNG base64 tersimpan dengan jejak audit IP/user-agent, idempoten anti-timpa, dialog buat-link + kirim WA di admin",
+      "QA: skrip E2E 21/21 PASS (auth guard 401, idempoten sign 409, payload 400), uji browser agent-browser: keranjang 2 item total Rp7,124jt → 2 order, timeline tracker tampil, canvas tanda tangan → SIGNED; tsc & eslint penuh 0 temuan; schema kontrak 18 model terverifikasi (db:verify PASS)",
+    ],
+  },
   {
     version: "1.32.0",
     date: "2026-11-27",

@@ -343,9 +343,14 @@ export function StatusClient({ orderNo }: { orderNo: string }) {
             </p>
           )}
 
-          <Link href="/" className="inline-block text-xs text-primary hover:underline">
-            ← Kembali ke beranda
-          </Link>
+          <div className="flex items-center justify-center gap-4">
+            <Link href={`/lacak?no=${encodeURIComponent(order.orderNo)}`} className="inline-block text-xs text-primary hover:underline">
+              Lacak progres pesanan →
+            </Link>
+            <Link href="/" className="inline-block text-xs text-muted-foreground hover:underline">
+              ← Kembali ke beranda
+            </Link>
+          </div>
         </CardContent>
       </Card>
     </div>

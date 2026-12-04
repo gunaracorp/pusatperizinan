@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
+import { AddToCartButton } from "@/components/payment/add-to-cart-button";
 import {
   Accordion,
   AccordionContent,
@@ -568,6 +569,15 @@ export function KatalogV2Detail({ service: s }: { service: CatalogDetailService 
                     <ShoppingCart className="h-4 w-4" aria-hidden />
                     Pesan Sekarang — Bayar Langsung
                   </Link>
+                  <AddToCartButton
+                    item={{
+                      id: s.code,
+                      name: s.name,
+                      price: s.discountPrice,
+                      strike: s.normalPrice > s.discountPrice ? s.normalPrice : undefined,
+                      duration: s.estimate,
+                    }}
+                  />
                   <a
                     href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
                     target="_blank"

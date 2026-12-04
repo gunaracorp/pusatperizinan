@@ -346,7 +346,11 @@ export function getPackage(id: string): PaketLayanan | undefined {
 
 /** Format "Rp 350.000" deterministik (aman SSR). */
 export function fmtRupiah(n: number): string {
-  return "Rp " + n.toLocaleString("id-ID");
+  // Pengaman runtime: nilai undefined/NaN (mis. data lama di localStorage
+  // lintas-versi, respons gateway parsial) tidak boleh melempar dan
+  // mematikan pohon render checkout — tampilkan Rp 0 yang jujur.
+  const safe = Number.isFinite(n) ? n : 0;
+  return "Rp " + safe.toLocaleString("id-ID");
 }
 
 /** Nomor pesanan unik: INV-YYYYMMDD-XXXXXX */

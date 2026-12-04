@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { RevealScale, STAGGER } from "@/components/motion/reveal";
 import { SERVICES } from "@/lib/landing-data";
-import { PACKAGES } from "@/lib/pricing";
+import { PACKAGES, getPackage } from "@/lib/pricing";
+import { AddToCartButton } from "@/components/payment/add-to-cart-button";
 import { useLanguage } from "@/lib/i18n/language-provider";
 
 const INITIAL_VISIBLE = 9;
@@ -92,13 +93,26 @@ export function Services() {
 
                   <div className="mt-5 space-y-2">
                     {SELLABLE.has(service.id) && (
-                      <a
-                        href={`/checkout?paket=${service.id}`}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:shadow-lg hover:brightness-110"
-                      >
-                        <Wallet className="h-4 w-4" />
-                        Pesan Sekarang
-                      </a>
+                      <>
+                        <a
+                          href={`/checkout?paket=${service.id}`}
+                          className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:shadow-lg hover:brightness-110"
+                        >
+                          <Wallet className="h-4 w-4" />
+                          Pesan Sekarang
+                        </a>
+                        <AddToCartButton
+                          item={{
+                            id: service.id,
+                            name: service.title,
+                            price: getPackage(service.id)?.price ?? 0,
+                            strike: getPackage(service.id)?.strike,
+                            duration: service.duration,
+                          }}
+                          className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 text-xs font-bold text-foreground transition-all hover:bg-primary/10"
+                          label="Tambah ke Keranjang"
+                        />
+                      </>
                     )}
                     <a
                       href={`/layanan/${service.id}`}

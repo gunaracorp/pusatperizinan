@@ -676,3 +676,43 @@ Stage Summary:
 - Repositori kini murni satu jalur deploy: VPS Hostinger + GitHub main — nol artefak shared hosting idwebhost tersisa di pohon repo; panel privat ?admin=1 tidak lagi merender apa pun
 - Konfirmasi owner terjawab: origin/main berisi seluruh revisi hulu-hilir (garansi, ketentuan refund, sistem refund terpadu, KBLI 2025) — rebuild VPS akan menyajikannya live di pusatperizinan.com
 - QA: tsc --noEmit 0 error, eslint file ubahan 0 temuan, sweep residu referensi idwebhost/deploy-pack/build-static/AdminDeploy = nol di kode & dokumen aktif (jejak historis CHANGELOG/WORKLOG/RELEASES dipertahankan)
+
+---
+Task ID: 62
+Agent: main (mode Master Polymath + Sage Universal + Ultimate Problem Solver — dewan pakar lintas bidang, hulu ke hilir)
+Task: Instruksi owner "god mode tier max keseluruhan" — (A) fitur baru ROADMAP-99: keranjang multi-layanan, progress tracker order, e-signature; (B) perapian UI; (C) konten & SEO; (D) audit kualitas penuh.
+
+Work Log:
+- Sandbox recycled total DUA KALI selama pengerjaan (repo+node_modules+.pgdata+COMMIT LOKAL hilang) — rebuild penuh dari GitHub per runbook STATE.md §3 + re-apply identik dari catatan sesi & skrip persist (scripts/reapply-v133-a..d.py, pattern-match ketat semua anchor cocok)
+- DESAIN: evolusi skema via jalur resmi kontrak Prisma 8: 2 model baru OrderEvent (progres nyata per pesanan) & SignatureRequest (e-sign) di contract.prisma (16→18 model); facade src/lib/db.ts MODEL_NAMES + DATETIME_FIELDS(signedAt) disinkron; cluster sandbox segar → db:init+db:sign → db:verify PASS
+- A1 KERANJANG (langkah 10): src/lib/cart.ts zustand persist pp-cart-v1 (hydrated-guard anti-flash SSR, harga client hanya tampilan); CheckoutClient orderItems=terpilih+isi keranjang anti-duplikat, submit loop berurutan N× /api/payment/create (harga tetap di-resolve server per item), total terkunci saat submit, panel konfirmasi gabungan + kegagalan parsial, redirect gateway hanya order pertama; AddToCartButton (client component aman di server component) di 1.000 detail katalog v2/v3 + kartu layanan beranda
+- A2 TRACKER (langkah 15): POST/GET /api/admin/orders/events (guard admin, stage enum VERIFIKASI/DIPROSES/DOKUMEN/SELESAI/CATATAN) + GET /api/order/track (publik no-store, model kepercayaan = /payment/[orderNo]) + halaman /lacak?no= (TrackClient: timeline dibuat→lunas→deret event nyata, polling 10 dtk, CTA halaman bayar bila PENDING) + dialog Progres di tab Pesanan Mission Control + tautan "Lacak progres" di halaman status
+- A3 E-SIGNATURE (langkah 14): POST/GET /api/admin/signatures + GET/POST /api/signature/[id] (token cuid2 unguessable, validasi PNG base64 ≤1,5 MB, idempoten anti-timpa SIGNED, jejak audit IP+UA) + halaman /tanda-tangan/[id] SignClient (canvas pointer-events retina-sharp mouse+touch, getBoundingClientRect per stroke, tombol hapus, consent elektronik UU ITE/PP 71-2019) + dialog admin buat-link → kopi → kirim WA prefill
+- B UI: audit agent-browser 7 halaman kunci @375px = overflow 0px semua; dialog admin diverifikasi terbuka lengkap
+- C KONTEN: 3 artikel pillar terbit via CMS API (NIB OSS-RBA/Panduan, LKPM 2026/Regulasi, PPh Final vs Normal/Tips Pajak — meta SEO+FAQ+4-5 seksi+link internal /lacak); sitemap seksi blog 3→6 URL; /lacak masuk TOOL_LINKS internal-links.ts + footer "Alat & Pintasan"
+- BUG DITEMUKAN & DIPERBAIKI: total gabungan konfirmasi keranjang menampilkan angka setelah cartClear (memo orderTotal ter-reset) → total dikunci saat submit (totalAtSubmit); fmtRupiah di-hardening (NaN/undefined → Rp 0, anti-crash data lintas versi)
+- QA: skrip E2E scripts/qa-godmode.sh 21/21 PASS; uji browser: keranjang 2 item Rp7.124.000 → 2 pesanan resmi, tracker tampil progres, canvas→SIGNED + gambar tersaji
+- Versioning sinkron v1.33.0 (taskId 62): version.ts (RELEASES 59→60) · package.json 1.33.0 · CHANGELOG (badge + seksi [1.33.0]) · ver.json (prismaModels 18) · WORKLOG (entri ini) · ROADMAP-99 centang 10/14/15
+
+Stage Summary:
+- Deliverable: situs v1.33.0 "Keranjang & Lacak" — 3 langkah ROADMAP-99 Fase 2 dicentang, kontrak 18 model terverifikasi
+- Pelajaran keras dicatat dua kali: commit lokal TIDAK SELAMAT saat sandbox recycle — push ke origin adalah satu-satunya penyelamat; kali ini push dilakukan segera setelah QA
+
+---
+Task ID: 63
+Agent: main (mode Master Polymath + Sage Universal + Ultimate Problem Solver — dewan pakar lintas bidang, hulu ke hilir)
+Task: Instruksi owner (super urgent) — sistem refund belum sempurna: pengajuan masih harus diimpor dari email untuk masuk Dashboard ACC. Sempurnakan alurnya. Ditambah: owner kirim PAT — push kedua rilis segera setelah QA.
+
+Work Log:
+- DIAGNOSIS: akar masalah = tidak ada jalur server. Formulir (public/sistem-refund.html) menyimpan tiket di localStorage pengirim + mailto email; Dashboard ACC membaca localStorage perangkat ADMIN → tiket hanya masuk lewat salin-tempel "Impor Email"
+- SOLUSI (evolusi skema jalur resmi kontrak Prisma 8): model RefundTicket ke-19 (ticket unik REF-YYYY-NNN sequence server per tahun WIB, status AJ/KT/ST/PC/DB/TJ, hist JSON, biaya admin, tolakAlasan, ip/UA) + facade db.ts MODEL_NAMES; emit + cluster fresh + db:verify PASS
+- BACKEND: POST /api/refund (publik: validasi server paritas form + honeypot website + kebijakan rekening a.n. pemohon + tiket dari hitungan DB + notifikasi Telegram/WA non-blocking) · GET/POST /api/admin/refunds (guard cookie admin; POST = impor tiket lama localStorage, nomor dipertahankan, duplikat dilewati) · PATCH /api/admin/refunds/[id] (status enum ditutup + TJ wajib beralasan + biaya terpakai; hist di-append server)
+- FRONTEND HTML: submitForm() API-first → panel sukses menampilkan tiket server + "tercatat di server", salinan email opsional; fallback luring tetap ada; gate login → autentikasi server /api/admin/auth (kode akses = password admin, cookie httpOnly) menggantikan sha256 client-side (sha256 & ADMIN_HASH dihapus); dashboard LIVE (polling 30 dtk + 🔄 Muat Ulang); aksi status & biaya via PATCH; tombol Impor Email/Data Contoh/Kosongkan DIHAPUS; tombol "Kirim Data Lokal ke Server" (migrasi sekali jalan); tgl fallback createdAt menutup Invalid Date tiket impor
+- BUG UJI DITEMUKAN: tes impor QA tidak idempoten → skrip QA diberi nomor legacy acak per-run
+- QA: scripts/qa-refund.sh 22/22 PASS; browser: login dashboard → tabel+KPI live benar, formulir dikirim → tiket server TANPA EMAIL; tsc & eslint 0 temuan
+- Versioning sinkron v1.34.0 (taskId 63): version.ts (RELEASES 60→61) · package.json 1.34.0 · ver.json (prismaModels 19) · CHANGELOG (badge + seksi [1.34.0]) · WORKLOG (entri ini)
+
+Stage Summary:
+- Deliverable: Sistem Refund Terpadu v1.34.0 — pengajuan web LANGSUNG tercatat di server dengan tiket resmi, Dashboard ACC real-time tanpa impor email; alur email tinggal salinan opsional + jaring pengaman luring
+- Keamanan naik kelas: autentikasi server httpOnly, validasi server-side, honeypot, penolakan wajib beralasan, jejak audit IP/UA, riwayat status permanen
+- Catatan deploy: model ke-18/19 diangkat ke VPS (db:plan → db:migrate) sebelum rilis produksi

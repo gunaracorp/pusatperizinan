@@ -161,6 +161,7 @@ const TOOL_LINKS: InternalLink[] = [
   { label: "Cek Izin Usaha", href: "/cek-izin" },
   { label: "Kalender Kepatuhan", href: "/kalender-kepatuhan" },
   { label: "Daftar Harga Layanan", href: "/katalog" },
+  { label: "Lacak Progres Pesanan", href: "/lacak" },
 ];
 
 /** Layanan dasar kurasi per kategori (filter runtime terhadap katalog). */

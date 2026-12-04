@@ -5,7 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
@@ -13,7 +18,9 @@ import { useToast } from "@/hooks/use-toast";
 import {
   EmptyState, SkeletonRows, useAdminData, apiPatch, formatRp, relativeTime, waLink, triggerRefresh,
 } from "@/components/admin/shared";
-import { ChevronLeft, ChevronRight, Phone, Search, ShoppingCart, Wallet } from "lucide-react";
+import {
+  ChevronLeft, ChevronRight, Copy, FileSignature, History, Phone, Search, ShoppingCart, Wallet,
+} from "lucide-react";
 
 // ---------- Panel Pemulihan Checkout (langkah 12 ROADMAP-99) ----------
 
@@ -145,12 +152,234 @@ function RecoveryPanel() {
     </Card>
   );}
 
+// ---------- Dialog Progres Pesanan (langkah 15 ROADMAP-99) ----------
+// Admin mencatat tahap kerja nyata → tampil di /lacak (publik).
+
+interface EventRow {
+  id: string;
+  stage: string;
+  message: string;
+  actor: string;
+  createdAt: string;
+}
+
+const EVENT_STAGES = [
+  { value: "VERIFIKASI", label: "Verifikasi Dokumen" },
+  { value: "DIPROSES", label: "Diproses" },
+  { value: "DOKUMEN", label: "Dokumen Terbit" },
+  { value: "SELESAI", label: "Selesai" },
+  { value: "CATATAN", label: "Catatan" },
+] as const;
+
+function ProgresDialog({ row, open, onOpenChange }: { row: OrderRow; open: boolean; onOpenChange: (v: boolean) => void }) {
+  const { toast } = useToast();
+  const [stage, setStage] = useState("VERIFIKASI");
+  const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+  const { data, reload } = useAdminData<{ events: EventRow[] }>(
+    open ? `/api/admin/orders/events?orderNo=${encodeURIComponent(row.orderNo)}` : null
+  );
+
+  async function submit() {
+    if (message.trim().length < 3) {
+      toast({ title: "Pesan terlalu pendek", variant: "destructive" });
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await fetch("/api/admin/orders/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderNo: row.orderNo, stage, message: message.trim() }),
+      });
+      const j = await res.json();
+      if (res.ok && j.success) {
+        toast({ title: `Progres tersimpan — tampil di /lacak` });
+        setMessage("");
+        reload();
+        triggerRefresh();
+      } else {
+        toast({ title: "Gagal menyimpan progres", description: j.error, variant: "destructive" });
+      }
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-1.5 text-stone-100">
+            <History className="h-4 w-4 text-emerald-300" /> Progres {row.orderNo}
+          </DialogTitle>
+          <DialogDescription>
+            Tahap kerja nyata — langsung tampil di halaman publik /lacak?no={row.orderNo}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Label htmlFor={`stage-${row.id}`} className="text-stone-300">Tahap</Label>
+            <Select value={stage} onValueChange={setStage}>
+              <SelectTrigger id={`stage-${row.id}`} className="border-stone-700 bg-stone-950/70 text-stone-100">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {EVENT_STAGES.map((s) => (
+                  <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor={`msg-${row.id}`} className="text-stone-300">Pesan progres</Label>
+            <Textarea
+              id={`msg-${row.id}`}
+              rows={2}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="cth: KTP & NPWP klien sudah diverifikasi lengkap."
+              className="border-stone-700 bg-stone-950/70 text-stone-100"
+            />
+          </div>
+          {data && data.events.length > 0 && (
+            <div className="max-h-32 space-y-1 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/50 p-2">
+              {data.events.map((ev) => (
+                <p key={ev.id} className="text-[11px] text-stone-400">
+                  <span className="font-bold text-stone-200">{EVENT_STAGES.find((s) => s.value === ev.stage)?.label ?? ev.stage}</span> — {ev.message} <span className="text-stone-600">({relativeTime(ev.createdAt)})</span>
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+        <DialogFooter>
+          <Button onClick={submit} disabled={saving} className="bg-emerald-600 text-white hover:bg-emerald-500">
+            {saving ? "Menyimpan…" : "Simpan Progres"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// ---------- Dialog Tanda Tangan (langkah 14 ROADMAP-99) ----------
+// Admin buat permintaan → link unik /tanda-tangan/[id] dikirim klien.
+
+function SignatureDialog({ row, open, onOpenChange }: { row: OrderRow; open: boolean; onOpenChange: (v: boolean) => void }) {
+  const { toast } = useToast();
+  const [signerName, setSignerName] = useState(row.customerName);
+  const [signerRole, setSignerRole] = useState("Pemohon");
+  const [creating, setCreating] = useState(false);
+  const [link, setLink] = useState<string | null>(null);
+
+  async function create() {
+    setCreating(true);
+    try {
+      const res = await fetch("/api/admin/signatures", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderNo: row.orderNo, signerName: signerName.trim(), signerRole }),
+      });
+      const j = await res.json();
+      if (res.ok && j.success) {
+        setLink(j.data.link);
+        toast({ title: "Link tanda tangan dibuat — kirim ke klien" });
+        triggerRefresh();
+      } else {
+        toast({ title: "Gagal membuat permintaan", description: j.error, variant: "destructive" });
+      }
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  const waPrefill = waLink(
+    row.customerPhone,
+    `Halo ${row.customerName}, mohon tanda tangan dokumen kuasa untuk pesanan ${row.orderNo} (${row.serviceName}) melalui tautan aman berikut: ${link ?? ""}`
+  );
+
+  return (
+    <Dialog open={open} onOpenChange={(v) => { onOpenChange(v); if (!v) setLink(null); }}>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-1.5 text-stone-100">
+            <FileSignature className="h-4 w-4 text-emerald-300" /> Buat Tanda Tangan Elektronik
+          </DialogTitle>
+          <DialogDescription>
+            Dokumen kuasa untuk {row.orderNo} — klien tanda tangan di browser, PNG tersimpan otomatis.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-3">
+          <div className="space-y-1.5">
+            <Label htmlFor={`signer-${row.id}`} className="text-stone-300">Nama penanda tangan</Label>
+            <Input
+              id={`signer-${row.id}`}
+              value={signerName}
+              onChange={(e) => setSignerName(e.target.value)}
+              className="border-stone-700 bg-stone-950/70 text-stone-100"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor={`role-${row.id}`} className="text-stone-300">Peran</Label>
+            <Select value={signerRole} onValueChange={setSignerRole}>
+              <SelectTrigger id={`role-${row.id}`} className="border-stone-700 bg-stone-950/70 text-stone-100">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Pemohon">Pemohon</SelectItem>
+                <SelectItem value="Penanggung Jawab">Penanggung Jawab</SelectItem>
+                <SelectItem value="Pemilik Usaha">Pemilik Usaha</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          {link && (
+            <div className="space-y-2 rounded-lg border border-emerald-800 bg-emerald-950/40 p-3">
+              <p className="break-all text-xs text-emerald-200">{link}</p>
+              <div className="flex gap-1.5">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-7 border-stone-700 px-2 text-[11px] text-stone-300"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(link);
+                    toast({ title: "Link dikopi" });
+                  }}
+                >
+                  <Copy className="h-3 w-3" /> Kopi
+                </Button>
+                <a href={waPrefill} target="_blank" rel="noreferrer">
+                  <Button size="sm" className="h-7 bg-emerald-600 px-2 text-[11px] text-white hover:bg-emerald-500">
+                    Kirim via WhatsApp
+                  </Button>
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+        <DialogFooter>
+          {!link ? (
+            <Button onClick={create} disabled={creating || signerName.trim().length < 3} className="bg-emerald-600 text-white hover:bg-emerald-500">
+              {creating ? "Membuat…" : "Buat Link Tanda Tangan"}
+            </Button>
+          ) : (
+            <Button variant="outline" onClick={() => onOpenChange(false)} className="border-stone-700 text-stone-300">
+              Selesai
+            </Button>
+          )}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 // ============================================================
 // Tab — PESANAN: pesanan checkout otomatis (bayar langsung)
 // Badge metrik pendapatan + tabel + ubah status manual.
 // Panel "Pemulihan Checkout" (langkah 12 ROADMAP-99) di atas:
 //   antrean order PENDING yang sedang dikejar mesin recovery
 //   (sequence WA 1 jam/24 jam/72 jam + reminder admin) + tombol sweep.
+// Aksi per baris: WA · Progres (langkah 15, → /lacak) ·
+// Tanda Tangan (langkah 14, → /tanda-tangan/[id]).
 // ============================================================
 
 interface OrderRow {
@@ -197,6 +426,8 @@ export function OrdersTab() {
   const [debounced, setDebounced] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
+  const [progresRow, setProgresRow] = useState<OrderRow | null>(null);
+  const [signRow, setSignRow] = useState<OrderRow | null>(null);
 
   useEffect(() => {
     const t = setTimeout(() => { setDebounced(query); setPage(1); }, 400);
@@ -332,16 +563,36 @@ export function OrdersTab() {
                           </Select>
                         </TableCell>
                         <TableCell>
-                          <a
-                            href={waLink(o.customerPhone, `Halo ${o.customerName}, terkait pesanan ${o.orderNo} (${o.serviceName}) — terima kasih sudah memesan di PusatPerizinan.com!`)}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`Hubungi ${o.customerName} via WhatsApp`}
-                          >
-                            <Button size="sm" variant="outline" className="h-8 border-stone-700 px-2 text-stone-300 hover:bg-stone-800">
-                              <Phone aria-hidden className="h-3.5 w-3.5" />
+                          <div className="flex items-center gap-1">
+                            <a
+                              href={waLink(o.customerPhone, `Halo ${o.customerName}, terkait pesanan ${o.orderNo} (${o.serviceName}) — terima kasih sudah memesan di PusatPerizinan.com!`)}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Hubungi ${o.customerName} via WhatsApp`}
+                            >
+                              <Button size="sm" variant="outline" className="h-8 border-stone-700 px-2 text-stone-300 hover:bg-stone-800">
+                                <Phone aria-hidden className="h-3.5 w-3.5" />
+                              </Button>
+                            </a>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-8 border-stone-700 px-2 text-stone-300 hover:bg-stone-800"
+                              aria-label={`Tulis progres ${o.orderNo}`}
+                              onClick={() => setProgresRow(o)}
+                            >
+                              <History aria-hidden className="h-3.5 w-3.5" />
                             </Button>
-                          </a>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-8 border-stone-700 px-2 text-stone-300 hover:bg-stone-800"
+                              aria-label={`Buat tanda tangan ${o.orderNo}`}
+                              onClick={() => setSignRow(o)}
+                            >
+                              <FileSignature aria-hidden className="h-3.5 w-3.5" />
+                            </Button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -369,6 +620,14 @@ export function OrdersTab() {
           )}
         </CardContent>
       </Card>
+
+      {/* Dialog aksi per baris (langkah 14 & 15 ROADMAP-99) */}
+      {progresRow && (
+        <ProgresDialog row={progresRow} open={Boolean(progresRow)} onOpenChange={(v) => !v && setProgresRow(null)} />
+      )}
+      {signRow && (
+        <SignatureDialog row={signRow} open={Boolean(signRow)} onOpenChange={(v) => !v && setSignRow(null)} />
+      )}
     </div>
   );
 }

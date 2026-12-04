@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.32.0_VPS_Hostinger-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-32-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.34.0_Refund_Terpadu_Otomatis-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-34-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-59_(0.1.0_%E2%86%92_1.32.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-58_ber_versi-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.33.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-61_(0.1.0_%E2%86%92_1.34.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-60_ber_versi-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.35.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.32.0 — "VPS Hostinger"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.34.0 — "Refund Terpadu Otomatis"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.895 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -68,6 +68,94 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ### 📚 Docs
 - Konsistensi pola: batas tier dinyatakan eksplisit sebagai batas layanan kontraktual (bukan tenggat undang-undang), tanpa penghangusan dana otomatis, tanpa pemotongan persentase default — sesuai mandat kepatuhan UUPK (klausula baku).
+
+---
+
+<a id="v1-33-0"></a>
+
+## [1.33.0] — 2026-12-04 — 🛒 "Keranjang & Lacak" (Task 62)
+
+Tiga langkah ROADMAP-99 Fase 2 sekaligus: **keranjang multi-layanan** (langkah 10), **progress tracker order** (langkah 15), dan **e-signature dokumen kuasa** (langkah 14) — plus 3 artikel pillar baru dan tautan /lacak masuk mesin internal-linking.
+
+### ✨ Added
+- **Keranjang multi-layanan (langkah 10)**: `src/lib/cart.ts` (zustand persist `pp-cart-v1`, hydrated-guard anti-flash SSR) · tombol **Tambah ke Keranjang** di ringkasan checkout + komponen `AddToCartButton` (client, aman di server component) di 1.000 halaman detail katalog v2/v3 & kartu layanan beranda · checkout multi-item memecah keranjang menjadi **N pesanan resmi** (satu per layanan — harga tetap di-resolve server per item, anti-manipulasi pricing) dengan panel konfirmasi gabungan: daftar order + **total terkunci saat submit** + penanganan kegagalan parsial (layanan gagal tidak membatalkan yang terbentuk) · redirect gateway (Midtrans Snap/Tripay) hanya untuk pesanan pertama.
+- **Progress tracker (langkah 15)**: model `OrderEvent` · `POST/GET /api/admin/orders/events` (guard admin cookie) · `GET /api/order/track?no=` (publik, `no-store`) · halaman **`/lacak`** + `TrackClient` (timeline *dibuat → lunas → deret progres nyata admin*, polling 10 detik, CTA halaman bayar bila PENDING) · dialog **Progres** di tab Pesanan Mission Control · tautan "Lacak progres pesanan" di halaman status `/payment/[orderNo]`.
+- **E-signature (langkah 14)**: model `SignatureRequest` · `POST/GET /api/admin/signatures` · `GET/POST /api/signature/[id]` (id cuid2 = token akses unguessable; validasi PNG base64 ≤1,5 MB; idempoten anti-timpa status SIGNED; jejak audit IP + user-agent) · halaman **`/tanda-tangan/[id]`** + `SignClient` (canvas pointer-events retina-sharp untuk mouse & sentuh, tombol hapus, persetujuan elektronik mengacu UU ITE & PP 71/2019) · dialog **Tanda Tangan** di admin: buat-link → kopi → kirim WhatsApp prefill.
+
+### 🔧 Changed
+- `src/lib/db.ts`: `MODEL_NAMES` +`orderEvent` +`signatureRequest`; `DATETIME_FIELDS` +`signedAt` — facade Prisma 8 tetap satu-satunya jalur DB.
+- Kontrak `contract.prisma` 16 → **18 model**; `npm run db:verify` **PASS** pada cluster sandbox segar (initdb baru → `db:init` + `db:sign`). **Catatan deploy produksi**: skema baru WAJIB diangkat ke VPS sebelum rilis — jalankan `npm run db:plan` lalu `db:migrate` (review) sesuai runbook `docs/PRISMA8-MIGRATION-STATUS.md`; endpoint baru gagal berisik bila tabel belum ada.
+- Mesin internal-linking (`src/lib/internal-links.ts` TOOL_LINKS) dan footer kolom "Alat & Pintasan" kini memuat **Lacak Progres Pesanan (/lacak)** — entry point crawl halaman tracker dari ribuan halaman.
+- Ringkasan checkout & tombol bayar kini menampilkan total gabungan keranjang; badge item "Sudah ada di keranjang" mencegah duplikasi.
+
+### 📝 Content
+- **3 artikel pillar terbit via CMS** (mengikuti kalender editorial): *Cara Mengurus NIB Online 2026 — Panduan Lengkap OSS-RBA* (Panduan), *Kewajiban LKPM 2026: Jadwal, Sanksi & Cara Lapor* (Regulasi), *PPh Final UMKM 0,5% vs PPh Normal* (Tips Pajak) — masing-masing metaTitle/metaDescription/focusKeyword + 4–5 seksi + FAQ + tautan internal ke /lacak; sitemap seksi blog 3 → **6 URL**.
+
+### 🧪 QA
+- Skrip E2E `scripts/qa-godmode.sh`: **21/21 PASS** — halaman baru 200, guard admin 401, tracker 404 untuk nomor salah, event tampil di /lacak, sign idempoten 409, payload invalid 400, tanpa consent 400, halaman inti tetap 200.
+- Browser (agent-browser): keranjang 2 item **Rp7.124.000** → konfirmasi **2 pesanan** + total gabungan benar (bug total-recompute ditemukan & diperbaiki: total dikunci saat submit); timeline tracker menampilkan progres admin; canvas tanda tangan → panel SIGNED + gambar tersaji; **overflow horizontal 0px** di /, /katalog, /checkout, /lacak, /admin, /blog, /garansi @375px; login admin + dialog Progres/Tanda Tangan terbuka dengan isian lengkap.
+- `tsc --noEmit` & `eslint .` **penuh**: 0 temuan; `/api/version` → v1.33.0.
+
+### 📚 Docs
+- Versioning sinkron v1.33.0 (taskId 62): `src/lib/version.ts` (RELEASES 59 → 60) · `package.json` · `scripts/ver.json` (prismaModels 15 → 18) · dokumen ini · `WORKLOG.md` (Task 62).
+
+---
+
+<a id="v1-33-0"></a>
+
+## [1.33.0] — 2026-12-04 — 🛒 "Keranjang & Lacak" (Task 62)
+
+Tiga langkah ROADMAP-99 Fase 2 sekaligus: **keranjang multi-layanan** (langkah 10), **progress tracker order** (langkah 15), dan **e-signature dokumen kuasa** (langkah 14) — plus 3 artikel pillar baru dan tautan /lacak masuk mesin internal-linking.
+
+### ✨ Added
+- **Keranjang multi-layanan (langkah 10)**: `src/lib/cart.ts` (zustand persist `pp-cart-v1`, hydrated-guard anti-flash SSR) · tombol **Tambah ke Keranjang** di ringkasan checkout + komponen `AddToCartButton` (client, aman di server component) di 1.000 halaman detail katalog v2/v3 & kartu layanan beranda · checkout multi-item memecah keranjang menjadi **N pesanan resmi** (satu per layanan — harga tetap di-resolve server per item, anti-manipulasi pricing) dengan panel konfirmasi gabungan: daftar order + **total terkunci saat submit** + penanganan kegagalan parsial (layanan gagal tidak membatalkan yang terbentuk) · redirect gateway (Midtrans Snap/Tripay) hanya untuk pesanan pertama.
+- **Progress tracker (langkah 15)**: model `OrderEvent` · `POST/GET /api/admin/orders/events` (guard admin cookie) · `GET /api/order/track?no=` (publik, `no-store`) · halaman **`/lacak`** + `TrackClient` (timeline *dibuat → lunas → deret progres nyata admin*, polling 10 detik, CTA halaman bayar bila PENDING) · dialog **Progres** di tab Pesanan Mission Control · tautan "Lacak progres pesanan" di halaman status `/payment/[orderNo]`.
+- **E-signature (langkah 14)**: model `SignatureRequest` · `POST/GET /api/admin/signatures` · `GET/POST /api/signature/[id]` (id cuid2 = token akses unguessable; validasi PNG base64 ≤1,5 MB; idempoten anti-timpa status SIGNED; jejak audit IP + user-agent) · halaman **`/tanda-tangan/[id]`** + `SignClient` (canvas pointer-events retina-sharp untuk mouse & sentuh, tombol hapus, persetujuan elektronik mengacu UU ITE & PP 71/2019) · dialog **Tanda Tangan** di admin: buat-link → kopi → kirim WhatsApp prefill.
+
+### 🔧 Changed
+- `src/lib/db.ts`: `MODEL_NAMES` +`orderEvent` +`signatureRequest`; `DATETIME_FIELDS` +`signedAt` — facade Prisma 8 tetap satu-satunya jalur DB.
+- Kontrak `contract.prisma` 16 → **18 model**; `npm run db:verify` **PASS** pada cluster sandbox segar (initdb baru → `db:init` + `db:sign`). **Catatan deploy produksi**: skema baru WAJIB diangkat ke VPS sebelum rilis — jalankan `npm run db:plan` lalu `db:migrate` (review) sesuai runbook `docs/PRISMA8-MIGRATION-STATUS.md`; endpoint baru gagal berisik bila tabel belum ada.
+- Mesin internal-linking (`src/lib/internal-links.ts` TOOL_LINKS) dan footer kolom "Alat & Pintasan" kini memuat **Lacak Progres Pesanan (/lacak)** — entry point crawl halaman tracker dari ribuan halaman.
+- Ringkasan checkout & tombol bayar kini menampilkan total gabungan keranjang; badge item "Sudah ada di keranjang" mencegah duplikasi.
+
+### 📝 Content
+- **3 artikel pillar terbit via CMS** (mengikuti kalender editorial): *Cara Mengurus NIB Online 2026 — Panduan Lengkap OSS-RBA* (Panduan), *Kewajiban LKPM 2026: Jadwal, Sanksi & Cara Lapor* (Regulasi), *PPh Final UMKM 0,5% vs PPh Normal* (Tips Pajak) — masing-masing metaTitle/metaDescription/focusKeyword + 4–5 seksi + FAQ + tautan internal ke /lacak; sitemap seksi blog 3 → **6 URL**.
+
+### 🧪 QA
+- Skrip E2E `scripts/qa-godmode.sh`: **21/21 PASS** — halaman baru 200, guard admin 401, tracker 404 untuk nomor salah, event tampil di /lacak, sign idempoten 409, payload invalid 400, tanpa consent 400, halaman inti tetap 200.
+- Browser (agent-browser): keranjang 2 item **Rp7.124.000** → konfirmasi **2 pesanan** + total gabungan benar (bug total-recompute ditemukan & diperbaiki: total dikunci saat submit); timeline tracker menampilkan progres admin; canvas tanda tangan → panel SIGNED + gambar tersaji; **overflow horizontal 0px** di /, /katalog, /checkout, /lacak, /admin, /blog, /garansi @375px; login admin + dialog Progres/Tanda Tangan terbuka dengan isian lengkap.
+- `tsc --noEmit` & `eslint .` **penuh**: 0 temuan; `/api/version` → v1.33.0.
+
+### 📚 Docs
+- Versioning sinkron v1.33.0 (taskId 62): `src/lib/version.ts` (RELEASES 59 → 60) · `package.json` · `scripts/ver.json` (prismaModels 15 → 18) · dokumen ini · `WORKLOG.md` (Task 62).
+
+---
+
+<a id="v1-34-0"></a>
+
+## [1.34.0] — 2026-12-04 — ⚡ "Refund Terpadu Otomatis" (Task 63)
+
+Instruksi owner (super urgent): **pengajuan refund tidak boleh lagi lewat alur email → salin-tempel → "Impor Email"** — formulir web harus langsung tercatat dan Dashboard ACC menampilkan data live.
+
+### ✨ Added
+- **Model `RefundTicket`** (kontrak 18 → **19 model**): seluruh kolom formulir 5 langkah + `ticket` unik REF-YYYY-NNN (sequence **server-side** per tahun WIB) + `status` AJ|KT|ST|PC|DB|TJ + `hist` JSON riwayat + `biaya` terpakai (admin) + `tolakAlasan` + jejak audit `ip`/`userAgent`.
+- **`POST /api/refund`** (publik): validasi server-side paritas dengan form (nama/email/WA/layanan/SPK/dibayar/alasan/tahap/jumlah/rekening + kebijakan **rekening a.n. pemohon**), honeypot `website` anti-bot, nomor tiket dari hitungan DB (bukan input client), notifikasi admin **Telegram/WA non-blocking** (getEffectiveSettings — gagal kirim tidak pernah menggagalkan pengajuan), `no-store` friendly.
+- **`GET /api/admin/refunds`** (guard cookie admin, sama dengan Mission Control): daftar live ≤500 baris + filter q/status/tier; **`POST`** endpoint impor tiket lama localStorage perangkat admin — nomor lama dipertahankan, duplikat/kosong dilewati (idempoten).
+- **`PATCH /api/admin/refunds/[id]`**: ubah status (enum ditutup; **TJ wajib beralasan**) & Biaya Terpakai; `hist` di-append server-side dengan label status resmi.
+
+### 🔧 Changed — `public/sistem-refund.html`
+- **Formulir**: `submitForm()` kirim ke `/api/refund` dulu → panel sukses menampilkan **tiket server** + pesan "tercatat di server — tim kami langsung melihatnya di Dashboard ACC"; salinan email jadi **opsional**. Fallback luring: bila server tak terjangkau → tersimpan di perangkat + peringatan WAJIB kirim email (alur lama tetap sebagai jaring pengaman).
+- **Dashboard ACC**: gate login kini **autentikasi server** (`/api/admin/auth` — kode akses = password admin Mission Control, cookie httpOnly) menggantikan perbandingan sha256 client-side; data **LIVE** dari API (polling 30 detik + tombol 🔄 Muat Ulang); semua aksi status & Biaya Terpakai tersimpan permanen lewat PATCH; **tombol "Impor Email", "Data Contoh", "Kosongkan" dihapus** — diganti "📤 Kirim Data Lokal ke Server" yang hanya muncul bila ada tiket lama di perangkat (migrasi sekali jalan).
+- Catatan "cara data masuk" ditulis ulang: formulir web → server → dashboard real-time, tanpa salin-tempel.
+
+### 🧪 QA
+- Skrip E2E `scripts/qa-refund.sh`: **22/22 PASS** — submit valid → tiket terbit; validasi 400; honeypot dibuang diam-diam; rekening ≠ pemohon 400; guard 401 (list & PATCH); alur AJ→KT→ST→PC→DB 200 semua; TJ tanpa alasan 400; hist 5 entri; biaya admin tersimpan; impor + duplikat dilewati; halaman inti tetap 200.
+- Browser (agent-browser): login dashboard → tabel & KPI live benar (2 tiket, nilai ACC+Dibayar Rp555.000); formulir diisi & dikirim → **tiket REF-2026-002 tanpa email sama sekali**; `tgl` fallback `createdAt` menutup "Invalid Date" pada tiket impor.
+- `tsc --noEmit` & eslint file baru: **0 temuan**; `npm run db:verify` PASS (19 model); `/api/version` → v1.34.0.
+
+### 📚 Docs
+- Versioning sinkron v1.34.0 (taskId 63): `src/lib/version.ts` (RELEASES 60 → 61) · `package.json` · `scripts/ver.json` (prismaModels 19) · dokumen ini · `WORKLOG.md` (Task 63).
+- **Catatan deploy produksi**: model ke-19 WAJIB diangkat ke VPS (`npm run db:plan` → `db:migrate` sesuai runbook Prisma 8) bersama skema 18 model dari v1.33.0.
 
 ---
 

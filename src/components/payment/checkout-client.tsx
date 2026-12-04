@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   ShieldCheck, Clock, BadgeCheck, Loader2, ChevronRight, Users,
-  Wallet, Landmark, QrCode, Store, Sparkles, Lock,
+  Wallet, Landmark, QrCode, Store, Sparkles, Lock, ShoppingCart, Trash2, Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { PACKAGES, getPackage, fmtRupiah, PAKET_LABEL, type PaketLayanan } from "@/lib/pricing";
 import { socialProofFor } from "@/lib/social-proof";
+import { useCartStore, cartTotal, type CartItem } from "@/lib/cart";
 
 // ============================================================
 // CHECKOUT CLIENT — pilih paket → isi data → bayar
@@ -74,7 +75,17 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [created, setCreated] = useState<CreateResponse | null>(null);
+  const [createdMulti, setCreatedMulti] = useState<{ ok: { res: CreateResponse; item: CartItem }[]; failed: CartItem[]; total: number } | null>(null);
   const [agreedRefund, setAgreedRefund] = useState(false);
+
+  // ROADMAP-99 langkah 10 — keranjang multi-layanan. Item disimpan
+  // localStorage (zustand persist); harga tampilan saja — server selalu
+  // me-resolve ulang saat order dibuat (anti-manipulasi pricing.ts).
+  const cartItems = useCartStore((s) => s.items);
+  const cartHydrated = useCartStore((s) => s.hydrated);
+  const cartAdd = useCartStore((s) => s.add);
+  const cartRemove = useCartStore((s) => s.remove);
+  const cartClear = useCartStore((s) => s.clear);
 
   useEffect(() => {
     fetch("/api/payment/config")
@@ -131,6 +142,23 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
   // halaman detail (sumber tunggal social-proof.ts, deterministik per bulan)
   const proof = useMemo(() => socialProofFor(paket.id), [paket.id]);
 
+  // Layanan yang AKAN dipesan = item terpilih + seluruh isi keranjang
+  // (tanpa duplikat). Urutan: terpilih dulu (jadi nomor invoice pertama).
+  const orderItems = useMemo<CartItem[]>(() => {
+    const current: CartItem = {
+      id: paket.id,
+      name: paket.name,
+      price: paket.price,
+      strike: paket.strike,
+      duration: paket.duration,
+    };
+    return cartItems.some((i) => i.id === current.id)
+      ? cartItems
+      : [current, ...cartItems];
+  }, [paket.id, paket.name, paket.price, paket.strike, paket.duration, cartItems]);
+
+  const orderTotal = useMemo(() => cartTotal(orderItems), [orderItems]);
+
   async function submit() {
     setError(null);
     if (name.trim().length < 3) return setError("Mohon isi nama lengkap (min. 3 huruf).");
@@ -138,38 +166,57 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
     if (digits.length < 10) return setError("Nomor WhatsApp belum benar (contoh: 081234567890).");
 
     setSubmitting(true);
-    try {
-      const res = await fetch("/api/payment/create", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paketId: paket.id,
-          name: name.trim(),
-          phone,
-          email: email.trim() || undefined,
-          notes: notes.trim() || undefined,
-          method: method || undefined,
-        }),
-      });
-      const json: CreateResponse = await res.json();
-      if (!json.ok) {
-        setError(json.error || "Gagal membuat pesanan. Coba lagi.");
-        setSubmitting(false);
-        return;
+    // Keranjang multi-layanan: satu pesanan RESMI per layanan (harga tetap
+    // di-resolve server per item). Berurutan agar aman terhadap rate-limit;
+    // kegagalan satu item tidak membatalkan yang sudah berhasil.
+    const ok: { res: CreateResponse; item: CartItem }[] = [];
+    const failed: CartItem[] = [];
+    for (const item of orderItems) {
+      try {
+        const res = await fetch("/api/payment/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            paketId: item.id,
+            name: name.trim(),
+            phone,
+            email: email.trim() || undefined,
+            notes: notes.trim() || undefined,
+            method: method || undefined,
+          }),
+        });
+        const json: CreateResponse = await res.json();
+        if (json.ok) {
+          ok.push({ res: json, item });
+        } else {
+          failed.push(item);
+        }
+      } catch {
+        failed.push(item);
       }
-
-      if (json.redirectUrl) {
-        // Midtrans Snap / Tripay checkout — pindah ke halaman bayar
-        window.location.href = json.redirectUrl;
-        return;
-      }
-      // demo / manual — tampilkan panel konfirmasi
-      setCreated(json);
-      setSubmitting(false);
-    } catch {
-      setError("Koneksi bermasalah. Pastikan internet stabil lalu coba lagi.");
-      setSubmitting(false);
     }
+
+    if (ok.length === 0) {
+      setError("Gagal membuat pesanan. Periksa koneksi lalu coba lagi.");
+      setSubmitting(false);
+      return;
+    }
+
+    // Redirect provider (Midtrans Snap / Tripay) hanya untuk pesanan pertama;
+    // pesanan lain punya halaman status & link bayar sendiri.
+    const first = ok[0]?.res ?? null;
+    if (ok.length === 1 && first?.redirectUrl) {
+      window.location.href = first.redirectUrl;
+      return;
+    }
+
+    // Total gabungan DIKUNCI saat submit — keranjang dikosongkan setelah ini
+    // sehingga memo orderTotal tak lagi merepresentasikan pesanan.
+    const totalAtSubmit = orderTotal;
+    if (first) setCreated(first);
+    setCreatedMulti({ ok, failed, total: totalAtSubmit });
+    cartClear();
+    setSubmitting(false);
   }
 
   // ---------- Panel setelah order dibuat (demo / manual) ----------
@@ -190,6 +237,53 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
             <p className="text-muted-foreground">
               Nomor pesanan: <span className="font-mono font-bold text-foreground">{created.orderNo}</span>
             </p>
+
+            {/* ROADMAP-99 langkah 10 — konfirmasi keranjang multi-layanan:
+                daftar seluruh pesanan yang dibuat + total gabungan */}
+            {createdMulti && createdMulti.ok.length > 1 && (
+              <div className="rounded-xl border bg-muted/40 p-4 text-sm text-left space-y-2">
+                <p className="font-semibold">
+                  {createdMulti.ok.length} pesanan dibuat (1 layanan = 1 pesanan):
+                </p>
+                <ul className="divide-y">
+                  {createdMulti.ok.map(({ res, item }) => (
+                    <li key={res.orderNo} className="flex items-center justify-between gap-2 py-1.5">
+                      <Link
+                        href={res.statusUrl || "#"}
+                        className="min-w-0 flex-1 truncate text-xs text-primary hover:underline"
+                      >
+                        {item.name}
+                      </Link>
+                      <span className="font-mono text-[11px] text-muted-foreground shrink-0">{res.orderNo}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="flex items-center justify-between border-t pt-2 font-bold">
+                  <span>Total gabungan</span>
+                  <span className="text-primary">{fmtRupiah(createdMulti.total)}</span>
+                </p>
+                <p className="text-[11px] text-muted-foreground">
+                  Klik nama layanan di atas untuk membuka halaman status & link pembayaran
+                  masing-masing pesanan.
+                </p>
+              </div>
+            )}
+
+            {createdMulti && createdMulti.failed.length > 0 && (
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 text-sm text-left">
+                <p className="font-semibold text-amber-700 text-xs">
+                  {createdMulti.failed.length} layanan belum terbuat pesanan:
+                </p>
+                <ul className="mt-1.5 space-y-1 text-xs text-muted-foreground">
+                  {createdMulti.failed.map((f) => (
+                    <li key={f.id}>• {f.name}</li>
+                  ))}
+                </ul>
+                <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  Coba ulangi dari halaman checkout untuk layanan tersebut.
+                </p>
+              </div>
+            )}
 
             {created.demoMode && (
               <div className="rounded-xl border border-dashed border-primary/40 bg-primary/5 p-4 text-sm text-left space-y-3">
@@ -498,7 +592,10 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                     <Loader2 className="h-4 w-4 animate-spin" /> Menyiapkan pembayaran…
                   </>
                 ) : (
-                  <>Bayar Sekarang — {fmtRupiah(paket.price)}</>
+                  <>
+                    {cartHydrated && cartItems.length > 0 && <ShoppingCart className="h-4 w-4" />}
+                    Bayar Sekarang — {fmtRupiah(orderTotal)}
+                  </>
                 )}
               </Button>
               {!agreedRefund && (
@@ -563,6 +660,58 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                   </li>
                 ))}
               </ul>
+
+              {/* ROADMAP-99 langkah 10 — keranjang multi-layanan: tambah layanan,
+                  hapus, dan total gabungan. Hanya dirender setelah rehidrasi
+                  persist (anti flash SSR). */}
+              {cartHydrated && (
+                <div className="mt-4 border-t border-primary/20 pt-3 space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                    <ShoppingCart className="mr-1 inline h-3.5 w-3.5" aria-hidden /> Keranjang ({cartItems.length})
+                  </p>
+                  {cartItems.length > 0 ? (
+                    <ul className="space-y-1.5">
+                      {cartItems.map((i) => (
+                        <li key={i.id} className="flex items-center justify-between gap-2 text-xs">
+                          <span className="min-w-0 flex-1 truncate text-foreground/80">{i.name}</span>
+                          <span className="font-semibold shrink-0">{fmtRupiah(i.price)}</span>
+                          <button
+                            type="button"
+                            onClick={() => cartRemove(i.id)}
+                            aria-label={`Hapus ${i.name} dari keranjang`}
+                            className="text-muted-foreground hover:text-destructive shrink-0"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-[11px] text-muted-foreground">
+                      Belum ada. Tambah layanan lain untuk dibayar sekaligus satu data pemesan.
+                    </p>
+                  )}
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      cartAdd({
+                        id: paket.id,
+                        name: paket.name,
+                        price: paket.price,
+                        strike: paket.strike,
+                        duration: paket.duration,
+                      })
+                    }
+                    disabled={cartItems.some((i) => i.id === paket.id)}
+                    className="w-full rounded-lg text-xs font-bold"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    {cartItems.some((i) => i.id === paket.id) ? "Sudah ada di keranjang" : "Tambah layanan ini ke keranjang"}
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>

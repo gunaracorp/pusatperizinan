@@ -223,7 +223,7 @@ footer b{color:var(--acc)}
 <section class="view on" id="v-form">
   <div class="card" id="formCard">
     <h2>Formulir <b>Pengajuan Refund</b></h2>
-    <p class="sub">Pengajuan resmi dikirim melalui email ke <b style="color:var(--acc)">refund@pusatperizinan.com</b>. Isi 5 langkah berikut — cepat, terpandu, dan tersimpan otomatis di perangkat Anda.</p>
+    <p class="sub">Isi 5 langkah berikut — pengajuan <b>tercatat otomatis di server pusatperizinan.com</b> dengan nomor tiket resmi dan langsung tampak di Dashboard ACC tim kami. Salinan email tetap tersedia sebagai arsip opsional.</p>
     <div class="steps" id="stepsBar">
       <span class="on">1 · Identitas</span><span>2 · Layanan</span><span>3 · Alasan &amp; Jumlah</span><span>4 · Rekening Bank</span><span>5 · Pernyataan &amp; Kirim</span>
     </div>
@@ -317,7 +317,7 @@ footer b{color:var(--acc)}
       <div class="err" id="formErr"></div>
       <div class="wiznav">
         <button class="btn ghost" onclick="prev()">← Kembali</button>
-        <button class="btn gold right" onclick="submitForm()">✉️ Kirim ke refund@pusatperizinan.com</button>
+        <button class="btn gold right" id="btnSubmit" onclick="submitForm()">🔒 Kirim Pengajuan — Tercatat Otomatis</button>
       </div>
     </div>
     <div class="wiznav" id="navMid"><button class="btn ghost" id="backBtn" style="display:none" onclick="prev()">← Kembali</button><button class="btn gold right" id="nextBtn" onclick="next()">Lanjut →</button></div>
@@ -330,7 +330,7 @@ footer b{color:var(--acc)}
     <p class="sub" id="succSub"></p>
     <div class="tline" id="succTl"></div>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <button class="btn gold" id="btnMail">✉️ Buka Aplikasi Email</button>
+      <button class="btn gold" id="btnMail">✉️ Salinan Email (Opsional)</button>
       <button class="btn ghost" onclick="copyMail()">📋 Salin Isi Email</button>
       <button class="btn ghost" onclick="resetForm(true)">➕ Pengajuan Baru</button>
     </div>
@@ -345,7 +345,7 @@ footer b{color:var(--acc)}
     <p class="sub">Area internal — masukkan kode akses.</p>
     <input type="password" id="passIn" placeholder="••••••••" onkeydown="if(event.key==='Enter')login()">
     <br><button class="btn gold" onclick="login()">Masuk Dashboard</button>
-    <p class="hint" style="margin-top:10px">🔐 Akses terbatas untuk tim internal. Tidak punya kode akses? Hubungi admin pusatperizinan.com.</p>
+    <p class="hint" style="margin-top:10px">🔐 Kode akses = <b>password admin pusatperizinan.com</b> (sama dengan login Mission Control /admin). Tidak punya akses? Hubungi admin.</p>
   </div>
 
   <div id="dashBody" style="display:none">
@@ -357,12 +357,11 @@ footer b{color:var(--acc)}
         <input id="q" placeholder="🔍 Cari tiket / nama / SPK…" oninput="renderTable()">
         <select id="fStatus" onchange="renderTable()"><option value="">Semua Status</option></select>
         <select id="fTier" onchange="renderTable()"><option value="">Semua Tier</option></select>
-        <button class="btn info sm" onclick="openImport()">📥 Impor Email</button>
-        <button class="btn ok sm" onclick="exportCSV()">⬇️ Ekspor CSV</button>
-        <button class="btn ghost sm" onclick="loadSample()">🧪 Data Contoh</button>
-        <button class="btn bad sm" onclick="wipe()">🗑️ Kosongkan</button>
+        <button class="btn info sm" onclick="loadDash(true)">🔄 Muat Ulang</button>
+        <button class="btn ok sm" id="btnCsv" onclick="exportCSV()">⬇️ Ekspor CSV</button>
+        <button class="btn ghost sm" id="btnLocal" style="display:none" onclick="pushLocal()">📤 Kirim Data Lokal ke Server</button>
       </div>
-      <div class="note" style="border-left-color:var(--info);background:rgba(96,165,250,.06);color:#1e3a8a">📥 <b>Cara data masuk:</b> setiap pengajuan terkirim sebagai email terstruktur ke <b>refund@pusatperizinan.com</b>. Salin isi email tersebut, klik <b>Impor Email</b>, tempel di sini — tiket otomatis masuk ke dashboard. Data formulir dari perangkat ini juga langsung tersimpan.</div>
+      <div class="note ok">⚡ <b>Cara data masuk:</b> setiap pengajuan dari formulir web <b>tercatat LANGSUNG di server</b> dengan nomor tiket resmi REF-YYYY-NNN dan muncul di tabel ini <b>real-time</b> — tanpa impor email, tanpa salin-tempel. Klik 🔄 Muat Ulang atau tunggu penyegaran otomatis tiap 30 detik. Status &amp; catatan tersimpan permanen di database.</div>
       <div class="tblwrap"><table id="tbl"></table></div>
     </div>
   </div>
@@ -603,22 +602,45 @@ function collect(){
 function lampKey(l){return l.toLowerCase().replace(/[^a-z]/g,'').slice(0,14)}
 function buildSummary(){var d=collect(),t=TIERS[d.tier];
  return '<b>Ringkasan:</b> '+esc(d.nama)+' ('+esc(d.jenis)+') · Layanan: <b>'+esc(d.layanan)+'</b> ('+esc(t.nm)+' — pencairan paling lama '+esc(t.max)+') · Jumlah diminta: <b>'+money(d.jumlah,d.mataUang)+'</b> · Refund ke rekening '+esc(d.bankNama)+' a.n. '+esc(d.bankPemilik)}
-function submitForm(){
+async function submitForm(){
  if(validate(5)){err(validate(5));return}
  var norm=function(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'')};
  if(norm($i('f_bankPemilik').value)!==norm($i('f_nama').value)){
    err('Nama pemilik rekening harus sama dengan nama pemohon pada Langkah 1 (kebijakan kepatuhan anti-penipuan). Ubah salah satu agar sama.');return}
  var d=collect(),now=new Date();
  d.id='f'+now.getTime()+Math.random().toString(36).slice(2,6);
- d.ticket=getTicket();d.tgl=now.toISOString();d.status='AJ';d.hist=[{ts:now.toISOString(),aksi:'Pengajuan diterima via formulir & dikirim ke '+REFUND_EMAIL,catatan:''}];
+ d.tgl=now.toISOString();
+ lastMail=buildEmail(d);
+ var btn=$i('btnSubmit');if(btn){btn.disabled=true;btn.textContent='⏳ Mengirim ke server…'}
+ try{
+  var res=await fetch('/api/refund',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({website:'',jenis:d.jenis,nama:d.nama,identitas:d.identitas,npwp:d.npwp,email:d.email,wa:d.wa,alamat:d.alamat,
+    layanan:d.layanan,layananId:d.layananId,grup:d.grup,tier:d.tier,negara:d.negara,mataUang:d.mataUang,layananManual:d.layananManual,
+    spk:d.spk,tglSpk:d.tglSpk,nilai:d.nilai,dibayar:d.dibayar,metode:d.metode,tglBayar:d.tglBayar,
+    alasan:d.alasan,tahap:d.tahap,jumlah:d.jumlah,jelaskan:d.jelaskan,
+    bankPemilik:d.bankPemilik,bankNama:d.bankNama,bankJenis:d.bankJenis,bankNo:d.bankNo,bankCabang:d.bankCabang,bankNegara:d.bankNegara,bankSwift:d.bankSwift,
+    lampiran:d.lampiran})});
+  var j=await res.json();
+  if(j&&j.success&&j.data&&j.data.ticket){
+   d.ticket=j.data.ticket;d.status='AJ';d.server=true;
+   d.hist=[{ts:now.toISOString(),aksi:'Pengajuan diterima via formulir web — tercatat di server ('+d.ticket+')',catatan:''}];
+   showSuccess(d);clearDraft();
+   if(btn){btn.disabled=false;btn.textContent='🔒 Kirim Pengajuan — Tercatat Otomatis'}
+   return}
+ }catch(e){/* fallback di bawah */}
+ // FALLBACK OFFLINE: server tidak terjangkau — simpan lokal + suruh kirim email
+ d.ticket=getTicket();d.status='AJ';
+ d.hist=[{ts:now.toISOString(),aksi:'Pengajuan diterima via formulir (mode luring — tersimpan di perangkat, WAJIB kirim email ke '+REFUND_EMAIL+')',catatan:''}];
  var db=getDb();db.unshift(d);setDb(db);
  saveDraft();
- lastMail=buildEmail(d);
- showSuccess(d);clearDraft()}
+ showSuccess(d);clearDraft();
+ if(btn){btn.disabled=false;btn.textContent='🔒 Kirim Pengajuan — Tercatat Otomatis'}
+ alert('⚠️ Server sementara tidak terjangkau. Pengajuan tersimpan di perangkat ini — WAJIB kirim salinan email ke '+REFUND_EMAIL+' agar tercatat resmi.')}
 function showSuccess(d){var t=TIERS[d.tier],base=new Date(d.tgl);
  $i('formCard').style.display='none';var sc=$i('succCard');sc.style.display='block';sc.scrollIntoView({behavior:'smooth',block:'start'});
  $i('succTicket').textContent=d.ticket;
- $i('succSub').innerHTML='Halo <b>'+esc(d.nama)+'</b>, pengajuan refund <b>'+money(d.jumlah,d.mataUang)+'</b> untuk layanan <b>'+esc(d.layanan)+'</b> telah tercatat. Kirim email di bawah ini agar surat masuk resmi ke '+REFUND_EMAIL+'.';
+ if(d.server){$i('succSub').innerHTML='Halo <b>'+esc(d.nama)+'</b>, pengajuan refund <b>'+money(d.jumlah,d.mataUang)+'</b> untuk layanan <b>'+esc(d.layanan)+'</b> telah <b style="color:var(--acc)">tercatat di server</b> dengan nomor tiket di atas — tim kami langsung melihatnya di Dashboard ACC (konfirmasi administratif ≤ 3 hari kerja). Salinan email di bawah <i>opsional</i>, hanya untuk arsip Anda.'}
+ else{$i('succSub').innerHTML='Halo <b>'+esc(d.nama)+'</b>, pengajuan refund <b>'+money(d.jumlah,d.mataUang)+'</b> untuk layanan <b>'+esc(d.layanan)+'</b> tersimpan di perangkat Anda. <b style="color:var(--bad)">WAJIB kirim email</b> di bawah ini ke '+REFUND_EMAIL+' agar surat masuk resmi.'}
  $i('succTl').innerHTML='<div><b>1 · Konfirmasi &amp; Verifikasi Administratif (≤ 3 Hari Kerja)</b>Paling lambat: '+fd(addWorkDays(base,3))+'<br><span style="color:var(--mut);font-size:12px">Pemeriksaan kelengkapan berkas — bukan putusan refund &amp; bukan pencairan; putusan tertulis menyusul sesuai kompleksitas.</span></div>'+
  '<div><b>2 · Batas Pencairan ('+esc(t.nm)+')</b>Paling lama: '+fd(tierDate(base,d.tier))+'<br><span style="color:var(--mut);font-size:12px">Bisa lebih cepat bila dana telah kembali dari pihak terkait (instansi/bank/mitra).</span></div>';
  $i('btnMail').onclick=function(){openMail(d)}}
@@ -638,7 +660,8 @@ function resetForm(fromSucc){['f_nama','f_identitas','f_npwp','f_email','f_wa','
  if(fromSucc){$i('succCard').style.display='none';$i('formCard').style.display='block'}}
 
 /* ================= DB ================= */
-function getDb(){try{return JSON.parse(localStorage.getItem('ppref_db_v1'))||[]}catch(e){return []}}
+function getDb(){if(LIVE_OK)return LIVE||[];try{return JSON.parse(localStorage.getItem('ppref_db_v1'))||[]}catch(e){return []}}
+function getLocalDb(){try{return JSON.parse(localStorage.getItem('ppref_db_v1'))||[]}catch(e){return []}}
 function setDb(d){localStorage.setItem('ppref_db_v1',JSON.stringify(d))}
 function getSeq(){return parseInt(localStorage.getItem('ppref_seq')||'0',10)}
 function getTicket(){var s=Math.max(getSeq(),getDb().length)+1;localStorage.setItem('ppref_seq',s);return 'REF-'+new Date().getFullYear()+'-'+String(s).padStart(3,'0')}
@@ -647,14 +670,45 @@ function saveDraft(){if(!$i('v-form').classList.contains('on')&&curStep===1&&!$i
 function clearDraft(){localStorage.removeItem('ppref_draft')}
 
 /* ================= DASHBOARD ================= */
-function login(){var now=Date.now(),lock=parseInt(sessionStorage.getItem('ppref_lock')||'0',10);
+var LIVE=[],LIVE_OK=false,LIVE_POLL=null;
+function setBusy(b){var btn=document.querySelector('.gate .btn.gold');if(btn){btn.disabled=b;btn.textContent=b?'Memeriksa…':'Masuk Dashboard'}}
+async function login(){var now=Date.now(),lock=parseInt(sessionStorage.getItem('ppref_lock')||'0',10);
  if(now<lock){alert('Dashboard terkunci sementara karena percobaan gagal. Coba lagi dalam '+Math.ceil((lock-now)/1000)+' detik.');return}
- if(sha256($i('passIn').value)===ADMIN_HASH){sessionStorage.removeItem('ppref_fail');sessionStorage.removeItem('ppref_lock');sessionStorage.setItem('ppref_auth','1');$i('passIn').value='';$i('gate').style.display='none';$i('dashBody').style.display='block';renderDash()}
- else{var f=(parseInt(sessionStorage.getItem('ppref_fail')||'0',10)||0)+1;sessionStorage.setItem('ppref_fail',String(f));
-  if(f>=5){sessionStorage.setItem('ppref_lock',String(now+300000));sessionStorage.removeItem('ppref_fail');alert('Kode akses salah 5 kali — dashboard terkunci sementara 5 menit.')}
-  else alert('Kode akses salah. (percobaan '+f+'/5)')}}
-function logout(){sessionStorage.removeItem('ppref_auth');$i('gate').style.display='block';$i('dashBody').style.display='none'}
-function renderDash(){renderStats();fillFilters();renderTable()}
+ var pw=$i('passIn').value;setBusy(true);
+ try{
+  var res=await fetch('/api/admin/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  var j=await res.json();
+  if(res.ok&&j&&j.success){
+   sessionStorage.removeItem('ppref_fail');sessionStorage.removeItem('ppref_lock');sessionStorage.setItem('ppref_auth','1');
+   $i('passIn').value='';$i('gate').style.display='none';$i('dashBody').style.display='block';
+   LIVE_OK=true;renderDash();maybeShowLocal();
+   if(LIVE_POLL)clearInterval(LIVE_POLL);LIVE_POLL=setInterval(function(){if($i('v-dash').classList.contains('on')&&document.hidden===false)loadDash()},30000);
+  }else{
+   var f=(parseInt(sessionStorage.getItem('ppref_fail')||'0',10)||0)+1;sessionStorage.setItem('ppref_fail',String(f));
+   if(f>=5){sessionStorage.setItem('ppref_lock',String(now+300000));sessionStorage.removeItem('ppref_fail');alert('Kode akses salah 5 kali — dashboard terkunci sementara 5 menit.')}
+   else alert('Kode akses salah. (percobaan '+f+'/5)')}
+ }catch(e){alert('Server tidak terjangkau — coba lagi sebentar.')}
+ setBusy(false)}
+function logout(){sessionStorage.removeItem('ppref_auth');if(LIVE_POLL){clearInterval(LIVE_POLL);LIVE_POLL=null}LIVE_OK=false;$i('gate').style.display='block';$i('dashBody').style.display='none'}
+async function loadDash(notify){
+ try{
+  var res=await fetch('/api/admin/refunds',{cache:'no-store'});
+  if(res.status===401){logout();alert('Sesi berakhir — masuk kembali.');return}
+  var j=await res.json();
+  if(j&&j.success&&j.data&&j.data.rows){LIVE=j.data.rows;LIVE_OK=true}
+  renderStats();fillFilters();renderTable();
+  if(notify&&j&&j.success)console.log('Data dimuat: '+LIVE.length+' pengajuan');
+ }catch(e){if(notify)alert('Gagal memuat data dari server — coba lagi.')}}
+function renderDash(){if(LIVE_OK){loadDash();return}renderStats();fillFilters();renderTable()}
+function maybeShowLocal(){var n=getLocalDb().length;var b=$i('btnLocal');if(b&&n>0){b.style.display='inline-block';b.textContent='📤 Kirim '+n+' Data Lokal ke Server'}}
+async function pushLocal(){var rows=getLocalDb();if(!rows.length)return;
+ if(!confirm('Kirim '+rows.length+' pengajuan lama dari perangkat ini ke server? Tiket lama dipertahankan nomornya; tiket yang sudah ada di server dilewati.'))return;
+ try{
+  var res=await fetch('/api/admin/refunds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rows:rows})});
+  var j=await res.json();
+  if(res.ok&&j&&j.success){alert('✅ Impor selesai: '+j.data.imported+' tersimpan, '+j.data.skipped+' dilewati (duplikat/kosong).');localStorage.removeItem('ppref_db_v1');maybeShowLocal();loadDash()}
+  else alert('Impor gagal: '+(j&&j.error||'—'));
+ }catch(e){alert('Server tidak terjangkau — coba lagi.')}}
 function renderStats(){var db=getDb(),c={AJ:0,KT:0,ST:0,PC:0,DB:0,TJ:0},val=0;
  db.forEach(function(d){c[d.status]=(c[d.status]||0)+1;if(['ST','PC','DB'].indexOf(d.status)>-1&&(d.mataUang||'IDR')==='IDR')val+=num(d.jumlah)});
  $i('stats').innerHTML='<div class="stat g"><div class="ic">🗂️</div><b>'+db.length+'</b><span>TOTAL PENGAJUAN</span></div>'+
@@ -687,14 +741,14 @@ function renderTable(){var db=getDb(),q=$i('q').value.toLowerCase(),fs=$i('fStat
   '<td><span class="pill p '+PCLASS[d.status]+'">'+STATUS[d.status]+'</span></td>'+
   '<td><div class="acts">'+actBtns(d)+'<button class="btn ghost sm" onclick="detail(\''+d.id+'\')">👁</button></div></td></tr>'});
  $i('tbl').innerHTML='<thead><tr><th>Tiket</th><th>Pemohon</th><th>Layanan</th><th>Jumlah</th><th>Rekening</th><th>Status</th><th>Aksi</th></tr></thead><tbody>'+
- (rows||'<tr><td colspan="7" class="empty">Belum ada pengajuan. Klik <b>Data Contoh</b> untuk mencoba, atau imporkan dari email '+REFUND_EMAIL+'.</td></tr>')+'</tbody>'}
+ (rows||'<tr><td colspan="7" class="empty">Belum ada pengajuan yang masuk ke server. Pengajuan baru dari formulir web akan muncul di sini otomatis.</td></tr>')+'</tbody>'}
 function actBtns(d){var b='';
  if(d.status==='AJ')b+='<button class="btn info sm" onclick="act(\''+d.id+'\',\'KT\')">✍️ Putusan Tertulis</button><button class="btn ok sm" onclick="act(\''+d.id+'\',\'ST\')">✓ ACC</button><button class="btn bad sm" onclick="act(\''+d.id+'\',\'TJ\')">✗ Tolak</button>';
  if(d.status==='KT')b+='<button class="btn ok sm" onclick="act(\''+d.id+'\',\'ST\')">✓ ACC</button><button class="btn bad sm" onclick="act(\''+d.id+'\',\'TJ\')">✗ Tolak</button>';
  if(d.status==='ST')b+='<button class="btn info sm" onclick="act(\''+d.id+'\',\'PC\')">→ Pencairan</button>';
  if(d.status==='PC')b+='<button class="btn ok sm" onclick="act(\''+d.id+'\',\'DB\')">💰 Dibayar</button>';
  return b}
-function act(id,ns,extra){var db=getDb(),d=db.find(function(x){return x.id===id});if(!d)return;
+async function act(id,ns,extra){var db=getDb(),d=db.find(function(x){return x.id===id});if(!d)return;
  var msg={KT:['✍️ Kirim Putusan Tertulis','Putusan tertulis disertai perhitungan dikirim ke pemohon setelah verifikasi administratif (≤3 hari kerja — hanya konfirmasi kelengkapan berkas, bukan putusan/pencairan). Catatan (opsional):'],
   ST:['✓ ACC — Setujui Refund','Catatan persetujuan (opsional):'],
   TJ:['✗ Tolak Pengajuan','WAJIB: alasan penolakan yang akan dikirim ke pemohon:'],
@@ -702,6 +756,15 @@ function act(id,ns,extra){var db=getDb(),d=db.find(function(x){return x.id===id}
   DB:['💰 Tandai Dibayar','Catatan transfer (opsional):']}[ns];
  var note=extra;if(note===undefined)note=prompt(msg[1],'')||'';
  if(ns==='TJ'&&note===undefined)return;if(ns==='TJ'&&!note.trim()){note=prompt('Alasan penolakan wajib diisi:','');if(!note||!note.trim())return}
+ if(LIVE_OK){
+  try{
+   var res=await fetch('/api/admin/refunds/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:ns,note:note.trim()})});
+   var j=await res.json();
+   if(res.ok&&j&&j.success){await loadDash();if($i('mask').classList.contains('on'))detail(id);return}
+   alert('Gagal menyimpan: '+((j&&j.error)||('HTTP '+res.status)));
+   if(res.status===401)logout();return;
+  }catch(e){alert('Server tidak terjangkau — status belum tersimpan.');return}}
+ // Mode lokal (luring)
  d.status=ns;d.hist.push({ts:new Date().toISOString(),aksi:'Status → '+STATUS[ns],catatan:note.trim()});
  if(ns==='TJ'&&!d.tolakAlasan)d.tolakAlasan=note.trim();
  setDb(db);renderDash();if($i('mask').classList.contains('on'))detail(id)}
@@ -729,31 +792,18 @@ function closeModal(){$i('mask').classList.remove('on')}
 function decisionMail(id){var db=getDb(),d=db.find(function(x){return x.id===id});if(!d)return;
  var t=TIERS[d.tier]||TIERS[2],body=['Yth. '+d.nama+',','Terima kasih atas pengajuan refund Anda dengan nomor tiket '+d.ticket+'.','Status terkini: '+STATUS[d.status]+(d.tolakAlasan?' — alasan: '+d.tolakAlasan:''),'','Catatan penting: konfirmasi penerimaan & pemeriksaan administratif dilakukan maksimal 3 hari kerja sejak Klaim Lengkap diterima — ini bukan putusan refund dan bukan pencairan dana. Putusan tertulis disertai perhitungan menyusul mengikuti kompleksitas mandat; pencairan mengikuti '+t.nm+' — paling lama '+t.max+' (tercepat 45 hari kerja pada Tier 1) — sesuai Ketentuan Refund pusatperizinan.com, karena dana mengalir kembali dari pihak terkait (instansi, perbankan, mitra).','','Jumlah disetujui/diproses: '+money(d.jumlah,d.mataUang),'Rekening tujuan: '+d.bankNama+' a.n. '+d.bankPemilik,'','Hormat kami,','PT Top Konsultan Internasional — pusatperizinan.com',REFUND_EMAIL].join('\n');
  window.location.href='mailto:'+encodeURIComponent(d.email)+'?subject='+encodeURIComponent('[PUTUSAN '+d.ticket+'] — '+STATUS[d.status])+'&body='+encodeURIComponent(body)}
-function editBiaya(id){var db=getDb(),d=db.find(function(x){return x.id===id});if(!d)return;
+async function editBiaya(id){var db=getDb(),d=db.find(function(x){return x.id===id});if(!d)return;
  var v=prompt('✏️ Biaya Terpakai — khusus ADMIN pusatperizinan.com\nBiaya resmi instansi/mitra yang sudah keluar & tidak dapat dikembalikan.\nTulis angka tanpa titik, mis. 500000:',String(d.biaya||''));
  if(v===null)return;
+ if(LIVE_OK){
+  try{
+   var res=await fetch('/api/admin/refunds/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({biaya:num(v),note:''})});
+   var j=await res.json();
+   if(res.ok&&j&&j.success){await loadDash();detail(id);return}
+   alert('Gagal menyimpan: '+((j&&j.error)||('HTTP '+res.status)));return;
+  }catch(e){alert('Server tidak terjangkau — belum tersimpan.');return}}
  d.biaya=num(v);d.hist.push({ts:new Date().toISOString(),aksi:'Biaya Terpakai diisi admin → '+money(d.biaya,d.mataUang),catatan:''});
  setDb(db);renderDash();detail(id)}
-
-/* ================= IMPORT EMAIL ================= */
-var EKEYS=[['ticket',/^ticket|no\.? tiket|nomor tiket/],['tgl',/^tanggal( pengajuan)?$/],['jenis',/^jenis/],['nama',/^nama/],['identitas',/^identitas|^nik|^nib/],['npwp',/^npwp/],['email',/^email/],['wa',/^whatsapp|^wa|^telepon/],['alamat',/^alamat/],['spk',/^spk|^no\.? spk|^surat perjanjian/],['tglSpk',/^tanggal spk/],['layanan',/^layanan/],['negara',/^negara( yang terlibat)?$/],['mataUang',/^mata uang|^currency/],['nilai',/^nilai/],['dibayar',/^sudah dibayar|^total.*dibayar|^dibayar/],['metode',/^metode/],['tglBayar',/^tanggal bayar/],['alasan',/^alasan/],['tahap',/^tahap/],['jumlah',/^jumlah/],['biaya',/^biaya|perkiraan biaya/],['jelaskan',/^penjelasan/],['bankPemilik',/^pemilik rekening|^atas nama/],['bankNama',/^bank$|^nama bank/],['bankJenis',/^jenis rekening/],['bankNo',/^no\.? rekening|^nomor rekening/],['bankCabang',/^cabang/],['bankNegara',/^negara bank/],['bankSwift',/^swift|kode swift/]];
-function openImport(){$i('modalBox').innerHTML='<h3>📥 Impor Pengajuan dari Email</h3><p class="sub">Salin <b>isi email</b> yang masuk ke '+REFUND_EMAIL+' (format terstruktur dari formulir ini atau manual), tempel di bawah, lalu klik Impor.</p><textarea id="impBox" style="min-height:220px" placeholder="Ticket: REF-2026-001&#10;Nama: ...&#10;Layanan: ...&#10;Jumlah Refund: ...&#10;Pemilik Rekening: ...&#10;Bank: ...&#10;No Rekening: ...&#10;..."></textarea><div class="err" id="impErr"></div><div class="wiznav"><button class="btn gold" onclick="doImport()">Impor ke Dashboard</button><button class="btn ghost right" onclick="closeModal()">Batal</button></div>';$i('mask').classList.add('on')}
-function doImport(){var txt=$i('impBox').value,obj={},lines=txt.split(/\r?\n/),matched=0;
- lines.forEach(function(l){var m=l.match(/^(.+?)\s*:\s*(.+)$/);if(!m)return;
-  var k=m[1].toLowerCase().replace(/\s+/g,' ').trim(),v=m[2].trim();
-  for(var i=0;i<EKEYS.length;i++){if(EKEYS[i][1].test(k)){obj[EKEYS[i][0]]=v;matched++;break}}});
- if(!obj.nama||!(obj.jumlah||obj.bankNo)){$i('impErr').textContent='⚠️ Tidak terbaca. Pastikan ada baris "Nama: …" serta "Jumlah Refund: …" / "No Rekening: …".';$i('impErr').style.display='block';return}
- var svc=obj.layanan?svcByName(obj.layanan):null,tier=svc?svc.t:(obj.ticket&&/tier\s*(\d)/i.test(txt)?parseInt(txt.match(/tier\s*(\d)/i)[1],10):2);
- var mcur=(obj.mataUang||'').toUpperCase();if(CUR_CODES.indexOf(mcur)<0)mcur='IDR';
- var d={id:'i'+Date.now(),ticket:obj.ticket||getTicket(),tgl:obj.tgl&&/\d{4}/.test(obj.tgl)?obj.tgl:new Date().toISOString(),
-  jenis:obj.jenis||'Perorangan',nama:obj.nama,identitas:obj.identitas||'',npwp:obj.npwp||'',email:obj.email||'',wa:obj.wa||'',alamat:obj.alamat||'',
-  layanan:obj.layanan||(svc?svc.n:'-'),layananId:svc?svc.id:'',grup:svc?svc.g:'',tier:tier,negara:obj.negara||'',mataUang:mcur,
-  spk:obj.spk||'',tglSpk:obj.tglSpk||'',nilai:num(obj.nilai),dibayar:num(obj.dibayar),metode:obj.metode||'',tglBayar:obj.tglBayar||'',
-  alasan:obj.alasan||'',tahap:obj.tahap||'',jumlah:num(obj.jumlah),biaya:num(obj.biaya),jelaskan:obj.jelaskan||'',
-  bankPemilik:obj.bankPemilik||'',bankNama:obj.bankNama||'',bankJenis:obj.bankJenis||'Tabungan',bankNo:obj.bankNo||'',bankCabang:obj.bankCabang||'',bankNegara:obj.bankNegara||'Indonesia',bankSwift:obj.bankSwift||'',
-  lampiran:[],status:'AJ',hist:[{ts:new Date().toISOString(),aksi:'Diimpor dari email '+REFUND_EMAIL+' ('+matched+' kolom terbaca)',catatan:''}]};
- var db=getDb();if(db.some(function(x){return x.ticket===d.ticket})){$i('impErr').textContent='⚠️ Tiket '+d.ticket+' sudah ada di dashboard.';$i('impErr').style.display='block';return}
- db.unshift(d);setDb(db);closeModal();renderDash();alert('✅ '+d.ticket+' — '+d.nama+' berhasil diimpor ke dashboard.')}
 
 /* ================= EXPORT / SAMPLE / WIPE ================= */
 function exportCSV(){var db=getDb();if(!db.length){alert('Database kosong.');return}
@@ -863,7 +913,8 @@ function renderMatrix(){var q=($i('qSvc').value||'').toLowerCase(),h='<thead><tr
   curLabels();
   if(dr.layananId){$i('f_layanan').value=dr.layananId;
    if(dr.layananId==='M'&&dr.layananManual){$i('f_layananManual').value=dr.layananManual;$i('w_manual').style.display='block'}}}}catch(e){}
- if(sessionStorage.getItem('ppref_auth')==='1'){$i('gate').style.display='none';$i('dashBody').style.display='block';renderDash()}
+ if(sessionStorage.getItem('ppref_auth')==='1'){$i('gate').style.display='none';$i('dashBody').style.display='block';LIVE_OK=true;renderDash();maybeShowLocal();
+  if(LIVE_POLL)clearInterval(LIVE_POLL);LIVE_POLL=setInterval(function(){if($i('v-dash').classList.contains('on')&&document.hidden===false)loadDash()},30000)}
 })();
 </script>
 </body>

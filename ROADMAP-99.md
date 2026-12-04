@@ -83,12 +83,12 @@
 ## 📅 FASE 2 — Konversi & Checkout Kelas Dunia — langkah 9–16
 
 - [ ] **9.** **Checkout 1 halaman** + profil tersimpan untuk repeat order (autocomplete data diri & badan usaha). `🔥🔥 · 🔴 · P1`
-- [ ] **10.** **Keranjang multi-layanan** — beli beberapa layanan sekaligus, satu invoice. `🔥🔥 · 🔴 · P1`
+- [x] **10.** **Keranjang multi-layanan** — beli beberapa layanan sekaligus, satu invoice. `🔥🔥 · 🔴 · P1` — ✅ **v1.33.0 "Keranjang & Lacak" (2026-12-04): keranjang zustand persist (pp-cart-v1, hydrated-guard); tombol Tambah ke Keranjang di checkout + 1.000 halaman detail v2/v3 + kartu beranda; submit memecah keranjang jadi N pesanan resmi (harga tetap server-truth per item) dengan konfirmasi gabungan total terkunci + kegagalan parsial; redirect gateway hanya order pertama**
 - [ ] **11.** **Kupon & flash sale engine**: countdown, limit kuota, kode promo di `pricing.ts` (server-side, anti-tamper). `🔥 · 🟡 · P2`
 - [x] **12.** **Abandoned checkout recovery**: capture kontak di langkah 1, lalu WA/email otomatis 3 langkah (1 jam / 24 jam / 72 jam). `🔥🔥 · 🟡 · P1` — ✅ **v1.15.0 "Mesin Kepercayaan" (2026-10-28): model RecoveryLog (model Prisma ke-15) idempoten @@unique([orderId,step,lane]); sequence WA 1j/24j/72j ke pemesan (gateway Fonnte/Wablas) + reminder admin berisi link bayar + prefill wa.me 1-klik (Telegram gratis); CATCH-UP window, berhenti otomatis saat status ≠ PENDING (fresh re-check per kandidat), order >72 jam tidak dikejar; denyut bersama detak-jantung (tiap 15 menit, tanpa cron) + /api/cron/recovery (CRON_SECRET) + panel "Pemulihan Checkout" di Mission Control → Pesanan (tombol sweep, chat 1-klik, link bayar); QA scripts/verify-recovery.ts PASS**
 - [ ] **13.** **Upsell cerdas di checkout** — "Klien seperti Anda juga mengambil…" dari data bundle & kategori. `🔥 · 🟡 · P2`
-- [ ] **14.** **E-signature dokumen kuasa online** — tanda tangan digital di browser, tersimpan ke dashboard klien. `🔥🔥 · 🔴 · P2`
-- [ ] **15.** **Progress tracker status order** real-time: dokumen → proses → selesai, notifikasi tiap perubahan. `🔥🔥 · 🔴 · P1`
+- [x] **14.** **E-signature dokumen kuasa online** — tanda tangan digital di browser, tersimpan ke dashboard klien. `🔥🔥 · 🔴 · P2` — ✅ **v1.33.0 "Keranjang & Lacak" (2026-12-04): model SignatureRequest + API admin buat-link + halaman publik /tanda-tangan/[id] (token cuid2 unguessable, noindex) canvas pointer-events retina-sharp mouse+touch → PNG base64 tersimpan + jejak audit IP/UA, idempoten anti-timpa; dialog admin buat-link→kopi→kirim WA**
+- [x] **15.** **Progress tracker status order** real-time: dokumen → proses → selesai, notifikasi tiap perubahan. `🔥🔥 · 🔴 · P1` — ✅ **v1.33.0 "Keranjang & Lacak" (2026-12-04): model OrderEvent + API admin events + halaman publik /lacak?no= (timeline dibuat→lunas→progres nyata admin, polling 10 dtk, noindex) + dialog Progres Mission Control; /lacak masuk footer & mesin internal-linking; push WA utk progres lanjutan menunggu kredensial gateway owner**
 - [ ] **16.** **Framework A/B testing** CTA & harga (GrowthBook / Vercel Edge Config) — mulai dari "Pesan Sekarang vs WhatsApp". `🔥 · 🟡 · P2`
 
 ## 📅 FASE 3 — MRR KepatuhanPRO Scale-Up — langkah 17–22

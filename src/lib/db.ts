@@ -30,6 +30,9 @@ const MODEL_NAMES = {
   notificationLog: "NotificationLog",
   editorialSlot: "EditorialSlot",
   currencyRate: "CurrencyRate",
+  orderEvent: "OrderEvent",
+  signatureRequest: "SignatureRequest",
+  refundTicket: "RefundTicket",
 } as const;
 
 type ModelName = keyof typeof MODEL_NAMES;
@@ -53,7 +56,7 @@ function normalizeInput(value: any): any {
   return value;
 }
 
-const DATETIME_FIELDS = new Set(["createdAt", "updatedAt", "paidAt", "expiresAt"]);
+const DATETIME_FIELDS = new Set(["createdAt", "updatedAt", "paidAt", "expiresAt", "signedAt"]);
 
 /**
  * Ratakan kunci compound-unique gaya Prisma 7 (mis. "weekStart_slotIndex":

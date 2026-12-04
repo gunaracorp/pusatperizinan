@@ -300,3 +300,100 @@ model CurrencyRate {
 
   @@index([isActive])
 }
+
+// OrderEvent: satu entri progres kerja pada pesanan (langkah 15 ROADMAP-99).
+// Admin mencatat progres via Mission Control (POST /api/admin/orders/events);
+// klien memantau publik di /lacak (GET /api/order/track). Timeline halaman
+// lacak = data order nyata (createdAt, paidAt) + deret OrderEvent — progres
+// SELALU bersumber server, tidak pernah dibuat-buat di sisi client.
+model OrderEvent {
+  id        String   @id @onCreate(cuid(2))
+  orderNo   String   // INV-YYYYMMDD-XXXXXX (tanpa FK agar import lintas-DB bebas urutan)
+  stage     String   // VERIFIKASI | DIPROSES | DOKUMEN | SELESAI | CATATAN
+  message   String   // teks progres yang tampil ke klien
+  actor     String   @default("admin") // admin | sistem
+  createdAt DateTime @default(now())
+
+  @@index([orderNo, createdAt])
+}
+
+// SignatureRequest: dokumen kuasa elektronik di browser (langkah 14 ROADMAP-99).
+// Admin membuat permintaan → link unik /tanda-tangan/[id] dikirim ke klien
+// (WA/email) → klien tanda tangan canvas → PNG base64 tersimpan + jejak audit.
+// `id` cuid(2) berfungsi sebagai token akses (unguessable, pola sama dengan
+// halaman /payment/[orderNo] — noindex).
+model SignatureRequest {
+  id            String    @id @onCreate(cuid(2))
+  orderNo       String?   // opsional: ikat ke pesanan terkait
+  docTitle      String    @default("Surat Kuasa Pengurusan Perizinan")
+  signerName    String    // nama lengkap penanda tangan (yang diketik saat dibuat)
+  signerPhone   String?   // nomor WA penanda tangan (verifikasi manual admin)
+  signerRole    String    @default("Pemohon") // Pemohon | Penanggung Jawab | Pemilik Usaha
+  note          String?   // instruksi khusus dari admin untuk klien
+  status        String    @default("PENDING") // PENDING | SIGNED | VOID
+  signatureData String?   // PNG base64 (dataURL) — terisi setelah ditandatangani
+  signedAt      DateTime?
+  ip            String?   // jejak audit tanda tangan
+  userAgent     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     temporal.updatedAt()
+
+  @@index([orderNo])
+  @@index([status])
+}
+
+// RefundTicket: satu pengajuan refund Sistem Refund Terpadu (/sistem-refund.html).
+// Formulir web kirim LANGSUNG ke POST /api/refund — tiket tercatat di server
+// dengan nomor resmi REF-YYYY-NNN (sequence server-side, bukan localStorage
+// perangkat), sehingga Dashboard ACC (GET/PATCH /api/admin/refunds) menampilkan
+// data LIVE tanpa alur "impor email" salin-tempel lagi. Email mailto tetap
+// tersedia sebagai salinan OPSIONAL untuk arsip pemohon, bukan jalur utama.
+// `hist` = JSON [{ts,aksi,catatan}] riwayat status; `biaya` = biaya terpakai
+// yang diisi admin; field tanggal SPK/bayar bertipe string (data formulir).
+model RefundTicket {
+  id            String   @id @onCreate(cuid(2))
+  ticket        String   @unique // REF-2026-001 — sequence server per tahun
+  jenis         String   // Perorangan | Badan Usaha
+  nama          String
+  identitas     String   // NIK / paspor / NIB / no. akta
+  npwp          String?
+  email         String
+  wa            String
+  alamat        String?
+  layanan       String
+  layananId     String?
+  grup          String?  // Perizinan Domestik | Lintas Negara | KBLI 2025 | Lainnya (Manual)
+  tier          Int      @default(2) // 1..5 — jadwal pencairan
+  negara        String?
+  mataUang      String   @default("IDR") // ISO 4217
+  layananManual String?
+  spk           String   // nomor surat perjanjian / SPK
+  tglSpk        String?
+  nilai         Int      @default(0) // nilai kontrak (satuan mataUang)
+  dibayar       Int      @default(0) // total sudah dibayar
+  metode        String?
+  tglBayar      String?
+  alasan        String
+  tahap         String   // "T0 — ..." s.d. "T5 — ..." (teks tahapan pekerjaan)
+  jumlah        Int      @default(0) // jumlah refund diminta
+  jelaskan      String?
+  bankPemilik   String
+  bankNama      String
+  bankJenis     String?
+  bankNo        String
+  bankCabang    String?
+  bankNegara    String   @default("Indonesia")
+  bankSwift     String?
+  lampiran      String   @default("[]") // JSON string[] lampiran disertakan
+  biaya         Int      @default(0) // biaya terpakai — diisi admin
+  tolakAlasan   String?
+  status        String   @default("AJ") // AJ | KT | ST | PC | DB | TJ
+  hist          String   @default("[]") // JSON [{ts,aksi,catatan}]
+  ip            String?  // jejak audit pengajuan
+  userAgent     String?
+  createdAt     DateTime @default(now())
+  updatedAt     temporal.updatedAt()
+
+  @@index([status])
+  @@index([email])
+}
