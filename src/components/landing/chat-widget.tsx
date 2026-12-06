@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { trackEvent } from "@/components/landing/analytics";
 import { MessageCircle, X, Send, Sparkles, Bot, Loader2, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -71,7 +70,23 @@ export function ChatWidget() {
       : `sess-${Date.now()}-${Math.random().toString(36).slice(2)}`
   );
   const [hasNewMessage, setHasNewMessage] = useState(true);
+  // PERF-13: animasi panel pakai CSS murni (.animate-chat-in/out di globals).
+  // "closing" menahan unmount 220ms saat tutup agar animasi keluar terlihat
+  // (pengganti AnimatePresence + exit framer-motion — framer dicabut total).
+  const [closing, setClosing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  const toggleOpen = () => {
+    if (open) {
+      setClosing(true);
+      window.setTimeout(() => {
+        setOpen(false);
+        setClosing(false);
+      }, 220);
+    } else {
+      setOpen(true);
+    }
+  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -133,13 +148,10 @@ export function ChatWidget() {
   return (
     <>
       {/* Floating button */}
-      <motion.button
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 1.2, type: "spring", stiffness: 260, damping: 18 }}
-        onClick={() => setOpen(!open)}
+      <button
+        onClick={toggleOpen}
         className={cn(
-          "fixed bottom-5 right-5 z-[60] h-14 w-14 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95",
+          "animate-chat-pop fixed bottom-5 right-5 z-[60] h-14 w-14 rounded-full shadow-2xl flex items-center justify-center transition-transform hover:scale-105 active:scale-95",
           "bg-gradient-to-br from-primary to-emerald-700 text-primary-foreground",
           !open && "animate-pulse-ring"
         )}
@@ -151,17 +163,15 @@ export function ChatWidget() {
             1
           </span>
         )}
-      </motion.button>
+      </button>
 
       {/* Chat panel */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
-            transition={{ duration: 0.22 }}
-            className="fixed bottom-[84px] right-4 sm:right-5 z-[60] w-[calc(100vw-2rem)] sm:w-[380px] rounded-2xl overflow-hidden shadow-2xl border border-border bg-card flex flex-col"
+      {(open || closing) && (
+        <div
+          className={cn(
+            closing ? "animate-chat-out" : "animate-chat-in",
+            "fixed bottom-[84px] right-4 sm:right-5 z-[60] w-[calc(100vw-2rem)] sm:w-[380px] rounded-2xl overflow-hidden shadow-2xl border border-border bg-card flex flex-col"
+          )}
             style={{ height: "min(560px, calc(100vh - 120px))" }}
             role="dialog"
             aria-label="Chat dengan Konsultan AI"
@@ -198,11 +208,12 @@ export function ChatWidget() {
               className="flex-1 overflow-y-auto scrollbar-thin px-4 py-4 space-y-3 bg-secondary/30"
             >
               {messages.map((msg, i) => (
-                <motion.div
+                <div
                   key={i}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={cn("flex", msg.role === "user" ? "justify-end" : "justify-start")}
+                  className={cn(
+                    "animate-msg-in flex",
+                    msg.role === "user" ? "justify-end" : "justify-start"
+                  )}
                 >
                   <div
                     className={cn(
@@ -214,7 +225,7 @@ export function ChatWidget() {
                   >
                     {renderMessage(msg.content)}
                   </div>
-                </motion.div>
+                </div>
               ))}
 
               {sending && (
@@ -268,9 +279,8 @@ export function ChatWidget() {
                 <Send className="h-4 w-4" />
               </Button>
             </form>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

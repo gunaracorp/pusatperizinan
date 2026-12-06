@@ -449,6 +449,85 @@
   animation: shine-sweep 0.8s ease;
 }
 
+/* PERF-13: pengganti framer-motion di chat-widget & notifikasi admin —
+   CSS murni, otomatis hormat prefers-reduced-motion via blok global. */
+
+/* Tombol chat pop-in spring (delay 1.2s; backwards agar tak terlihat
+   sebelum animasi dimulai — pengganti initial={{scale:0}} framer) */
+@keyframes chat-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-chat-pop {
+  animation: chat-pop 0.45s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+/* Panel chat masuk/keluar — durasi & kurva sama dengan framer lama
+   (0.22s; masuk ease-out, keluar ease-in + forwards agar tetap tersembunyi) */
+@keyframes chat-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes chat-panel-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+.animate-chat-in {
+  animation: chat-panel-in 0.22s ease-out;
+}
+.animate-chat-out {
+  animation: chat-panel-out 0.22s ease-in forwards;
+}
+
+/* Bubble pesan masuk — fade-up halus, jalan tiap elemen ter-insert */
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-msg-in {
+  animation: msg-in 0.25s ease-out;
+}
+
+/* Baris log admin masuk (opacity + y -8, 250ms — pengganti motion.div) */
+@keyframes notif-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-notif-in {
+  animation: notif-in 0.25s ease-out;
+}
+
 /* ============================================================
    AKSESIBILITAS (WCAG 2.2)
    ============================================================ */
@@ -462,7 +541,7 @@
 }
 
 /* Hormati preferensi pengguna: matikan semua animasi & transisi CSS.
-   (Animasi framer-motion ditangani MotionConfig reducedMotion="user") */
+   (Semua animasi sitewide kini CSS murni — PERF-13: framer-motion dicabut) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -531,20 +530,14 @@ export function NotificationsTab() {
           />
         ) : (
           <div className="max-h-96 space-y-2 overflow-y-auto pr-1 [scrollbar-width:thin]">
-            <AnimatePresence initial={false}>
-              {logs.map((log) => {
+            {logs.map((log) => {
                 const isTg = log.channel === "telegram";
                 const ok = log.status === "sent";
                 const Icon = isTg ? Send : MessageCircle;
                 return (
-                  <motion.div
+                  <div
                     key={log.id}
-                    layout
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="flex items-start gap-3 rounded-lg border border-stone-800/80 bg-stone-950/50 p-3"
+                    className="animate-notif-in flex items-start gap-3 rounded-lg border border-stone-800/80 bg-stone-950/50 p-3"
                     data-testid="notif-log"
                   >
                     <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ${
@@ -587,10 +580,9 @@ export function NotificationsTab() {
                         <RotateCcw aria-hidden className="mr-1 h-3.5 w-3.5" /> Ulangi
                       </Button>
                     )}
-                  </motion.div>
+                  </div>
                 );
               })}
-            </AnimatePresence>
           </div>
         )}
       </div>
