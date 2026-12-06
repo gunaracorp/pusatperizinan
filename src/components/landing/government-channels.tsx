@@ -1,10 +1,13 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight, Landmark, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { INSTITUTIONS } from "@/lib/institutions";
 import { InstitutionSeal } from "@/components/institutions/institution-seal";
+
+/* PERF-12 (v1.36.1): "use client" DIHAPUS — komponen 100% statis (tanpa
+   state/handler/i18n; marquee sudah CSS murni sejak PERF-10) kini server
+   component: nol JS hydrasi untuk section 20 instansi ini. Dependensi
+   (InstitutionSeal, Badge, lucide) semuanya server-safe. */
 
 function SealChip({ i }: { i: number }) {
   const inst = INSTITUTIONS[i];
