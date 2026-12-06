@@ -18,11 +18,9 @@
 // ============================================================
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/language-provider";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const HALF_SIZES = "(max-width: 768px) 100vw, (max-width: 1280px) 58vw, 700px";
 
@@ -90,11 +88,10 @@ function OfficeFigure({
 }) {
   const { lang } = useLanguage();
   return (
-    <motion.figure
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, ease: EASE, delay: (index % 2) * 0.08 }}
+    <Reveal
+      as="figure"
+      y={24}
+      delay={(index % 2) * 0.08}
       className={`group relative overflow-hidden rounded-2xl border border-border/70 shadow-sm ${className ?? ""}`}
     >
       <Image
@@ -109,7 +106,7 @@ function OfficeFigure({
         <MapPin className="h-3 w-3" aria-hidden="true" />
         {lang === "en" ? photo.chip.en : photo.chip.id}
       </figcaption>
-    </motion.figure>
+    </Reveal>
   );
 }
 
@@ -120,11 +117,8 @@ export function OfficeGallery() {
   return (
     <section id="kantor" className="py-20 md:py-28 scroll-mt-20" aria-labelledby="kantor-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.55, ease: EASE }}
+        <Reveal
+          y={24}
           className="mx-auto max-w-2xl text-center"
         >
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
@@ -148,7 +142,7 @@ export function OfficeGallery() {
               ? "Head office at Indonesia Stock Exchange Building, SCBD Jakarta — with a branch office in Bandung. Every permit is handled from a real, professional workspace you can visit by appointment."
               : "Kantor pusat di Indonesia Stock Exchange Building, SCBD Jakarta — dengan kantor cabang di Bandung. Setiap izin dikerjakan dari ruang kerja profesional yang nyata dan bisa Anda kunjungi dengan appointment."}
           </p>
-        </motion.div>
+        </Reveal>
 
         {/* Grid editorial asimetris — 2 baris pasangan + banner fasade */}
         <div className="mt-12 grid gap-4 md:grid-cols-12">
@@ -189,11 +183,8 @@ export function OfficeGallery() {
           />
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease: EASE }}
+        <Reveal
+          y={16}
           className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center"
         >
           <a
@@ -212,7 +203,7 @@ export function OfficeGallery() {
               ? "Office visits by appointment — book via WhatsApp"
               : "Kunjungan kantor dengan appointment — jadwalkan via WhatsApp"}
           </p>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

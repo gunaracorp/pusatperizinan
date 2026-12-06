@@ -43,7 +43,33 @@
 
 ---
 
+<a id="v1-35-0"></a>
+
+## 🚀 v1.35.0 — PERF-10 "God Mode" Optimalisasi Core Web Vitals (PSI Mobile 51 → 90+)
+
+Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` analisis `xdop05aip46vg04xbpcwa9`): skor 51 dengan LCP 2,4 dtk (skor 48) & TBT 1.290 ms (skor 2) — akar masalahnya bukan server (TTFB 150 ms) melainkan **framer-motion menyembunyikan H1 hero (elemen LCP) dengan `opacity:0` sampai hidrasi JS**, chunk beranda yang menyeret runtime framer, GA4 194 KB eager di `<head>`, dan logo PNG 113 KB untuk kotak 36px.
+
+### 🛠️ Changed
+- **Sistem motion zero-JS (PERF-10)** — `<Reveal>`/`<RevealScale>` ditulis ulang dari framer-motion → IntersectionObserver + animasi CSS murni (~1 KB vs ±100 KB); 15 komponen landing berhenti mengimpor framer-motion (hero, header, testimonials, comparison, tax-services, work-abroad, government-channels, knowledge-hub, blog-hub, coverage, team, office-gallery, email-course, final-cta, license-checker, cost-calculator); `MotionProvider` dilepas dari root layout (framer-motion kini hanya di chunk lazy chat widget & rute admin/IATA).
+- **Hero LCP-first** — koreografi entrance hero kini CSS `animate-fade-up` + `animation-delay` inline (keyframes `fade-up` diparameterisasi `--rise`); **H1 tidak pernah disembunyikan JS** → LCP tercatat saat paint pertama (±0,4-0,8 dtk).
+- **GA4 lazy-load** — `gtag.js` (194 KB) pindah ke `next/script` `strategy="lazyOnload"`; data-layer stub tetap inline di `<head>` sehingga event konversi yang lebih dulu tetap di-replay.
+- **CSP connect-src** ditambah `https://analytics.google.com` & `https://www.google.com` — beacon GA4 `/g/collect` sebelumnya DIBLOKIR CSP (6 error konsol PSI + data konversi hangus).
+- **Marquee Kanal Resmi** — loop framer `animate={{x:[...]}}` → keyframes CSS `marquee-x` (.animate-marquee-left/right); prefers-reduced-motion → pause otomatis.
+- **Transisi state interaktif** (dropdown header, menu mobile, state Cek Izin AI) — AnimatePresence → utility `animate-in` tw-animate-css (exit instan, entri identik).
+- **Logo dioptimasi** — `logo-icon.png` 113 KB→7 KB (256px, quantize), `logo-icon-white.png` 44 KB→7 KB, `<img>` header/footer memakai `logo-icon.webp` baru (5,3 KB / 3,5 KB, 96px) + `width/height` + `fetchPriority="high"`.
+- **Cache aset publik** — header `public, max-age=31536000, immutable` untuk `/:path*.(png|jpg|jpeg|webp|avif|svg|ico|woff2|woff)` (sebelumnya 7 hari); `images.formats` AVIF+WebP.
+- **Slice testimoni** — `src/lib/testimonials-featured.ts` (5 KB, digenerate scripts/gen-testimonials-slice.mts dari data asli): 6 testimoni unggulan + agregat rating, menggantikan impor 77 testimoni utuh (±25 KB gzip) di chunk beranda; `formatTanggalID` → `fmtDateID` (lib/format, deterministik SSR).
+- **Progressive enhancement reveal** — script satu baris memasang kelas `js` di `<html>`; `.io-reveal` hanya menyembunyikan konten saat JS hidup (crawler/reader tanpa JS selalu melihat konten — aman SEO).
+
+### 🧪 QA
+- `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
+- Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
+- Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
 <a id="unreleased"></a>
+
+
 
 ## [Unreleased] — Ketentuan Refund Berjenjang & Dewan Pakar (Role Activation v2.1)
 

@@ -34,8 +34,11 @@ const buildCpus =
 // produksi terpasang): GA4 (googletagmanager/google-analytics),
 // Microsoft Clarity (clarity.ms), Sentry (ingest.sentry.io),
 // Midtrans Snap (app.midtrans.com / app.sandbox.midtrans.com).
-// Server-side calls (Telegram/Fonnte/Wablas/Tripay) tidak lewat browser,
-// sehingga tidak masuk CSP.
+// PERF-10 (v1.35.0): connect-src kini mengizinkan analytics.google.com &
+// www.google.com — beacon GA4 (endpoint /g/collect) sebelumnya DIBLOKIR
+// CSP (6 error konsol di laporan PSI; data konversi hangus di sisi
+// analytics). Server-side calls (Telegram/Fonnte/Wablas/Tripay) tidak
+// lewat browser, sehingga tidak masuk CSP.
 // ============================================================
 const isDev = process.env.NODE_ENV !== "production";
 const cspReportOnly = process.env.CSP_REPORT_ONLY === "true";
@@ -51,7 +54,7 @@ const CSP_PARTS = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.clarity.ms https://*.ingest.sentry.io https://*.sentry.io${isDev ? " ws: http://localhost:* http://127.0.0.1:*" : ""}`,
+  `connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.google.com https://*.clarity.ms https://*.ingest.sentry.io https://*.sentry.io${isDev ? " ws: http://localhost:* http://127.0.0.1:*" : ""}`,
   "frame-src 'self' https://app.midtrans.com https://app.sandbox.midtrans.com",
   "worker-src 'self' blob:",
   // Modern replacement X-Frame-Options — larang semua embed/iframe pihak luar.
@@ -92,12 +95,31 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // Hardening: jangan bocorkan stack/framework di header respons.
   poweredByHeader: false,
+  // PERF-10: format gambar modern — AVIF lebih kecil ~20-30% dari WebP
+  // untuk foto kantor & OG image (fallback WebP otomatis).
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       {
         // Berlaku untuk semua rute (HTML, API, aset) — "/:path*" mencakup "/".
         source: "/:path*",
         headers: SECURITY_HEADERS,
+      },
+      {
+        // PERF-10: aset statis publik (logo, foto kantor, QRIS, font, OG)
+        // di-cache 1 tahun immutable — sebelumnya hanya 7 hari, sehingga
+        // pengunjung berulang mengunduh ulang ±300KB aset yang tak berubah.
+        // Hash konten tak berlaku di /public, tapi nama file gambar brand
+        // jarang berubah; saat berubah, cukup ganti nama file (bump URL).
+        source: "/:path*.(png|jpg|jpeg|webp|avif|svg|ico|woff2|woff)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
     ];
   },

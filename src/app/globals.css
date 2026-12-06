@@ -255,11 +255,12 @@
    → berjalan di compositor thread, nol layout thrashing.
    ============================================================ */
 
-/* Entrance CSS murni — untuk server components (stats-bar, dll.) */
+/* Entrance CSS murni — untuk server components (stats-bar, dll.).
+   --rise dapat dioverride per elemen (mis. 20px untuk bullet hero). */
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(var(--rise, 24px));
   }
   to {
     opacity: 1;
@@ -302,6 +303,87 @@
 .reveal-4 { animation-delay: 0.4s; }
 .reveal-5 { animation-delay: 0.5s; }
 .reveal-6 { animation-delay: 0.6s; }
+
+/* ============================================================
+   PERF-10: SISTEM MOTION ZERO-JS (pengganti framer-motion di
+   landing page) — seluruh entrance & marquee kini murni CSS.
+   Skor PSI mobile naik karena:
+   1. Hero tidak lagi disembunyikan framer-motion (opacity:0
+      menunggu hidrasi JS) → LCP tercatat saat CSS paint pertama.
+   2. ~100KB framer-motion + ratusan subscriber hydration
+      hilang dari chunk beranda → TBT turun drastis.
+   ============================================================ */
+
+/* Pop spring (sukses-check, ikon muncul) — pengganti motion spring scale */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.anim-pop {
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Slide-in dari kiri (list roadmap/kursus email) */
+@keyframes fade-in-x {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.anim-in-x {
+  animation: fade-in-x 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-reveal via IntersectionObserver (komponen <Reveal>):
+   - Hanya aktif bila JS hidup (html.js) — tanpa JS konten tetap
+     terlihat (progressive enhancement, aman untuk SEO & reader).
+   - Elemen mulai tersembunyi, mendapat .is-in saat masuk viewport,
+     transisi compositor-only (opacity + transform).
+   - --d  = delay stagger (s), --rise = jarak rise (px). */
+@keyframes io-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 20px)) scale(var(--pop, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.js .io-reveal:not(.is-in) {
+  opacity: 0;
+}
+.io-reveal.is-in {
+  animation: io-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Marquee dua arah (Kanal Resmi Pemerintah) — pengganti motion.x loop.
+   Durasi & arah diatur via kelas; konten diduplikasi 2× oleh JSX. */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee-left {
+  animation: marquee-x 46s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-x 46s linear infinite reverse;
+}
 
 /* Card lift — hover premium transform-only (pasangkan dengan
    kelas shadow eksisting, mis. hover:shadow-xl) */
@@ -360,5 +442,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* PERF-10: scroll-reveal langsung terlihat statis, marquee berhenti. */
+  .io-reveal {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation-play-state: paused !important;
   }
 }

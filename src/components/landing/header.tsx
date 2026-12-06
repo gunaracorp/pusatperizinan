@@ -27,7 +27,6 @@
 // ============================================================
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -93,9 +92,6 @@ interface NavGroup {
   columns?: NavColumn[];
   items?: NavItem[];
 }
-
-/** Easing standar motion system Task 6 */
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -306,7 +302,14 @@ export function Header() {
         <div className="flex items-center justify-between h-16 md:h-[72px]">
           {/* Logo */}
           <a href="/#beranda" className="flex items-center gap-2.5 shrink-0" aria-label="PusatPerizinan.com - Beranda">
-            <img src="/logo-icon.png" alt="Logo PusatPerizinan.com" className="h-9 w-9" />
+            <img
+              src="/logo-icon.webp"
+              alt="Logo PusatPerizinan.com"
+              width={36}
+              height={36}
+              className="h-9 w-9"
+              fetchPriority="high"
+            />
             <div className="leading-tight">
               <span className="font-bold text-[15px] md:text-base tracking-tight text-foreground">
                 Pusat<span className="text-primary">Perizinan</span>
@@ -353,24 +356,23 @@ export function Header() {
                     />
                   </button>
 
-                  <AnimatePresence>
-                    {isOpen && (
+                  {/* PERF-10: dropdown kini animate-in CSS murni
+                      (tw-animate-css) — tanpa AnimatePresence/framer-motion.
+                      Exit tanpa transisi (unmount instan) — tak terasa
+                      karena panel tertutup bersamaan dengan hover-out. */}
+                  {isOpen && (
+                    <div
+                      id={`menu-${group.id}`}
+                      className="absolute left-0 top-full pt-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+                    >
                       <div
-                        id={`menu-${group.id}`}
-                        className="absolute left-0 top-full pt-2 z-50"
+                        className={cn(
+                          "rounded-2xl border border-border/70 bg-background/95 backdrop-blur-xl shadow-2xl shadow-black/5 p-5",
+                          group.mega
+                            ? "w-[min(860px,calc(100vw-2rem))]"
+                            : "w-[330px]"
+                        )}
                       >
-                        <motion.div
-                          initial={{ opacity: 0, y: -6, scale: 0.99 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: -4, scale: 0.99 }}
-                          transition={{ duration: 0.18, ease: EASE }}
-                          className={cn(
-                            "rounded-2xl border border-border/70 bg-background/95 backdrop-blur-xl shadow-2xl shadow-black/5 p-5",
-                            group.mega
-                              ? "w-[min(860px,calc(100vw-2rem))]"
-                              : "w-[330px]"
-                          )}
-                        >
                           {group.mega && group.columns ? (
                             /* ===== MEGA MENU: 3 kolom + rail konsultasi ===== */
                             <div className="grid grid-cols-[1fr_1fr_1fr_224px] gap-6">
@@ -438,10 +440,9 @@ export function Header() {
                               ))}
                             </ul>
                           )}
-                        </motion.div>
                       </div>
-                    )}
-                  </AnimatePresence>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -490,16 +491,11 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile menu — accordion terkelompokan */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: EASE }}
-            className="xl:hidden border-t bg-background/95 backdrop-blur-md max-h-[calc(100vh-4rem)] overflow-y-auto scrollbar-thin"
-          >
+      {/* Mobile menu — accordion terkelompokan (PERF-10: animate-in CSS) */}
+      {mobileOpen && (
+        <div
+          className="xl:hidden border-t bg-background/95 backdrop-blur-md max-h-[calc(100vh-4rem)] overflow-y-auto scrollbar-thin animate-in fade-in slide-in-from-top-2 duration-200"
+        >
             <nav className="px-4 py-4 flex flex-col gap-1" aria-label="Navigasi mobile">
               <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b">
                 <LanguageSwitcher />
@@ -561,9 +557,8 @@ export function Header() {
                 </Button>
               </div>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </header>
   );
 }

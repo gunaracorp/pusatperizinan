@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { MapPinned, Building, Globe, Clock, Wifi, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -54,12 +54,10 @@ export function CoverageSection() {
         {/* Big stats */}
         <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {BIG_STATS.map((s, i) => (
-            <motion.div
+            <Reveal
               key={s.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.07 }}
+              y={16}
+              delay={i * 0.07}
               className="rounded-2xl border border-border/70 bg-card p-5 flex items-center gap-4"
             >
               <div className="h-11 w-11 shrink-0 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
@@ -69,7 +67,7 @@ export function CoverageSection() {
                 <p className="text-2xl font-extrabold tracking-tight tabular-nums leading-none">{s.value}</p>
                 <p className="text-xs text-muted-foreground font-medium mt-1">{s.label}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 
@@ -108,12 +106,10 @@ export function CoverageSection() {
         {/* Province cards */}
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {visible.map((province, i) => (
-            <motion.div
+            <Reveal
               key={province.name}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 6) * 0.05 }}
+              y={14}
+              delay={(i % 6) * 0.05}
             >
               <Card className="h-full border-border/70 hover:border-primary/30 hover:shadow-lg transition-all">
                 <CardContent className="p-5">
@@ -136,7 +132,7 @@ export function CoverageSection() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 

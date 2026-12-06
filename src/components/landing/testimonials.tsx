@@ -1,12 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { Star, Quote, BadgeCheck, ThumbsUp, CalendarDays, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import Link from "next/link";
-import { getFeaturedTestimonials, formatTanggalID, getRatingStats } from "@/lib/testimonials-data";
+// PERF-10: data dari slice ringan (6 testimoni + agregat) — bukan 77
+// testimoni utuh (±25KB gzip). Output getFeaturedTestimonials(6) &
+// getRatingStats() di-replikasi 1:1 oleh testimonials-featured.ts yang
+// digenerate dari sumber kebenaran yang sama.
+import { FEATURED_TESTIMONIALS, RATING_STATS } from "@/lib/testimonials-featured";
+import { fmtDateID } from "@/lib/format";
 import { useLanguage } from "@/lib/i18n/language-provider";
 
 function initialsOf(name: string): string {
@@ -30,8 +35,8 @@ function Stars({ rating }: { rating: number }) {
 
 export function Testimonials() {
   const { t } = useLanguage();
-  const featured = getFeaturedTestimonials(6);
-  const stats = getRatingStats();
+  const featured = FEATURED_TESTIMONIALS;
+  const stats = RATING_STATS;
 
   return (
     <section id="testimoni" className="py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
@@ -79,13 +84,11 @@ export function Testimonials() {
 
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {featured.map((t, i) => (
-            <motion.div
+            <Reveal
               key={t.id}
               className="min-w-0"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: (i % 3) * 0.08 }}
+              y={20}
+              delay={(i % 3) * 0.08}
             >
               <Card className="h-full border-border/70 hover:shadow-lg hover:border-primary/20 transition-all duration-300">
                 <CardContent className="p-6 flex flex-col h-full">
@@ -102,7 +105,7 @@ export function Testimonials() {
                     </Badge>
                     <span className="flex items-center gap-1">
                       <CalendarDays className="h-3 w-3" aria-hidden />
-                      {formatTanggalID(t.date)}
+                      {fmtDateID(t.date)}
                     </span>
                   </div>
                   <div className="mt-4 pt-4 border-t flex items-center gap-3">
@@ -126,7 +129,7 @@ export function Testimonials() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 

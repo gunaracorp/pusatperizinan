@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import {
   BookOpen,
   Building2,
@@ -273,12 +273,10 @@ export function KnowledgeHub() {
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {SECTOR_GUIDES.map((sector, i) => (
-                <motion.div
+                <Reveal
                   key={sector.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: (i % 4) * 0.06 }}
+                  y={16}
+                  delay={(i % 4) * 0.06}
                 >
                   <Card className="h-full border-border/70 hover:border-primary/30 hover:shadow-lg transition-all">
                     <CardContent className="p-5">
@@ -306,7 +304,7 @@ export function KnowledgeHub() {
                       <p className="mt-2.5 text-[11px] italic text-muted-foreground">{sector.caseNote}</p>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </TabsContent>
@@ -318,12 +316,10 @@ export function KnowledgeHub() {
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {REGION_GUIDES.map((region, i) => (
-                <motion.div
+                <Reveal
                   key={region.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: (i % 3) * 0.06 }}
+                  y={16}
+                  delay={(i % 3) * 0.06}
                 >
                   <Card className="h-full border-border/70 hover:border-primary/30 hover:shadow-lg transition-all">
                     <CardContent className="p-5">
@@ -339,7 +335,7 @@ export function KnowledgeHub() {
                       </div>
                     </CardContent>
                   </Card>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </TabsContent>

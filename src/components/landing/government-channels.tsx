@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Landmark, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { INSTITUTIONS } from "@/lib/institutions";
@@ -25,18 +24,14 @@ function SealChip({ i }: { i: number }) {
  * Sinyal E-E-A-T untuk Google + trust signal instan untuk pengunjung.
  */
 export function GovernmentChannels() {
-  const reduce = useReducedMotion();
   const half = Math.ceil(INSTITUTIONS.length / 2);
   const rowA = INSTITUTIONS.slice(0, half).map((_, idx) => idx);
   const rowB = INSTITUTIONS.slice(half).map((_, idx) => idx + half);
 
-  const marqueeProps = (direction: "left" | "right") =>
-    reduce
-      ? {}
-      : {
-          animate: { x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"] },
-          transition: { duration: 46, repeat: Infinity, ease: "linear" as const },
-        };
+  /* PERF-10: marquee kini animasi CSS murni (.animate-marquee-left/right
+     di globals.css, keyframes marquee-x, 46s linear infinite) — tanpa
+     framer-motion. prefers-reduced-motion → marquee otomatis pause via
+     media query global. */
 
   return (
     <section
@@ -79,18 +74,18 @@ export function GovernmentChannels() {
           aria-hidden
         />
         <div className="overflow-hidden">
-          <motion.div className="flex w-max gap-4 px-4" {...marqueeProps("left")}>
+          <div className="animate-marquee-left flex w-max gap-4 px-4">
             {[...rowA, ...rowA].map((i, k) => (
               <SealChip key={`a-${k}`} i={i} />
             ))}
-          </motion.div>
+          </div>
         </div>
         <div className="overflow-hidden">
-          <motion.div className="flex w-max gap-4 px-4" {...marqueeProps("right")}>
+          <div className="animate-marquee-right flex w-max gap-4 px-4">
             {[...rowB, ...rowB].map((i, k) => (
               <SealChip key={`b-${k}`} i={i} />
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
 

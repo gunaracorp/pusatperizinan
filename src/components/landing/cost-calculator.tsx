@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { trackEvent } from "@/components/landing/analytics";
 import {
   Calculator,
@@ -247,8 +246,9 @@ export function CostCalculator() {
             </CardContent>
           </Card>
 
-          {/* Kanan: hasil */}
-          <motion.div layout className="lg:col-span-2">
+          {/* Kanan: hasil (PERF-10: layout animasi framer-motion dihapus —
+              reflow langsung, hemat ~30KB chunk & beban main-thread) */}
+          <div className="lg:col-span-2">
             <Card className="sticky top-24 border-primary/25 bg-gradient-to-b from-primary/5 to-card shadow-lg shadow-primary/5 h-full">
               <CardContent className="p-6 flex flex-col h-full">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
@@ -319,7 +319,7 @@ export function CostCalculator() {
                 )}
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

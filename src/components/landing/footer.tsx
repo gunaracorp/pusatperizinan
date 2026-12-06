@@ -520,7 +520,14 @@ export function Footer() {
           {/* Kolom brand */}
           <div className="md:col-span-3 lg:col-span-2 lg:pr-8">
             <a href="/#beranda" className="flex items-center gap-2.5">
-              <img src="/logo-icon-white.png" alt="Logo PusatPerizinan.com" className="h-10 w-10" />
+              <img
+                src="/logo-icon-white.webp"
+                alt="Logo PusatPerizinan.com"
+                width={40}
+                height={40}
+                className="h-10 w-10"
+                loading="lazy"
+              />
               <span className="font-bold text-lg text-white">
                 Pusat<span className="text-emerald-400">Perizinan</span>
                 <span className="text-amber-400">.com</span>

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -6,7 +7,6 @@ import { SeoJsonLd } from "@/components/landing/seo-jsonld";
 import { Analytics } from "@/components/landing/analytics";
 import { FloatingWhatsApp } from "@/components/landing/floating-whatsapp";
 import { ActivityFeed } from "@/components/landing/activity-feed";
-import { MotionProvider } from "@/components/motion/motion-provider";
 import VitalsReporter from "@/components/seo/vitals-reporter";
 import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
@@ -184,6 +184,15 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
+        {/* PERF-10: penanda "js" untuk progressive enhancement — sistem
+            scroll-reveal CSS (.io-reveal) hanya menyembunyikan elemen bila
+            JS hidup; tanpa JS (reader/crawler mati-JS) konten selalu
+            terlihat. Script satu baris, eksekusi sebelum paint pertama. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add("js")`,
+          }}
+        />
         {/* RESOURCE HINTS — preconnect ke origin pihak ketiga kritis
             (analytics + WhatsApp CTA): hemat DNS+TLS ~100-300ms,
             menyehatkan Core Web Vitals → sinyal ranking. */}
@@ -217,43 +226,48 @@ export default function RootLayout({
         <meta name="geo.placename" content="Jakarta Selatan" />
         <meta name="geo.position" content="-6.2249;106.809" />
         <meta name="ICBM" content="-6.2249, 106.809" />
-        {/* GOOGLE TAG (gtag.js) — GA4, dirender di <head> SETIAP halaman.
-            React 19 hoist & dedupe <script async> berdasarkan src. */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        />
+        {/* GA4 DATA LAYER STUB — tetap INLINE di <head> (±200 byte, biaya
+            nol): setiap trackEvent() sebelum gtag.js tiba antre di
+            dataLayer dan otomatis di-replay saat script-nya aktif. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '${GA_ID}');`,
+  function gtag(){dataLayer.push(arguments);}`,
           }}
         />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {/* MotionProvider: MotionConfig reducedMotion="user" — seluruh animasi
-            framer-motion situs otomatis dinonaktifkan bagi pengguna
-            prefers-reduced-motion (WCAG 2.2). */}
-        <MotionProvider>
-          <LanguageProvider>
-            {children}
-            <SeoJsonLd />
-            <Analytics />
-            <VitalsReporter />
-            <Toaster />
-            {/* ROADMAP-99 langkah 5: Floating WhatsApp CTA sitewide —
-                komponen menyembunyikan dirinya di /, /admin, /webmaster,
-                /checkout (lihat floating-whatsapp.tsx). */}
-            <FloatingWhatsApp />
-            {/* ROADMAP-99 langkah 46: Live activity feed (data nyata
-                ter-anonimkan; sembunyi di /, /admin, /webmaster, /checkout). */}
-            <ActivityFeed />
-          </LanguageProvider>
-        </MotionProvider>
+        {/* PERF-10: GA4 (194KB) di-lazy-load via next/script strategy
+            "lazyOnload" — unduh & evaluasi setelah window.onload + idle
+            browser. Data layer stub tetap inline di <head>, sehingga
+            SEMUA event (generate_lead, sign_up, whatsapp_click) yang
+            terjadi lebih dulu tetap terkirim saat gtag.js aktif.
+            Dampak PSI: TBT turun tajam (script pihak ketiga keluar dari
+            jalur kritis interaksi). */}
+        <Script
+          strategy="lazyOnload"
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+        />
+        <Script id="ga-init" strategy="lazyOnload">
+          {`gtag('js', new Date());
+  gtag('config', '${GA_ID}');`}
+        </Script>
+        <LanguageProvider>
+          {children}
+          <SeoJsonLd />
+          <Analytics />
+          <VitalsReporter />
+          <Toaster />
+          {/* ROADMAP-99 langkah 5: Floating WhatsApp CTA sitewide —
+              komponen menyembunyikan dirinya di /, /admin, /webmaster,
+              /checkout (lihat floating-whatsapp.tsx). */}
+          <FloatingWhatsApp />
+          {/* ROADMAP-99 langkah 46: Live activity feed (data nyata
+              ter-anonimkan; sembunyi di /, /admin, /webmaster, /checkout). */}
+          <ActivityFeed />
+        </LanguageProvider>
       </body>
     </html>
   );

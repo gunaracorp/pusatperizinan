@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { trackEvent } from "@/components/landing/analytics";
 import {
   GraduationCap,
@@ -150,12 +150,11 @@ export function EmailCourse() {
 
             <ol className="mt-8 space-y-3.5">
               {DAYS.map((d, i) => (
-                <motion.li
+                <Reveal
+                  as="li"
                   key={d.n}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
+                  y={0}
+                  delay={i * 0.05}
                   className="flex items-start gap-3.5"
                 >
                   <span className="mt-0.5 h-8 w-8 shrink-0 rounded-full bg-gold/15 border border-gold/30 text-amber-300 text-xs font-extrabold flex items-center justify-center">
@@ -165,7 +164,7 @@ export function EmailCourse() {
                     <p className="text-sm font-bold text-white">{d.title}</p>
                     <p className="text-xs text-emerald-100/65 mt-0.5 leading-relaxed">{d.desc}</p>
                   </div>
-                </motion.li>
+                </Reveal>
               ))}
               <li className="flex items-start gap-3.5 rounded-xl border border-gold/30 bg-gold/10 p-3.5">
                 <Gift className="h-8 w-8 shrink-0 text-amber-400" aria-hidden />

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { CheckCircle2, XCircle, Trophy } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { COMPARISON } from "@/lib/seo-content";
@@ -25,10 +25,8 @@ export function Comparison() {
           </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <Reveal
+          y={20}
           className="mt-12 overflow-hidden rounded-2xl border border-border/70 shadow-lg bg-card"
         >
           <div className="overflow-x-auto scrollbar-thin">
@@ -72,7 +70,7 @@ export function Comparison() {
               </tbody>
             </table>
           </div>
-        </motion.div>
+        </Reveal>
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
           Perbandingan berdasarkan informasi publik di website penyedia jasa perizinan Indonesia per awal 2025.

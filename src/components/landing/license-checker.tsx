@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
   Loader2,
@@ -229,16 +228,13 @@ export function LicenseChecker() {
             </Card>
           </div>
 
-          {/* Right: results */}
+          {/* Right: results — PERF-10: transisi state kini animate-in CSS
+              (tw-animate-css), tanpa AnimatePresence/framer-motion. */}
           <div className="lg:col-span-3 min-h-[420px]">
-            <AnimatePresence mode="wait">
-              {!result && !loading && (
-                <motion.div
+            {!result && !loading && (
+                <div
                   key="empty"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-border p-10"
+                  className="animate-in fade-in duration-300 h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-border p-10"
                 >
                   <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
                     <Building2 className="h-8 w-8 text-primary" />
@@ -261,32 +257,26 @@ export function LicenseChecker() {
                       )
                     )}
                   </div>
-                </motion.div>
-              )}
+                </div>
+            )}
 
-              {loading && (
-                <motion.div
+            {loading && (
+                <div
                   key="loading"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-10"
+                  className="animate-in fade-in duration-300 h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-10"
                 >
                   <Loader2 className="h-10 w-10 animate-spin text-primary mb-5" />
                   <h3 className="text-lg font-bold">AI Sedang Menganalisis Usaha Anda...</h3>
                   <p className="mt-2 text-sm text-muted-foreground max-w-sm">
                     Memeriksa regulasi UU Cipta Kerja, peraturan sektor, dan persyaratan OSS-RBA untuk usaha Anda.
                   </p>
-                </motion.div>
-              )}
+                </div>
+            )}
 
-              {result && (
-                <motion.div
+            {result && (
+                <div
                   key="result"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="space-y-5"
+                  className="animate-in fade-in slide-in-from-bottom-4 duration-300 space-y-5"
                 >
                   {/* Summary header */}
                   <Card className="border-primary/25 shadow-lg">
@@ -325,11 +315,10 @@ export function LicenseChecker() {
                   {/* Permits list */}
                   <div className="space-y-3 max-h-[440px] overflow-y-auto scrollbar-thin pr-1">
                     {result.permits?.map((permit, i) => (
-                      <motion.div
+                      <div
                         key={i}
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: i * 0.08 }}
+                        className="animate-in fade-in slide-in-from-left-2 duration-300"
+                        style={{ animationDelay: `${i * 0.08}s`, animationFillMode: "both" }}
                       >
                         <Card className="border-border/70 hover:border-primary/30 transition-colors">
                           <CardContent className="p-4 md:p-5">
@@ -372,7 +361,7 @@ export function LicenseChecker() {
                             </div>
                           </CardContent>
                         </Card>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
 
@@ -414,9 +403,8 @@ export function LicenseChecker() {
                       </Button>
                     </CardContent>
                   </Card>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
+            )}
           </div>
         </div>
       </div>

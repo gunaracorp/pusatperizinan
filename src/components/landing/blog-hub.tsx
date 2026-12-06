@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -99,12 +99,11 @@ export function BlogHub() {
         {/* Grid kartu artikel — LINK NYATA ke /blog/[slug] */}
         <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((a: BlogArticle, i) => (
-            <motion.article
+            <Reveal
+              as="article"
               key={a.slug}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: (i % 3) * 0.05 }}
+              y={18}
+              delay={(i % 3) * 0.05}
             >
               <Link
                 href={`/blog/${a.slug}`}
@@ -138,7 +137,7 @@ export function BlogHub() {
                   </span>
                 </div>
               </Link>
-            </motion.article>
+            </Reveal>
           ))}
         </div>
       </div>

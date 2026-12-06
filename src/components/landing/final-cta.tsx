@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { trackEvent } from "@/components/landing/analytics";
 import {
   PhoneCall,
@@ -142,14 +141,11 @@ export function FinalCta() {
               <CardContent className="p-6 md:p-8">
                 {done ? (
                   <div className="text-center py-12">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: "spring", stiffness: 200 }}
-                      className="mx-auto h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-5"
+                    <div
+                      className="anim-pop mx-auto h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-5"
                     >
                       <CheckCircle2 className="h-9 w-9 text-primary" />
-                    </motion.div>
+                    </div>
                     <h3 className="text-xl font-bold">{t("ctaSuccessTitle")}</h3>
                     <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto leading-relaxed">
                       {t("ctaSuccessBody")}

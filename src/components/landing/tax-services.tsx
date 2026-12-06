@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { Clock, ArrowRight, Flame, Calculator, User, Building } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,12 +11,7 @@ import { useLanguage } from "@/lib/i18n/language-provider";
 
 function TaxCard({ service, index }: { service: TaxServiceItem; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-    >
+    <Reveal y={20} delay={(index % 3) * 0.08}>
       <Card
         id={`pajak-${service.id}`}
         className={`group relative h-full hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 border-border/70 scroll-mt-24 ${
@@ -72,7 +67,7 @@ function TaxCard({ service, index }: { service: TaxServiceItem; index: number })
           </a>
         </CardContent>
       </Card>
-    </motion.div>
+    </Reveal>
   );
 }
 

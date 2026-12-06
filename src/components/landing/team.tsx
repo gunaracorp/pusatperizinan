@@ -6,7 +6,7 @@
 // Bilingual id/en via useLanguage (fallback: Indonesia).
 // ============================================================
 
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { BadgeCheck, Crown, ShieldCheck } from "lucide-react";
 import { FOUNDER, TEAM, type LocalizedText, type TeamMember } from "@/lib/team-data";
 import { useLanguage } from "@/lib/i18n/language-provider";
@@ -32,11 +32,10 @@ function MemberCard({ member, featured = false, index = 0 }: { member: TeamMembe
   const focus = lang === "en" ? member.focus.en : member.focus.id;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+    <Reveal
+      as="article"
+      y={24}
+      delay={(index % 3) * 0.08}
       className={`glass-card group relative overflow-hidden rounded-2xl p-6 ${
         featured ? "md:col-span-2 ring-1 ring-amber-400/30" : ""
       }`}
@@ -76,7 +75,7 @@ function MemberCard({ member, featured = false, index = 0 }: { member: TeamMembe
           </li>
         ))}
       </ul>
-    </motion.article>
+    </Reveal>
   );
 }
 

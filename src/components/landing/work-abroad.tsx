@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight, Globe2, PlaneTakeoff, Building2, UserRound, ChevronDown, ShieldCheck, Banknote, Users, FileSignature, BriefcaseBusiness } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,12 +17,7 @@ const REGION_LABELS: Record<string, string> = {
 
 function PmiServiceCard({ service, index, t }: { service: PmiServiceItem; index: number; t: LanguageContextValue["t"] }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
-    >
+    <Reveal y={20} delay={(index % 3) * 0.08}>
       <Card
         id={`pmi-${service.id}`}
         className={`group relative h-full hover:shadow-xl hover:shadow-primary/10 hover:-translate-y-1 transition-all duration-300 border-border/70 scroll-mt-24 ${
@@ -74,7 +69,7 @@ function PmiServiceCard({ service, index, t }: { service: PmiServiceItem; index:
           </a>
         </CardContent>
       </Card>
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -109,12 +104,10 @@ export function WorkAbroad() {
             { icon: BriefcaseBusiness, value: "1,3 Juta+", label: t("pmiStatJobs") },
             { icon: ShieldCheck, value: "UU 18/2017", label: t("pmiStatLegal") },
           ].map((s, i) => (
-            <motion.div
+            <Reveal
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
+              y={16}
+              delay={i * 0.07}
             >
               <Card className="border-border/70 bg-card">
                 <CardContent className="p-5 flex items-center gap-3.5">
@@ -127,7 +120,7 @@ export function WorkAbroad() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
 
@@ -141,12 +134,10 @@ export function WorkAbroad() {
           </div>
           <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
             {visibleCountries.map((c, i) => (
-              <motion.div
+              <Reveal
                 key={c.code}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: (i % 4) * 0.06 }}
+                y={16}
+                delay={(i % 4) * 0.06}
               >
                 <Card className="h-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 border-border/70">
                   <CardContent className="p-5">
@@ -170,7 +161,7 @@ export function WorkAbroad() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
           <div className="mt-6 text-center">
@@ -193,12 +184,11 @@ export function WorkAbroad() {
           </div>
           <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {PMI_PROCESS_STEPS.map((s, i) => (
-              <motion.li
+              <Reveal
+                as="li"
                 key={s.step}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: (i % 3) * 0.08 }}
+                y={16}
+                delay={(i % 3) * 0.08}
                 className="rounded-2xl border border-border/70 bg-card p-6 hover:shadow-md transition-shadow"
               >
                 <span className="h-9 w-9 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center">
@@ -206,7 +196,7 @@ export function WorkAbroad() {
                 </span>
                 <h4 className="mt-4 font-bold text-[15px]">{s.title}</h4>
                 <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
-              </motion.li>
+              </Reveal>
             ))}
           </ol>
         </div>

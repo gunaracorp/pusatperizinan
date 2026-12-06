@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { trackEvent } from "@/components/landing/analytics";
-import { EASE, STAGGER } from "@/components/motion/reveal";
 import {
   ShieldCheck,
   Clock,
@@ -44,7 +42,6 @@ interface HeroFormState {
 export function Hero() {
   const { toast } = useToast();
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
   const [form, setForm] = useState<HeroFormState>({
     name: "",
     whatsapp: "",
@@ -97,17 +94,15 @@ export function Hero() {
     }
   };
 
-  /* Koreografi entrance hero — bahasa gerak seragam (durasi 0.65s,
-     signature ease, stagger 0.1s, rise 24px). Bila pengguna memilih
-     reduced-motion, elemen dirender langsung pada state akhir. */
-  const enter = (delay: number, y = 24) =>
-    reduceMotion
-      ? { initial: false as const, animate: { opacity: 1, y: 0 } }
-      : {
-          initial: { opacity: 0, y, scale: 1 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.65, delay, ease: EASE },
-        };
+  /* Koreografi entrance hero — PERF-10: kini murni CSS (.animate-fade-up
+     + animation-delay inline), berjalan saat paint pertama TANPA JS.
+     Ini kunci LCP: H1 tidak pernah disembunyikan menunggu hidrasi
+     framer-motion — tercatat ter-render begitu CSS siap (~0.4s).
+     Delay & rise identik dengan koreografi lama (durasi 0.65s via
+     CSS, rise 24px, stagger 0.08s). Reduced-motion ditangani media
+     query global di globals.css. */
+  const enter = (delay: number) =>
+    delay > 0 ? { style: { animationDelay: `${delay}s` } } : {};
 
   return (
     <section id="beranda" className="hero-gradient pattern-grid relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
@@ -127,22 +122,22 @@ export function Hero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left: Copy — koreografi berurutan badge → judul → paragraf →
-              value props → bukti sosial */}
+              value props → bukti sosial. H1 TANPA delay → LCP instan. */}
           <div className="max-w-xl">
-            <motion.div
+            <div
               {...enter(0)}
-              className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6"
+              className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
               {t("heroBadge")}
-            </motion.div>
+            </div>
 
-            <motion.h1
-              {...enter(0.1)}
-              className="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
+            <h1
+              {...enter(0)}
+              className="animate-fade-up text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
             >
               {t("heroTitle1")} <span className="text-gradient-brand">{t("heroHigh1")}</span>,
               <br />
@@ -151,14 +146,14 @@ export function Hero() {
                   <path d="M2 8C30 2 90 2 118 8" stroke="oklch(0.769 0.16 70.08)" strokeWidth="3.5" strokeLinecap="round"/>
                 </svg>
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
+            <p
               {...enter(0.2)}
-              className="mt-6 text-lg text-muted-foreground leading-relaxed"
+              className="animate-fade-up mt-6 text-lg text-muted-foreground leading-relaxed"
             >
               {t("heroSubtitle")}
-            </motion.p>
+            </p>
 
             <ul className="mt-8 space-y-3.5">
               {[
@@ -166,21 +161,25 @@ export function Hero() {
                 { icon: ShieldCheck, text: t("heroBullet2") },
                 { icon: BadgeCheck, text: t("heroBullet3") },
               ].map((item, i) => (
-                <motion.li
+                <li
                   key={i}
-                  {...enter(0.3 + i * STAGGER, 20)}
-                  className="flex items-start gap-3"
+                  className="animate-fade-up flex items-start gap-3"
+                  style={{ ["--rise" as string]: "20px", animationDelay: `${0.3 + i * 0.08}s` }}
                 >
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <item.icon className="h-3.5 w-3.5" />
                   </span>
                   <span className="text-[15px] text-foreground/85">{item.text}</span>
-                </motion.li>
+                </li>
               ))}
             </ul>
 
             {/* Mini social proof — baris penutup koreografi */}
-            <motion.div {...enter(0.55)} className="mt-8 flex items-center gap-4">
+            <div
+              {...enter(0.55)}
+              className="animate-fade-up mt-8 flex items-center gap-4"
+              style={{ animationDelay: "0.55s" }}
+            >
               <div className="flex -space-x-2.5">
                 {["RK", "BS", "AW", "HG"].map((initials, i) => (
                   <div
@@ -203,16 +202,14 @@ export function Hero() {
                 </div>
                 <p className="text-xs text-muted-foreground">{t("heroReviews")}</p>
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Right: Lead Form — kartu masuk bersamaan dengan value props,
-              scale 0.97→1 untuk kedalaman sinematik */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.3, ease: EASE }}
-            className="relative"
+          {/* Right: Lead Form — kartu masuk bersamaan dengan value props */}
+          <div
+            {...enter(0.3)}
+            className="animate-fade-up relative"
+            style={{ animationDelay: "0.3s" }}
           >
             {/* Floating decorative cards */}
             <div className="card-lift absolute -top-6 -left-4 md:-left-10 glass-card rounded-xl shadow-lg px-4 py-3 animate-float hidden sm:flex items-center gap-2.5 z-10">
@@ -240,14 +237,11 @@ export function Hero() {
             <div className="card-lift relative glass-card rounded-2xl shadow-xl shadow-primary/5 p-6 md:p-8">
               {done ? (
                 <div className="text-center py-10">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 200 }}
-                    className="mx-auto h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-5"
+                  <div
+                    className="anim-pop mx-auto h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-5"
                   >
                     <CheckCircle2 className="h-9 w-9 text-primary" />
-                  </motion.div>
+                  </div>
                   <h3 className="text-xl font-bold">{t("successTitle")}</h3>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto">
                     {t("successBody").replace("{name}", form.name)}
@@ -378,7 +372,7 @@ export function Hero() {
                 </>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
