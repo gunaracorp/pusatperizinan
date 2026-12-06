@@ -113,6 +113,23 @@ const nextConfig: NextConfig = {
         // pengunjung berulang mengunduh ulang ±300KB aset yang tak berubah.
         // Hash konten tak berlaku di /public, tapi nama file gambar brand
         // jarang berubah; saat berubah, cukup ganti nama file (bump URL).
+        // v1.36.0: pola "/:path*.(ext)" TERNYATA TIDAK PERNAH MATCH file
+        // di root /public (terbukti di laporan PSI 06/12: logo-icon.png
+        // masih 7 hari) — path-to-regexp butuh segmen + literal .ext, file
+        // root hanya SATU segmen ber-dot. Fiks: entri eksplisit per file
+        // brand root + pola per-subfolder yang benar.
+        source: "/logo-icon.png",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/logo-icon.webp",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         source: "/:path*.(png|jpg|jpeg|webp|avif|svg|ico|woff2|woff)",
         headers: [
           {
@@ -127,6 +144,17 @@ const nextConfig: NextConfig = {
     cpus: buildCpus,
     // Lower per-worker page-generation concurrency for process-limited builders.
     staticGenerationMaxConcurrency: 2,
+    // PERF-11 (v1.36.0): inlineCss — seluruh CSS Next.js di-inline <style>
+    // ke <head>, menghapus 2 request render-blocking (35KB + 2.4KB) yang
+    // menahan FCP/LCP ±1,3 detik di jaringan lambat (Insight PSI:
+    // "Render-blocking requests — est savings 1,280 ms"). CSP style-src
+    // sudah mengizinkan 'unsafe-inline'. Total HTML naik ~8KB gzip —
+    // jauh lebih murah daripada 1 RTT + unduhan CSS sebelum render.
+    inlineCss: true,
+    // PERF-11: lucide-react diimpor di puluhan komponen; tanpa optimasi,
+    // tree-shaking kurang agresif (chunk 240KB). Dengan opsi ini impornya
+    // di-transform jadi per-icon sehingga bundle ikut mengecil.
+    optimizePackageImports: ["lucide-react"],
   },
   async rewrites() {
     return {

@@ -193,13 +193,26 @@
 }
 
 /* Pulse ring untuk tombol WA floating */
+/* PERF-11: pulse-ring kini composited — cincin = pseudo-element statis
+   yang di-scale (transform) + fade (opacity), BUKAN animasi box-shadow
+   yang memicu repaint tiap frame (Insight PSI: "Avoid non-composited
+   animations — 4 animated elements found"). Visual identik. */
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 oklch(0.696 0.17 162.48 / 0.5); }
-  70% { box-shadow: 0 0 0 16px oklch(0.696 0.17 162.48 / 0); }
-  100% { box-shadow: 0 0 0 0 oklch(0.696 0.17 162.48 / 0); }
+  0% { transform: scale(1); opacity: 0.5; }
+  70% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(1.45); opacity: 0; }
 }
 .animate-pulse-ring {
+  position: relative;
+}
+.animate-pulse-ring::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px oklch(0.696 0.17 162.48 / 0.5);
   animation: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
 }
 
 /* Custom scrollbar (webkit + fallback Firefox) */
@@ -230,10 +243,12 @@
   background-size: 44px 44px;
 }
 
-/* Shimmer effect untuk badge premium */
+/* Shimmer effect untuk badge premium — PERF-11: sweep background-position
+   memicu repaint tiap frame (Insight PSI "non-composited animations").
+   Diganti denyut opacity pada gradien statis — tetap compositor-only. */
 @keyframes shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 .animate-shimmer {
   background: linear-gradient(
@@ -243,7 +258,7 @@
     oklch(0.769 0.16 70.08) 60%
   );
   background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
+  animation: shimmer 3s ease-in-out infinite;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -294,6 +309,20 @@
 /* Utility entrance: fade-up dengan signature easing */
 .animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* PERF-11: entrance transform-only untuk elemen LCP (H1 hero).
+   Elemen SELALU terlihat (opacity tetap 1, hanya posisi naik) sehingga
+   LCP tercatat pada paint pertama — bukan setelah animasi berjalan.
+   Inilah akar LCP 4,9 detik di laporan PSI 06/12: H1 lama memakai
+   fade-up (mulai opacity:0) sehingga baru menjadi kandidat LCP ketika
+   animasinya benar-benar berjalan (element render delay 4.051 ms). */
+@keyframes rise-in {
+  from { transform: translateY(var(--rise, 16px)); }
+  to { transform: translateY(0); }
+}
+.animate-rise {
+  animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Delay berantai untuk koreografi berurutan (stagger ~0.1s) */

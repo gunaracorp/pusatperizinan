@@ -94,13 +94,14 @@ export function Hero() {
     }
   };
 
-  /* Koreografi entrance hero — PERF-10: kini murni CSS (.animate-fade-up
-     + animation-delay inline), berjalan saat paint pertama TANPA JS.
-     Ini kunci LCP: H1 tidak pernah disembunyikan menunggu hidrasi
-     framer-motion — tercatat ter-render begitu CSS siap (~0.4s).
-     Delay & rise identik dengan koreografi lama (durasi 0.65s via
-     CSS, rise 24px, stagger 0.08s). Reduced-motion ditangani media
-     query global di globals.css. */
+  /* Koreografi entrance hero — PERF-10/11: murni CSS, berjalan saat paint
+     pertama TANPA JS. H1 kini memakai .animate-rise (transform-only,
+     opacity tetap 1) — pelajaran dari laporan PSI 06/12: H1 yang mulai
+     dari opacity:0 (fade-up) baru menjadi kandidat LCP saat animasinya
+     berjalan, menghasilkan element render delay 4.051 ms → LCP 4,9 s.
+     Dengan rise-in, H1 tercatat LCP di paint pertama (~FCP). Elemen lain
+     (badge/paragraf/bullet) tetap fade-up — di bawah/kecil, tak mengunci
+     LCP. Reduced-motion ditangani media query global di globals.css. */
   const enter = (delay: number) =>
     delay > 0 ? { style: { animationDelay: `${delay}s` } } : {};
 
@@ -137,7 +138,7 @@ export function Hero() {
 
             <h1
               {...enter(0)}
-              className="animate-fade-up text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
+              className="animate-rise text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
             >
               {t("heroTitle1")} <span className="text-gradient-brand">{t("heroHigh1")}</span>,
               <br />
