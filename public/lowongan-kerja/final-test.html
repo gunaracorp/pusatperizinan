@@ -137,6 +137,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
   </div>
 </header>
 <div class="prog" id="progWrap" style="display:none"><i id="progBar"></i></div>
+<div id="svWrap" style="display:none;text-align:center;margin-top:7px"><span id="svChip" style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.5px;padding:4px 12px;border-radius:99px;border:1px solid rgba(157,181,166,.3);color:#7e9486;background:rgba(52,227,166,.06)">Sinkronisasi server aktif</span></div>
 
 <!-- SCREEN: LANDING -->
 <section class="card" id="scr-landing" style="margin-top:26px">
@@ -159,6 +160,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
     <div><label>Nomor WhatsApp Aktif</label><input type="tel" id="inWa" placeholder="08xxxxxxxxxx" autocomplete="off"></div>
   </div>
   <div style="margin-top:14px"><label>Domisili (Kota/Kabupaten)</label><input type="text" id="inCity" placeholder="Contoh: Tangerang, Bandung, ..." autocomplete="off"></div>
+  <div style="margin-top:12px"><label>No. Ujian sebelumnya <span style="font-weight:400;color:#7e9486">(opsional — isi hanya jika melanjutkan sesi test yang terputus)</span></label><input type="text" id="inResume" placeholder="Contoh: PPZ-FT-1207-K7QX" autocomplete="off" style="font-family:'Geist Mono',ui-monospace,Consolas,monospace"></div>
 
   <div style="margin-top:18px"><label>Jalur yang Dilamar (otomatis terisi bila kode akses Anda khusus)</label>
     <div class="pos-grid" id="posGrid">
@@ -189,7 +191,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
     <li>Jangan memasukkan <b>data pribadi klien sungguhan</b> &mdash; semua contoh adalah simulasi.</li>
     <li>Jangan membuat klaim bahwa izin <b>pasti terbit</b>, pasti selesai tanggal tertentu, atau pasti disetujui instansi. Hal teknis/legal yang belum diverifikasi wajib ditandai untuk ditinjau konsultan.</li>
     <li>Tugas desain/spreadsheet dikerjakan di aplikasi Anda (Canva, Google Sheets/Docs, Office), lalu <b>tempelkan tautan file</b> pada kolom yang tersedia. File final juga dikumpulkan ke folder <b>NAMA_FINALTEST_PUSATPERIZINAN</b> sesuai brief.</li>
-    <li>Progress tersimpan otomatis di browser Anda. Jika tab tertutup, sesi bisa dilanjutkan. Pastikan laptop terisi daya dan koneksi stabil.</li>
+    <li>Progress tersimpan otomatis di browser Anda <b>dan</b> otomatis tersalin ke <b>database server PusatPerizinan.com</b> (pantau indikator di bawah progres bar). Jika tab/browser tertutup atau listrik mati, buka kembali halaman ini dan isi <b>No. Ujian sebelumnya</b> untuk melanjutkan. Pastikan laptop terisi daya dan koneksi stabil.</li>
     <li>Di akhir test: unduh <b>File Jawaban (.json)</b> dan <b>Kartu Hasil</b>, lalu kirim keduanya ke WhatsApp HRD PusatPerizinan.com.</li>
     <li>Seluruh data pribadi dan jawaban Anda <b>dijaga kerahasiaannya</b> dan hanya dibaca oleh tim rekrutmen.</li>
   </ul>
@@ -242,9 +244,11 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
       <input type="file" id="admFile" accept=".json,application/json" style="display:none">
       <button class="btn sm ghost" id="admPick">Pilih File .json</button>
       <span class="sub" style="font-size:12px">atau</span>
+      <button class="btn sm" id="admCloud">Tarik dari Server (Database)</button>
     </div>
     <textarea id="admJson" placeholder="Tempel isi file jawaban kandidat di sini..." style="min-height:110px;font-family:'Geist Mono',ui-monospace,Consolas,monospace;font-size:12px"></textarea>
     <button class="btn" id="admLoad" style="margin-top:12px">Muat &amp; Nilai Kandidat</button>
+    <div id="admCloudList" style="display:none;margin-top:14px"></div>
     <div id="admBody" style="margin-top:22px"></div>
     <div class="navrow"><button class="btn ghost sm" id="admBack">Keluar Mode Penilai</button><span></span></div>
   </div>
@@ -266,6 +270,12 @@ const ACCESS_CODES = {
   "PPZ-1207":null
 };
 const ADMIN_PASS = "PPZ2026";
+/* ==== v1.38 — Penyimpanan PERMANEN ke database server PusatPerizinan.com ====
+   Autosave berkala (DRAFT) + pengumpulan final (SUBMITTED) + pulihkan sesi +
+   HRD menarik data langsung dari database. File .json tetap dipakai sebagai
+   cadangan kedua (prinsip 2 lapis). */
+const API_URL = "https://pusatperizinan.com/api/rekrutmen/final-test";
+let lastSvTs=0, srvSubmitOk=false;
 const DURATION_SEC = 180*60; /* 09.00-12.00 WIB */
 
 const TRACK_LABEL = {create:"Content Creator & Creative Production",medsos:"Digital Operations & Social Media Admin",cs:"Customer Success & Licensing Operations Admin"};
@@ -410,6 +420,7 @@ function showScreen(id){
   ["scr-landing","scr-rules","scr-test","scr-result","scr-admin"].forEach(x=>{$("#"+x).style.display = (x===id?"block":"none");});
   $("#topbar").style.display = (id==="scr-test"||id==="scr-result")?"flex":"none";
   $("#progWrap").style.display = (id==="scr-test")?"block":"none";
+  $("#svWrap").style.display = (id==="scr-test")?"block":"none";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function newSerial(){
@@ -426,9 +437,35 @@ function save(){
   saveTm=setTimeout(()=>{
     const d={state:state,curSec:curSec,remainSec:remainSec,ts:Date.now()};
     try{localStorage.setItem(LS_KEY,JSON.stringify(d));}catch(e){}
+    srvSave();
   },250);
 }
 function loadSaved(){try{const r=localStorage.getItem(LS_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+
+/* ---- Server sync: jawaban tersalin permanen ke database pusatperizinan.com ---- */
+function updSv(txt,ok){
+  const el=$("#svChip");if(!el)return;
+  el.textContent=txt;
+  el.style.color=ok===true?"#34e3a6":ok===false?"#fbd27a":"#7e9486";
+  el.style.borderColor=ok===true?"rgba(52,227,166,.5)":ok===false?"rgba(250,183,42,.5)":"rgba(157,181,166,.3)";
+}
+function srvPost(status,cb,keepalive){
+  if(!state||!state.meta||!state.meta.serial)return;
+  const body={serial:state.meta.serial,accessCode:state.meta.code||"",name:state.meta.name,whatsapp:state.meta.wa,position:state.meta.pos,status:status,payload:JSON.stringify(state),clientInfo:(navigator.userAgent||"").slice(0,180)};
+  try{
+    fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:!!keepalive})
+      .then(r=>r.json()).then(j=>{if(cb)cb(j);}).catch(()=>{if(cb)cb(null);});
+  }catch(e){if(cb)cb(null);}
+}
+function srvSave(){
+  if(!state||submitted)return;
+  const now=Date.now();if(now-lastSvTs<20000)return;lastSvTs=now;
+  updSv("Sinkron ke server...",null);
+  srvPost("DRAFT",j=>{
+    if(j&&j.success){updSv("Tersimpan permanen di server \u00b7 "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),true);}
+    else{updSv("Mode offline \u2014 jawaban tetap aman di browser",false);}
+  });
+}
 
 function checkResume(){
   const d=loadSaved();
@@ -450,7 +487,7 @@ $$(".pos").forEach(el=>{
     el.classList.add("sel");el.querySelector("input").checked=true;
   });
 });
-$("#btnStart").addEventListener("click",()=>{
+$("#btnStart").addEventListener("click",async()=>{
   const codeRaw=$("#inCode").value.trim().replace(/\s+/g,"").toUpperCase();
   if(!(codeRaw in ACCESS_CODES)){alert("Kode akses salah. Gunakan kode khusus yang dikirim HRD PusatPerizinan.com via WhatsApp (contoh: PPZ-AMEL).");return;}
   const boundTrack=ACCESS_CODES[codeRaw];
@@ -466,6 +503,29 @@ $("#btnStart").addEventListener("click",()=>{
   if(name.length<3){alert("Isi nama lengkap Anda.");return;}
   if(wa.replace(/\D/g,"").length<9){alert("Isi nomor WhatsApp aktif yang benar.");return;}
   if(!city){alert("Isi domisili Anda.");return;}
+  /* ---- Pulihkan sesi terputus dari database server (opsional) ---- */
+  const rv=$("#inResume").value.trim().toUpperCase();
+  if(rv){
+    try{
+      const r=await fetch(API_URL+"?resume=1&serial="+encodeURIComponent(rv)+"&name="+encodeURIComponent(name)+"&wa="+encodeURIComponent(wa));
+      const j=await r.json();
+      if(j&&j.success&&j.data&&j.data.payload){
+        const restored=JSON.parse(j.data.payload);
+        restored.answers=restored.answers||{};restored.disc=restored.disc||{};restored.links=restored.links||{};
+        restored.submitted=false;
+        restored.meta.startedAt=null;restored.meta.finishedAt=null;restored.meta.durationSec=0;restored.meta.timeUp=false;
+        state=restored;curSec=0;remainSec=DURATION_SEC;
+        localStorage.removeItem(LS_KEY);
+        trackLocked=!!boundTrack;
+        $("#rulesHello").textContent="Selamat datang kembali, "+state.meta.name.split(" ")[0]+"!";
+        showScreen("scr-rules");
+        lastSvTs=0;srvSave();
+        toast("Sesi dipulihkan dari server. Jawaban Anda yang sudah ditulis sudah kembali.");
+        return;
+      }
+    }catch(e){}
+    alert("Sesi dengan No. Ujian "+rv+" tidak ditemukan di server (atau sudah final). Test dimulai sebagai sesi baru.");
+  }
   state={meta:{name:name,wa:wa,city:city,pos:pos,serial:newSerial(),code:codeRaw,startedAt:null,finishedAt:null,durationSec:0,timeUp:false},answers:{},disc:{},links:{},submitted:false};
   localStorage.removeItem(LS_KEY);
   trackLocked=!!boundTrack;
@@ -646,6 +706,21 @@ function submitTest(){
   state.meta.finishedAt=Date.now();
   state.meta.durationSec=Math.min(DURATION_SEC,DURATION_SEC-remainSec);
   try{localStorage.removeItem(LS_KEY);}catch(e){}
+  /* ---- Kirim final permanen ke database server (lapis 1) ---- */
+  lastSvTs=0;
+  updSv("Mengirim jawaban ke server...",null);
+  srvPost("SUBMITTED",j=>{
+    srvSubmitOk=!!(j&&j.success);
+    const note=$("#svNote");
+    if(srvSubmitOk){
+      updSv("Jawaban tersimpan permanen di server",true);
+      if(note)note.innerHTML="\u2713 Salinan jawaban Anda <b>tersimpan permanen</b> di database server PusatPerizinan.com \u2014 tim rekrutmen sudah dapat menilai tanpa menunggu file. Tetap kirim file .json via WhatsApp sebagai kebiasaan baik. Simpan No. Ujian Anda: <b>"+state.meta.serial+"</b>";
+      toast("Jawaban tersimpan permanen di server PusatPerizinan.com!");
+    }else{
+      updSv("Kirim server gagal \u2014 kirim file .json via WhatsApp",false);
+      if(note)note.innerHTML="\u26A0 <b>Penting:</b> kirim ke server belum berhasil. Wajib kirim <b>File Jawaban (.json)</b> via WhatsApp ke HRD sekarang \u2014 itu salinan resmi Anda.";
+    }
+  });
   renderResult();showScreen("scr-result");
 }
 function renderResult(){
@@ -667,6 +742,7 @@ function renderResult(){
     '<div><div class="k">Status Pengumpulan</div><div class="v">'+(state.meta.timeUp?"Terlambat (waktu habis)":"Tepat waktu")+'</div></div></div>'+
     '<h2 style="font-size:16px;margin-top:8px">Profil Gaya Kerja DISC Anda</h2>'+bars+
     '<div class="note" style="margin-top:16px">Skor akhir dinilai oleh tim rekrutmen menggunakan rubrik 6 dimensi yang sama untuk semua kandidat dan diumumkan melalui WhatsApp bersama undangan wawancara akhir. Jangan lupa kumpulkan juga folder NAMA_FINALTEST_PUSATPERIZINAN berisi file hasil kerja ke HRD.</div>'+
+    '<div id="svNote" class="sub" style="margin-top:10px;font-size:12.5px">Mengirim salinan jawaban ke database server PusatPerizinan.com...</div>'+
     '<div style="text-align:center;margin-top:6px" class="sub">Dokumen ini dihasilkan otomatis oleh Sistem Rekrutmen PusatPerizinan.com &middot; PT Top Konsultan Internasional</div>';
 }
 function dl(name,content,type){
@@ -701,6 +777,29 @@ $("#admPick").addEventListener("click",()=>$("#admFile").click());
 $("#admFile").addEventListener("change",ev=>{
   const f=ev.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=()=>{$("#admJson").value=r.result;toast("File dimuat. Klik Muat & Nilai.");};r.readAsText(f);
+});
+/* ---- HRD: tarik seluruh kandidat langsung dari database server ---- */
+$("#admCloud").addEventListener("click",async()=>{
+  const key=prompt("Kata sandi HRD untuk menarik data dari database server:","PPZ2026");
+  if(key===null)return;
+  const box=$("#admCloudList");box.style.display="block";
+  box.innerHTML='<p class="sub" style="font-size:13px">Menarik data kandidat dari server database...</p>';
+  try{
+    const r=await fetch(API_URL+"?key="+encodeURIComponent(key)+"&list=1");
+    const j=await r.json();
+    if(!j.success){box.innerHTML='<p class="sub" style="font-size:13px;color:#fbd27a">'+esc(j.error||"Akses ditolak")+'</p>';return;}
+    const items=(j.data&&j.data.items)||[];
+    if(!items.length){box.innerHTML='<p class="sub" style="font-size:13px">Database masih kosong \u2014 belum ada kandidat yang mengirim jawaban. Daftar muncul otomatis begitu kandidat mengerjakan test.</p>';return;}
+    box.innerHTML='<h2 style="margin-top:4px">Kandidat di Database Server ('+items.length+')</h2>'+items.map((it,i)=>{
+      const st=it.status==="SUBMITTED"?'<span style="color:#34e3a6">\u2713 FINAL</span>':'<span style="color:#fbd27a">DRAFT (belum kirim final)</span>';
+      return '<div class="chip" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>'+esc(it.name)+'</b><span style="font-family:\'Geist Mono\',monospace;font-size:12px">'+esc(it.serial)+'</span><span class="sub" style="font-size:12px">'+esc(TRACK_LABEL[it.position]||it.position)+' &middot; '+st+' &middot; '+esc(new Date(it.updatedAt).toLocaleTimeString("id-ID"))+'</span><button class="btn sm" data-idx="'+i+'">Muat ke Penilai</button></div>';
+    }).join("");
+    box.querySelectorAll("button[data-idx]").forEach(b=>b.addEventListener("click",()=>{
+      const it=items[+b.dataset.idx];
+      $("#admJson").value=typeof it.payload==="string"?it.payload:JSON.stringify(it.payload);
+      $("#admLoad").click();
+    }));
+  }catch(e){box.innerHTML='<p class="sub" style="font-size:13px">Server tidak terjangkau dari perangkat ini. Gunakan file .json kandidat via WhatsApp.</p>';}
 });
 let admData=null;
 $("#admLogin").addEventListener("click",()=>{
@@ -801,7 +900,7 @@ $("#admLoad").addEventListener("click",()=>{
     renderAdmin();toast("Kandidat dimuat: "+d.meta.name);
   }catch(e){alert("Format JSON tidak dikenali. Pastikan file berasal dari tombol 'Unduh File Jawaban (.json)' kandidat.");}
 });
-window.addEventListener("beforeunload",e=>{if(state&&!submitted){save();}});
+window.addEventListener("beforeunload",e=>{if(state&&!submitted){save();try{srvPost("DRAFT",null,true);}catch(err){}}});
 document.addEventListener("visibilitychange",()=>{if(state&&!submitted)save();});
 checkResume();
 showScreen("scr-landing");

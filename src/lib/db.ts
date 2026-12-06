@@ -33,6 +33,8 @@ const MODEL_NAMES = {
   orderEvent: "OrderEvent",
   signatureRequest: "SignatureRequest",
   refundTicket: "RefundTicket",
+  // v1.38.0 — rekrutmen Tim WFH: jawaban Final Test tersimpan permanen
+  finalTestSubmission: "FinalTestSubmission",
 } as const;
 
 type ModelName = keyof typeof MODEL_NAMES;

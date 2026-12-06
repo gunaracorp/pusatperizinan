@@ -397,3 +397,25 @@ model RefundTicket {
   @@index([status])
   @@index([email])
 }
+
+// FinalTestSubmission: jawaban Final Test rekrutmen Tim WFH (batch Senin
+// 7 Desember 2026). Disimpan permanen di database yang sama dengan data situs:
+// halaman test melakukan autosave berkala (status DRAFT) dan pengumpulan final
+// (status SUBMITTED). Satu baris per kandidat (unique per nomor ujian).
+model FinalTestSubmission {
+  id         String   @id @onCreate(cuid(2))
+  serial     String   @unique // nomor ujian kandidat: PPZ-FT-1207-XXXX
+  accessCode String             // kode akses yang dipakai (mis. PPZ-AMEL, PPZ-LULI)
+  name       String             // nama lengkap kandidat
+  whatsapp   String             // nomor WhatsApp aktif (dinormalisasi)
+  position   String             // jalur: create | medsos | cs
+  status     String   @default("DRAFT") // DRAFT (autosave) | SUBMITTED (final)
+  payload    String             // JSON lengkap state kandidat = mirror file jawaban .json
+  score      Int?               // skor akhir 0-100 — opsional, diisi HRD setelah penilaian
+  clientInfo String?            // user-agent ringkas (konteks integritas)
+  createdAt  DateTime @default(now())
+  updatedAt  temporal.updatedAt()
+
+  @@index([status])
+  @@index([createdAt])
+}
