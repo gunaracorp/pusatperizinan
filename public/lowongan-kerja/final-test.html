@@ -133,7 +133,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
   </div>
   <div style="display:flex;gap:10px;align-items:center">
     <span class="chip" id="chipName" style="display:none"></span>
-    <span class="timer" id="timer">240:00</span>
+    <span class="timer" id="timer">360:00</span>
   </div>
 </header>
 <div class="prog" id="progWrap" style="display:none"><i id="progBar"></i></div>
@@ -143,9 +143,9 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
 <section class="card" id="scr-landing" style="margin-top:26px">
   <div style="text-align:center;margin-bottom:22px">
     <svg viewBox="0 0 48 48" fill="none" style="width:74px;height:74px;filter:drop-shadow(0 0 18px rgba(52,227,166,.5))"><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#g2)"/><path d="M24 10l11 5v8.5C35 30.6 30.6 35.9 24 38c-6.6-2.1-11-7.4-11-14.5V15l11-5z" fill="rgba(7,12,9,.55)" stroke="#dff5ec" stroke-width="1.6"/><path d="M18.6 24.2l3.8 3.9 7-8" stroke="#34e3a6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#059669"/><stop offset="1" stop-color="#c99417"/></linearGradient></defs></svg>
-    <div style="margin-top:14px"><span class="eyebrow"><span class="dot"></span>Final Test Tim WFH &middot; Selasa, 8 Desember 2026 &middot; 09.00&ndash;13.00 WIB</span></div>
+    <div style="margin-top:14px"><span class="eyebrow"><span class="dot"></span>Final Test Tim WFH &middot; Selasa, 8 Desember 2026 &middot; 09.00&ndash;15.00 WIB</span></div>
     <h1 style="margin-top:12px">Sistem Final Test<br><span style="background:linear-gradient(90deg,#34e3a6,#f7c968);-webkit-background-clip:text;background-clip:text;color:transparent">Rekrutmen Tim WFH</span></h1>
-    <p class="sub" style="max-width:560px;margin:0 auto">Seleksi akhir Calon Tim PusatPerizinan.com &mdash; PT Top Konsultan Internasional.<br>Jadwal resmi 09.00&ndash;13.00 WIB. Dinilai dengan rubrik 6 dimensi yang sama untuk semua kandidat.</p>
+    <p class="sub" style="max-width:560px;margin:0 auto">Seleksi akhir Calon Tim PusatPerizinan.com &mdash; PT Top Konsultan Internasional.<br>Jendela pengerjaan 09.00&ndash;15.00 WIB &mdash; bebas memilih jam mulai, timer menghitung mundur menuju 15.00 WIB. Dinilai dengan rubrik 6 dimensi yang sama untuk semua kandidat.</p>
   </div>
 
   <div id="resumeBanner" class="banner" style="display:none">
@@ -185,7 +185,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
   <h2 id="rulesHello">Selamat datang di Final Test</h2>
   <p class="sub" style="margin-bottom:14px">Baca pelan-pelan. Ini penting agar hasil Anda maksimal.</p>
   <ul class="rules">
-    <li>Jadwal resmi <b>Selasa, 8 Desember 2026, pukul 09.00&ndash;13.00 WIB</b>. Batas pengumpulan tepat 13.00 WIB; timer di pojok atas berjalan otomatis (durasi penuh 240 menit).</li>
+    <li>Jendela pengerjaan resmi <b>Selasa, 8 Desember 2026, pukul 09.00&ndash;15.00 WIB</b>. Anda bebas memilih jam mulai di dalam jendela tersebut; timer di pojok atas menghitung mundur menuju <b>batas pengumpulan tepat 15.00 WIB</b> &mdash; semakin pagi memulai, semakin panjang waktu pengerjaan Anda.</li>
     <li>Struktur test mengikuti brief resmi: <b>A</b> Penilaian Situasional (20&prime;) &rarr; <b>B</b> Simulasi Posisi 3 tugas (80&prime;) &rarr; istirahat &rarr; <b>C</b> Kasus Integratif (40&prime;) &rarr; <b>D</b> Refleksi Cara Kerja (15&prime;) &rarr; <b>E</b> Profil DISC (opsional, ringan).</li>
     <li>Kerjakan <b>mandiri dan jujur</b>. <b>AI boleh dipakai sebagai alat bantu</b>, tetapi wajib mengaku di Bagian D (nama alat + bagian yang dibantu). Anda tetap bertanggung jawab atas fakta, bahasa, dan hasil akhir.</li>
     <li>Jangan memasukkan <b>data pribadi klien sungguhan</b> &mdash; semua contoh adalah simulasi.</li>
@@ -277,7 +277,10 @@ const ADMIN_PASS = "PPZ2026";
    cadangan kedua (prinsip 2 lapis). */
 const API_URL = "https://pusatperizinan.com/api/rekrutmen/final-test";
 let lastSvTs=0, srvSubmitOk=false;
-const DURATION_SEC = 240*60; /* 09.00-13.00 WIB */
+/* Jendela resmi batch 8 Des 2026 (WIB = UTC+7; tidak tergantung jam perangkat kandidat) */
+const OPEN_TS = Date.parse("2026-12-08T09:00:00+07:00");     /* pintu dibuka */
+const DEADLINE_TS = Date.parse("2026-12-08T15:00:00+07:00"); /* batas pengumpulan */
+const remainNow = () => Math.max(0, Math.round((DEADLINE_TS - Date.now()) / 1000));
 
 const TRACK_LABEL = {create:"Content Creator & Creative Production",medsos:"Digital Operations & Social Media Admin",cs:"Customer Success & Licensing Operations Admin"};
 const TRACK_SHORT = {create:"Content Creator",medsos:"Admin Medsos / Digital Ops",cs:"Customer Success"};
@@ -406,7 +409,7 @@ const SECTION_DEFS = [
 const LS_KEY = "ppzft2026_v2";
 let state = null;
 let curSec = 0;
-let remainSec = DURATION_SEC;
+let remainSec = remainNow();
 let timerInt = null;
 let saveTm = null;
 let submitted = false;
@@ -473,7 +476,7 @@ function checkResume(){
   if(d&&d.state&&!d.state.submitted&&d.state.meta&&d.state.meta.startedAt){
     $("#resumeBanner").style.display="flex";
     $("#btnResume").onclick=()=>{
-      state=d.state;curSec=d.curSec||0;remainSec=d.remainSec||DURATION_SEC;
+      state=d.state;curSec=d.curSec||0;remainSec=remainNow();
       state.answers=state.answers||{};state.disc=state.disc||{};state.links=state.links||{};
       prepTestUI();startTimer();renderSection();showScreen("scr-test");
       toast("Sesi dilanjutkan. Timer berjalan kembali.");
@@ -515,7 +518,7 @@ $("#btnStart").addEventListener("click",async()=>{
         restored.answers=restored.answers||{};restored.disc=restored.disc||{};restored.links=restored.links||{};
         restored.submitted=false;
         restored.meta.startedAt=null;restored.meta.finishedAt=null;restored.meta.durationSec=0;restored.meta.timeUp=false;
-        state=restored;curSec=0;remainSec=DURATION_SEC;
+        state=restored;curSec=0;remainSec=remainNow();
         localStorage.removeItem(LS_KEY);
         trackLocked=!!boundTrack;
         $("#rulesHello").textContent="Selamat datang kembali, "+state.meta.name.split(" ")[0]+"!";
@@ -534,8 +537,11 @@ $("#btnStart").addEventListener("click",async()=>{
   showScreen("scr-rules");
 });
 $("#btnGo").addEventListener("click",()=>{
+  const nowMs=Date.now();
+  if(nowMs<OPEN_TS){alert("Jendela Final Test dibuka pukul 09.00 WIB, Selasa 8 Desember 2026. Silakan kembali setelah pukul 09.00 WIB ya (sekitar "+Math.ceil((OPEN_TS-nowMs)/60000)+" menit lagi).");return;}
+  if(nowMs>DEADLINE_TS){alert("Jendela Final Test sudah ditutup pukul 15.00 WIB, Selasa 8 Desember 2026. Silakan hubungi HRD Pusatperizinan.com via WhatsApp untuk bantuan.");return;}
   state.meta.startedAt=Date.now();
-  curSec=0;remainSec=DURATION_SEC;
+  curSec=0;remainSec=remainNow();
   prepTestUI();startTimer();renderSection();
   showScreen("scr-test");save();
   toast("Test dimulai. Semangat, "+state.meta.name.split(" ")[0]+"!");
@@ -545,13 +551,13 @@ function startTimer(){
   clearInterval(timerInt);
   updTimer();
   timerInt=setInterval(()=>{
-    remainSec--;updTimer();
+    remainSec=remainNow();updTimer();
     if(remainSec===30*60)toast("Sisa waktu 30 menit. Rencanakan penyelesaian tugas terakhir Anda.");
     if(remainSec===10*60)toast("Sisa waktu 10 menit! Pastikan jawaban dan tautan file sudah terisi.");
     if(remainSec<=0){
       state.meta.timeUp=true;
       clearInterval(timerInt);
-      toast("Waktu habis (13.00 WIB). Sistem mengumpulkan jawaban Anda.");
+      toast("Waktu habis (15.00 WIB). Sistem mengumpulkan jawaban Anda.");
       curSec=5;renderSection();
     }
     save();
@@ -561,7 +567,7 @@ function updTimer(){
   const m=Math.floor(remainSec/60),s=remainSec%60;
   const t=$("#timer");t.textContent=fmt2(m)+":"+fmt2(s);
   t.className="timer"+(remainSec<=600?" danger":remainSec<=1800?" warn":"");
-  if(state&&state.meta)state.meta.durationSec=DURATION_SEC-remainSec;
+  if(state&&state.meta)state.meta.durationSec=state.meta.startedAt?Math.max(0,Math.round((Date.now()-state.meta.startedAt)/1000)):0;
 }
 
 function prepTestUI(){
@@ -643,7 +649,7 @@ function renderSection(){
     REFLEKSI.forEach((q,i)=>{if((state.answers[q.id]||"").trim().length<q.min)miss.push("Refleksi D"+(i+1));});
     DISC.forEach((q,i)=>{if(state.disc[q.id]==null)miss.push("DISC nomor E"+(i+1));});
     const nLink=TRACKS[state.meta.pos].tasks.filter(q=>q.link&&state.links["lnk-"+q.id]).length;
-    if(state.meta.timeUp)h+='<div class="flag"><b>Waktu habis (13.00 WIB).</b> Sistem mengumpulkan jawaban yang sudah terisi. Beberapa bagian boleh jadi belum lengkap.</div>';
+    if(state.meta.timeUp)h+='<div class="flag"><b>Waktu habis (15.00 WIB).</b> Sistem mengumpulkan jawaban yang sudah terisi. Beberapa bagian boleh jadi belum lengkap.</div>';
     if(miss.length){
       h+='<div class="flag"><b>Belum lengkap ('+miss.length+'):</b><br>'+miss.slice(0,14).map(esc).join("<br>")+(miss.length>14?"<br>...dan "+(miss.length-14)+" lainnya":"")+'</div>';
     }else{
@@ -654,7 +660,7 @@ function renderSection(){
        '<div><div class="k">Soal terjawab</div><div class="v">'+answeredCount()+' / '+totalQ()+'</div></div>'+
        '<div><div class="k">Tautan file terlampir</div><div class="v">'+nLink+' tugas</div></div>'+
        '<div><div class="k">Sisa waktu</div><div class="v">'+Math.floor(remainSec/60)+' menit</div></div>'+
-       '<div><div class="k">Batas pengumpulan</div><div class="v">13.00 WIB</div></div></div>';
+       '<div><div class="k">Batas pengumpulan</div><div class="v">15.00 WIB</div></div></div>';
     h+='<div class="note">Setelah dikirim: (1) unduh <b>File Jawaban (.json)</b>, (2) unduh <b>Kartu Hasil</b>, (3) salin <b>ringkasan WhatsApp</b>. File hasil kerja desain/spreadsheet tetap dikumpulkan pada folder NAMA_FINALTEST_PUSATPERIZINAN sesuai brief; tautannya sudah tercatat di jawaban Anda.</div>';
     h+='<div style="text-align:center;margin-top:8px"><button class="btn" id="btnSubmit" style="min-width:300px">Kirim Final Test Sekarang</button></div>';
   }
@@ -701,11 +707,11 @@ function submitTest(){
     if((state.answers[cse.id]||"").trim().length<cse.min)miss.push(cse.id);
     REFLEKSI.forEach(q=>{if((state.answers[q.id]||"").trim().length<q.min)miss.push(q.id);});
     if(miss.length&&!confirm("Masih ada "+miss.length+" jawaban yang belum lengkap. Kirim sekarang saja?"))return;
-    if(miss.length===0&&!confirm("Yakin sudah selesai dan ingin mengirim jawaban? Batas pengumpulan 13.00 WIB."))return;
+    if(miss.length===0&&!confirm("Yakin sudah selesai dan ingin mengirim jawaban? Batas pengumpulan 15.00 WIB."))return;
   }
   submitted=true;clearInterval(timerInt);
   state.meta.finishedAt=Date.now();
-  state.meta.durationSec=Math.min(DURATION_SEC,DURATION_SEC-remainSec);
+  state.meta.durationSec=state.meta.startedAt?Math.max(0,Math.round((Date.now()-state.meta.startedAt)/1000)):0;
   try{localStorage.removeItem(LS_KEY);}catch(e){}
   /* ---- Kirim final permanen ke database server (lapis 1) ---- */
   lastSvTs=0;
@@ -821,7 +827,7 @@ function renderAdmin(){
   '<div><div class="k">Durasi</div><div class="v">'+mins+' menit'+(m.timeUp?" (WAKTU HABIS - terlambat)":"")+'</div></div>'+
   '<div><div class="k">WhatsApp</div><div class="v">'+esc(m.wa||"-")+'</div></div>'+
   '<div><div class="k">Domisili</div><div class="v">'+esc(m.city||"-")+'</div></div></div>';
-  if(m.timeUp)h+='<div class="flag"><b>Batas waktu terlampaui:</b> pengumpulan dicatat setelah 13.00 WIB. Catat pada dimensi Disiplin WFH &amp; penyelesaian.</div>';
+  if(m.timeUp)h+='<div class="flag"><b>Batas waktu terlampaui:</b> pengumpulan dicatat setelah 15.00 WIB. Catat pada dimensi Disiplin WFH &amp; penyelesaian.</div>';
   if(mins>0&&mins<60)h+='<div class="flag"><b>Perhatian:</b> waktu pengerjaan hanya '+mins+' menit. Waspada jawaban salin-tempel - verifikasi saat wawancara akhir.</div>';
   const links=Object.entries(d.links||{}).filter(kv=>kv[1]&&kv[1].trim());
   h+='<h2 style="margin-top:10px">Tautan File Hasil Kerja ('+links.length+')</h2>';
