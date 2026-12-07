@@ -7,7 +7,7 @@ import { getEffectiveSettings, sendTelegram, sendWhatsapp } from "@/lib/notify";
 // PUSATPERIZINAN.COM — /api/rekrutmen/final-test (v1.38.0)
 // ------------------------------------------------------------
 // Penyimpanan PERMANEN jawaban Final Test rekrutmen Tim WFH
-// (batch Senin 7 Desember 2026) ke database PostgreSQL situs —
+// (batch Selasa 8 Desember 2026) ke database PostgreSQL situs —
 // satu rumah dengan seluruh data bisnis (kontrak Prisma 8:
 // model FinalTestSubmission di src/prisma/contract.prisma).
 //
@@ -120,22 +120,30 @@ type SubData = {
   clientInfo: string | null;
 };
 
-async function upsertSubmission(d: SubData): Promise<string> {
+async function upsertSubmission(
+  d: SubData
+): Promise<{ status: string; freshSubmit: boolean }> {
   const existing = await db.finalTestSubmission.findUnique({
     where: { serial: d.serial },
   });
   if (existing) {
+    // Kunci final: setelah SUBMITTED, autosave DRAFT yang telat datang
+    // TIDAK boleh menimpa payload final dengan jawaban yang lebih lama.
+    if (existing.status === "SUBMITTED" && d.status !== "SUBMITTED") {
+      return { status: "SUBMITTED", freshSubmit: false };
+    }
     // Jangan turunkan status: SUBMITTED tetap SUBMITTED walau autosave telat datang
-    const nextStatus =
-      existing.status === "SUBMITTED" ? "SUBMITTED" : d.status;
+    const wasSubmitted = existing.status === "SUBMITTED";
+    const nextStatus = wasSubmitted ? "SUBMITTED" : d.status;
     await db.finalTestSubmission.update({
       where: { serial: d.serial },
       data: { ...d, status: nextStatus },
     });
-    return nextStatus;
+    // freshSubmit=false saat retry (kirim ulang) → notifikasi tidak dobel
+    return { status: nextStatus, freshSubmit: nextStatus === "SUBMITTED" && !wasSubmitted };
   }
   await db.finalTestSubmission.create({ data: d });
-  return d.status;
+  return { status: d.status, freshSubmit: d.status === "SUBMITTED" };
 }
 
 // ---------- notifikasi owner (fire-and-forget, tidak memblokir respons) ----------
@@ -215,26 +223,28 @@ export async function POST(req: NextRequest) {
     }
 
     const data: SubData = { serial, accessCode, name, whatsapp: wa, position, status, payload, clientInfo };
-    let savedStatus: string;
+    let saved: { status: string; freshSubmit: boolean };
     try {
-      savedStatus = await upsertSubmission(data);
+      saved = await upsertSubmission(data);
     } catch (e) {
       if (isMissingTable(e)) {
         // Deploy pertama: tabel belum ada di database produksi → buat otomatis
         await ensureTable();
-        savedStatus = await upsertSubmission(data);
+        saved = await upsertSubmission(data);
       } else {
         throw e;
       }
     }
 
-    if (savedStatus === "SUBMITTED") void notifyOwner(name, position, serial);
+    // Notifikasi owner hanya untuk kirim final BARU (retry tidak menyalakan WA/Telegram lagi)
+    if (saved.status === "SUBMITTED" && saved.freshSubmit)
+      void notifyOwner(name, position, serial);
 
     return json({
       success: true,
-      data: { serial, status: savedStatus, savedAt: new Date().toISOString() },
+      data: { serial, status: saved.status, savedAt: new Date().toISOString() },
       message:
-        savedStatus === "SUBMITTED"
+        saved.status === "SUBMITTED"
           ? "Jawaban tersimpan permanen di server PusatPerizinan.com."
           : "Progres tersimpan di server.",
     });

@@ -153,6 +153,11 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
     <span><button class="btn sm" id="btnResume">Lanjutkan</button> <button class="btn sm ghost" id="btnFresh">Mulai baru</button></span>
   </div>
 
+  <div id="doneBanner" class="banner" style="display:none;border-color:rgba(52,227,160,.45)">
+    <span>Test untuk No. Ujian <b id="doneSerial">-</b> sudah <b>terkirim</b> &mdash; salinan jawaban ada di database server PusatPerizinan.com.</span>
+    <span><button class="btn sm ghost" id="btnRedl">Unduh ulang File Jawaban</button></span>
+  </div>
+
   <label>Kode Akses Khusus dari HRD (tiap kandidat berbeda)</label>
   <input type="text" id="inCode" placeholder="Contoh: PPZ-XXXX (lihat WhatsApp dari HRD)" style="margin-bottom:14px" autocomplete="off">
   <div class="grid2">
@@ -176,7 +181,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
     </div>
   </div>
   <div style="text-align:center;margin-top:24px"><button class="btn" id="btnStart" style="min-width:280px">Periksa &amp; Mulai Test</button>
-    <p class="sub" style="font-size:12px;margin-top:10px">Dengan memulai, Anda menyetujui pengerjaan mandiri dan jujur. Seluruh jawaban diverifikasi kembali saat wawancara akhir.</p></div>
+    <p class="sub" style="font-size:12px;margin-top:10px">Dengan memulai, Anda menyetujui pengerjaan jujur dan terbuka &mdash; penggunaan AI <b>dianjurkan</b> agar Anda bekerja lebih efisien. Seluruh jawaban diverifikasi kembali saat wawancara akhir.</p></div>
 </section>
 
 <!-- SCREEN: RULES -->
@@ -187,7 +192,7 @@ textarea{resize:vertical;min-height:120px;line-height:1.6}
   <ul class="rules">
     <li>Jendela pengerjaan resmi <b>Selasa, 8 Desember 2026, pukul 09.00&ndash;15.00 WIB</b>. Anda bebas memilih jam mulai di dalam jendela tersebut; timer di pojok atas menghitung mundur menuju <b>batas pengumpulan tepat 15.00 WIB</b> &mdash; semakin pagi memulai, semakin panjang waktu pengerjaan Anda.</li>
     <li>Struktur test mengikuti brief resmi: <b>A</b> Penilaian Situasional (20&prime;) &rarr; <b>B</b> Simulasi Posisi 3 tugas (80&prime;) &rarr; istirahat &rarr; <b>C</b> Kasus Integratif (40&prime;) &rarr; <b>D</b> Refleksi Cara Kerja (15&prime;) &rarr; <b>E</b> Profil DISC (opsional, ringan).</li>
-    <li>Kerjakan <b>mandiri dan jujur</b>. <b>AI boleh dipakai sebagai alat bantu</b>, tetapi wajib mengaku di Bagian D (nama alat + bagian yang dibantu). Anda tetap bertanggung jawab atas fakta, bahasa, dan hasil akhir.</li>
+    <li><b>AI dianjurkan dipakai</b> agar Anda bekerja lebih cepat dan efisien &mdash; justru kecerdasan berkolaborasi dengan AI yang ingin kami lihat. Tetap kerjakan dengan jujur: catat nama alat + bagian yang dibantu di Bagian D. Anda tetap bertanggung jawab atas fakta, bahasa, dan hasil akhir.</li>
     <li>Jangan memasukkan <b>data pribadi klien sungguhan</b> &mdash; semua contoh adalah simulasi.</li>
     <li>Jangan membuat klaim bahwa izin <b>pasti terbit</b>, pasti selesai tanggal tertentu, atau pasti disetujui instansi. Hal teknis/legal yang belum diverifikasi wajib ditandai untuk ditinjau konsultan.</li>
     <li>Tugas desain/spreadsheet dikerjakan di aplikasi Anda (Canva, Google Sheets/Docs, Office), lalu <b>tempelkan tautan file</b> pada kolom yang tersedia. File final juga dikumpulkan ke folder <b>NAMA_FINALTEST_PUSATPERIZINAN</b> sesuai brief.</li>
@@ -343,7 +348,7 @@ const REFLEKSI = [
   {id:"d1", tag:"Refleksi", q:"Jam kerja dan slot waktu apa yang secara realistis dapat Anda komitmenkan setiap minggu selama 3 bulan? Sebutkan hari dan jamnya.", min:80, hint:"Cari: komitmen spesifik per hari, jujur terhadap komitmen lain (kuliah/pekerjaan), realistis. Untuk Sayla: bandingkan dengan usulan 14 jam/minggu dari HRD."},
   {id:"d2", tag:"Refleksi", q:"Dalam kondisi apa Anda akan menghubungi atasan segera, bukan menunggu laporan harian?", min:80, hint:"Cari: kriteria eskalasi jelas (data klien bocor, komplain pembayaran, klaim publikasi bermasalah, insiden keamanan). Merah: tidak bisa menyebut satu pun."},
   {id:"d3", tag:"Refleksi", q:"Apa yang Anda lakukan untuk menjaga kerahasiaan dokumen, akun, dan percakapan klien saat bekerja dari rumah?", min:80, hint:"Cari: langkah konkret (akun kerja terpisah, tidak simpan KTP di perangkat pribadi, tidak minta OTP/password, layar terkunci, folder akses terbatas). Merah: menganggap 'percaya diri sendiri' sebagai jawaban."},
-  {id:"d4", tag:"Refleksi", q:"Apakah Anda menggunakan alat AI (mis. ChatGPT, Gemini, Canva AI) dalam test ini? Tuliskan nama alat dan bagian mana yang dibantu. Menulis 'tidak menggunakan' juga diterima.", min:30, hint:"Kebijakan perusahaan: AI boleh sebagai alat bantu dengan keterbukaan. Kandidat yang jujur mengakui penggunaan = integritas baik. Yang menyembunyikan namun terindikasi = wawancara mendalam."}
+  {id:"d4", tag:"Refleksi", q:"Apakah Anda menggunakan alat AI (mis. ChatGPT, Gemini, Canva AI) dalam test ini? Tuliskan nama alat dan bagian mana yang dibantu. Menulis 'tidak menggunakan' juga diterima.", min:30, hint:"Kebijakan perusahaan: AI dianjurkan sebagai alat kerja agar bekerja lebih efisien, dengan keterbukaan. Kandidat yang jujur mengakui penggunaan = integritas baik. Yang menyembunyikan namun terindikasi = wawancara mendalam."}
 ];
 
 /* ---- Bagian E: Profil Gaya Kerja DISC (bukan tes psikologi klinis) ---- */
@@ -434,7 +439,7 @@ function newSerial(){
   else{for(let i=0;i<4;i++)r+=abc[Math.floor(Math.random()*abc.length)];}
   return "PPZ-FT-1208-"+r;
 }
-function fName(){return (state.meta.name||"kandidat").trim().replace(/\s+/g,"-");}
+function fName(){const n=(state&&state.meta&&state.meta.name)?state.meta.name:"kandidat";return n.trim().replace(/\s+/g,"-");}
 
 /* ==== v1.39 — FORTRESS PERSISTENCE (kubah 5 lapis anti-hilang) ====
    L1 localStorage (per ketikan, debounce 250ms)
@@ -481,8 +486,10 @@ function updSv(txt,ok){
 function srvPost(status,cb,keepalive){
   if(!state||!state.meta||!state.meta.serial)return;
   const body={serial:state.meta.serial,accessCode:state.meta.code||"",name:state.meta.name,whatsapp:state.meta.wa,position:state.meta.pos,status:status,payload:JSON.stringify(state),clientInfo:(navigator.userAgent||"").slice(0,180)};
+  const bodyStr=JSON.stringify(body);
+  const ka=!!keepalive&&bodyStr.length<60000; /* keepalive dibatasi browser ~64KB; payload besar pakai fetch biasa */
   try{
-    fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:!!keepalive})
+    fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:bodyStr,keepalive:ka})
       .then(r=>r.json()).then(j=>{if(cb)cb(j);}).catch(()=>{if(cb)cb(null);});
   }catch(e){if(cb)cb(null);}
 }
@@ -496,9 +503,18 @@ function srvSave(){
   });
 }
 
+function retrySubmit(){
+  if(!state||!state.submitted)return;
+  updSv("Mencoba kirim ulang jawaban final ke server...",null);
+  srvPost("SUBMITTED",j=>{
+    if(j&&j.success){srvSubmitOk=true;updSv("Jawaban tersimpan permanen di server",true);const note=$("#svNote");if(note)note.innerHTML="\u2713 Salinan jawaban Anda <b>tersimpan permanen</b> di database server PusatPerizinan.com \u2014 tim rekrutmen sudah dapat menilai tanpa menunggu file. Simpan No. Ujian Anda: <b>"+state.meta.serial+"</b>";toast("Kirim ulang berhasil \u2014 jawaban aman di server!");}
+    else srvSubmitOk=false;
+  });
+}
 function checkResume(){
   const d=loadSaved();
-  if(d&&d.state&&!d.state.submitted&&d.state.meta&&d.state.meta.startedAt){showResumeBanner(d);}
+  if(d&&d.state&&d.state.submitted&&d.state.meta&&d.state.meta.serial){try{$("#doneSerial").textContent=d.state.meta.serial;$("#doneBanner").style.display="flex";$("#btnRedl").onclick=()=>{state=d.state;$("#btnDlJson").click();toast("File jawaban terunduh ulang. Simpan baik-baik ya!");};}catch(e){}}
+  else if(d&&d.state&&!d.state.submitted&&d.state.meta&&d.state.meta.startedAt){showResumeBanner(d);}
   else{idbGet("snap").then(m=>{if(m&&m.state&&!m.state.submitted&&m.state.meta&&m.state.meta.startedAt){showResumeBanner(m);}});}
   prefillId();
 }
@@ -608,7 +624,7 @@ function startTimer(){
 }
 function updTimer(){
   const m=Math.floor(remainSec/60),s=remainSec%60;
-  const t=$("#timer");t.textContent=fmt2(m)+":"+fmt2(s);
+  const t=$("#timer");t.textContent=m>=60?Math.floor(m/60)+":"+fmt2(m%60)+":"+fmt2(s):fmt2(m)+":"+fmt2(s);
   t.className="timer"+(remainSec<=600?" danger":remainSec<=1800?" warn":"");
   if(state&&state.meta)state.meta.durationSec=state.meta.startedAt?Math.max(0,Math.round((Date.now()-state.meta.startedAt)/1000)):0;
 }
@@ -752,10 +768,10 @@ function submitTest(){
     if(miss.length&&!confirm("Masih ada "+miss.length+" jawaban yang belum lengkap. Kirim sekarang saja?"))return;
     if(miss.length===0&&!confirm("Yakin sudah selesai dan ingin mengirim jawaban? Batas pengumpulan 15.00 WIB."))return;
   }
-  submitted=true;clearInterval(timerInt);
+  submitted=true;state.submitted=true;clearInterval(timerInt);
   state.meta.finishedAt=Date.now();
   state.meta.durationSec=state.meta.startedAt?Math.max(0,Math.round((Date.now()-state.meta.startedAt)/1000)):0;
-  try{localStorage.removeItem(LS_KEY);}catch(e){}
+  try{localStorage.setItem(LS_KEY,JSON.stringify({state:state,curSec:curSec,remainSec:0,ts:Date.now()}));}catch(e){}
   idbPut("snap",null);
   /* ---- Kirim final permanen ke database server (lapis 1) ---- */
   lastSvTs=0;
@@ -769,7 +785,8 @@ function submitTest(){
       toast("Jawaban tersimpan permanen di server PusatPerizinan.com!");
     }else{
       updSv("Kirim server gagal \u2014 kirim file .json via WhatsApp",false);
-      if(note)note.innerHTML="\u26A0 <b>Penting:</b> kirim ke server belum berhasil. Wajib kirim <b>File Jawaban (.json)</b> via WhatsApp ke HRD sekarang \u2014 itu salinan resmi Anda.";
+      if(note)note.innerHTML="\u26A0 <b>Penting:</b> kirim ke server belum berhasil. Wajib kirim <b>File Jawaban (.json)</b> via WhatsApp ke HRD sekarang \u2014 itu salinan resmi Anda. Sistem akan terus mencoba mengirim ulang ke server secara otomatis saat jaringan kembali.";
+      setTimeout(()=>{if(!srvSubmitOk){try{retrySubmit();}catch(e){}}},4000);
     }
   });
   renderResult();showScreen("scr-result");
@@ -872,10 +889,10 @@ function renderAdmin(){
   '<div><div class="k">WhatsApp</div><div class="v">'+esc(m.wa||"-")+'</div></div>'+
   '<div><div class="k">Domisili</div><div class="v">'+esc(m.city||"-")+'</div></div></div>';
   if(m.timeUp)h+='<div class="flag"><b>Batas waktu terlampaui:</b> pengumpulan dicatat setelah 15.00 WIB. Catat pada dimensi Disiplin WFH &amp; penyelesaian.</div>';
-  if(mins>0&&mins<60)h+='<div class="flag"><b>Perhatian:</b> waktu pengerjaan hanya '+mins+' menit. Waspada jawaban salin-tempel - verifikasi saat wawancara akhir.</div>';
+  if(mins>0&&mins<60)h+='<div class="flag"><b>Perhatian:</b> waktu pengerjaan aktif tercatat '+mins+' menit (bisa jadi kandidat memulai mendekati tenggat atau melanjutkan sesi setelah gangguan jaringan). Pakai sebagai konteks penilaian, bukan vonis.</div>';
   const links=Object.entries(d.links||{}).filter(kv=>kv[1]&&kv[1].trim());
   h+='<h2 style="margin-top:10px">Tautan File Hasil Kerja ('+links.length+')</h2>';
-  if(links.length){links.forEach(kv=>{h+='<div class="chip">'+kv[0].replace("lnk-","")+' &rarr; <a href="'+esc(kv[1])+'" target="_blank" rel="noopener" style="color:#34e3a6">'+esc(kv[1])+'</a></div>';});}
+  if(links.length){links.forEach(kv=>{const u=String(kv[1]||"").trim();const okUrl=/^https?:\/\/\S+$/i.test(u);h+='<div class="chip">'+kv[0].replace("lnk-","")+' &rarr; '+(okUrl?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" style="color:#34e3a6">'+esc(u)+'</a>':'<span style="color:#fbd27a">'+esc(u)+' (bukan tautan http/https \u2014 jangan diklik)</span>')+'</div>';});}
   else h+='<p class="sub" style="font-size:13px">Tidak ada tautan file. Pastikan kandidat tetap mengumpulkan folder NAMA_FINALTEST_PUSATPERIZINAN sesuai brief.</p>';
   const ai=d.answers&&d.answers.d4?d.answers.d4:"(tidak dijawab)";
   h+='<h2 style="margin-top:10px">Keterbukaan Penggunaan AI</h2><div class="summary" style="max-height:80px">'+esc(ai)+'</div>';
@@ -933,14 +950,14 @@ function calcAdmin(){
   '<button class="btn ghost" id="admPrint">Unduh Lembar Penilaian (.html)</button></div></div>';
   $("#admPrint").addEventListener("click",()=>{
     const m=admData.meta;
-    let rowsH="";
+    const rowsH=[];
     COMMON.forEach((q,i)=>{rowsH.push('<tr><td style="border:1px solid #cbdfd3;padding:8px;width:52px"><b>A'+(i+1)+'<\/b><\/td><td style="border:1px solid #cbdfd3;padding:8px">'+esc(q.q).slice(0,160)+'...<\/td><td style="border:1px solid #cbdfd3;padding:8px;max-width:280px">'+esc((admData.answers[q.id]||"(kosong)").slice(0,400))+'<\/td><\/tr>');});
     TRACKS[m.pos].tasks.forEach((q,i)=>{const lnk=(admData.links&&admData.links["lnk-"+q.id])?admData.links["lnk-"+q.id].trim():null;rowsH.push('<tr><td style="border:1px solid #cbdfd3;padding:8px;width:52px"><b>B'+(i+1)+'<\/b><\/td><td style="border:1px solid #cbdfd3;padding:8px">'+esc(q.title)+'<\/td><td style="border:1px solid #cbdfd3;padding:8px;max-width:280px">'+esc((admData.answers[q.id]||"(kosong)").slice(0,400))+(lnk?'<br><b>Tautan:<\/b> '+esc(lnk):'')+'<\/td><\/tr>');});
     const cse=TRACKS[m.pos].case;rowsH.push('<tr><td style="border:1px solid #cbdfd3;padding:8px;width:52px"><b>C<\/b><\/td><td style="border:1px solid #cbdfd3;padding:8px">'+esc(cse.title)+'<\/td><td style="border:1px solid #cbdfd3;padding:8px;max-width:280px">'+esc((admData.answers[cse.id]||"(kosong)").slice(0,400))+'<\/td><\/tr>');
     REFLEKSI.forEach((q,i)=>{rowsH.push('<tr><td style="border:1px solid #cbdfd3;padding:8px;width:52px"><b>D'+(i+1)+'<\/b><\/td><td style="border:1px solid #cbdfd3;padding:8px">'+esc(q.q).slice(0,160)+'...<\/td><td style="border:1px solid #cbdfd3;padding:8px;max-width:280px">'+esc((admData.answers[q.id]||"(kosong)").slice(0,400))+'<\/td><\/tr>');});
     const dimRows=RUBRIC.map(r=>'<tr><td style="border:1px solid #cbdfd3;padding:8px">'+esc(r.name)+'<\/td><td style="border:1px solid #cbdfd3;padding:8px;text-align:center">'+r.bobot+'<\/td><td style="border:1px solid #cbdfd3;padding:8px;text-align:center"><b>'+(sc[r.id]||0).toFixed(1)+'<\/b><\/td><td style="border:1px solid #cbdfd3;padding:8px;text-align:center">'+(r.bobot*(sc[r.id]||0)/5).toFixed(1)+'<\/td><\/tr>').join("");
     const html='<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Lembar Penilaian - '+esc(m.name)+'<\/title><\/head><body style="margin:0;padding:30px;background:#f0f7f2;font-family:Geist,Arial,sans-serif;color:#0a110d"><div style="max-width:780px;margin:0 auto;background:#fff;border-radius:16px;padding:34px;box-shadow:0 10px 40px rgba(5,9,7,.12);border-top:6px solid #c99417"><div style="font-weight:800;letter-spacing:2px;color:#c99417;font-size:12px">INTERNAL HRD - RAHASIA<\/div><h1 style="font-size:22px;margin:8px 0 4px">Lembar Penilaian Final Test<\/h1><div style="color:#7e9486;font-size:13px">PUSATPERIZINAN.COM &middot; PT Top Konsultan Internasional &middot; 8 Desember 2026<\/div><hr style="border:none;border-top:1px solid #e1efe7;margin:18px 0"><table style="width:100%;font-size:14px;line-height:2"><tr><td style="color:#7e9486;width:150px">Kandidat<\/td><td><b>'+esc(m.name)+'<\/b><\/td><\/tr><tr><td style="color:#7e9486">Jalur<\/td><td>'+esc(TRACK_LABEL[m.pos])+'<\/td><\/tr><tr><td style="color:#7e9486">No. Ujian<\/td><td>'+esc(m.serial||"-")+'<\/td><\/tr><tr><td style="color:#7e9486">Durasi<\/td><td>'+Math.round(m.durationSec/60)+' menit'+(m.timeUp?" (waktu habis)":"")+'<\/td><\/tr><\/table><div style="margin:16px 0;padding:16px;border:2px solid '+(critical?"#dc2626":"#0a110d")+';border-radius:12px;text-align:center"><div style="font-size:13px;color:#7e9486">SKOR AKHIR (rubrik 6 dimensi)<\/div><div style="font-size:44px;font-weight:800">'+total.toFixed(1)+' \/ 100<\/div><div style="font-weight:700">'+dc.label+'<\/div><div style="font-size:12.5px;color:#7e9486;margin-top:6px">'+esc(dc.act)+'<\/div><\/div><h2 style="font-size:16px">Scorecard<\/h2><table style="border-collapse:collapse;width:100%;font-size:13px"><tr><th style="border:1px solid #cbdfd3;padding:8px;text-align:left">Dimensi<\/th><th style="border:1px solid #cbdfd3;padding:8px">Bobot<\/th><th style="border:1px solid #cbdfd3;padding:8px">Rating 0-5<\/th><th style="border:1px solid #cbdfd3;padding:8px">Nilai Berbobot<\/th><\/tr>'+dimRows+'<\/table><h2 style="font-size:16px;margin-top:14px">Ringkasan Jawaban Kandidat<\/h2><table style="border-collapse:collapse;width:100%;font-size:11.5px">'+rowsH.join("")+'<\/table><p style="font-size:11px;color:#7e9486;margin-top:16px">Dokumen internal - jangan dibagikan ke kandidat. Padankan rating ini dengan sheet Scorecard di Assessment Tracker. Keputusan akhir mengikuti panduan keputusan di Dashboard tracker dan pertimbangan owner. Penilaian situasional &amp; refleksi bukan tes psikologi klinis.<\/p><\/div><\/body><\/html>';
-    dl("Lembar-Penilaian-"+fName()+"-"+(m.serial||"x")+".html",html,"text/html");
+    dl("Lembar-Penilaian-"+((m.name||"kandidat").trim().replace(/\s+/g,"-"))+"-"+(m.serial||"x")+".html",html,"text/html");
   });
 }
 $("#admLoad").addEventListener("click",()=>{
@@ -953,8 +970,8 @@ $("#admLoad").addEventListener("click",()=>{
 });
 window.addEventListener("beforeunload",e=>{if(state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}e.preventDefault();e.returnValue="Test masih berjalan. Jawabanmu sudah tersimpan otomatis, tapi yakin ingin meninggalkan halaman sekarang?";return e.returnValue;}});
 window.addEventListener("offline",()=>{if(state&&!submitted){updSv("Jaringan putus \u2014 jawaban tetap tersimpan di perangkat & otomatis terkirim saat online",false);toast("Jaringan putus. Tenang, jawabanmu aman di perangkat ini.");}});
-window.addEventListener("online",()=>{if(state&&!submitted){lastSvTs=0;updSv("Jaringan kembali \u2014 menyinkronkan jawaban ke server...",null);srvSave();toast("Koneksi kembali! Jawaban langsung disinkronkan.");}});
-setInterval(()=>{if(state&&!submitted&&pendingFlush&&!document.hidden){try{srvSave();}catch(e){}}},25000);
+window.addEventListener("online",()=>{if(state&&!submitted){lastSvTs=0;updSv("Jaringan kembali \u2014 menyinkronkan jawaban ke server...",null);srvSave();toast("Koneksi kembali! Jawaban langsung disinkronkan.");}else if(state&&submitted&&!srvSubmitOk){updSv("Jaringan kembali \u2014 mengirim ulang jawaban final ke server...",null);try{retrySubmit();}catch(e){}}});
+setInterval(()=>{if(state&&!submitted&&pendingFlush&&!document.hidden){try{srvSave();}catch(e){}}else if(state&&submitted&&!srvSubmitOk&&!document.hidden){try{retrySubmit();}catch(e){}}},25000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}}});
 window.addEventListener("pagehide",()=>{if(state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}}});
 checkResume();
