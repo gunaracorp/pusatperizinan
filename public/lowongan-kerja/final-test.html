@@ -282,7 +282,7 @@ const ADMIN_PASS = "PPZ2026";
    cadangan kedua (prinsip 2 lapis). */
 const API_URL = "https://pusatperizinan.com/api/rekrutmen/final-test";
 let lastSvTs=0, srvSubmitOk=false, pendingFlush=false;
-/* Jendela resmi batch 8 Des 2026 (WIB = UTC+7; tidak tergantung jam perangkat kandidat) */
+/* Jendela resmi batch 8 Des 2026 (WIB = UTC+7; zona waktu terkunci, tidak tergantung setelan zona waktu perangkat — jam perangkat kandidat harus akurat) */
 const OPEN_TS = Date.parse("2026-12-08T09:00:00+07:00");     /* pintu dibuka */
 const DEADLINE_TS = Date.parse("2026-12-08T15:00:00+07:00"); /* batas pengumpulan */
 const remainNow = () => Math.max(0, Math.round((DEADLINE_TS - Date.now()) / 1000));
@@ -618,8 +618,14 @@ function startTimer(){
       clearInterval(timerInt);
       toast("Waktu habis (15.00 WIB). Sistem mengumpulkan jawaban Anda.");
       curSec=5;renderSection();
+      lastSvTs=0; /* v1.39.2: paksa sinkron akhir saat tenggat (bypass throttle) */
     }
-    save();
+    /* v1.39.2 FIX bug autosave starvation: tick timer dulu memanggil save() yang
+       debounced 250ms sehingga SALING MEMBATALKAN tiap detik — saveNow/srvSave
+       bisa tak pernah jalan saat kandidat mengetik (jawaban hilang saat crash).
+       Sekarang: tulis lokal tiap detik + srvSave (throttle internal 20 dtk). */
+    try{saveNow();}catch(e){}
+    srvSave();
   },1000);
 }
 function updTimer(){
