@@ -276,7 +276,7 @@ const ADMIN_PASS = "PPZ2026";
    HRD menarik data langsung dari database. File .json tetap dipakai sebagai
    cadangan kedua (prinsip 2 lapis). */
 const API_URL = "https://pusatperizinan.com/api/rekrutmen/final-test";
-let lastSvTs=0, srvSubmitOk=false;
+let lastSvTs=0, srvSubmitOk=false, pendingFlush=false;
 /* Jendela resmi batch 8 Des 2026 (WIB = UTC+7; tidak tergantung jam perangkat kandidat) */
 const OPEN_TS = Date.parse("2026-12-08T09:00:00+07:00");     /* pintu dibuka */
 const DEADLINE_TS = Date.parse("2026-12-08T15:00:00+07:00"); /* batas pengumpulan */
@@ -407,6 +407,7 @@ const SECTION_DEFS = [
 <script>
 /* ================= MESIN APLIKASI v2 (bersih) ================= */
 const LS_KEY = "ppzft2026_v2";
+const LS_ID = "ppzft2026_id"; /* kartu identitas mini: serial+nama+wa (tahan pembersihan parsial data) */
 let state = null;
 let curSec = 0;
 let remainSec = remainNow();
@@ -435,14 +436,38 @@ function newSerial(){
 }
 function fName(){return (state.meta.name||"kandidat").trim().replace(/\s+/g,"-");}
 
+/* ==== v1.39 — FORTRESS PERSISTENCE (kubah 5 lapis anti-hilang) ====
+   L1 localStorage (per ketikan, debounce 250ms)
+   L2 IndexedDB mirror (tahan kuota/pembersihan localStorage)
+   L3 database server (autosave ~20 dtk + keepalive saat tab ditutup)
+   L4 flush otomatis saat jaringan kembali + retry berkala
+   L5 kartu identitas (localStorage+cookie) -> resume tanpa ribet */
+let idbDb=null;
+function idbOpen(){
+  if(idbDb)return Promise.resolve(idbDb);
+  return new Promise(res=>{
+    try{
+      const rq=indexedDB.open("ppz-finaltest",1);
+      rq.onupgradeneeded=()=>{try{rq.result.createObjectStore("snap");}catch(e){}};
+      rq.onsuccess=()=>{idbDb=rq.result;res(idbDb);};
+      rq.onerror=()=>res(null);rq.onblocked=()=>res(null);
+    }catch(e){res(null);}
+  });
+}
+function idbPut(key,val){idbOpen().then(db=>{if(!db)return;try{db.transaction("snap","readwrite").objectStore("snap").put(val,key);}catch(e){}}).catch(()=>{});}
+function idbGet(key){return idbOpen().then(db=>new Promise(res=>{if(!db)return res(null);try{const rq=db.transaction("snap","readonly").objectStore("snap").get(key);rq.onsuccess=()=>res(rq.result||null);rq.onerror=()=>res(null);}catch(e){res(null);}})).catch(()=>null);}
+function saveNow(){
+  const d={state:state,curSec:curSec,remainSec:remainSec,ts:Date.now()};
+  try{localStorage.setItem(LS_KEY,JSON.stringify(d));}catch(e){}
+  idbPut("snap",d);
+  pendingFlush=true;
+  try{localStorage.setItem(LS_ID,JSON.stringify({serial:state.meta.serial,name:state.meta.name,wa:state.meta.wa,ts:Date.now()}));}catch(e){}
+  try{document.cookie="ppzft_id="+encodeURIComponent(state.meta.serial+"|"+state.meta.name+"|"+state.meta.wa)+";max-age=7776000;path=/;SameSite=Lax";}catch(e){}
+}
 function save(){
   if(!state||submitted)return;
   clearTimeout(saveTm);
-  saveTm=setTimeout(()=>{
-    const d={state:state,curSec:curSec,remainSec:remainSec,ts:Date.now()};
-    try{localStorage.setItem(LS_KEY,JSON.stringify(d));}catch(e){}
-    srvSave();
-  },250);
+  saveTm=setTimeout(()=>{saveNow();srvSave();},250);
 }
 function loadSaved(){try{const r=localStorage.getItem(LS_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
 
@@ -466,23 +491,39 @@ function srvSave(){
   const now=Date.now();if(now-lastSvTs<20000)return;lastSvTs=now;
   updSv("Sinkron ke server...",null);
   srvPost("DRAFT",j=>{
-    if(j&&j.success){updSv("Tersimpan permanen di server \u00b7 "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),true);}
-    else{updSv("Mode offline \u2014 jawaban tetap aman di browser",false);}
+    if(j&&j.success){pendingFlush=false;updSv("Tersimpan permanen di server \u00b7 "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}),true);}
+    else{pendingFlush=true;updSv(navigator.onLine?"Sinkron tertahan \u2014 jawaban tetap aman, diulang otomatis":"Jaringan putus \u2014 jawaban tersimpan aman di perangkat, terkirim otomatis saat online",false);}
   });
 }
 
 function checkResume(){
   const d=loadSaved();
-  if(d&&d.state&&!d.state.submitted&&d.state.meta&&d.state.meta.startedAt){
-    $("#resumeBanner").style.display="flex";
-    $("#btnResume").onclick=()=>{
-      state=d.state;curSec=d.curSec||0;remainSec=remainNow();
-      state.answers=state.answers||{};state.disc=state.disc||{};state.links=state.links||{};
-      prepTestUI();startTimer();renderSection();showScreen("scr-test");
-      toast("Sesi dilanjutkan. Timer berjalan kembali.");
-    };
-    $("#btnFresh").onclick=()=>{localStorage.removeItem(LS_KEY);$("#resumeBanner").style.display="none";toast("Sesi lama dihapus. Silakan isi data baru.");};
+  if(d&&d.state&&!d.state.submitted&&d.state.meta&&d.state.meta.startedAt){showResumeBanner(d);}
+  else{idbGet("snap").then(m=>{if(m&&m.state&&!m.state.submitted&&m.state.meta&&m.state.meta.startedAt){showResumeBanner(m);}});}
+  prefillId();
+}
+function showResumeBanner(d){
+  $("#resumeBanner").style.display="flex";
+  $("#btnResume").onclick=()=>{
+    state=d.state;curSec=d.curSec||0;remainSec=remainNow();
+    state.answers=state.answers||{};state.disc=state.disc||{};state.links=state.links||{};
+    prepTestUI();startTimer();renderSection();showScreen("scr-test");
+    toast("Sesi dilanjutkan. Timer berjalan kembali.");
+  };
+  $("#btnFresh").onclick=()=>{localStorage.removeItem(LS_KEY);idbPut("snap",null);try{localStorage.removeItem(LS_ID);}catch(e){}$("#resumeBanner").style.display="none";toast("Sesi lama dihapus. Silakan isi data baru.");};
+}
+function prefillId(){
+  let id=null;
+  try{const r=localStorage.getItem(LS_ID);if(r)id=JSON.parse(r);}catch(e){}
+  if(!id||!id.serial){
+    const ck=document.cookie.split("; ").find(x=>x.indexOf("ppzft_id=")===0);
+    if(ck){try{const p=decodeURIComponent(ck.slice(9)).split("|");if(p.length>=3&&p[0])id={serial:p[0],name:p[1],wa:p[2]};}catch(e){}}
   }
+  if(!id||!id.serial)return;
+  const n=$("#inName"),w=$("#inWa"),rv=$("#inResume");
+  if(n&&!n.value&&id.name)n.value=id.name;
+  if(w&&!w.value&&id.wa)w.value=id.wa;
+  if(rv&&!rv.value)rv.value=id.serial;
 }
 $$(".pos").forEach(el=>{
   el.addEventListener("click",()=>{
@@ -520,6 +561,7 @@ $("#btnStart").addEventListener("click",async()=>{
         restored.meta.startedAt=null;restored.meta.finishedAt=null;restored.meta.durationSec=0;restored.meta.timeUp=false;
         state=restored;curSec=0;remainSec=remainNow();
         localStorage.removeItem(LS_KEY);
+        idbPut("snap",null);
         trackLocked=!!boundTrack;
         $("#rulesHello").textContent="Selamat datang kembali, "+state.meta.name.split(" ")[0]+"!";
         showScreen("scr-rules");
@@ -532,6 +574,7 @@ $("#btnStart").addEventListener("click",async()=>{
   }
   state={meta:{name:name,wa:wa,city:city,pos:pos,serial:newSerial(),code:codeRaw,startedAt:null,finishedAt:null,durationSec:0,timeUp:false},answers:{},disc:{},links:{},submitted:false};
   localStorage.removeItem(LS_KEY);
+  idbPut("snap",null);
   trackLocked=!!boundTrack;
   $("#rulesHello").textContent="Selamat datang, "+name.split(" ")[0]+"!";
   showScreen("scr-rules");
@@ -713,6 +756,7 @@ function submitTest(){
   state.meta.finishedAt=Date.now();
   state.meta.durationSec=state.meta.startedAt?Math.max(0,Math.round((Date.now()-state.meta.startedAt)/1000)):0;
   try{localStorage.removeItem(LS_KEY);}catch(e){}
+  idbPut("snap",null);
   /* ---- Kirim final permanen ke database server (lapis 1) ---- */
   lastSvTs=0;
   updSv("Mengirim jawaban ke server...",null);
@@ -907,8 +951,12 @@ $("#admLoad").addEventListener("click",()=>{
     renderAdmin();toast("Kandidat dimuat: "+d.meta.name);
   }catch(e){alert("Format JSON tidak dikenali. Pastikan file berasal dari tombol 'Unduh File Jawaban (.json)' kandidat.");}
 });
-window.addEventListener("beforeunload",e=>{if(state&&!submitted){save();try{srvPost("DRAFT",null,true);}catch(err){}}});
-document.addEventListener("visibilitychange",()=>{if(state&&!submitted)save();});
+window.addEventListener("beforeunload",e=>{if(state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}e.preventDefault();e.returnValue="Test masih berjalan. Jawabanmu sudah tersimpan otomatis, tapi yakin ingin meninggalkan halaman sekarang?";return e.returnValue;}});
+window.addEventListener("offline",()=>{if(state&&!submitted){updSv("Jaringan putus \u2014 jawaban tetap tersimpan di perangkat & otomatis terkirim saat online",false);toast("Jaringan putus. Tenang, jawabanmu aman di perangkat ini.");}});
+window.addEventListener("online",()=>{if(state&&!submitted){lastSvTs=0;updSv("Jaringan kembali \u2014 menyinkronkan jawaban ke server...",null);srvSave();toast("Koneksi kembali! Jawaban langsung disinkronkan.");}});
+setInterval(()=>{if(state&&!submitted&&pendingFlush&&!document.hidden){try{srvSave();}catch(e){}}},25000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}}});
+window.addEventListener("pagehide",()=>{if(state&&state.meta&&state.meta.startedAt&&!submitted){saveNow();try{if(Date.now()-lastSvTs>8000){lastSvTs=Date.now();srvPost("DRAFT",null,true);}}catch(err){}}});
 checkResume();
 showScreen("scr-landing");
 </script>
