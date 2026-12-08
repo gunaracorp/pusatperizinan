@@ -271,11 +271,11 @@ export async function GET(req: NextRequest) {
     if (!SERIAL_RE.test(serial) || name.length < 2 || wa.length < 9) {
       return json({ success: false, error: "Data pelengkap sesi tidak lengkap" }, 400);
     }
-    let rec: { status: string; name: string; whatsapp: string; payload: string } | null = null;
+    let rec: { serial: string; status: string; name: string; whatsapp: string; payload: string } | null = null;
     try {
       rec = await db.finalTestSubmission.findUnique({
         where: { serial },
-        select: { status: true, name: true, whatsapp: true, payload: true },
+        select: { serial: true, status: true, name: true, whatsapp: true, payload: true },
       });
     } catch (e) {
       if (isMissingTable(e)) {

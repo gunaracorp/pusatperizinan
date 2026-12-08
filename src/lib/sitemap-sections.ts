@@ -217,6 +217,9 @@ function buildStaticPages(): SitemapEntry[] {
     // Kerangka Dewan Pakar v2.1 (46 domain kepakaran + 46 kursi
     // spesialisasi hukum — role activation hulu ke hilir)
     entry("/dewan-pakar", "monthly", 0.5),
+    // Tim & Redaksi (langkah 47 ROADMAP-99 — E-E-A-T: konsultan senior
+    // + kebijakan redaksi; ditaut dari footer & /dewan-pakar)
+    entry("/tim", "monthly", 0.6),
     // =========================================================
     // EKOSISTEM IATA ACCREDITATION (14 URL — pillar + produk +
     // konversi + panduan; harga & konten dari src/lib/iata*.ts)

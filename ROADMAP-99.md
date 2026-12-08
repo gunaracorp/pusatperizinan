@@ -132,7 +132,7 @@
 
 - [ ] **45.** Kumpulkan **review Google/Trustpilot** + widget live di landing & detail. `🔥🔥 · 🟡 · P1`
 - [x] **46.** **Live activity feed**: "Budi dari Surabaya baru memproses NIB — 3 menit lalu" (dari data order, anonim). `🔥 · 🟢 · P2` — ✅ **v1.15.0 "Mesin Kepercayaan" (2026-10-28): widget sitewide bottom-left dari /api/activity — order+lead nyata 24 jam terakhir, ter-anonimkan server-side (huruf pertama + ***, tanpa PII, UU PDP friendly); DB kosong → widget tak tampil (nol aktivitas palsu); idle-fetch + rotasi 7 dtk + auto-hide; sembunyi di /, /admin, /webmaster, /checkout; reduced-motion safe**
-- [ ] **47.** **Halaman tim & redaksi** dengan foto, jabatan, LinkedIn (perkuat EEAT). `🔥 · 🟢 · P1`
+- [x] **47.** **Halaman tim & redaksi** dengan foto, jabatan, LinkedIn (perkuat EEAT). `🔥 · 🟢 · P1` — ✅ **v1.40.0 "Tim & Redaksi" (2026-12-07): halaman /tim (founder featured + 5 konsultan senior, bio/kredensial/fokus dari team-data.ts; JSON-LD Person ×6 + Breadcrumb; nol JS) + seksi Kebijakan Redaksi dari fakta editorial.ts; sitemap static + footer + tautan silang dewan-pakar; foto asli & LinkedIn = slot terbuka (tertulis catatan transparansi) sampai data terverifikasi owner — QA lint 0 + browser PASS**
 - [x] **48.** **Garansi 100% uang kembali** bila gagal karena kesalahan kami — halaman khusus + badge di checkout. `🔥🔥 · 🟢 · P1` — ✅ **v1.15.0 "Mesin Kepercayaan" (2026-10-28): halaman /garansi (6 janji layanan, cakupan termasuk/di luar, 3 langkah klaim, FAQPage JSON-LD, CTA WA/katalog); badge garansi di checkout + tautan footer + sitemap static (indeks 11.876 → 11.877)**
 - [ ] **49.** **Media kit & halaman pers** (press coverage, logo, statistik publik). `🔥 · 🟢 · P3`
 - [ ] **50.** **Testimoni video** di halaman kategori utama. `🔥 · 🟡 · P2`

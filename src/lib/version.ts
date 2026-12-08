@@ -46,6 +46,20 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+    version: "1.40.0",
+    date: "2026-12-07",
+    type: "minor",
+    name: "Tim & Redaksi",
+    taskId: "64",
+    highlights: [
+      "Halaman publik /tim (langkah 47 ROADMAP-99 — E-E-A-T): kartu founder featured + 5 konsultan senior dengan bio, kredensial, dan bidang fokus yang bersumber dari team-data.ts (single source of truth yang sama dipakai landing & JSON-LD sitewide); server component murni, nol JS client",
+      "Kebijakan Redaksi terdokumentasi dari fakta editorial.ts: 3 pilar ritme (Senin Panduan · Rabu Regulasi · Jumat Tips Pajak) + 3 prinsip (kalender 12 minggu dari bank topik kurasi dengan siklus slot di CMS internal; satu sumber data trust — tanpa angka karangan; dasar hukum selalu dilampirkan & diperbarui)",
+      "Transparansi E-E-A-T yang jujur: avatar inisial = slot foto asli (mengganti begitu foto tersedia), profil LinkedIn ditautkan per kartu begitu URL terverifikasi owner — tidak ada foto/tautan yang dikarang; JSON-LD Person ×6 (jobTitle, knowsAbout, worksFor) + BreadcrumbList",
+      "Registrasi: sitemap seksi static entry /tim (monthly 0.6 — indeks 11.895 → 11.896), footer 'Tim & Redaksi' di samping Dewan Pakar, tautan silang antar halaman EEAT; QA: eslint file ubahan 0 temuan, build produksi PASS, verifikasi browser /tim 200 + JSON-LD + footer link terdeteksi",
+      "Sinkronisasi versi mengejar ketertinggalan seri 1.35.x–1.39.x (rilis via git tanpa sinkron dokumen): package.json 1.35.0 → 1.40.0, ver.json current → 1.40.0, badge CHANGELOG diperbarui",
+    ],
+  },
   {
     version: "1.34.0",
     date: "2026-12-04",

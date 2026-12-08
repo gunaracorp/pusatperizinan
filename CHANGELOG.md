@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.34.0_Refund_Terpadu_Otomatis-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-34-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.0_Tim_&_Redaksi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-61_(0.1.0_%E2%86%92_1.34.0)-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-62_(0.1.0_%E2%86%92_1.40.0)-059669?style=flat-square)
 ![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-60_ber_versi-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.35.0_(Unreleased)-f59e0b?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.41.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.34.0 — "Refund Terpadu Otomatis"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.40.0 — "Tim & Redaksi"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.895 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -98,6 +98,19 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 ---
 
 <a id="v1-33-0"></a>
+
+## [1.40.0] — 2026-12-07 — 👥 "Tim & Redaksi" (Task 64)
+
+Langkah 47 ROADMAP-99 (Fase 6 — Trust & Social Proof): halaman **Tim & Redaksi** untuk memperkuat sinyal E-E-A-T — siapa mengerjakan order dan bagaimana konten editorial diproduksi, semuanya transparan.
+
+### ✨ Added
+- **Halaman `/tim`** (server component, nol JS client): kartu founder featured + 5 kartu konsultan senior — bio, kredensial, dan bidang fokus bersumber dari `team-data.ts` (satu sumber yang sama dengan landing & JSON-LD sitewide) sehingga tidak ada data yang bisa saling bertentangan.
+- **Seksi Kebijakan Redaksi** dari fakta `editorial.ts`: 3 pilar ritme (Senin = Panduan · Rabu = Regulasi · Jumat = Tips Pajak) dan 3 prinsip produksi (kalender 12 minggu dari bank topik kurasi dengan siklus slot di CMS; satu sumber data trust tanpa angka karangan; dasar hukum dilampirkan dan diperbarui).
+- **JSON-LD**: `Person` ×6 (jobTitle/description/knowsAbout/worksFor) + `BreadcrumbList` — foto asli dan profil LinkedIn sengaja belum dipasang; keduanya slot yang diisi begitu data terverifikasi owner (catatan transparansi tampil jujur di halaman).
+
+### 🔧 Changed
+- **Sitemap**: seksi `static` kini memuat `/tim` (monthly, 0.6) — indeks 11.895 → 11.896 URL.
+- **Footer**: tautan "Tim & Redaksi" tepat di samping "Dewan Pakar (46 Bidang)".
 
 ## [1.33.0] — 2026-12-04 — 🛒 "Keranjang & Lacak" (Task 62)
 

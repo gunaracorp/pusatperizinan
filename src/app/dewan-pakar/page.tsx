@@ -300,6 +300,12 @@ export default function DewanPakarPage() {
             >
               Tentang Kami
             </Link>
+            <Link
+              href="/tim"
+              className="rounded-xl border px-5 py-3 text-sm font-semibold transition hover:bg-muted/60"
+            >
+              Tim &amp; Redaksi
+            </Link>
           </div>
         </section>
       </div>

@@ -136,6 +136,7 @@ const COMPANY_LINKS = [
   { label: "Ketentuan Refund (45 Hari Kerja – 24 Bulan)", href: "/ketentuan-refund" },
   { label: "Form Pengajuan Refund (Sistem Terpadu)", href: "/sistem-refund.html" },
   { label: "Dewan Pakar (46 Bidang)", href: "/dewan-pakar" },
+  { label: "Tim & Redaksi", href: "/tim" },
   { label: "Lowongan Kerja Khusus Wanita", href: "/lowongan-kerja" },
   { label: "FAQ", href: "/faq" },
   { label: "Webmaster Tools Master (26 Mesin)", href: "/webmaster" },

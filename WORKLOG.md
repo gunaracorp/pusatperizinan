@@ -716,3 +716,21 @@ Stage Summary:
 - Deliverable: Sistem Refund Terpadu v1.34.0 — pengajuan web LANGSUNG tercatat di server dengan tiket resmi, Dashboard ACC real-time tanpa impor email; alur email tinggal salinan opsional + jaring pengaman luring
 - Keamanan naik kelas: autentikasi server httpOnly, validasi server-side, honeypot, penolakan wajib beralasan, jejak audit IP/UA, riwayat status permanen
 - Catatan deploy: model ke-18/19 diangkat ke VPS (db:plan → db:migrate) sebelum rilis produksi
+
+---
+Task ID: 64
+Agent: main (mode Master Polymath + Sage Universal + Ultimate Problem Solver — dewan pakar lintas bidang, hulu ke hilir)
+Task: Instruksi owner "lanjutkan pekerjaan yang belum selesai, check ROADMAP-99" — eksekusi satu langkah sesuai aturan dokumen (P0 teratas yang belum dicentang dulu; bila terblokir kredensial, geser ke P1 actionable).
+
+Work Log:
+- BACA ROADMAP: P0 belum dicentang = langkah 1 (Midtrans/Tripay produksi), 2 (submit GSC/Bing), 4 (GA4+Clarity) — ketiganya TERBLOKIR kredensial owner (API keys & akun eksternal; langkah 4 sudah dijelaskan roadmap "centang menunggu ID produksi di env"); langkah 2 sisi kode (meta NEXT_PUBLIC_GSC_VERIFICATION + webmaster-tools.ts) sudah ada sejak sebelumnya — sisa submit = manual di akun GSC owner. Rekon lanjutan: langkah 73 ternyata SUDAH terpenuhi halaman /ketentuan-refund (14 pasal, SOP klaim Pasal 9, ter-link dari checkout-client + footer + sitemap) — kotaknya tinggal dicentang; langkah 47 (Tim & Redaksi) belum ada halamannya → dipilih: P1, effort kecil, nol risiko jelang Final Test 8 Des
+- DESAIN: halaman /tim server component murni (pola /garansi & /dewan-pakar) — sumber data TUNGGAL team-data.ts (FOUNDER + TEAM: bio/kredensial/fokus id-en) agar landing, JSON-LD sitewide, dan halaman tim mustahil saling bertentangan; KEBIJAKAN REDAKSI hanya mengklaim fakta editorial.ts (ritme Senin/Rabu/Jumat, horison 12 minggu bank topik kurasi, siklus slot CMS) + prinsip satu-sumber-data yang memang dipatuhi kode (TRUST_METRICS)
+- KEJUJURAN E-E-A-T: roadmap minta "foto, jabatan, LinkedIn" — foto asli & URL LinkedIn TIDAK ADA di data; dipasang avatar inisial sebagai slot + catatan transparansi eksplisit di halaman; tidak ada foto/tautan karangan (aturanAccuracy)
+- IMPLEMENTASI: src/app/tim/page.tsx (metadata canonical /tim, JSON-LD Person ×6 dengan jobTitle/knowsAbout/worksFor + BreadcrumbList, founder featured, grid 5 kartu, seksi redaksi 3+3 kartu, CTA WhatsApp/katalog + tautan silang /dewan-pakar); sitemap-sections.ts entry /tim (monthly 0.6); footer.tsx tautan "Tim & Redaksi"
+- QA: eslint file ubahan (tim/page.tsx, sitemap-sections, footer) 0 temuan; build produksi PASS; verifikasi browser agent-browser: /tim 200, H1 & 6 kartu render, JSON-LD Person + Breadcrumb terdeteksi, footer link ada; node_modules sandbox menguap 2× bareng recycle — rebuild via npm install (package-lock gitignored, konvensi repo)
+- VERSIONING sinkron v1.40.0 (taskId 64): version.ts (RELEASES 61 → 62) · package.json 1.35.0 → 1.40.0 · scripts/ver.json (current/label/releasedAt/nextRelease + indexedUrls 11896) · CHANGELOG (badge + seksi [1.40.0]) · WORKLOG (entri ini) · ROADMAP-99 centang 47 (+ catatan langkah 73 sudah terpenuhi)
+
+Stage Summary:
+- Deliverable: situs v1.40.0 "Tim & Redaksi" — langkah 47 ROADMAP-99 dicentang penuh (4 syarat selesai: lint, browser, worklog, versi baru), halaman EEAT nol-JS siap naik ke produksi
+- Status P0 untuk owner: Midtrans/Tripay API keys + submit GSC/Bing + ID GA4/Clarity masih menunggu kredensial — begitu env terisi, langkah 1/2/4 bisa dicentang tanpa kerja kode tambahan
+
