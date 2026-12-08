@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.0_Tim_&_Redaksi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.1_Perpanjangan_Khusus_Final_Test-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-62_(0.1.0_%E2%86%92_1.40.0)-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-63_(0.1.0_%E2%86%92_1.40.1)-059669?style=flat-square)
 ![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-60_ber_versi-059669?style=flat-square)
 ![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.41.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.40.0 — "Tim & Redaksi"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.40.1 — "Perpanjangan Khusus Final Test"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.895 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -98,6 +98,20 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 ---
 
 <a id="v1-33-0"></a>
+
+## [1.40.1] — 2026-12-08 — ⏰ "Perpanjangan Khusus Final Test" (Task 65)
+
+Final Test batch 8 Desember 2026: satu kandidat (kode akses **PPZ-LULI**) baru membuka tautan setelah jendela batch, sehingga HRD memberi perpanjangan batas pengumpulan khusus sampai **9 Desember 2026 pukul 23.00 WIB**.
+
+### ✨ Added
+- **OVERRIDE batas pengumpulan per kode akses** di `public/lowongan-kerja/final-test.html`: map `DEADLINE_OVERRIDES` (kini: PPZ-LULI → 09-12-2026 23.00 WIB) + `applyDeadlineFor(code)` yang diterapkan di tiga jalur masuk sesi (mulai baru, resume dari server, resume snapshot lokal). Kandidat lain 100% tak terpengaruh — default tetap 15.00 WIB 8 Desember 2026.
+- **Papan info perpanjangan**: banner khusus di halaman landin + catatan di petunjuk pelaksanaan hanya untuk kode yang dioverride, sehingga kandidat tidak bingung dengan teks jendela batch di halaman.
+
+### 🔧 Changed
+- **Semua teks tenggat kini dinamis** (`DL_LABEL`): alert penutupan jendela, toast "waktu habis", flag review, kartu "Batas pengumpulan", dialog konfirmasi kirim, dan flag "terlambat" di Panel Penilaian HRD (panel menandai perpanjangan resmi bila `meta.code` termasuk override — tidak dicatat sebagai pelanggaran disiplin).
+
+### 🧪 QA
+- `node --check` kedua blok skrip inline PASS; uji logika node: PPZ-LULI → deadline 2026-12-09 16:00 UTC (= 23.00 WIB) dengan sisa waktu benar (13 jam bila mulai 10.00 WIB 9 Des), kode lain dan resume tanpa kode → default 15.00 WIB 8 Des. Server tanpa perubahan — endpoint tidak pernah mengunci window (menerima submit kapan pun, batas murni pengalaman kandidat).
 
 ## [1.40.0] — 2026-12-07 — 👥 "Tim & Redaksi" (Task 64)
 

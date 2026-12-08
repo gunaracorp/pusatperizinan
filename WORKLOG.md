@@ -734,3 +734,19 @@ Stage Summary:
 - Deliverable: situs v1.40.0 "Tim & Redaksi" — langkah 47 ROADMAP-99 dicentang penuh (4 syarat selesai: lint, browser, worklog, versi baru), halaman EEAT nol-JS siap naik ke produksi
 - Status P0 untuk owner: Midtrans/Tripay API keys + submit GSC/Bing + ID GA4/Clarity masih menunggu kredensial — begitu env terisi, langkah 1/2/4 bisa dicentang tanpa kerja kode tambahan
 
+
+---
+Task ID: 65
+Agent: main (mode darurat Final Test — owner minta perpanjangan khusus)
+Task: Owner meminta batas pengumpulan Final Test diperpanjang KHUSUS untuk satu pelamar (kode akses PPZ-LULI — jalur CS) sampai 9 Desember 2026 pukul 23.00 WIB, karena kandidat baru membuka tautan setelah jendela batch 8 Desember berjalan.
+
+Work Log:
+- KONTEKS: pagi 8 Des 2026 (±09.00 WIB) situs produksi sempat tidak terjangkau (timeout dua jalur jaringan independen); sementara itu owner menitipkan perpanjangan untuk PPZ-LULI. Repo sandbox hilang karena recycle — di-clone ulang dari GitHub (origin/main d5612b9 = v1.40.0).
+- PETA KODE: batas pengumpulan hanya hidup di sisi klien `public/lowongan-kerja/final-test.html` (`DEADLINE_TS` konstan 2026-12-08T15:00+07); endpoint `/api/rekrutmen/final-test` tidak pernah mengunci window (submit diterima kapan pun, tercatat WIB + notifikasi Telegram/WA) → perubahan cukup di satu file statis, nol migrasi DB, nol rebuild backend.
+- IMPLEMENTASI: map `DEADLINE_OVERRIDES` per kode akses + `applyDeadlineFor(code)` (dipanggil di 3 jalur masuk sesi: btnStart mulai baru, resume server via serial, resume snapshot lokal) + `DL_LABEL` dinamis untuk SEMUA teks tenggat (alert jendela tutup, toast/flag waktu habis, kartu review "Batas pengumpulan", konfirmasi kirim, flag terlambat Panel HRD — panel menandai perpanjangan resmi, bukan pelanggaran disiplin) + banner perpanjangan di landing & catatan di rules khusus kode override. Kandidat lain tak terpengaruh (default 15.00 WIB 8 Des).
+- QA: node --check kedua blok skrip inline PASS; uji logika node (deadline LULI = 2026-12-09T16:00Z = 23.00 WIB, sisa waktu benar, kode lain/resume tanpa kode → default); grep memastikan tidak ada teks tenggat keras yang tertinggal di logika.
+- VERSIONING sinkron v1.40.1 (taskId 65): package.json 1.40.0 → 1.40.1 · CHANGELOG (badge + seksi [1.40.1]) · WORKLOG (entri ini). version.ts/ver.json sengaja tak disentuh di jalur darurat ini (version.ts memang sudah stale sejak 1.35).
+
+Stage Summary:
+- Deliverable: perpanjangan khusus PPZ-LULI sampai 9 Des 2026 23.00 WIB — statis, satu file, aman untuk semua kandidat lain; deploy cukup `git pull` (+ restart bila public/ di-cache build standalone)
+- Catatan operasional: kandidat memakai kode PPZ-LULI seperti biasa; timer menghitung mundur menuju 23.00 WIB; submit tetap masuk database + notifikasi seperti batch normal
