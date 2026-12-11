@@ -34,9 +34,9 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.25.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.41.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
-[![Model Data](https://img.shields.io/badge/Model_Data-16-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
+[![Model Data](https://img.shields.io/badge/Model_Data-20-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
 ![Roadmap](https://img.shields.io/badge/Roadmap-12_Fase_%C2%B7_99_Langkah-7C3AED?style=flat-square)
 ![Animasi](https://img.shields.io/badge/Motion-Reduced_Motion_Siap-059669?style=flat-square)
@@ -97,7 +97,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.25.0 ("AI Everywhere" — lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.41.0 ("Database KBLI 2025 Total" — 1.559 halaman jasa per kode KBLI lengkap dengan harga pasar; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -159,6 +159,7 @@ Antarmuka katalog mendukung pencarian, filter, pengurutan, navigasi kategori, se
 - **FAQ:** data pertanyaan di <code>src/lib/faq-data.ts</code> dan antarmuka di <code>src/app/faq/</code>.
 - **Glosarium:** istilah perizinan, badan usaha, perpajakan, perdagangan, proses, sektor, ketenagakerjaan, dan regulasi di <code>src/lib/glosarium/</code>.
 - **KBLI:** katalog/kategori dan halaman detail yang sumbernya berada di <code>src/lib/kbli-catalog.ts</code> serta <code>src/lib/kbli-database.ts</code>.
+- **KBLI 2025 (v1.41.0):** database lengkap 1.559 kode resmi (Peraturan BPS No. 7/2025) di <code>src/lib/kbli2025-data.ts</code> — index <code>/kbli</code> dengan pencarian + filter, 21 halaman seksi A–U, halaman detail per kode berisi deskripsi, rentang modal usaha, dan harga jasa mulai (1 KBLI = 1 layanan), alias kategori lama tetap hidup, sitemap <code>/sitemap/kbli.xml</code> (1.580 URL), JSON-LD Service/Offer/FAQ/BreadcrumbList.
 - **Panduan:** daftar panduan dan konten SEO di <code>src/lib/seo-content.ts</code>.
 - **Kalender kepatuhan:** <code>/kalender-kepatuhan</code>.
 - **Testimoni:** halaman kategori dan detail masing-masing.
@@ -328,7 +329,7 @@ Panel Admin ──────────────┘
 | Bahasa | TypeScript 5 | Tipe halaman, data, dan kontrak API |
 | UI | React 19, Tailwind CSS 4, komponen UI lokal | Antarmuka responsif |
 | Animasi | Framer Motion dan CSS | Transisi dan pengungkapan elemen |
-| Database | PostgreSQL | Penyimpanan data aplikasi |
+| Database | PostgreSQL — lokal/embedded (dev), di VPS, atau managed (mis. Prisma Postgres) | Penyimpanan data aplikasi |
 | ORM/runtime data | Prisma ORM 8 RC + <code>@prisma/orm-postgres</code> | Kontrak, query, serta validasi database |
 | Formulir dan validasi | React Hook Form, Zod | Pengolahan input |
 | AI | <code>z-ai-web-dev-sdk</code> | Endpoint AI di sisi server |
@@ -580,9 +581,21 @@ Nama variabel berikut ditemukan pada konfigurasi dan source aplikasi. Isi hanya 
 | Emisi kontrak | <code>generated/prisma8/contract.json</code> dan <code>contract.d.ts</code> |
 | Verifikasi artefak build | <code>scripts/verify-prisma-contract.mjs</code> |
 
-Empat belas model data yang didefinisikan pada kontrak saat ini:
+Dua puluh model data yang didefinisikan pada kontrak dan dilayani facade saat ini:
 
-<code>Lead</code>, <code>Consultation</code>, <code>ChatMessage</code>, <code>LicenseCheck</code>, <code>Subscriber</code>, <code>Testimonial</code>, <code>DocumentCheck</code>, <code>RoadmapRequest</code>, <code>NotificationSetting</code>, <code>Order</code>, <code>Post</code>, <code>FollowUpLog</code>, <code>NotificationLog</code>, dan <code>EditorialSlot</code>.
+<code>Lead</code>, <code>Consultation</code>, <code>ChatMessage</code>, <code>LicenseCheck</code>, <code>Subscriber</code>, <code>Testimonial</code>, <code>DocumentCheck</code>, <code>RoadmapRequest</code>, <code>NotificationSetting</code>, <code>Order</code>, <code>Post</code>, <code>FollowUpLog</code>, <code>NotificationLog</code>, <code>EditorialSlot</code>, <code>RecoveryLog</code>, <code>CurrencyRate</code>, <code>OrderEvent</code>, <code>SignatureRequest</code>, <code>RefundTicket</code>, dan <code>FinalTestSubmission</code>.
+
+### Pilihan hosting database
+
+Runtime Prisma ORM 8 di <code>src/prisma/db.ts</code> memakai driver PostgreSQL wire-protocol standar (<code>@prisma/orm-postgres</code>) dan menuntut URL <code>postgresql://…</code> — artinya SEMUA server PostgreSQL standar bisa dipakai tanpa mengubah kode:
+
+| Opsi | Cocok untuk | Catatan |
+|---|---|---|
+| Embedded PostgreSQL (<code>scripts/ensure-pg.sh</code>) | Pengembangan lokal/sandbox | Otomatis: initdb → create DB → <code>db:init</code> + <code>db:sign</code>; idempoten |
+| PostgreSQL di VPS sendiri | Produksi sederhana | Kontrol penuh, backup mandiri |
+| Prisma Postgres (managed, <code>prisma.io</code>) | Produksi/staging tanpa admin DB | Free tier: 200k operasi/bulan, 2 GB, hingga 50 database/workspace, tanpa kartu kredit; **tanpa backup otomatis di Free** — wajib jadwal <code>db:backup</code>; panduan lengkap: [PRISMA-POSTGRES-GRATIS.md](./docs/PRISMA-POSTGRES-GRATIS.md) |
+
+Aplikasi selalu terhubung ke **satu** database per <code>DATABASE_URL</code>; untuk isolasi, buat database terpisah (mis. produksi vs staging) dan pisahkan <code>.env</code>-nya. Hasil audit koneksi Task 69 (sandbox): <code>db:verify</code> PASS, smoke CRUD 18/18 PASS, audit 20/20 model dapat di-query.
 
 ### Perintah yang tersedia
 
@@ -922,6 +935,7 @@ Push perubahan ke branch <code>main</code> di GitHub — VPS Hostinger menarik p
 | Dokumen | Kapan dibaca |
 |---|---|
 | [Panduan Hostinger Node.js](./docs/HOSTINGER-NODEJS-DEPLOY.md) | Setup dan deployment Node.js di Hostinger |
+| [Prisma Postgres gratis](./docs/PRISMA-POSTGRES-GRATIS.md) | Database managed free tier dari nol sampai produksi + rutinitas backup |
 | [Status migrasi Prisma](./docs/PRISMA8-MIGRATION-STATUS.md) | Kontrak database, impor data, backup dan restore |
 | [Checklist kredensial](./docs/CHECKLIST-KREDENSIAL-LANGKAH-1-2.md) | Persiapan kredensial dan tugas operasional |
 | [Search Console dan Analitik](./docs/SEARCH-CONSOLE-ANALYTICS.md) | Google Search Console dan pengukuran |

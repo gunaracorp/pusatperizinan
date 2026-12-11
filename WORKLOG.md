@@ -802,3 +802,23 @@ Work Log:
 
 Stage Summary:
 - Deliverable: VPS bersih cukup clone dari GitHub (publik) → .env → npm install → db:init → build → start; build terbukti oleh CI success pada commit yang sama. Tanpa bump versi (docs-only).
+
+---
+Task ID: 69
+Agent: main (mode god tier — owner: "kenapa prisma.io nggak terhubung? check semua database, buat backup, pandu pakai free tier")
+Task: Audit koneksi database menyeluruh + jawab jumlah DB terhubung + bukti backup + panduan hulu-ke-hilir Prisma Postgres free tier untuk pemula.
+
+Work Log:
+- KLARIFIKASI KONSEP untuk owner: Prisma ORM (pustaka di repo) ≠ Prisma Postgres (layanan cloud prisma.io) ≠ PostgreSQL (server). "Sudah install tapi nggak terhubung" = tidak ada yang rusak: ORM sehat, server DB produksi memang belum dibuat (VPS baru dibersihkan) dan akun/database prisma.io belum ada.
+- Audit wiring: prisma.config.ts (guard URL berawalan postgres, .env authoritative override), src/prisma/db.ts (Prisma ORM 8 native, driver @prisma/orm-postgres wire-protocol standar), src/lib/db.ts (facade 20 model + kompatibilitas), scripts/ensure-pg.sh (provisioning otomatis embedded PG: initdb → CREATE DATABASE pusatperizinan → prisma db init + db sign, idempoten via predev).
+- Bukti koneksi SEHAT (sandbox): npm run db:verify PASS; npm run db:smoke 18/18 PASS (CRUD Lead/Order/Subscriber/dll); audit via client aplikasi scripts/db-audit-69.ts → 20/20 model dapat di-query. psql tidak tersedia di paket embedded (bin hanya initdb/pg_ctl/postgres) → audit dilakukan lewat client Prisma asli = bukti end-to-end aplikasi, bukan CLI.
+- Jumlah database: aplikasi terhubung TEPAT 1 (DATABASE_URL tunggal → pusatperizinan @127.0.0.1:5432). Instance embedded = 4 DB internal (pusatperizinan + postgres maintenance + template0/template1 — dari OIDs .pgdata/base: 1, 4, 5, 13507). Isi data: 0 baris di 20 model — DB sandbox dibuat ulang otomatis oleh ensure-pg.sh setelah recycle; BUKAN data produksi hilang (data produksi belum pernah ada di sandbox; VPS lama milik owner).
+- BACKUP: npm run db:backup → backups/pp-postgres-2026-12-11T20-04-22-038Z.ndjson.gz (mode 0600, 0.3 KB, 0 baris — jujur: DB memang kosong). Mekanisme backup terbukti; di Free tier Prisma Postgres ini satu-satunya jaring pengaman (tanpa backup otomatis).
+- Riset fakta resmi Prisma Postgres (prisma.io/pricing + prisma.io/postgres, diakses 2026-12-11): Free = 200.000 operasi/bulan (1 op = 1 statement; BEGIN/COMMIT dihitung), 2 GB storage, HINGGA 50 DATABASE/workspace, transfer unlimited, TANPA kartu kredit, spend limit fixed $0, "Free tier with no time limit" (BUKAN trial 30 hari; yang 72 jam hanya DB tak-diklaim via npx create-db). Koneksi 500 pooled/45 direct per DB. Region termasuk ap-southeast-1 (Singapore). FREE TANPA BACKUP OTOMATIS; hard-stop saat kuota habis (data tidak dihapus, grace 24 jam sekali). Starter $10: 1M ops/10 GB/backup harian 7 hari.
+- Kompatibilitas repo ↔ Prisma Postgres: driver wire-protocol standar postgresql:// + guard startsWith('postgres') → string direct/pooled Prisma Postgres (postgresql://…?sslmode=require) lolos TANPA ubah kode. Rekomendasi: DIRECT string untuk semua (CLI + app; 45 conn cukup), pooled nanti bila trafik naik.
+- Deliverable: docs/PRISMA-POSTGRES-GRATIS.md — panduan hulu-ke-hilir pemula (konsep 3 lapis, hasil audit, kuota Free, langkah A–H: daftar console.prisma.io → project → database Singapore → 2 connection string → .env SEBELUM npm install → db:init sekali → verify/smoke → build/start → uji lead end-to-end), strategi beberapa database (prod/staging/restore-test ≤50), pemantauan Usage, rutinitas backup WAJIB (cron harian db:backup + off-host + uji restore bulanan), troubleshooting spesifik, checklist akhir. Disalin juga ke artefak owner (download/).
+- README.md disinkronkan (super detail): badge versi 1.25.0 → 1.41.0, badge model 16 → 20, teks versi + KBLI 2025 (1.559 kode, 21 seksi, sitemap 1.580, harga per kode), tabel teknologi (opsi DB), section 09 (daftar 20 model + tabel pilihan hosting DB: embedded/VPS/Prisma Postgres + hasil audit Task 69), tabel dokumen pendukung + link panduan baru.
+- Skrip baru di repo: scripts/db-audit-69.ts (audit baris per model via client asli — reusable untuk verifikasi koneksi kapan pun).
+
+Stage Summary:
+- Jawaban owner: koneksi sehat (verify+smoke+audit lolos), 1 DB terhubung per DATABASE_URL, backup berfungsi, Prisma Postgres Free cocok tanpa ubah kode (50 DB cukup utk prod+staging+restore-test) — ikuti docs/PRISMA-POSTGRES-GRATIS.md langkah A–H, dan WAJIB rutinitas db:backup harian karena Free tanpa backup otomatis. Docs-only, tanpa bump versi.
