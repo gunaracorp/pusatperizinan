@@ -786,3 +786,19 @@ Work Log:
 Stage Summary:
 - Deliverable: v1.41.0 — database KBLI 2025 TOTAL: 1.559 halaman jasa per kode (+1.411 baru) dengan harga pasaran per tier risiko, 21 halaman seksi, sitemap 1.580 URL KBLI, JSON-LD harga, alias SEO aman — halaman programmatik terbesar situs.
 - Catatan owner: tingkat risiko non-kurasi adalah ESTIMASI default seksi (ditandai di UI) — nilai final ditetapkan sistem OSS-RBA; kandidat pengayaan berikutnya: deskripsi per grup 4-digit + mapping risiko OSS per kode saat kredensial/daftar resmi tersedia.
+
+---
+Task ID: 68
+Agent: main (mode god tier — owner: "aku sudah bersihkan semua file di vps ready to build")
+Task: Pastikan v1.41.0 siap di-build dari sumber tunggal GitHub pada VPS bersih + runbook deploy.
+
+Work Log:
+- Sandbox didaur ulang: salinan lokal hilang (repo luar acd8b62) — GitHub terkonfirmasi tetap benar: ls-remote main = ea5f0c3 (v1.41.0), repo publik (clone tanpa token).
+- Clone bersih dari GitHub: integritas v1.41.0 terverifikasi (APP_VERSION 1.41.0, 1.559 entri kbli2025-data.ts, file kunci lengkap).
+- Gate integritas clone bersih: tsc --noEmit 0 error; npm install menemukan gotcha nyata — postinstall `prisma contract emit` exit 2 dengan CLI.CONFIG_UNREADABLE bila DATABASE_URL belum ada → urutan benar: .env DIBUAT DULU sebelum npm install. Diverifikasi: dengan .env, contract emit + tsc lolos.
+- Pre-flight build penuh TIDAK mungkin di sandbox (disk 8 GB bebas < 29 GB kebutuhan build) — bukti build digantikan CI: workflow "Prisma 8 PostgreSQL production validation" pada ea5f0c3 status completed, conclusion SUCCESS (±12 menit; PG 16 disposable → emit → init → verify → CRUD smoke 14 model → full production build).
+- docs/HOSTINGER-NODEJS-DEPLOY.md dipatch: langkah eksplisit "buat .env SEBELUM npm install" (gotcha terverifikasi).
+- Runbook deploy copy-paste disimpan di luar repo (artefak owner): DEPLOY-VPS-v1.41.0.md — prasyarat (35 GB disk, swap utk RAM 2-4 GB), clone publik, .env-first, db:init sekali, build, start (standalone + systemd/pm2/Hostinger), checklist pasca-deploy berangka terverifikasi (api/version 1.41.0, sitemap/kbli.xml 1.580 URL, sampel halaman 200), troubleshooting (ENOSPC/OOM/CONFIG_UNREADABLE), keamanan (revoke PAT lama).
+
+Stage Summary:
+- Deliverable: VPS bersih cukup clone dari GitHub (publik) → .env → npm install → db:init → build → start; build terbukti oleh CI success pada commit yang sama. Tanpa bump versi (docs-only).

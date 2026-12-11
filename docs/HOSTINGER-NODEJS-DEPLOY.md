@@ -54,10 +54,11 @@ All variables must be present before the build if the bundler or Prisma configur
 Run commands only against the intended PostgreSQL database.
 
 1. Set `DATABASE_URL` securely in your Hostinger environment or local secure shell.
-2. Install dependencies and emit the contract: `npm install` (the postinstall also emits it).
-3. Initialize the tables once: `npm run db:init`.
-4. Check the contract: `npm run db:verify`.
-5. Before accepting leads/orders, open the website and verify admin, lead creation, consultation, checkout, payment status, and notification routes.
+2. **Create `.env` in the repo root BEFORE `npm install`** (clean-machine gotcha, verified Task 68): the postinstall runs `prisma contract emit`, and `prisma.config.ts` refuses to evaluate without a PostgreSQL `DATABASE_URL` — npm install exits with code 2 and error `CLI.CONFIG_UNREADABLE` ("DATABASE_URL harus diisi…"). Minimum `.env` keys: the six required variables from the section above. `.env*` is gitignored.
+3. Install dependencies and emit the contract: `npm install` (the postinstall also emits it).
+4. Initialize the tables once: `npm run db:init`.
+5. Check the contract: `npm run db:verify`.
+6. Before accepting leads/orders, open the website and verify admin, lead creation, consultation, checkout, payment status, and notification routes.
 
 `db:init` is an initialization operation for a new/empty database. Do not repeat it as a generic deployment command.
 
