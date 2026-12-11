@@ -7,14 +7,14 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.40.2",
-    "label": "v1.40.2 — Sinkron Versi & Audit Nol-Bug",
-    "releaseName": "Sinkron Versi Total",
+    "current": "1.41.0",
+    "label": "v1.41.0 — KBLI 2025 Total 1.559 Kode",
+    "releaseName": "KBLI 2025 Total 1.559 Kode",
     "releasedAt": "2026-12-11",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
-    "nextRelease": "v1.41.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.42.0 (Unreleased — antrean ROADMAP-99)"
   },
   "stats": {
     "indexedUrls": 11896,
@@ -30,23 +30,36 @@
     "changelog": "/CHANGELOG.md",
     "worklog": "/WORKLOG.md",
     "roadmap": "/ROADMAP-99.md",
-    "nextRelease": "v1.41.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.42.0 (Unreleased — antrean ROADMAP-99)"
   },
   "releases": {
-    "total": 64,
+    "total": 65,
     "current": {
-      "version": "1.40.2",
+      "version": "1.41.0",
       "date": "2026-12-11",
-      "type": "patch",
-      "name": "Sinkron Versi & Audit Nol-Bug",
-      "taskId": "66",
+      "type": "minor",
+      "name": "KBLI 2025 Total 1.559 Kode",
+      "taskId": "67",
       "highlights": [
-        "Build produksi dibereskan di akarnya: dependensi next yang mengambang (^16.4.1) kini di-pin tepat 16.4.1 sesuai stack teruji — perilaku build tak lagi ikut bergeser setiap npm install (lockfile tetap gitignored sesuai konvensi repo).",
-        "Audit nol-bug sandbox segar: eslint 0 temuan, tsc --noEmit 0 error, db:smoke 15/15 PASS, followup-smoke PASS, final-test E2E 6/6 PASS, smoke runtime halaman/SEO/API/admin/DB lulus — kompilasi & TypeScript build produksi juga lulus (detail WORKLOG Task 66).",
-        "Bug versioning beruntun ditutup: APP_VERSION yang tertinggal di 1.34.0 sejak v1.35 kini 1.40.2, entri rilis 1.40.1 yang bolong ditambahkan ke RELEASES, teks nextRelease /api/version yang stale sejak v1.16 diperbarui, dan scripts/ver.json diregenerasi dari version.ts sebagai sumber kebenaran tunggal (releases.total 59 → 64)."
+        "Halaman jasa untuk SELURUH 1.559 kode KBLI 2025 resmi (Lampiran Peraturan BPS No. 7 Tahun 2025, 21 seksi A–U) — sebelumnya hanya 148 kode: setiap kode kini punya halaman /kbli/<kode>-<judul> berisi definisi, risiko & izin, pajak, insentif, FAQ dan HARGA.",
+        "Harga jasa per kode selaras harga berjalan situs & pasar: risiko rendah Rp 350.000 (1–2 hari kerja), menengah rendah Rp 750.000, menengah tinggi mulai Rp 2.500.000, tinggi mulai Rp 4.500.000; bundel badan usaha PT Perorangan Rp 2,6 juta / PT Sederhana Rp 3,9 juta / CV Rp 2,925 juta — semua bergaransi terbit atau biaya jasa kembali 100%.",
+        "Programmatic SEO penuh: sitemap seksi /kbli naik 165 → 1.580 URL, metadata unik per kode, JSON-LD DefinedTerm + FAQPage + Offer harga, tautan internal serumpun 4-digit, 21 halaman seksi baru bernarasi, dan URL kategori versi lama diteruskan otomatis ke seksi 2025 (kanonik baru).",
+        "Data judul verbatim peraturan (src/lib/kbli2025-data.ts, generatif dari public/kbli2025.js); 158 kode memakai konten kurasi lama (cocok judul persis/per-token), sisanya disintesis dari judul resmi; risiko tanpa kurasi ditandai jujur “estimasi — final via OSS-RBA”."
       ]
     },
     "history": [
+      {
+        "version": "1.40.2",
+        "date": "2026-12-11",
+        "type": "patch",
+        "name": "Sinkron Versi & Audit Nol-Bug",
+        "taskId": "66",
+        "highlights": [
+          "Build produksi dibereskan di akarnya: dependensi next yang mengambang (^16.4.1) kini di-pin tepat 16.4.1 sesuai stack teruji — perilaku build tak lagi ikut bergeser setiap npm install (lockfile tetap gitignored sesuai konvensi repo).",
+          "Audit nol-bug sandbox segar: eslint 0 temuan, tsc --noEmit 0 error, db:smoke 15/15 PASS, followup-smoke PASS, final-test E2E 6/6 PASS, smoke runtime halaman/SEO/API/admin/DB lulus — kompilasi & TypeScript build produksi juga lulus (detail WORKLOG Task 66).",
+          "Bug versioning beruntun ditutup: APP_VERSION yang tertinggal di 1.34.0 sejak v1.35 kini 1.40.2, entri rilis 1.40.1 yang bolong ditambahkan ke RELEASES, teks nextRelease /api/version yang stale sejak v1.16 diperbarui, dan scripts/ver.json diregenerasi dari version.ts sebagai sumber kebenaran tunggal (releases.total 59 → 64)."
+        ]
+      },
       {
         "version": "1.40.1",
         "date": "2026-12-08",

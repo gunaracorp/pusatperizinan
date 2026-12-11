@@ -5,7 +5,7 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.2_Sinkron_Versi_dan_Audit_Nol_Bug-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.41.0_KBLI_2025_Total_1559_Kode-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
@@ -98,6 +98,29 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 ---
 
 <a id="v1-33-0"></a>
+
+## [1.41.0] — 2026-12-11 — 📚 "KBLI 2025 Total 1.559 Kode" (Task 67)
+
+Programmatic SEO terbesar situs: **seluruh 1.559 kode KBLI 2025 resmi** (Lampiran Peraturan BPS No. 7 Tahun 2025, 21 seksi A–U) kini punya halaman jasa sendiri di `/kbli/<kode>-<judul>` — sebelumnya hanya 148 kode. 1 KBLI = 1 jasa, dengan harga.
+
+### ✨ Added
+- **1.411 halaman kode baru** (1.559 − 148) berisi: definisi kode, tingkat risiko & izin yang dibutuhkan, kewajiban pajak (PPh final 0,5%, PKP, LKPM), insentif UMKM, FAQ spesifik per kode, dan **tabel harga jasa pengurusan**.
+- **Harga per kode selaras harga berjalan situs & pasar** (llms.txt & katalog A.1 sebagai anchor): risiko rendah Rp 350.000 (1–2 hari kerja) · menengah rendah Rp 750.000 (3–7 hari) · menengah tinggi mulai Rp 2.500.000 (10–20 hari) · tinggi mulai Rp 4.500.000 (20–40 hari); bundel badan usaha PT Perorangan Rp 2,6 juta · PT Sederhana Rp 3,9 juta · CV Rp 2,925 juta. Semua bergaransi terbit atau biaya jasa kembali 100%.
+- **21 halaman seksi baru** `/kbli/kategori/{a..u}` bernarasi (warisan kurasi + 5 seksi segar: tambang, air/limbah, penerbitan/penyiaran, pemerintahan, rumah tangga) dengan distribusi risiko nyata per seksi.
+- **JSON-LD Offer harga** per halaman kode (schema.org Service + Offer IDR) di atas DefinedTerm + FAQPage yang sudah ada — sinyal harga langsung ke SERP.
+- **Data generatif** `src/lib/kbli2025-data.ts` (regenerasi via script dari `public/kbli2025.js`) — judul verbatim peraturan, 1.559 kode tervalidasi (unik, seksi lengkap A–U).
+
+### 🔧 Changed
+- **Konten kurasi lama dipertahankan**: 158 kode 2025 memakai deskripsi kurasi (cocok judul persis atau per-token, mis. "Pertanian Sayuran" → "Pertanian Sayuran Daun"); sisanya disintesis dari judul resmi + konteks seksi — bukan halaman kosong.
+- **Kejujuran risiko**: kode tanpa kurasi memakai risiko default seksi dengan label tegas "(estimasi — final via OSS-RBA)" di UI; FAQ menjelaskan cara finalisasinya.
+- **Kompatibilitas SEO**: URL kategori versi lama (`/kbli/kategori/pertanian` dst., 17 URL terindeks) diteruskan otomatis ke seksi 2025 yang tepat dengan kanonik baru — tanpa 404.
+- Sitemap seksi `kbli` naik **165 → 1.580 URL** (1.559 kode + 21 seksi + index); sitemap section lain tak berubah. `public/llms.txt` diperbarui (freshness v1.41.0 + fakta database + harga per tier). Catatan kebutuhan disk build VPS: ±29 GB → sediakan **35 GB** (`docs/HOSTINGER-NODEJS-DEPLOY.md`).
+
+### 🧪 QA
+- `tsc --noEmit` **0 error**; eslint file ubahan **0 temuan**.
+- Verifikasi data: 1.559 kode unik, 21 seksi lengkap A–U, slug tanpa duplikat, distribusi per seksi terhitung (C industri 464, G dagang 199, A pertanian 122, dst.).
+- Runtime dev server: index `/kbli` 200 (payload 782 KB setelah truncation teaser), halaman rich (01111 harga Rp 350.000 + desc kurasi), halaman token-match (01131 desc kurasi + harga seksi), halaman sintesis (56101 + badge estimasi), seksi `/kbli/kategori/a`, alias lama `/kbli/kategori/pertanian`, FAQ harga per kode, JSON-LD `"price":350000` terdeteksi — semua PASS.
+- `/api/version` menyajikan 1.41.0 + 65 rilis + nextRelease v1.42.0 (verifikasi hidup).
 
 ## [1.40.2] — 2026-12-11 — 🔧 "Sinkron Versi & Audit Nol-Bug" (Task 66)
 

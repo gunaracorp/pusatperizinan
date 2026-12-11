@@ -20,7 +20,7 @@ This branch's production database runtime is Prisma ORM 8 with PostgreSQL. SQLit
 
 The build uses `next build --webpack` because Hostinger's previous Turbopack build failed while spawning the CSS worker for `src/app/globals.css`. The build copies `public`, `.next/static`, and generated Prisma 8 contract artifacts into the standalone output.
 
-**Build disk requirement (measured, Task 66):** the full static export of the current site (≈12.100 static pages) needs about **25 GB for `.next`** during `npm run build` (≈828 KB HTML + ≈824 KB RSC prefetch segments + ≈413 KB RSC per page). Provision at least **30 GB of free disk** on the build host; otherwise the build fails with `ENOSPC` during page export (this is an infra limit, not an app bug).
+**Build disk requirement (measured, Task 66-67):** the full static export of the current site (≈12.100 halaman inti + 1.559 halaman KBLI 2025 + 21 halaman seksi ≈ **13.700 static pages**) needs about **29 GB for `.next`** during `npm run build` (≈828 KB HTML + ≈824 KB RSC prefetch segments + ≈413 KB RSC per page). Provision at least **35 GB of free disk** on the build host; otherwise the build fails with `ENOSPC` during page export (this is an infra limit, not an app bug).
 
 ## Required environment variables
 

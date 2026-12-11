@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.40.2";
+export const APP_VERSION = "1.41.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Sinkron Versi & Audit Nol-Bug";
+export const RELEASE_NAME = "KBLI 2025 Total 1.559 Kode";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-11";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +42,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 64 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 65 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.41.0",
+      date: "2026-12-11",
+      type: "minor",
+      name: "KBLI 2025 Total 1.559 Kode",
+      taskId: "67",
+      highlights: [
+      "Halaman jasa untuk SELURUH 1.559 kode KBLI 2025 resmi (Lampiran Peraturan BPS No. 7 Tahun 2025, 21 seksi A–U) — sebelumnya hanya 148 kode: setiap kode kini punya halaman /kbli/<kode>-<judul> berisi definisi, risiko & izin, pajak, insentif, FAQ dan HARGA.",
+      "Harga jasa per kode selaras harga berjalan situs & pasar: risiko rendah Rp 350.000 (1–2 hari kerja), menengah rendah Rp 750.000, menengah tinggi mulai Rp 2.500.000, tinggi mulai Rp 4.500.000; bundel badan usaha PT Perorangan Rp 2,6 juta / PT Sederhana Rp 3,9 juta / CV Rp 2,925 juta — semua bergaransi terbit atau biaya jasa kembali 100%.",
+      "Programmatic SEO penuh: sitemap seksi /kbli naik 165 → 1.580 URL, metadata unik per kode, JSON-LD DefinedTerm + FAQPage + Offer harga, tautan internal serumpun 4-digit, 21 halaman seksi baru bernarasi, dan URL kategori versi lama diteruskan otomatis ke seksi 2025 (kanonik baru).",
+      "Data judul verbatim peraturan (src/lib/kbli2025-data.ts, generatif dari public/kbli2025.js); 158 kode memakai konten kurasi lama (cocok judul persis/per-token), sisanya disintesis dari judul resmi; risiko tanpa kurasi ditandai jujur “estimasi — final via OSS-RBA”.",
+      ],
+    },
     {
       version: "1.40.2",
       date: "2026-12-11",

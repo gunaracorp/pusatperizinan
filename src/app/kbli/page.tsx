@@ -40,7 +40,8 @@ export default function KbliCatalogPage() {
     category: p.category.id,
     categoryIcon: p.category.icon,
     risk: p.risk,
-    desc: p.desc,
+    // Truncate agar payload RSC 1.559 kartu tetap ramping (grid hanya butuh teaser)
+    desc: p.desc.length > 90 ? p.desc.slice(0, 90).trimEnd() + "…" : p.desc,
   }));
 
   return (
@@ -75,9 +76,12 @@ export default function KbliCatalogPage() {
             <span className="mx-1.5">/</span>
             <span className="font-medium text-foreground">KBLI</span>
           </nav>
-          <div className="flex items-center gap-2 mb-3">
+          <div className="flex items-center gap-2 mb-3 flex-wrap">
             <Badge className="bg-primary/10 text-primary border border-primary/20">
               <BookOpen className="h-3 w-3 mr-1" aria-hidden /> Database Terlengkap
+            </Badge>
+            <Badge variant="outline" className="border-primary/20 text-primary">
+              {KBLI_TOTAL} Kode · {KBLI_CATEGORIES.length} Seksi A–U · Resmi Peraturan BPS No. 7/2025
             </Badge>
           </div>
           <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight text-balance max-w-3xl leading-tight">

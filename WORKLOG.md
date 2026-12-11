@@ -768,3 +768,21 @@ Work Log:
 Stage Summary:
 - Deliverable: v1.40.2 — audit nol-bug lintas permukaan (statis/build/runtime/DB/keamanan) selesai; satu bug nyata ditemukan & diperbaiki (version drift beruntun); reproduktibilitas build dikunci (pin next 16.4.1); batas disk build 12.106 halaman didokumentasikan untuk VPS.
 - Catatan deploy: sediakan ≥30 GB ruang kosong untuk `.next` saat rebuild penuh di VPS (atau kurangi jumlah halaman statis); produksi cukup `git pull` + rebuild — tidak ada migrasi DB pada rilis ini (FinalTestSubmission sudah ada sejak v1.38.0).
+
+---
+Task ID: 67
+Agent: main (mode OMNIMASTER NEXUS ∞ — instruksi owner: "buat 1 halaman per KBLI 2025, keluarkan semua super idea, full SEO, lengkap, 1 KBLI = 1 jasa dengan harga pasaran")
+Task: Upgrade database KBLI dari 148 kode (2020) menjadi SELURUH 1.559 kode KBLI 2025 (Peraturan BPS No. 7/2025) — satu halaman jasa per kode dengan harga, programmatic SEO penuh.
+
+Work Log:
+- DISCOVER: infrastruktur existing dipetakan (/kbli catch-all + generator 148 kode + sitemap otomatis + browser pencarian); anchor harga diambil dari harga berjalan situs sendiri (llms.txt: NIB mulai Rp 350.000; katalog A.1: PT Perorangan 2,6 jt / PT Sederhana 3,9 jt / CV 2,925 jt) supaya harga halaman KBLI konsisten dengan situs & pasar.
+- DATA: generator `scripts gen-kbli2025-data.mjs` (sandbox) mem-parse `public/kbli2025.js` → `src/lib/kbli2025-data.ts`: 1.559 kode unik × 21 seksi A–U tervalidasi (judul verbatim peraturan).
+- GENERATOR: `kbli-catalog.ts` ditulis ulang — buildKbliPages() atas 1.559 item: slug `<kode>-<judul>`, meta unik ≤310 char, risiko (kurasi persis / estimasi default seksi dengan label jujur "(estimasi)"), izin per tingkat risiko, pajak (PPh final 0,5% / PKP / LKPM), insentif, FAQ 4-5 (termasuk pertanyaan harga spesifik per kode), tautan serumpun 4-digit, dan PRICING: tier per risiko (350rb/750rb/2,5jt/4,5jt) + izin khusus (mulai 2,5 jt utk kode berkurasi ber-lic) + bundel PT/CV. 21 halaman seksi bernarasi (17 warisan kurasi dipetakan + 5 baru: B/E/J/P/U) dengan riskSpread nyata.
+- KOMPATIBILITAS SEO: LEGACY_CATEGORY_ALIAS meneruskan 17 URL kategori lama ke seksi 2025 yang tepat (kanonik baru, tanpa 404); browser & index diperluas ke 1.559 kode + 21 tab seksi; teaser kartu di-truncate 90 char (payload index 1,36 MB → 782 KB).
+- UI: halaman kode mendapat seksi "Biaya Pengurusan KBLI <kode>" (kartu harga: jasa utama, izin khusus, bundel badan usaha) + badge "Mulai Rp X" di hero + JSON-LD Service/Offer (price IDR) + catatan harga = jasa (bukan PNBP) + garansi.
+- QA: tsc --noEmit 0 error; eslint file ubahan 0 temuan; verifikasi data (unik/urutan/seksi/slug dobel = bersih); runtime dev server PASS untuk halaman rich (01111), token-match (01131), sintesis (56101), seksi A, alias lama, index (1559 Kode + 21 Seksi A–U), sitemap/kbli.xml = 1.580 URL, JSON-LD price terdeteksi. Bug middleware selama riset: SECTION_BY_ID lookup huruf besar/kecil (item.s "A" vs id "a") — diperbaiki; tes ekspektasi salah (HTML comment RSC) dikoreksi.
+- VERSIONING sinkron v1.41.0 (taskId 67): version.ts (RELEASES 64 → 65) · package.json 1.40.2 → 1.41.0 · scripts/ver.json (regenerasi) · CHANGELOG (badge + seksi [1.41.0]) · public/llms.txt (freshness + fakta database + harga) · docs/HOSTINGER-NODEJS-DEPLOY.md (disk 30 → 35 GB) · WORKLOG (entri ini).
+
+Stage Summary:
+- Deliverable: v1.41.0 — database KBLI 2025 TOTAL: 1.559 halaman jasa per kode (+1.411 baru) dengan harga pasaran per tier risiko, 21 halaman seksi, sitemap 1.580 URL KBLI, JSON-LD harga, alias SEO aman — halaman programmatik terbesar situs.
+- Catatan owner: tingkat risiko non-kurasi adalah ESTIMASI default seksi (ditandai di UI) — nilai final ditetapkan sistem OSS-RBA; kandidat pengayaan berikutnya: deskripsi per grup 4-digit + mapping risiko OSS per kode saat kredensial/daftar resmi tersedia.

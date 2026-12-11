@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
+  Wallet,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -25,7 +26,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { getKbliBySlug, getAllKbliSlugs, KBLI_PAGES, KBLI_CATEGORY_PAGES, getKbliCategoryPage } from "@/lib/kbli-catalog";
+import { getKbliBySlug, getAllKbliSlugs, KBLI_PAGES, KBLI_CATEGORY_PAGES, getKbliCategoryPage, rupiah } from "@/lib/kbli-catalog";
 import type { KbliCategoryPage } from "@/lib/kbli-catalog";
 import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { SITE_URL } from "@/lib/site";
@@ -86,7 +87,8 @@ export async function generateMetadata({
 }
 
 function KbliJsonLd({ page }: { page: NonNullable<ReturnType<typeof getKbliBySlug>> }) {
-  
+  const detailName = page.h1.replace(/^KBLI \d+ — /, "");
+
   const jsonLd: Record<string, unknown>[] = [
     // DefinedTerm — magnet featured snippet untuk pencarian "kbli 56101"
     {
@@ -111,6 +113,23 @@ function KbliJsonLd({ page }: { page: NonNullable<ReturnType<typeof getKbliBySlu
         name: f.q,
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
+    },
+    {
+      // Offer — harga jasa per kode KBLI (rich result "harga" di SERP)
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `Pengurusan NIB & Perizinan KBLI ${page.code}`,
+      serviceType: `Perizinan berusaha KBLI ${page.code}`,
+      description: `Jasa pengurusan NIB, sertifikat standar & izin untuk KBLI ${page.code} (${detailName}) via OSS-RBA — garansi terbit atau biaya jasa kembali 100%.`,
+      provider: { "@type": "Organization", name: "PusatPerizinan.com", url: SITE_URL },
+      areaServed: { "@type": "Country", name: "Indonesia" },
+      offers: {
+        "@type": "Offer",
+        price: page.priceFrom,
+        priceCurrency: "IDR",
+        url: `${SITE_URL}/kbli/${page.slug}`,
+        availability: "https://schema.org/InStock",
+      },
     },
     {
       "@context": "https://schema.org",
@@ -352,9 +371,15 @@ export default async function KbliDetailPage({
         <header className="mb-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <Badge variant="outline" className="font-mono font-bold text-sm">KBLI {page.code}</Badge>
-            <Badge className={`border ${RISK_BADGE[page.risk]}`}>{page.riskLabel}</Badge>
+            <Badge className={`border ${RISK_BADGE[page.risk]}`}>
+              {page.riskLabel}
+              {page.riskEstimated ? " (estimasi)" : ""}
+            </Badge>
             <Badge variant="secondary" className="gap-1">
               <span aria-hidden>{page.category.icon}</span> {page.category.name}
+            </Badge>
+            <Badge className="bg-primary text-primary-foreground gap-1">
+              <Wallet className="h-3.5 w-3.5" aria-hidden /> Mulai {rupiah(page.priceFrom)}
             </Badge>
           </div>
           <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-balance">
@@ -370,6 +395,41 @@ export default async function KbliDetailPage({
 
         <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
           <div className="space-y-8 min-w-0">
+            {/* Harga — 1 KBLI = 1 jasa (harga selaras harga berjalan situs) */}
+            <section aria-labelledby="harga">
+              <h2 id="harga" className="flex items-center gap-2 text-xl font-bold mb-4">
+                <Wallet className="h-5 w-5 text-primary" aria-hidden />
+                Biaya Pengurusan KBLI {page.code}
+              </h2>
+              <div className="space-y-3">
+                {page.pricing.map((p, i) => (
+                  <div key={i} className={`rounded-xl border bg-card p-4 ${i === 0 ? "border-primary/40 shadow-sm" : ""}`}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="font-semibold text-[15px]">{p.name}</h3>
+                      <span className="text-lg font-extrabold text-primary whitespace-nowrap">
+                        {p.price != null ? rupiah(p.price) : `mulai ${rupiah(p.priceFrom ?? 0)}`}
+                      </span>
+                    </div>
+                    {p.days && <p className="mt-1 text-xs font-medium text-muted-foreground">Durasi: {p.days}</p>}
+                    {p.note && <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{p.note}</p>}
+                    {p.includes && (
+                      <ul className="mt-2.5 space-y-1.5">
+                        {p.includes.map((f, j) => (
+                          <li key={j} className="flex items-start gap-2 text-sm">
+                            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden />
+                            <span className="leading-snug">{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Harga di atas adalah jasa PusatPerizinan.com (bukan PNBP/pajak negara). Garansi terbit atau biaya jasa kembali 100%.
+              </p>
+            </section>
+
             {/* Cakupan */}
             <section aria-labelledby="cakupan">
               <h2 id="cakupan" className="flex items-center gap-2 text-xl font-bold mb-4">
@@ -555,7 +615,16 @@ export default async function KbliDetailPage({
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">Tingkat risiko</dt>
-                  <dd className="font-medium text-right">{page.riskLabel}</dd>
+                  <dd className="font-medium text-right">
+                    {page.riskLabel}
+                    {page.riskEstimated && (
+                      <span className="block text-[11px] font-normal text-muted-foreground">estimasi — final via OSS-RBA</span>
+                    )}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-muted-foreground">Biaya pengurusan</dt>
+                  <dd className="font-bold text-right text-primary">mulai {rupiah(page.priceFrom)}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">Legal inti</dt>
