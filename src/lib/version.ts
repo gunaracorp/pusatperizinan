@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.34.0";
+export const APP_VERSION = "1.40.2";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Refund Terpadu Otomatis";
+export const RELEASE_NAME = "Sinkron Versi & Audit Nol-Bug";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-04";
+export const RELEASE_DATE = "2026-12-11";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -42,10 +42,34 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 61 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 64 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.40.2",
+      date: "2026-12-11",
+      type: "patch",
+      name: "Sinkron Versi & Audit Nol-Bug",
+      taskId: "66",
+      highlights: [
+      "Build produksi dibereskan di akarnya: dependensi next yang mengambang (^16.4.1) kini di-pin tepat 16.4.1 sesuai stack teruji — perilaku build tak lagi ikut bergeser setiap npm install (lockfile tetap gitignored sesuai konvensi repo).",
+      "Audit nol-bug sandbox segar: eslint 0 temuan, tsc --noEmit 0 error, db:smoke 15/15 PASS, followup-smoke PASS, final-test E2E 6/6 PASS, smoke runtime halaman/SEO/API/admin/DB lulus — kompilasi & TypeScript build produksi juga lulus (detail WORKLOG Task 66).",
+      "Bug versioning beruntun ditutup: APP_VERSION yang tertinggal di 1.34.0 sejak v1.35 kini 1.40.2, entri rilis 1.40.1 yang bolong ditambahkan ke RELEASES, teks nextRelease /api/version yang stale sejak v1.16 diperbarui, dan scripts/ver.json diregenerasi dari version.ts sebagai sumber kebenaran tunggal (releases.total 59 → 64).",
+      ],
+    },
+    {
+      version: "1.40.1",
+      date: "2026-12-08",
+      type: "patch",
+      name: "Perpanjangan Khusus Final Test",
+      taskId: "65",
+      highlights: [
+      "Perpanjangan batas pengumpulan Final Test khusus kode akses PPZ-LULI sampai 9 Desember 2026 pukul 23.00 WIB (map DEADLINE_OVERRIDES + applyDeadlineFor pada tiga jalur masuk sesi di halaman test statis).",
+      "Seluruh teks tenggat kini dinamis (DL_LABEL): alert penutupan jendela, toast waktu habis, kartu review, dialog konfirmasi kirim, dan flag Panel Penilaian HRD (perpanjangan resmi, bukan pelanggaran).",
+      "Jalur darurat satu file statis (public/lowongan-kerja/final-test.html) — server tak berubah, kandidat lain 100% tak terpengaruh.",
+      ],
+    },
     {
     version: "1.40.0",
     date: "2026-12-07",

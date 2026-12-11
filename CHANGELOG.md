@@ -5,7 +5,7 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.1_Perpanjangan_Khusus_Final_Test-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.40.2_Sinkron_Versi_dan_Audit_Nol_Bug-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
@@ -98,6 +98,26 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 ---
 
 <a id="v1-33-0"></a>
+
+## [1.40.2] — 2026-12-11 — 🔧 "Sinkron Versi & Audit Nol-Bug" (Task 66)
+
+Task audit menyeluruh di sandbox segar (clone ulang dari GitHub + instalasi penuh): menghentikan drift versioning beruntun dan membenahi reproduktibilitas build produksi.
+
+### 🔧 Changed
+- **Dependensi `next` di-pin tepat `16.4.1`** (sebelumnya `^16.4.1`): stack kini persis seperti catatan STATE.md ("Next.js 16.4") dan perilaku build stabil antar `npm install` — versi minor yang mengambang terbukti menggeser output build (ukuran `.next` membesar tajam pada 16.5.x). Lockfile tetap gitignored sesuai konvensi repo.
+- **Konstanta versioning disinkronkan**: `APP_VERSION` 1.34.0 → 1.40.2 (sejak v1.35 footer, JSON-LD, dan `/api/version` menampilkan versi lama), `RELEASE_NAME`/`RELEASE_DATE` mengikuti rilis berjalan; entri **1.40.1 yang sempat bolong** ditambahkan ke `RELEASES` (62 → 64 entri).
+- **`scripts/ver.json` diregenerasi dari `src/lib/version.ts`** (sumber kebenaran tunggal): snapshot sebelumnya setengah ter-update (current 1.40.0, `releases.total` 59, history berhenti di 1.31.0) — kini selaras penuh (total 64, history 63).
+- **`/api/version`**: teks `nextRelease` yang stale sejak v1.16 diperbarui menjadi v1.41.0 (antrean ROADMAP-99).
+
+### 🧪 QA (audit nol-bug — 56 pemeriksaan)
+- eslint seluruh proyek **0 temuan**; `tsc --noEmit` **0 error**.
+- Build produksi: kompilasi webpack ✓, TypeScript build ✓, collection 12.106 rute ✓. Export statis penuh **tidak dapat diuji di sandbox ini** (disk 9,9 GB vs kebutuhan ±25 GB: HTML ±828 KB + segmen prefetch RSC ±824 KB + RSC ±413 KB per halaman × 12.106) — kegagalan export murni `ENOSPC` saat mkdir, bukan error render. Catatan kebutuhan disk ditambahkan ke `docs/HOSTINGER-NODEJS-DEPLOY.md`.
+- `db:smoke` **15/15 PASS** (create/read/relation/aggregate seluruh model) di PostgreSQL embedded; `test:followup` PASS penuh dengan pembersihan mandiri.
+- Smoke runtime 31 pemeriksaan: beranda, rute dinamis layanan/blog, paket, tim, dewan-pakar, lowongan, final-test.html, konsultasi, robots/sitemap/feed/llms, `api/version`, `api/indexnow`, `api/rekrutmen` (key salah → 403), admin auth (login benar, password salah → 401, sesi httpOnly, overview tanpa sesi → 401), POST `/api/leads` → tersimpan & terlihat di panel admin. Enam kegagalan awal seluruhnya salah ekspektasi skrip uji (bukan bug aplikasi); satu-satunya bug nyata yang ditemukan (version drift) dibetulkan dalam rilis ini.
+- Uji end-to-end API final-test **6/6 PASS**: autosave DRAFT, kirim final SUBMITTED, kunci final (DRAFT telat tidak menimpa payload final), resume ditolak setelah final (404), tarik HRD dengan payload final utuh, validasi serial sampah (400).
+
+### ⚠️ Catatan Operasional
+- Build produksi di VPS: sediakan **≥ 30 GB ruang kosong** untuk `.next` (12.106 halaman statis × ±2,1 MB artefak per halaman: HTML + RSC + segmen prefetch Next 16). Jika disk VPS lebih kecil, naikkan disk atau kurangi jumlah rute statis sebelum rebuild penuh.
 
 ## [1.40.1] — 2026-12-08 — ⏰ "Perpanjangan Khusus Final Test" (Task 65)
 
