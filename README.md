@@ -34,9 +34,10 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.43.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.44.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
-[![Model Data](https://img.shields.io/badge/Model_Data-29-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
+[![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
+[![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
 ![Roadmap](https://img.shields.io/badge/Roadmap-12_Fase_%C2%B7_99_Langkah-7C3AED?style=flat-square)
 ![Animasi](https://img.shields.io/badge/Motion-Reduced_Motion_Siap-059669?style=flat-square)
@@ -97,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.43.0 ("PP Content OS Fondasi Layanan CMS" — audit terstruktur PP Content OS + Tahap 1: 9 model konten database baru, tab admin "Layanan (CMS)", integrasi publik tanpa rebuild dengan proteksi URL terindeks; lihat [CHANGELOG](./CHANGELOG.md) dan [docs/PP-CONTENT-OS-AUDIT.md](./docs/PP-CONTENT-OS-AUDIT.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.44.0 ("Katalog Merger Super Lengkap + Dashboard Terpisah" — merger 1.559 KBLI × 500 layanan jasa di <code>/katalog-merger</code> + Excel untuk owner; dashboard admin berpindah ke repo terpisah <code>gunaracorp/pusatperizinan.web.id</code> dengan satu database yang sama; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -162,6 +163,8 @@ Antarmuka katalog mendukung pencarian, filter, pengurutan, navigasi kategori, se
 - **KBLI 2025 (v1.41.0):** database lengkap 1.559 kode resmi (Peraturan BPS No. 7/2025) di <code>src/lib/kbli2025-data.ts</code> — index <code>/kbli</code> dengan pencarian + filter, 21 halaman seksi A–U, halaman detail per kode berisi deskripsi, rentang modal usaha, dan harga jasa mulai (1 KBLI = 1 layanan), alias kategori lama tetap hidup, sitemap <code>/sitemap/kbli.xml</code> (1.580 URL), JSON-LD Service/Offer/FAQ/BreadcrumbList.
 - **Benchmark harga pasar (v1.42.0):** riset harga konsultan lain Desember 2026 di <code>src/lib/kbli-harga-pasar.ts</code> (MARKET_BANDS per risiko + BENCH_ROWS 16 layanan + sumber publik per baris) — halaman rujukan <code>/kbli/benchmark-harga</code> (JSON-LD Article + Dataset), seksi "Perbandingan Harga Pasar" + badge hemat di seluruh halaman kode KBLI, harga tier dikalibrasi di bawah pasar: risiko rendah mulai Rp 350 rb · menengah rendah Rp 1,25 jt · menengah tinggi Rp 4,5 jt · tinggi Rp 8,9 jt · izin khusus mulai Rp 3,5 jt; sitemap kbli kini 1.581 URL.
 - **PP Content OS — Layanan CMS (v1.43.0):** layanan katalog kini dapat dikelola dari Mission Control (tab "Layanan (CMS)") langsung ke database — 9 model baru (<code>Service</code>, <code>ServiceCategory</code>, <code>ServicePrice</code>, <code>ContentPage</code>, <code>ContentRevision</code>, <code>MediaAsset</code>, <code>Redirect</code>, <code>AdminUser</code>, <code>AuditLog</code>; total 29) dengan snapshot revisi + audit log otomatis per perubahan. Layanan terbit tampil di <code>/layanan</code> (ISR selektif <code>revalidate=300</code> + <code>revalidatePath</code> saat publish) dan <code>/layanan/{slug}</code> (render on-demand + JSON-LD Service/HowTo/FAQ) TANPA rebuild. URL terindeks aman: slug CMS yang menabrak slug statis ditolak 409 (<code>src/lib/layanan-static-slugs.ts</code>) dan resolver statis selalu menang; sitemap seksi baru <code>layanan-cms</code>; ping IndexNow otomatis saat terbit. Riwayat harga ACTIVE→SUPERSEDED tersimpan di <code>ServicePrice</code>. Rencana lanjutan 9 tahap: <code>docs/PP-CONTENT-OS-AUDIT.md</code>.
+- **Katalog Merger Super Lengkap (v1.44.0):** union 1.559 kode KBLI 2025 × 500 layanan jasa di <code>/katalog-merger</code> — pencarian + filter seksi/kategori, JSON-LD Dataset, pemetaan berprovenance (eksplisit / kurasi-repo / tematik / nama; <code>src/lib/katalog-merger.ts</code> digenerate dari CSV owner + Excel Katalog-WA-1559 + kurasi seksi repo); sitemap static +1 URL; Excel 6 sheet untuk owner.
+- **Dashboard terpisah (v1.44.0):** seluruh Mission Control pindah ke <strong>pusatperizinan.web.id</strong> (repo <code>gunaracorp/pusatperizinan.web.id</code>) — satu database yang sama (30 model), RBAC 6 akun (CEO/ADMIN/MANAGER/EDITOR/SEO/KARYAWAN), Master Operations 17 register dari workbook owner, webhook revalidate <code>/api/internal/revalidate</code> saat konten terbit (fallback ISR 5 menit). Repo publik dibersihkan: <code>/admin</code> → redirect ke dashboard; artefak QA dihapus.
 - **Panduan:** daftar panduan dan konten SEO di <code>src/lib/seo-content.ts</code>.
 - **Kalender kepatuhan:** <code>/kalender-kepatuhan</code>.
 - **Testimoni:** halaman kategori dan detail masing-masing.
@@ -583,7 +586,7 @@ Nama variabel berikut ditemukan pada konfigurasi dan source aplikasi. Isi hanya 
 | Emisi kontrak | <code>generated/prisma8/contract.json</code> dan <code>contract.d.ts</code> |
 | Verifikasi artefak build | <code>scripts/verify-prisma-contract.mjs</code> |
 
-Dua puluh sembilan model data yang didefinisikan pada kontrak dan dilayani facade saat ini:
+Dua puluh sembilan model data didefinisikan pada kontrak dan dilayani facade saat ini — Task 75 menambah `MoEntry` (register Master Operations, dikonsumsi dashboard pusatperizinan.web.id), total **30 model**:
 
 <code>Lead</code>, <code>Consultation</code>, <code>ChatMessage</code>, <code>LicenseCheck</code>, <code>Subscriber</code>, <code>Testimonial</code>, <code>DocumentCheck</code>, <code>RoadmapRequest</code>, <code>NotificationSetting</code>, <code>Order</code>, <code>Post</code>, <code>FollowUpLog</code>, <code>NotificationLog</code>, <code>EditorialSlot</code>, <code>RecoveryLog</code>, <code>CurrencyRate</code>, <code>OrderEvent</code>, <code>SignatureRequest</code>, <code>RefundTicket</code>, <code>FinalTestSubmission</code> — plus 9 model PP Content OS (v1.43.0): <code>AdminUser</code>, <code>AuditLog</code>, <code>ServiceCategory</code>, <code>Service</code>, <code>ServicePrice</code>, <code>ContentPage</code>, <code>ContentRevision</code>, <code>MediaAsset</code>, dan <code>Redirect</code>.
 

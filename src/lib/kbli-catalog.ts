@@ -908,4 +908,7 @@ export function getKbliCategoryPage(slug: string): KbliCategoryPage | undefined 
 export const KBLI_CATEGORIES: KbliCategoryMeta[] = SECTION_2025.map(({ id, letter, name, icon }) => ({ id, letter, name, icon }));
 export const KBLI_TOTAL = KBLI2025_TOTAL;
 export { KBLI2025_SECTIONS };
+/** v1.44.0 (Task 75): ekspos metadata seksi + pemetaan seksi→layanan
+ * untuk merger katalog (scripts/dump-slug-sets.ts) tanpa duplikasi data. */
+export { SECTION_2025, SECTION_SERVICES };
 

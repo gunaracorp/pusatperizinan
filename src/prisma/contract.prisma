@@ -617,3 +617,27 @@ model Redirect {
 
   @@index([source])
 }
+
+// MoEntry: register Master Operations (Task 75, v1.44.0) — baris data
+// operasional bisnis dari workbook "PusatPerizinan_Master_Operations"
+// (19 register: klien, prospek, proyek, tugas, invoice, keuangan, refund,
+// master harga, mitra, risiko, SOP, keluhan CAPA, follow-up, dll).
+// Kolom spesifik per register disimpan sebagai JSON terstruktur di `data`
+// (schema per register divalidasi di aplikasi — pola mandat PP Content OS).
+// Dikelola dari pusatperizinan.web.id (satu database dengan situs publik).
+model MoEntry {
+  id        String    @id @onCreate(cuid(2))
+  register  String    // klien | prospek | proyek | tugas | invoice | keuangan | refund | harga | mitra | risiko | sop | keluhan | followup | dokumen | legalitas | akun | perubahan
+  title     String    // label utama baris (nama klien / no invoice / judul SOP ...)
+  status    String    @default("AKTIF") // AKTIF | SELESAI | BATAL | ARSIP (interpretasi per register)
+  data      String    @default("{}") // JSON kolom sesuai definisi register
+  tags      String    @default("[]") // JSON string[]
+  dueDate   DateTime? // tenggat (tugas/invoice/proyek) — opsional
+  createdBy String    @default("admin")
+  createdAt DateTime  @default(now())
+  updatedAt temporal.updatedAt()
+
+  @@index([register, status])
+  @@index([register, title])
+  @@index([dueDate])
+}

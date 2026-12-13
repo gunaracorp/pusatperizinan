@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.43.0";
+export const APP_VERSION = "1.44.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "PP Content OS Fondasi Layanan CMS";
+export const RELEASE_NAME = "Katalog Merger Super Lengkap + Dashboard Terpisah";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-13";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,19 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.44.0",
+      date: "2026-12-13",
+      type: "minor",
+      name: "Katalog Merger Super Lengkap + Dashboard Terpisah",
+      taskId: "75",
+      highlights: [
+        "Merger dua katalog jadi satu: 1.559 kode KBLI 2025 (harga WA, modal, dasar nego, kompetitor, izin khusus) × 500 layanan jasa (harga & diskon, 25 kategori) — halaman /katalog-merger interaktif + sitemap; pemetaan berprovenance (eksplisit / kurasi-repo / tematik / nama) tanpa data karangan.",
+        "Dashboard admin berpindah ke domain terpisah pusatperizinan.web.id (repo baru gunaracorp/pusatperizinan.web.id, v1.0.0) — SATU database yang sama, saling terhubung via webhook revalidate (terbukti E2E); repo publik dibersihkan: admin UI/API dipindah, /admin → redirect, +1 API internal revalidate.",
+        "Master Operations: 17 register operasional dari workbook owner (klien, prospek, proyek, tugas, invoice, keuangan, refund, master harga, mitra, risiko, SOP, CAPA, dll) → model MoEntry + CRUD + CSV + audit di dashboard web.id dengan RBAC 6 akun.",
+        "+1 model MoEntry (total 29 → 30); Excel Katalog Merger Super Lengkap (6 sheet, REVIEW 4/4 PASS) tersedia untuk owner.",
+      ],
+    },
     {
       version: "1.43.0",
       date: "2026-12-13",

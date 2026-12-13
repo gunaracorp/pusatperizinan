@@ -7,33 +7,33 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.43.0",
-    "label": "v1.43.0 — PP Content OS Fondasi Layanan CMS",
-    "releaseName": "PP Content OS Fondasi Layanan CMS",
+    "current": "1.44.0",
+    "label": "v1.44.0 — Katalog Merger Super Lengkap + Dashboard Terpisah",
+    "releaseName": "Katalog Merger Super Lengkap + Dashboard Terpisah",
     "releasedAt": "2026-12-13",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
-    "nextRelease": "v1.44.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.45.0 (Unreleased — antrean ROADMAP-99)"
   },
   "stats": {
-    "indexedUrls": 11897,
-    "sitemapSections": 15,
+    "indexedUrls": 11898,
+    "sitemapSections": 16,
     "orderableServices": 1500,
     "subscriptionSkus": 6,
     "languages": 30,
     "aiTools": 5,
     "provinces": 38,
-    "prismaModels": 29
+    "prismaModels": 30
   },
   "docs": {
     "changelog": "/CHANGELOG.md",
     "worklog": "/WORKLOG.md",
     "roadmap": "/ROADMAP-99.md",
-    "nextRelease": "v1.44.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.45.0 (Unreleased — antrean ROADMAP-99)"
   },
   "releases": {
-    "total": 67,
+    "total": 68,
     "current": {
       "version": "1.42.0",
       "date": "2026-12-13",
@@ -48,6 +48,18 @@
       ]
     },
     "history": [
+      {
+        "version": "1.43.0",
+        "date": "2026-12-13",
+        "type": "minor",
+        "name": "PP Content OS Fondasi Layanan CMS",
+        "taskId": "74",
+        "highlights": [
+          "9 model PP Content OS (AdminUser, AuditLog, Service, ServiceCategory, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect) — total 20 → 29 model, semua additive.",
+          "Tab Mission Control 'Layanan (CMS)': kelola layanan katalog dari database tanpa rebuild, dengan riwayat revisi + audit log otomatis.",
+          "Proteksi URL terindeks: slug CMS bentrok statis ditolak 409; resolver statis selalu menang; sitemap seksi layanan-cms; ISR selektif hub /layanan."
+        ]
+      },
       {
         "version": "1.42.0",
         "date": "2026-12-13",

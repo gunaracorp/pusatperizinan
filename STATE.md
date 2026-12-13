@@ -12,10 +12,11 @@
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
 | Lokasi sandbox | `/home/z/my-project/repos/pusatperizinan` (clone ulang penuh Task 51 — `.git` utuh, origin terpasang) |
-| Versi aplikasi | v1.43.0 "PP Content OS Fondasi Layanan CMS" (`src/lib/version.ts`, `package.json`) |
+| Versi aplikasi | v1.44.0 "Katalog Merger Super Lengkap + Dashboard Terpisah" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
-| Model data | **29 model** — 20 lama (Lead … FinalTestSubmission) + 9 PP Content OS v1.43.0 (AdminUser, AuditLog, ServiceCategory, Service, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect) — semua additive, model lama tidak berubah |
+| Model data | **30 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 (register Master Operations, dikonsumsi dashboard pusatperizinan.web.id) — semua additive |
+| Dashboard terpisah | **pusatperizinan.web.id** — repo `gunaracorp/pusatperizinan.web.id` v1.0.0 (Task 75): admin UI/API dipindah ke sana; repo ini TIDAK lagi memuat `/api/admin/*` & komponen admin; `/admin` → redirect; webhook `/api/internal/revalidate` (Bearer `REVALIDATE_SECRET`) dipakai dashboard untuk memicu revalidatePath di sini |
 | Kanonik skema | `src/prisma/contract.prisma` → artefak `generated/prisma8/` (jangan edit manual) |
 
 ## 2. Cara Menjalankan (teruji)

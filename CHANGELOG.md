@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.43.0_PP_Content_OS-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-43-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.44.0_Katalog_Merger-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-44-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-67_(0.1.0_%E2%86%92_1.43.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-74_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.44.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-68_(0.1.0_%E2%86%92_1.44.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-75_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.45.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.43.0 — "PP Content OS Fondasi Layanan CMS"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.44.0 — "Katalog Merger Super Lengkap + Dashboard Terpisah"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.897 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.44.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.45.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 67 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 68 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -97,6 +97,30 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ---
 
+<a id="v1-44-0"></a>
+
+## 🚀 [1.44.0] — 2026-12-13 — 🗃️ "Katalog Merger Super Lengkap + Dashboard Terpisah" (Task 75)
+
+Mandat owner: gabungkan katalog 500 layanan ke 1.559 KBLI jadi satu katalog "super lengkap", masukkan ke website, buatkan Excel-nya, pindahkan dashboard ke domain terpisah **pusatperizinan.web.id** (satu database, saling terhubung), dengan login RBAC **6 pengguna** (CEO s/d karyawan) dan modul **Master Operations** dari workbook operasional owner.
+
+### 🛠️ Added
+- **Katalog Merger Super Lengkap** — halaman baru [`/katalog-merger`](https://www.pusatperizinan.com/katalog-merger): union 1.559 kode KBLI 2025 (harga jual WA, harga modal, harga dasar nego, band kompetitor, izin khusus — dari Excel Katalog-WA-1559) × 500 layanan jasa (harga & diskon, 25 kategori — dari CSV owner); pencarian instan + filter seksi A–U & kategori + dua mode tampilan (KBLI/Layanan); JSON-LD Dataset; masuk sitemap (`/sitemap/static.xml`) & di-link dari katalog. Modul data digenerate: `src/data/katalog-merger.json` + `src/lib/katalog-merger.ts`.
+- **Pemetaan berprovenance** (tanpa data karangan): M1 *eksplisit* (kode KBLI valid tertulis di teks CSV), M2 *kurasi-repo* (SECTION_SERVICES per 21 seksi — kini diekspor dari `kbli-catalog.ts`), M3 *tematik* (25 kategori layanan → seksi KBLI, tabel kurasi), M4 *nama* (≥2 token bersama, containment ≥0,5, dalam seksi terizinkan) — hasil: 1.559/1.559 kode punya layanan terkait, 42 layanan terpeta kode KBLI.
+- **Excel Katalog Merger Super Lengkap** (untuk owner): 6 sheet (PANDUAN, MERGER-1559, LAYANAN-500, PEMETAAN, RINGKASAN, REVIEW) — REVIEW cross-check 4/4 PASS (recalc LibreOffice, audit 0 error, validate exit 0).
+- **Dashboard terpisah [pusatperizinan.web.id](https://github.com/gunaracorp/pusatperizinan.web.id) v1.0.0** — repo baru, dibangun dari basis situs ini: seluruh Mission Control (12 tab per role), RBAC 6 akun (`ceo/admin/manager/editor/seo/karyawan`, scrypt + seed otomatis saat login pertama + guard tulis server-side), Master Operations **17 register** dari workbook owner (model `MoEntry`, CRUD + pencarian + ekspor CSV + audit trail), webhook revalidasi ke situs publik. **SATU database dengan situs publik** — "pisah tapi nyambung", terbukti E2E (publish layanan di web.id → tampil di pusatperizinan.com tanpa deploy).
+- **Model baru `MoEntry`** (29 → **30 model**, additive) + seksi kurasi `SECTION_SERVICES`/`SECTION_2025` diekspor dari `kbli-catalog.ts`.
+- Skrip: `scripts/dump-slug-sets.ts` (slug+seksi dump), `scripts/verify-content-os.ts` (Tahap 1), generator merger di workspace owner.
+
+### 🧹 Changed / Removed (repo dibersihkan — mandat owner)
+- **Admin UI & API dipindah** ke repo pusatperizinan.web.id: `src/app/admin`, `src/app/api/admin/*`, `src/components/admin/*` dihapus dari repo publik; `/admin` kini **redirect** ke `https://pusatperizinan.web.id` (env `ADMIN_SITE_URL` bisa menimpa) — URL lama tidak 404.
+- Artefak QA (folder `download/` 46 file), `examples/`, `mini-services/` dibersihkan + di-`.gitignore`.
+- **Webhook internal baru** `POST /api/internal/revalidate` (Bearer `REVALIDATE_SECRET`) — dipakai dashboard web.id memicu `revalidatePath` instan di situs publik saat konten terbit; fallback ISR 5 menit.
+- `KBLI_RICH_MATCHED` dsb. tidak disentuh; URL terindeks tetap — slug statis dilindungi (mewarisi proteksi v1.43.0).
+
+### 📊 Stats
+- Model data: 29 → **30** · Sitemap seksi 15 → **16** · Halaman baru: **/katalog-merger** · Repo baru: **pusatperizinan.web.id** · Excel baru: Katalog Merger Super Lengkap (6 sheet).
+
+---
 <a id="v1-43-0"></a>
 
 ## 🚀 [1.43.0] — 2026-12-13 — 🗄️ "PP Content OS Fondasi Layanan CMS" (Task 74)
@@ -1278,11 +1302,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 67 Rilis
+## 🪜 Tabel Lengkap 68 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | **🟢 AKTIF — versi berjalan** |
+| 68 | **[1.44.0](#v1-44-0)** | 2026-12-13 | minor | Katalog Merger Super Lengkap + Dashboard Terpisah | Task 75 | **🟢 AKTIF — versi berjalan** |
+| 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | ✅ Rilis |
 | 66 | **[1.42.0](#v1-42-0)** | 2026-12-13 | minor | Benchmark Harga Pasar Perizinan | Task 72 | ✅ Rilis |
 | 65 | **1.41.0** | 2026-12-11 | minor | KBLI 2025 Total 1.559 Kode | Task 67 | ✅ Rilis |
 | 64 | **1.40.2** | 2026-12-11 | patch | Sinkron Versi & Audit Nol-Bug | Task 66 | ✅ Rilis |

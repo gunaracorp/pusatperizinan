@@ -45,6 +45,8 @@ const MODEL_NAMES = {
   contentRevision: "ContentRevision",
   mediaAsset: "MediaAsset",
   redirect: "Redirect",
+  // v1.44.0 — Master Operations (register operasional bisnis, web.id)
+  moEntry: "MoEntry",
 } as const;
 
 type ModelName = keyof typeof MODEL_NAMES;
@@ -72,6 +74,8 @@ const DATETIME_FIELDS = new Set([
   "createdAt", "updatedAt", "paidAt", "expiresAt", "signedAt",
   // PP Content OS Tahap 1 (v1.43.0)
   "promoUntil", "publishedAt", "effectiveFrom", "lastLoginAt",
+  // Master Operations (v1.44.0)
+  "dueDate",
 ]);
 
 /**

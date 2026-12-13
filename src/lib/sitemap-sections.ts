@@ -185,6 +185,8 @@ function buildStaticPages(): SitemapEntry[] {
     entry("/cek-dokumen", "monthly", 0.9),
     entry("/lowongan-kerja", "daily", 0.85),
     entry("/bandingkan", "monthly", 0.85),
+    // Katalog Merger Super Lengkap (Task 75 — union 1.559 KBLI × 500 layanan)
+    entry("/katalog-merger", "weekly", 0.9),
     // Glosarium 200+ istilah (langkah 41 — rujukan SEO & AI search)
     entry("/glosarium", "weekly", 0.9),
     entry("/testimoni", "weekly", 0.9),

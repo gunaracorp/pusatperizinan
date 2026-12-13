@@ -84,3 +84,8 @@ dev.log
 
 # SEO auto-ping (state snapshot & kursor rotasi — mesin, bukan kode)
 .seo/
+
+# Artefak sesi QA tidak di-commit lagi (Task 75 — repo dibersihkan)
+download/
+examples/
+mini-services/
