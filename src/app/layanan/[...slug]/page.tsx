@@ -31,7 +31,7 @@ import {
 import {
   getAnyPage,
   getServicePage,
-  getAllSlugs,
+  getCoreSlugs,
   getHubSlugs,
   CATEGORY_META,
   ALL_SERVICE_PAGES,
@@ -67,16 +67,27 @@ import { ogImageUrl } from "@/lib/og-template";
 
 // DEV-GUARD (OOM fix): enumerasi 8.873+ path di dev memicu lonjakan memori
 // (OOM-killer di sandbox 4GB). Dev → [] (render on-demand, tetap aman karena
-// handler memanggil notFound() untuk slug di luar dataset); prod → pre-build
-// penuh persis seperti sebelumnya.
+// handler memanggil notFound() untuk slug di luar dataset).
 export const dynamicParams = true;
+
+// ISR 300 s (Task 77, v1.46.0 — P2 selective prerender): halaman inti yang
+// diprerender saat build ikut menyegarkan on-demand, dan halaman matriks
+// (layanan × provinsi/kota, VO, negara/sektor PMI — ~6.900 path) yang kini
+// TIDAK diprerender digenerate saat permintaan pertama lalu disegarkan
+// tiap 5 menit. Edit konten CMS di dashboard tampil tanpa redeploy
+// (webhook revalidate + fallback ISR ini). Seo aman: permintaan pertama
+// tetap membalas HTML penuh + metadata + JSON-LD.
+export const revalidate = 300;
 
 export function generateStaticParams(): { slug: string[] }[] {
   if (process.env.NODE_ENV !== "production") return [];
-  // +500 halaman Katalog Premium v2 (PP-XXX) — pre-build di prod,
-  // on-demand di dev (DEV-GUARD sama seperti 8.873 path lama).
-  // +500 halaman Katalog Pro v3 (PP3-XXX) — pola sama.
-  const paths = [...getAllSlugs(), ...getHubSlugs(), ...KATALOG_V2_SLUGS, ...KATALOG_V3_SLUGS];
+  // P2 SELECTIVE PRERENDER (Task 77): build hanya membakar inti SEO —
+  //   · halaman induk layanan + sertifikasi (getCoreSlugs → kind base/hub)
+  //   · hub kategori / wilayah / kota (getHubSlugs)
+  //   · 500 Katalog Premium v2 (PP-XXX) + 500 Katalog Pro v3 (PP3-XXX)
+  // Matriks wilayah/kota/VO/negara (~6.900 path, dulu ±20 GB artefak)
+  // kini on-demand + ISR 300 s — URL, metadata & sitemap tidak berubah.
+  const paths = [...getCoreSlugs(), ...getHubSlugs(), ...KATALOG_V2_SLUGS, ...KATALOG_V3_SLUGS];
   return paths.map((path) => ({ slug: path.split("/") }));
 }
 

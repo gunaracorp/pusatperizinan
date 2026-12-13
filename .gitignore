@@ -72,9 +72,11 @@ server.log
 /migrations/
 /.zscripts/
 /dev.log
-/bun.lock
-/package-lock.json
-/backups/
+
+# P-08 (Task 77): package-lock.json & bun.lock KINI DI-COMMIT —
+# lockfile = daftar belanja terkunci agar build reproducible
+# (dulu diabaikan → versi dependensi drift antar build, penyebab
+# gagal acak di Hostinger/CI). Jangan kembali mengabaikan.
 /tool-results/
 
 # embedded postgres data (sandbox)

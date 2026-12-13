@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.45.0";
+export const APP_VERSION = "1.46.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi";
+export const RELEASE_NAME = "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-13";
+export const RELEASE_DATE = "2026-12-14";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -42,10 +42,24 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 67 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 70 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.46.0",
+      date: "2026-12-14",
+      type: "minor",
+      name: "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh",
+      taskId: "77",
+      highlights: [
+        "P2 selective prerender (inti rencana optimasi audit): generateStaticParams katalog /layanan dipangkas dari ±9.900 path (matriks wilayah/kota/VO/negara dibakar penuh tiap build, ±20 GB artefak) menjadi ±1.300 inti SEO (induk layanan + hub kategori/wilayah/kota + 1.000 katalog v2/v3) — halaman matriks kini on-demand + ISR revalidate 300 s; URL, metadata & sitemap tidak berubah, build turun dari ±29 GB ke proyeksi ±7-10 GB.",
+        "P1 payload: index /kbli tidak lagi mengirim 1.559 kartu sebagai props RSC (±700 KB per muat) — data berat kini via /api/kbli-index (statis + cache 1 hari) dengan skeleton loading + seksi peta 21 seksi server-rendered untuk jalur crawl; /katalog-merger JSON ±1,3 MB juga pindah ke fetch on-demand (/api/katalog-merger-data), shell halaman tetap SSR penuh.",
+        "P0 fondasi terukur: package-lock.json KINI di-commit (P-08 — build reproducible, dulu lockfile diabaikan sehingga npm install resolve versi drift = gagal acak di Hostinger/CI); script build-report.mjs mencatat jumlah halaman diprerender + ukuran .next pasca-build; .env.example + CSP_REPORT_ONLY & NEXT_CPU_COUNT.",
+        "Hardening webhook & cron: /api/internal/revalidate kini ber-whitelist seksi (P-03 — Bearer bocor pun tak bisa merusak cache path arbitrer) + logging; endpoint cron (followup/recovery/seo-ping) fail-closed saat CRON_SECRET kosong (P-01, dulu terbuka) dan menyukai header Bearer di atas query ?secret= (P-02) dengan deprecation log.",
+        "Lintas-repo (P6): contract.prisma kini byte-identik dengan dashboard (komentar role 7 akun + koreksi 19→17 register terukur dari MO_REGISTERS) + CI hash gate dua arah mencegah drift kontrak database; workflow CI juga diperbaiki (pull_request branches yang rusak).",
+      ],
+    },
     {
       version: "1.45.0",
       date: "2026-12-13",

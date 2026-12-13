@@ -39,7 +39,8 @@ export const dynamicParams = true;
 
 export function generateStaticParams(): { slug: string[] }[] {
   // DEV-GUARD (OOM fix): dev → [] (render on-demand; handler notFound() untuk
-  // slug asing); prod → pre-build penuh 148 kode + 17 kategori.
+  // slug asing); prod → pre-build penuh 1.559 kode + 21 seksi (inti SEO —
+  // DIPERTAHANKAN penuh di rencana optimasi Task 77/P2, tidak dipangkas).
   if (process.env.NODE_ENV !== "production") return [];
   return [
     ...getAllKbliSlugs().map((s) => ({ slug: [s] })),

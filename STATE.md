@@ -12,7 +12,7 @@
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
 | Lokasi sandbox | `/home/z/my-project/repos/pusatperizinan` (clone ulang penuh Task 51 — `.git` utuh, origin terpasang) |
-| Versi aplikasi | v1.44.0 "Katalog Merger Super Lengkap + Dashboard Terpisah" (`src/lib/version.ts`, `package.json`) |
+| Versi aplikasi | v1.46.0 "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
 | Model data | **30 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 (register Master Operations, dikonsumsi dashboard pusatperizinan.web.id) — semua additive |
@@ -43,7 +43,18 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 7. Token admin cookie = `pp_admin_token` — DI-SET oleh dashboard pusatperizinan.web.id (login di sana). Repo ini tidak lagi menyediakan `POST /api/admin/auth`; `src/lib/admin-auth.ts` dipertahankan hanya untuk `verifyToken` preview blog + endpoint cron internal.
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
-## 4. Status Saat Ini (2026-12-13 — Task 74, PP Content OS Tahap 1)
+## 4. Status Saat Ini (2026-12-14 — Task 77, Eksekusi Rencana Arsitektur P0-P2)
+
+- ✅ RENCANA ARSITEKTUR hasil audit read-only DISETUJUI owner ("SETUJUI RENCANA ARSITEKTUR") dan dieksekusi di branch `fix/public-build-optimization` (repo internal: `fix/internal-vercel-hardening`).
+- ✅ **P2 selective prerender**: `generateStaticParams` /layanan kini `getCoreSlugs()` + hub + katalog v2/v3 (±1.300 path; dulu ±9.900) + `revalidate = 300` (ISR) — matriks wilayah/kota/VO/negara (±6.900 path, ±20 GB) on-demand; proyeksi build ±29 GB → ±7-10 GB; URL & sitemap TIDAK berubah.
+- ✅ **P1 payload**: /kbli 1.559 kartu & /katalog-merger JSON 1,3 MB kini via endpoint statis `/api/kbli-index` & `/api/katalog-merger-data` (cache 1 hari, skeleton client) — crawl path tetap (seksi server-rendered di /kbli).
+- ✅ **P0**: lockfile di-commit (P-08); `scripts/build-report.mjs` menempel di build (baseline terukur otomatis); .env.example +CSP_REPORT_ONLY/NEXT_CPU_COUNT.
+- ✅ **P3 receiver + P-01/P-02**: /api/internal/revalidate ber-whitelist 17 seksi + logging; 3 endpoint cron fail-closed + preferensi Bearer.
+- ✅ **P6**: contract.prisma byte-identik kedua repo (299751c7...) + CI hash-gate dua arah + fix YAML pull_request.branches.
+- ⏳ Tersisa (butuh owner/produksi): P4 retensi hbuilds via hPanel (2 salinan), rotasi 6 password lama dashboard (P5 lanjutan), deploy branch → main lalu pantau build-report Hostinger + GSC 2 minggu.
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
+
+## 4a. Status Arsip (2026-12-13 — Task 74, PP Content OS Tahap 1)
 
 - ✅ Mandat "PP Content Operating System" dieksekusi sesuai FIRST EXECUTION: audit terstruktur 9 output di `docs/PP-CONTENT-OS-AUDIT.md` (inventaris modul, 20→29 model, matriks CMS, peta statis-vs-DB, prerender, disk/build, security, backlog 9 tahap, proposal file-by-file), lalu Tahap 1 implementasi penuh.
 - ✅ **Layanan CMS end-to-end tanpa rebuild**: 9 model additive (total 29) + facade + `content-cms.ts` + API admin (services/[id]/categories dengan snapshot revision + audit log + riwayat harga + revalidatePath + ping IndexNow) + tab admin "Layanan (CMS)" + resolver DB di `/layanan/[...slug]` (statis SELALU menang, CMS resolver terakhir) + hub seksi CMS + ISR `revalidate=300` + sitemap seksi `layanan-cms` (16 seksi).

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,6 @@ export interface KbliCard {
 }
 
 interface Props {
-  items: KbliCard[];
   categories: { id: string; name: string; icon: string }[];
 }
 
@@ -30,11 +29,35 @@ const RISK_COLORS: Record<string, string> = {
   tinggi: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
 };
 
-export function KbliBrowser({ items, categories }: Props) {
+export function KbliBrowser({ categories }: Props) {
+  // P1 (Task 77): data 1.559 kode diambil on-demand dari endpoint statis
+  // /api/kbli-index (diprerender saat build, cache browser 1 hari) —
+  // props RSC berat ±700 KB dihilangkan dari HTML awal /kbli.
+  const [items, setItems] = useState<KbliCard[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
   const [query, setQuery] = useState("");
   const [cat, setCat] = useState<string>("semua");
 
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/kbli-index")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { items: KbliCard[] }) => {
+        if (alive) setItems(d.items);
+      })
+      .catch(() => {
+        if (alive) {
+          setItems([]);
+          setLoadError(true);
+        }
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   const filtered = useMemo(() => {
+    if (!items) return [];
     const q = query.toLowerCase().trim();
     let list = cat === "semua" ? items : items.filter((i) => i.category === cat);
     if (q) {
@@ -60,8 +83,14 @@ export function KbliBrowser({ items, categories }: Props) {
           />
         </div>
         <p className="text-sm text-muted-foreground shrink-0" role="status">
-          <strong className="text-foreground">{filtered.length}</strong> KBLI ditemukan
-          {filtered.length >= 60 && " (batas tampilan)"}
+          {items === null ? (
+            "Memuat database KBLI…"
+          ) : (
+            <>
+              <strong className="text-foreground">{filtered.length}</strong> KBLI ditemukan
+              {filtered.length >= 60 && " (batas tampilan)"}
+            </>
+          )}
         </p>
       </div>
 
@@ -77,7 +106,23 @@ export function KbliBrowser({ items, categories }: Props) {
         </TabsList>
       </Tabs>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items === null && (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Memuat data KBLI">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div key={i} className="rounded-xl border bg-card p-4 animate-pulse">
+              <div className="flex justify-between gap-2">
+                <div className="h-5 w-16 rounded bg-muted" />
+                <div className="h-5 w-14 rounded bg-muted" />
+              </div>
+              <div className="mt-3 h-4 w-3/4 rounded bg-muted" />
+              <div className="mt-2 h-3 w-full rounded bg-muted" />
+              <div className="mt-1 h-3 w-2/3 rounded bg-muted" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className={cn("grid gap-3 sm:grid-cols-2 lg:grid-cols-3", items === null && "hidden")}>
         {filtered.map((item) => (
           <Link
             key={item.slug}
@@ -104,14 +149,23 @@ export function KbliBrowser({ items, categories }: Props) {
         ))}
       </div>
 
-      {filtered.length === 0 && (
+      {items !== null && filtered.length === 0 && (
         <div className="rounded-xl border border-dashed p-10 text-center">
-          <p className="text-sm text-muted-foreground">
-            Tidak ada KBLI yang cocok dengan “{query}” di kategori ini.
-          </p>
-          <p className="mt-2 text-xs text-muted-foreground/70">
-            Butuh KBLI di luar database? <Link href="/roadmap" className="text-primary font-semibold hover:underline">Gunakan AI Roadmap Generator</Link> — AI kami menemukan kode terbaik untuk usaha Anda.
-          </p>
+          {loadError ? (
+            <p className="text-sm text-muted-foreground">
+              Gagal memuat database KBLI — muat ulang halaman, atau{" "}
+              <Link href="/roadmap" className="text-primary font-semibold hover:underline">gunakan AI Roadmap Generator</Link>.
+            </p>
+          ) : (
+            <>
+              <p className="text-sm text-muted-foreground">
+                Tidak ada KBLI yang cocok dengan “{query}” di kategori ini.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground/70">
+                Butuh KBLI di luar database? <Link href="/roadmap" className="text-primary font-semibold hover:underline">Gunakan AI Roadmap Generator</Link> — AI kami menemukan kode terbaik untuk usaha Anda.
+              </p>
+            </>
+          )}
         </div>
       )}
     </div>

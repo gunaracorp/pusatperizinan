@@ -8,6 +8,7 @@ export {
   getServicePage,
   getAnyPage,
   getAllSlugs,
+  getCoreSlugs,
   getHubSlugs,
   getCategoryHub,
   getRegionHub,

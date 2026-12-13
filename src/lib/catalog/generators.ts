@@ -1280,6 +1280,27 @@ export function getHubSlugs(): string[] {
   return slugs;
 }
 
+// ------------------------------------------------------------
+// SELECTIVE PRERENDER (Task 77, v1.46.0 — P2 rencana optimasi)
+// ------------------------------------------------------------
+/** Slug "inti SEO" yang di-prerender saat `next build`: halaman induk
+ * layanan (kind "base", termasuk sertifikasi) + seluruh hub
+ * (kategori/wilayah/kota, kind "hub").
+ *
+ * Matriks wilayah (layanan × provinsi), matriks kota, halaman negara/
+ * sektor PMI, dan virtual office (kind "region"/"city"/"country"/
+ * "sector"/"vo") TIDAK lagi di-prerender saat build — halaman itu kini
+ * digenerate on-demand dengan ISR (revalidate 300 s di rute catch-all),
+ * tetap penuh HTML + metadata + JSON-LD pada permintaan pertama dan
+ * tetap terdaftar di sitemap. Efek: build turun dari ~9.900 halaman
+ * katalog menjadi ~1.300 inti (hemat ±8 GB per build), tanpa mengubah
+ * satu URL pun. */
+export function getCoreSlugs(): string[] {
+  return ALL_SERVICE_PAGES
+    .filter((p) => p.kind === "base" || p.kind === "hub")
+    .map((p) => p.slug);
+}
+
 /** Semua nama kab/kota yang dilayani satu provinsi — majors dulu (slug
  *  existing terjaga), sisanya dari kabkota-data (ROADMAP-99 langkah 25). */
 export function allCityNames(provIdx: number): string[] {

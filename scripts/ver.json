@@ -7,10 +7,10 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.45.0",
-    "label": "v1.45.0 — Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
-    "releaseName": "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
-    "releasedAt": "2026-12-13",
+    "current": "1.46.0",
+    "label": "v1.46.0 — Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh",
+    "releaseName": "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh",
+    "releasedAt": "2026-12-14",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
@@ -35,22 +35,36 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 69,
+    "total": 70,
     "current": {
-      "version": "1.45.0",
-      "date": "2026-12-13",
+      "version": "1.46.0",
+      "date": "2026-12-14",
       "type": "minor",
-      "name": "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
-      "taskId": "76",
+      "name": "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh",
+      "taskId": "77",
       "highlights": [
-        "FIX KEAMANAN: kredensial HRD literal \"PPZ2026\" dihapus dari /api/rekrutmen/final-test (dulu ter-commit di kode publik — siapa pun bisa menarik PII kandidat); kini env REKRUTMEN_HRD_KEY minimal 12 karakter + perbandingan timing-safe, tanpa fallback ADMIN_PASSWORD.",
-        "Hardening publik: rate limit per-IP pada 5 endpoint (chat 10, roadmap 10, license-checker 8, document-checker 6, IndexNow 10 per menit — HTTP 429 + Retry-After); kebocoran memori /api/chat ditutup (Map sesi kini di-evict FIFO maks 400 sesi).",
-        "Anti-drift harga: prompt konsultan AI kini membangun blok bundle & matriks IATA dari IATA_BUNDLES/IATA_PRODUCTS saat runtime (dulu hardcode di prompt — pasti drift saat harga berubah); STATE.md dikoreksi (harga bundle salah Rp 500.000).",
-        "Race condition webhook order ditutup: applyOrderStatus kini update transaksional bersyarat (bukan find-then-update yang bisa lost-update saat webhook PAID/EXPIRED datang bersamaan).",
-        "Sinkronisasi versi total: /api/version nextRelease kini turunan version.ts (dulu stale sejak v1.42), PLATFORM_STATS dikoreksi (prismaModels 15 → 30, sitemapSections 15 → 16, indexedUrls 11.897 → 11.898), scripts/ver.json diregenerasi penuh (entri 1.44.0 yang bolong masuk), robots.txt +2 sitemap seksi (glosarium, layanan-cms), STATE.md pasca-Task 75 diperbarui, stub melingkar WORKLOG.md dibereskan, PDF duplikat ±1,2 MB dihapus dari public/download/, .env.example dilengkapi 6 variabel yang dipakai kode."
+        "P2 selective prerender (inti rencana optimasi audit): generateStaticParams katalog /layanan dipangkas dari ±9.900 path (matriks wilayah/kota/VO/negara dibakar penuh tiap build, ±20 GB artefak) menjadi ±1.300 inti SEO (induk layanan + hub kategori/wilayah/kota + 1.000 katalog v2/v3) — halaman matriks kini on-demand + ISR revalidate 300 s; URL, metadata & sitemap tidak berubah, build turun dari ±29 GB ke proyeksi ±7-10 GB.",
+        "P1 payload: index /kbli tidak lagi mengirim 1.559 kartu sebagai props RSC (±700 KB per muat) — data berat kini via /api/kbli-index (statis + cache 1 hari) dengan skeleton loading + seksi peta 21 seksi server-rendered untuk jalur crawl; /katalog-merger JSON ±1,3 MB juga pindah ke fetch on-demand (/api/katalog-merger-data), shell halaman tetap SSR penuh.",
+        "P0 fondasi terukur: package-lock.json KINI di-commit (P-08 — build reproducible, dulu lockfile diabaikan sehingga npm install resolve versi drift = gagal acak di Hostinger/CI); script build-report.mjs mencatat jumlah halaman diprerender + ukuran .next pasca-build; .env.example + CSP_REPORT_ONLY & NEXT_CPU_COUNT.",
+        "Hardening webhook & cron: /api/internal/revalidate kini ber-whitelist seksi (P-03 — Bearer bocor pun tak bisa merusak cache path arbitrer) + logging; endpoint cron (followup/recovery/seo-ping) fail-closed saat CRON_SECRET kosong (P-01, dulu terbuka) dan menyukai header Bearer di atas query ?secret= (P-02) dengan deprecation log.",
+        "Lintas-repo (P6): contract.prisma kini byte-identik dengan dashboard (komentar role 7 akun + koreksi 19→17 register terukur dari MO_REGISTERS) + CI hash gate dua arah mencegah drift kontrak database; workflow CI juga diperbaiki (pull_request branches yang rusak)."
       ]
     },
     "history": [
+      {
+        "version": "1.46.0",
+        "date": "2026-12-14",
+        "type": "minor",
+        "name": "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh",
+        "taskId": "77",
+        "highlights": [
+          "P2 selective prerender (inti rencana optimasi audit): generateStaticParams katalog /layanan dipangkas dari ±9.900 path (matriks wilayah/kota/VO/negara dibakar penuh tiap build, ±20 GB artefak) menjadi ±1.300 inti SEO (induk layanan + hub kategori/wilayah/kota + 1.000 katalog v2/v3) — halaman matriks kini on-demand + ISR revalidate 300 s; URL, metadata & sitemap tidak berubah, build turun dari ±29 GB ke proyeksi ±7-10 GB.",
+          "P1 payload: index /kbli tidak lagi mengirim 1.559 kartu sebagai props RSC (±700 KB per muat) — data berat kini via /api/kbli-index (statis + cache 1 hari) dengan skeleton loading + seksi peta 21 seksi server-rendered untuk jalur crawl; /katalog-merger JSON ±1,3 MB juga pindah ke fetch on-demand (/api/katalog-merger-data), shell halaman tetap SSR penuh.",
+          "P0 fondasi terukur: package-lock.json KINI di-commit (P-08 — build reproducible, dulu lockfile diabaikan sehingga npm install resolve versi drift = gagal acak di Hostinger/CI); script build-report.mjs mencatat jumlah halaman diprerender + ukuran .next pasca-build; .env.example + CSP_REPORT_ONLY & NEXT_CPU_COUNT.",
+          "Hardening webhook & cron: /api/internal/revalidate kini ber-whitelist seksi (P-03 — Bearer bocor pun tak bisa merusak cache path arbitrer) + logging; endpoint cron (followup/recovery/seo-ping) fail-closed saat CRON_SECRET kosong (P-01, dulu terbuka) dan menyukai header Bearer di atas query ?secret= (P-02) dengan deprecation log.",
+          "Lintas-repo (P6): contract.prisma kini byte-identik dengan dashboard (komentar role 7 akun + koreksi 19→17 register terukur dari MO_REGISTERS) + CI hash gate dua arah mencegah drift kontrak database; workflow CI juga diperbaiki (pull_request branches yang rusak)."
+        ]
+      },
       {
         "version": "1.45.0",
         "date": "2026-12-13",
