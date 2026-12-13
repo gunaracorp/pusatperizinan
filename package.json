@@ -10,6 +10,7 @@
     "build": "prisma contract emit && node scripts/verify-prisma-contract.mjs && next build --webpack && node scripts/postbuild.mjs",
     "postinstall": "prisma contract emit",
     "start": "node .next/standalone/server.js",
+    "clean:deep": "bash scripts/hosting-clean.sh",
     "lint": "eslint .",
     "db:migrate": "prisma db migrate --advance-ref db",
     "prisma8:emit": "prisma contract emit",

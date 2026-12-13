@@ -841,3 +841,20 @@ Work Log:
 
 Stage Summary:
 - Penyebab situs mati = kuota disk hosting (EDQUOT), bukan kode. Patch repo membuat build self-guarding (bersih-bersih otomatis + fail cepat berinstruksi + cache dibuang pasca-build). Owner memulihkan situs lewat RECOVERY-EDQUOT.md tanpa menunggu apa pun, lalu deploy berikutnya otomatis terlindungi. Docs+scripts, tanpa bump versi (tetap 1.41.0).
+
+---
+Task ID: 71
+Agent: main (permintaan owner: "kode untuk membersihkan build yang tak terpakai — cuma 1 website, itu pasti sampah-sampah")
+Task: Pembersih sampah build/kuota satu perintah untuk akun hosting satu situs (lanjutan seri anti-EDQUOT Task 70).
+
+Work Log:
+- scripts/hosting-clean.sh (BARU) + package.json "clean:deep" → `npm run clean:deep` menghapus hanya yang dijamin dibuat ulang: artefak build basi (.next — cache webpack, standalone, server chunks), node_modules/.cache, .eslintcache, *.tsbuildinfo, log root repo (*.log, npm-debug.log*), cache npm GLOBAL ~/.npm (via `npm cache clean --force` — di luar repo tapi ikut kuota akun), dan memadatkan history git (git gc --prune=now). Rencana tampil dulu dengan ukuran per item → konfirmasi y/N; opsi --yes dan --dry-run.
+- JAMINAN DATA: backup NDJSON TIDAK dihapus mentah — 3 TERBARU selalu disimpan (ls -1t | tail -n +4); file milik pemilik (zip/tar/tgz di root repo, ~/.cache, swapfile) HANYA dilaporkan ukurannya (👁), tidak pernah dihapus otomatis.
+- PROTEKSI RUNTIME: bila server standalone terdeteksi hidup (pgrep -f "standalone/server.js"), .next penuh DILEWATI — hanya .next/cache dibersihkan (runtime tidak memakainya) sehingga situs tidak terganggu; bila pgrep tak tersedia di host → konservatif dianggap HIDUP.
+- UJI (sandbox, 3 jalur, semua lulus): (1) --dry-run → rencana rinci tampil, nol penghapusan (fixture .next 3.0MB + log + 5 backup). (2) --yes → .next/dev.log/cache/npm dibersihkan, backup tersisa TEPAT 3 terbaru (b3,b4,b5), git gc jalan. (3) aplikasi disimulasikan hidup (exec -a "node .next/standalone/server.js") → header "HIDUP", hanya .next/cache dihapus, .next/standalone/server.js SELAMAT. Guard `[ -f package.json ]` juga terbukti menolak jalan di folder rusak/wipe (kejadian nyata saat folder sandbox di-wipe di awal turn — cleaner menolak, tidak menghapus apa pun).
+- Dokumentasi: README section 12 (paragraf clean:deep: jaminan backup, proteksi app hidup, dry-run) + section 14 (baris EDQUOT kini menuntun ke clean:deep); RECOVERY-EDQUOT.md (download) langkah 3 dapat kotak "cara cepat" + baris baru di tabel pencegahan.
+- Catatan insiden sandbox: folder repo di-wipe di awal turn (pola daur ulang yang sama dengan Task 70); repo di-clone ulang @5a48033, script ditulis ulang identik dari konteks, semua test diulang di clone baru — hasil sama (lulus). Bukti push sebelumnya aman: git log @5a48033 utuh.
+- Tanpa perubahan kode aplikasi/Next/prisma — APP_VERSION tetap 1.41.0; CI akan memvalidasi package.json + scripts (build penuh) pada push ini.
+
+Stage Summary:
+- Owner kini punya satu perintah pemeliharaan kuota: `npm run clean:deep` (cek dulu `--dry-run`). Aman untuk situs yang hidup, data backup terlindungi 3 terbaru, dan semua yang dihapus adalah sampah yang dijamin dibuat ulang. Seri anti-EDQUOT kini lengkap: prebuild bersih otomatis → postbuild buang cache → pembersih manual satu perintah.

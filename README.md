@@ -727,6 +727,8 @@ Build dijalankan melalui <code>npm run build</code> dengan urutan:
 
 Perintah <code>npm run start</code> menjalankan <code>node .next/standalone/server.js</code>.
 
+Bersih-bersih kuota hosting satu perintah (Task 71): <code>npm run clean:deep</code> — menghapus artefak build basi, cache build/tooling, log, cache npm global, dan memadatkan history git. <strong>3 backup NDJSON terbaru selalu disimpan</strong>; bila aplikasi sedang hidup, <code>.next</code> penuh dilewati (hanya cache yang dibersihkan) sehingga situs tidak terganggu; file milik pemilik (zip/tar, <code>~/.cache</code>, swapfile) hanya dilaporkan ukurannya, tidak dihapus otomatis. Gunakan <code>npm run clean:deep -- --dry-run</code> untuk melihat rencana tanpa menghapus apa pun.
+
 Prasyarat:
 - <code>DATABASE_URL</code> yang benar tersedia saat instalasi/build.
 - Koneksi dan kontrak PostgreSQL dapat diverifikasi.
@@ -795,7 +797,7 @@ Jalankan skrip yang relevan terhadap perubahan yang dibuat dan pastikan variabel
 | <code>generated/prisma8/contract.json</code> tidak ada | Jalankan <code>npm run prisma8:emit</code> dan baca error lengkap dari <code>prisma contract emit</code>; jangan membuat file kontrak palsu secara manual. |
 | <code>prisma</code> atau adapter berbeda versi | Bandingkan <code>package.json</code>, paket terpasang, dan log <code>npx prisma --version</code>. Sinkronkan versi sesuai kontrak yang dipakai proyek. |
 | <code>.next/standalone/server.js</code> tidak ada | Periksa apakah <code>next build --webpack</code> selesai dan <code>output: "standalone"</code> tetap ada. <code>scripts/postbuild.mjs</code> memvalidasi artefak, bukan melewati bila folder hilang. |
-| <code>Unknown system error -122 (EDQUOT)</code> saat build (copyfile ke <code>.next/standalone</code>) | Kuota disk akun hosting habis — biasanya dimakan artefak build basi + cache npm global | <code>npm run build</code> kini menjalankan <code>prebuild-clean</code>: <code>.next</code> lama dihapus otomatis dan build gagal cepat dengan instruksi bila disk bebas &lt; 10 GB. Bersihkan juga <code>npm cache clean --force</code> serta backup/log lama; target ≥ 35 GB bebas (lihat [panduan deploy](./docs/HOSTINGER-NODEJS-DEPLOY.md)). |
+| <code>Unknown system error -122 (EDQUOT)</code> saat build (copyfile ke <code>.next/standalone</code>) | Kuota disk akun hosting habis — biasanya dimakan artefak build basi + cache npm global | <code>npm run build</code> kini menjalankan <code>prebuild-clean</code>: <code>.next</code> lama dihapus otomatis dan build gagal cepat dengan instruksi bila disk bebas &lt; 10 GB. Satu perintah membersihkan semua sampah (setelah <code>git pull</code>): <code>npm run clean:deep</code> — cache npm global, log, backup lama ikut dibersihkan (3 backup terbaru disimpan); target ≥ 35 GB bebas (lihat [panduan deploy](./docs/HOSTINGER-NODEJS-DEPLOY.md)). |
 | Build berhenti pada pengumpulan data halaman | Baca beberapa baris pertama error. <code>Resource temporarily unavailable</code> menunjukkan kemungkinan batas worker/thread pada host; error halaman tertentu memerlukan diagnosis rute dan data yang berbeda. |
 | Server standalone tidak mau hidup | Periksa log start, <code>PORT</code>, <code>HOSTNAME</code>, environment server, artefak hasil build, dan koneksi database. |
 | Admin menolak autentikasi | Pada produksi, pastikan <code>ADMIN_PASSWORD</code> dan <code>ADMIN_SECRET</code> tersedia; secret minimal 32 karakter. |
