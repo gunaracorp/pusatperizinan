@@ -1,8 +1,13 @@
 import { db } from "../src/lib/db";
+import { getFollowUpQueue } from "../src/lib/followup";
 
-const baseUrl = process.env.BASE_URL || "http://127.0.0.1:3000";
-const password = process.env.ADMIN_PASSWORD;
-if (!password) throw new Error("ADMIN_PASSWORD wajib diset untuk follow-up smoke test.");
+// ============================================================
+// QA — MESIN FOLLOW-UP 24 JAM (Task 75, v1.44.0)
+// Verifikasi langsung lewat library (getFollowUpQueue) — API admin
+// kini berada di repo pusatperizinan.web.id, logika follow-up
+// tetap milik situs publik (cron + notifikasi).
+// Jalankan: npx tsx scripts/verify-followup.ts
+// ============================================================
 
 const stamp = `followup-prisma8-${Date.now()}`;
 let leadId: string | undefined;
@@ -24,26 +29,8 @@ async function main() {
     leadId = lead.id;
     console.log("[followup-smoke] PASS create due lead");
 
-    const login = await fetch(`${baseUrl}/api/admin/auth`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    const rawCookie = login.headers.get("set-cookie") || "";
-    const cookie = rawCookie.split(";")[0];
-    if (!login.ok || !cookie.startsWith("pp_admin_token=")) {
-      throw new Error(`Admin login failed: HTTP ${login.status}`);
-    }
-    console.log("[followup-smoke] PASS admin login");
-
-    const response = await fetch(`${baseUrl}/api/admin/followup`, {
-      headers: { cookie },
-    });
-    const body = await response.json();
-    if (!response.ok || body.success !== true) {
-      throw new Error(`Follow-up API failed: HTTP ${response.status}`);
-    }
-    const candidate = body.data?.candidates?.find((item: any) => item.id === leadId);
+    const queue = await getFollowUpQueue(50);
+    const candidate = queue.candidates.find((item) => item.id === leadId);
     if (!candidate) throw new Error("Due lead not found in follow-up queue");
     if (candidate.nextStep !== 1) {
       throw new Error(`Expected follow-up step 1, got ${candidate.nextStep}`);
@@ -53,11 +40,10 @@ async function main() {
     }
     console.log("[followup-smoke] PASS due queue, step number, and wa.me prefill");
 
-    const denied = await fetch(`${baseUrl}/api/admin/followup`);
-    if (denied.status !== 401) {
-      throw new Error(`Unauthenticated admin route should return 401, got ${denied.status}`);
+    if (typeof queue.stats?.due !== "number" || queue.stats.due < 1) {
+      throw new Error("Queue stats.due missing");
     }
-    console.log("[followup-smoke] PASS unauthenticated request denied");
+    console.log("[followup-smoke] PASS queue stats");
   } finally {
     if (leadId) {
       await db.followUpLog.deleteMany({ where: { leadId } });
