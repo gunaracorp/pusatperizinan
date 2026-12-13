@@ -822,3 +822,22 @@ Work Log:
 
 Stage Summary:
 - Jawaban owner: koneksi sehat (verify+smoke+audit lolos), 1 DB terhubung per DATABASE_URL, backup berfungsi, Prisma Postgres Free cocok tanpa ubah kode (50 DB cukup utk prod+staging+restore-test) — ikuti docs/PRISMA-POSTGRES-GRATIS.md langkah A–H, dan WAJIB rutinitas db:backup harian karena Free tanpa backup otomatis. Docs-only, tanpa bump versi.
+
+---
+Task ID: 70
+Agent: main (mode god tier — owner lapor darurat: "situs mati, klien tak bisa akses" + diagnosis EDQUOT)
+Task: Pemulihan insiden disk-quota build (EDQUOT -122) di hosting produksi + patch anti-EDQUOT permanen + panduan pemulihan command-level.
+
+Work Log:
+- INSIDEN PRODUKSI: build di akun hosting (path /home/u425458052/domains/pusatperizinan.com) selesai kompilasi + static generation, lalu MATI saat Next.js menyalin traced files ke .next/standalone dengan "Unknown system error -122 (EDQUOT)". Server tidak sempat hidup → pusatperizinan.com DOWN. Diagnosis: kuota disk AKUN hosting habis — bukan bug kode (CI GitHub v1.41.0 hijau; kompilasi sukses; gagal justru di tahap menulis disk). Tersangka terbesar: artefak build basi (.next lama — cache webpack bisa GB-an), cache npm global (~/.npm, di luar repo tapi ikut kuota akun), dan swapfile 6G dari runbook lama yang di akun berkouta ikut memakan kuota.
+- PATCH ANTI-EDQUOT PERMANEN (repo):
+  1. scripts/prebuild-clean.mjs (BARU) + package.json "prebuild" → npm run build kini OTOMATIS: (a) menghapus .next lama SELURUHNYA (cache webpack + standalone basi + server chunks) dan node_modules/.cache; (b) melaporkan ruang disk bebas; (c) GAGAL CEPAT (exit 1) bila bebas < 10 GB dengan instruksi pembersihan tercetak (du/npm cache clean/target 35 GB) — build ±13.7k halaman butuh ±29 GB, lebih baik mati 1 detik berinstruksi daripada 30 menit lalu EDQUOT; (d) escape hatch PP_SKIP_DISK_GUARD=1.
+  2. scripts/postbuild.mjs → setelah standalone tervalidasi, .next/cache (webpack build cache — TIDAK dibutuhkan runtime, standalone memuat salinan lengkapnya sendiri) dihapus otomatis + laporan ukuran; kuota tidak tergerus di antara deploy.
+  3. README.md section 12 — urutan build kini 5 langkah (prebuild-clean → contract emit → verify → next build --webpack → postbuild+cache-cleanup); section 14 — baris troubleshooting baru "Unknown system error -122 (EDQUOT)".
+- PANDUAN PEMULIHAN OWNER (artefak /download/RECOVERY-EDQUOT.md, 6 langkah): temukan folder app via find package.json → df + du tiga tersangka → bersihkan aman (rm -rf .next, npm cache clean --force, kecilkan swap 6G→2G bila ada, backup/log lama) → git pull ambil patch + npm install + npm run build (kini ber-guard) → restart (panel Node.js app / systemd / pm2) → verifikasi curl /api/version (1.41.0) + https://pusatperizinan.com 200. Jalan permanen bila kuota akun < 40 GB: upgrade plan ATAU build di luar hosting + rsync .next/standalone (nol-build di server).
+- BUKTI UJI LOKAL (sandbox): npm install + prisma contract emit ✓; produksi build penuh TIDAK diulang penuh di sandbox (disk bebas 4.0 GB < kebutuhan ±29 GB — kelas masalah yang sama yang menimpa hosting, itu wilayah CI); kedua guard teruji terisolasi: (a) prebuild-clean — jalur "build pertama" ✓ dan fail-fast exit 1 lengkap dengan instruksi pembersihan saat disk 4.0 GB tanpa escape ✓; (b) postbuild.mjs pada fixture — validasi standalone + salin static/public/generated + penghapusan .next/cache (2.0 MB fixture terdeteksi dan dihapus) + exit 0 ✓; escape hatch PP_SKIP_DISK_GUARD=1 teruji memungkinkan build jalan. Validasi build penuh diserahkan ke CI GitHub (workflow prisma8-migration.yml) pada push commit ini — pantau tab Actions.
+- KEAMANAN: PAT GitHub KEDUA (ghp_BRjsa…) ikut terekspos di percakapan — setelah situs pulih, REVOKE keduanya (ghp_zD761… dan ghp_BRjsa…) di GitHub → Settings → Developer settings → PAT. Repo publik; deploy TIDAK membutuhkan token.
+- Catatan sandbox: shell sempat mati (spawn ENOENT) karena cwd dihapus saat reset folder — pulih dengan menciptakan ulang direktori kerja; repo di-clone fresh @4a08f49 sebelum patch.
+
+Stage Summary:
+- Penyebab situs mati = kuota disk hosting (EDQUOT), bukan kode. Patch repo membuat build self-guarding (bersih-bersih otomatis + fail cepat berinstruksi + cache dibuang pasca-build). Owner memulihkan situs lewat RECOVERY-EDQUOT.md tanpa menunggu apa pun, lalu deploy berikutnya otomatis terlindungi. Docs+scripts, tanpa bump versi (tetap 1.41.0).

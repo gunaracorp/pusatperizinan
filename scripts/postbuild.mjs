@@ -10,6 +10,7 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   rmSync,
   statSync,
@@ -32,6 +33,31 @@ function requirePath(file, label, type = "file") {
   if (type === "directory" ? !stat.isDirectory() : !stat.isFile()) {
     fail(`${label} has the wrong filesystem type: ${path.relative(ROOT, file)}`);
   }
+}
+
+function fmtSize(bytes) {
+  const units = ["B", "KB", "MB", "GB"];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${value.toFixed(1)} ${units[unit]}`;
+}
+
+function dirSize(dir) {
+  let total = 0;
+  try {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const child = path.join(dir, entry.name);
+      if (entry.isDirectory()) total += dirSize(child);
+      else total += statSync(child).size;
+    }
+  } catch {
+    // unreadable entries are skipped — size report is informational only
+  }
+  return total;
 }
 
 function copyDirectory(source, destination, label) {
@@ -88,4 +114,15 @@ if (process.env.VERCEL === "1") {
   requirePath(path.join(STANDALONE, ".next", "static"), "final standalone static assets", "directory");
   requirePath(path.join(STANDALONE, "generated", "prisma8", "contract.json"), "final standalone Prisma contract");
   console.log("✅ Standalone bundle validated. Start with: NODE_ENV=production node .next/standalone/server.js");
+
+  // Task 70 anti-EDQUOT: webpack build cache (.next/cache) tidak dibutuhkan
+  // runtime — standalone berisi salinan lengkapnya sendiri. Menghapusnya tepat
+  // setelah packaging menjaga kuota disk akun hosting agar deploy berikutnya
+  // tidak mati "Unknown system error -122 (EDQUOT)".
+  const buildCache = path.join(NEXT, "cache");
+  if (existsSync(buildCache)) {
+    const size = dirSize(buildCache);
+    rmSync(buildCache, { recursive: true, force: true, maxRetries: 3 });
+    console.log(`🧹 [anti-EDQUOT] .next/cache dihapus (${fmtSize(size)}) — runtime standalone tidak membutuhkannya.`);
+  }
 }
