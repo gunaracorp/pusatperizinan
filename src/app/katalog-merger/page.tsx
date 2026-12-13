@@ -4,8 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { langAlternates } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import {
-  KATALOG_MERGER_KBLI,
-  KATALOG_MERGER_LAYANAN,
   MERGER_KBLI_SLUG_BY_CODE,
   MERGER_KATEGORI,
   MERGER_META,
@@ -126,11 +124,9 @@ export default function KatalogMergerPage() {
         </div>
       </section>
 
-      {/* Browser */}
+      {/* Browser — data ±1,3 MB via fetch on-demand /api/katalog-merger-data (Task 77 P1) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
         <KatalogMergerBrowser
-          kbli={KATALOG_MERGER_KBLI}
-          layanan={KATALOG_MERGER_LAYANAN}
           seksi={MERGER_SEKSI.map((s) => ({ letter: s.letter, name: s.name }))}
           kategori={MERGER_KATEGORI}
           slugByCode={MERGER_KBLI_SLUG_BY_CODE}

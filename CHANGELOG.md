@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.45.0_Perisai_Publik-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-45-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.46.0_Hemat_%26_Ramping-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-46-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-69_(0.1.0_%E2%86%92_1.45.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-76_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.46.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-70_(0.1.0_%E2%86%92_1.46.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-77_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.47.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.45.0 — "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.46.0 — "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -39,7 +39,7 @@
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
 | Rilis berikutnya | **`v1.46.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 69 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 70 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -97,6 +97,38 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ---
 
+<a id="v1-46-0"></a>
+
+## 🪶 [1.46.0] — 2026-12-14 — ⚡ "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh" (Task 77)
+
+Eksekusi rencana optimasi hasil AUDIT ARSITEKTUR (P0–P2 + P3/P6) yang disetujui owner. Akar masalah: setiap build memprerender ±13.700 halaman (±29 GB artefak) hanya karena satu edit kecil, dan salinan deploy Hostinger menumpuk hingga storage >100 GB / inode 578 ribu. Rilis ini memangkas akar masalahnya di level kode: build hanya membakar inti SEO, halaman lain digenerate on-demand dengan ISR, payload halaman terberat dipecah, dan rantai konten CMS→publik ditutup penuh — **tanpa mengubah satu URL pun**.
+
+### ⚡ Performance (P2 — selective prerender, inti penghematan)
+- **`generateStaticParams` katalog `/layanan` dipangkas ±9.900 → ±1.300 path** (`src/app/layanan/[...slug]/page.tsx` + fungsi baru `getCoreSlugs()` di `src/lib/catalog/generators.ts`): build kini hanya membakar halaman induk layanan + sertifikasi (kind base), seluruh hub kategori/wilayah/kota (kind hub), dan 1.000 katalog v2/v3. Matriks wilayah/kota/VO/negara-sektor (±6.900 path, kontributor terbesar ±20 GB) kini **on-demand + ISR `revalidate = 300`** — permintaan pertama tetap membalas HTML penuh + metadata + JSON-LD (nol kehilangan kemampuan terindeks), lalu tersimpan cache dan menyegarkan tiap 5 menit.
+- **Proyeksi ukuran build: ±29 GB → ±7–10 GB** (−65–75%); kebutuhan disk bebas build turun dari 35 GB ke ±8–10 GB — EDQUOT/kuota Hostinger tidak lagi tercapai oleh build. Terukur otomatis: script baru `scripts/build-report.mjs` (menempel di rantai `npm run build`) menulis `.next/build-report.json` berisi jumlah halaman diprerender per segmen + ukuran `.next`.
+- **Index `/kbli` ramping ±700 KB → ringan** — 1.559 kartu tidak lagi dikirim sebagai props RSC dobel (HTML+RSC); data kini via endpoint statis baru `/api/kbli-index` (diprerender sekali, cache browser 1 hari) diambil `KbliBrowser` saat mount dengan skeleton loading. Jalur crawl dipertahankan: seksi baru "Jelajah 21 Seksi" server-rendered me-link halaman per kode; seluruh `/kbli/<slug>` tetap prerender penuh + sitemap.
+- **`/katalog-merger` ramping ±2,6 MB (HTML+RSC dobel 1,3 MB) → shell ringan** — JSON union 1.559×500 kini via `/api/katalog-merger-data` (statis + cache 1 hari, fetch on-demand) dengan skeleton; hero, statistik, metodologi & JSON-LD Dataset tetap server-rendered.
+
+### 🔒 Security
+- **`/api/internal/revalidate` ber-whitelist seksi + logging** (temuan audit P-03): hanya path pada seksi konten resmi (root, layanan, blog, kbli, glosarium, katalog, paket, industri, biaya, syarat, bandingkan, panduan, lowongan, roadmap, testimoni, feed, sitemap) yang boleh direvalidate — Bearer yang bocor pun tidak bisa dipakai merusak cache path arbitrer (mis. `/api/*`); setiap panggilan dicatat (jumlah path + daftar) untuk audit trail.
+- **Endpoint cron fail-closed** (temuan P-01): `/api/cron/followup` & `/api/cron/recovery` & `/api/cron/seo-ping` kini menolak (401/501) saat `CRON_SECRET` kosong — dulu terbuka tanpa secret; jalur admin cookie tetap hidup untuk tombol "Jalankan Sweep". P-02: header `Authorization: Bearer` kini jalur utama; `?secret=` masih diterima demi cron lama namun dicatat DEPRECATED di log (migrasi bertahap tanpa mematikan sweep berjalan).
+
+### 🛠️ Fixed (P0)
+- **Lockfile kini di-commit** (temuan P-08, severity High-ops): `.gitignore` tidak lagi menolak `package-lock.json`/`bun.lock`; lockfile riil ikut repo — dulu setiap `npm install` di server/CI menyelesaikan versi dependensi dari nomor rentang, sehingga build TIDAK reproducible (penyebab gagal acak di Hostinger) — kini daftar belanja terkunci.
+- **Drift komentar `contract.prisma` kedua repo ditutup** (temuan I-11/P6): file kini **byte-identik** dengan dashboard (sha256 `299751c7…` sama di kedua repo): komentar role `AdminUser` diselaraskan ke daftar 7 role yang akurat, dan hitungan register MoEntry koreksi **19 → 17** (terukur langsung dari `MO_REGISTERS` di dashboard — bukan tebakan).
+- **CI hash-gate kontrak dua arah** (P6): workflow `prisma8-migration.yml` kedua repo kini membandingkan sha256 `contract.prisma` repo ini vs repo pasangan (fetch raw.githubusercontent) — berbeda = CI gagal dengan pesan perbaikan; juga diperbaiki `pull_request.branches` yang sebelumnya rusak (`ain]`).
+- **`.env.example` +2 variabel build** (`CSP_REPORT_ONLY`, `NEXT_CPU_COUNT`) sesuai temuan audit P0; komentar `prebuild-clean.mjs` diselaraskan dengan kebutuhan disk pasca-selective-prerender; komentar stale "148 kode" di `kbli/[...slug]` dikoreksi (temuan P-09).
+
+### 🔗 Changed (P3 — receiver)
+- Kontrak webhook revalidate tetap 1–50 path/batch (pengirim batch otomatis di sisi dashboard v1.2.0); respons kini memuat `rejected` untuk visibilitas path yang ditolak whitelist.
+
+### 📊 Stats
+- URL terindeks: 11.898 (tetap — **nol URL berubah**) · Halaman diprerender: ±13.700 → **±4.000** (proyeksi; terukur via build-report) · Model data: 30 · Sitemap seksi: 16 · Dependensi baru: 0.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `next build --experimental-build-mode compile` OK · `ver.json` regenerasi OK (v1.46.0, 70 rilis) · smoke `/api/kbli-index` & `/api/katalog-merger-data` dirancang force-static + `Cache-Control` publik.
+
+---
 <a id="v1-45-0"></a>
 
 ## 🛡️ [1.45.0] — 2026-12-13 — 🔒 "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi" (Task 76)
@@ -1336,11 +1368,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 69 Rilis
+## 🪜 Tabel Lengkap 70 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 69 | **[1.45.0](#v1-45-0)** | 2026-12-13 | minor | Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi | Task 76 | **🟢 AKTIF — versi berjalan** |
+| 70 | **[1.46.0](#v1-46-0)** | 2026-12-14 | minor | Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh | Task 77 | **🟢 AKTIF — versi berjalan** |
+| 69 | **[1.45.0](#v1-45-0)** | 2026-12-13 | minor | Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi | Task 76 | ✅ Rilis |
 | 68 | **[1.44.0](#v1-44-0)** | 2026-12-13 | minor | Katalog Merger Super Lengkap + Dashboard Terpisah | Task 75 | ✅ Rilis |
 | 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | ✅ Rilis |
 | 66 | **[1.42.0](#v1-42-0)** | 2026-12-13 | minor | Benchmark Harga Pasar Perizinan | Task 72 | ✅ Rilis |

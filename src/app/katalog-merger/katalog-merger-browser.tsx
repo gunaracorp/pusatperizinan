@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -16,9 +16,15 @@ import type { MergerKbli, MergerLayanan500 } from "@/lib/katalog-merger";
 // PUSATPERIZINAN.COM — Katalog Merger Browser (Task 75)
 // Pencarian union 1.559 KBLI × 500 layanan jasa: tab KBLI/
 // Layanan, filter seksi & kategori, tautan hanya ke halaman aktif.
+// Task 77 (P1): data berat ±1,3 MB kini diambil on-demand dari
+// /api/katalog-merger-data (endpoint statis + cache 1 hari) —
+// props RSC dobel dihilangkan, shell halaman tetap SSR penuh.
 // ============================================================
 
 const PAGE_SIZE = 60;
+
+const EMPTY_KBLI: MergerKbli[] = [];
+const EMPTY_LAYANAN: MergerLayanan500[] = [];
 
 const RISIKO_BADGE: Record<string, string> = {
   rendah: "bg-emerald-500/10 text-emerald-700 border-emerald-500/25",
@@ -38,23 +44,39 @@ const fmtRp = (n: number | null | undefined) =>
   n == null ? "" : "Rp " + n.toLocaleString("id-ID");
 
 export function KatalogMergerBrowser({
-  kbli,
-  layanan,
   seksi,
   kategori,
   slugByCode,
 }: {
-  kbli: MergerKbli[];
-  layanan: MergerLayanan500[];
   seksi: { letter: string; name: string }[];
   kategori: string[];
   slugByCode: Record<string, string>;
 }) {
+  // P1 (Task 77): data 1.559 × 500 diambil on-demand — skeleton saat memuat.
+  const [data, setData] = useState<{ kbli: MergerKbli[]; layanan: MergerLayanan500[] } | null>(null);
   const [tab, setTab] = useState<"kbli" | "layanan">("kbli");
   const [q, setQ] = useState("");
   const [seksiF, setSeksiF] = useState("ALL");
   const [kategoriF, setKategoriF] = useState("ALL");
   const [limit, setLimit] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/katalog-merger-data")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: { kbli: MergerKbli[]; layanan: MergerLayanan500[] }) => {
+        if (alive) setData(d);
+      })
+      .catch(() => {
+        if (alive) setData({ kbli: EMPTY_KBLI, layanan: EMPTY_LAYANAN });
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const kbli = data?.kbli ?? EMPTY_KBLI;
+  const layanan = data?.layanan ?? EMPTY_LAYANAN;
 
   const filteredKbli = useMemo(() => {
     const query = q.trim().toLowerCase();
@@ -126,7 +148,22 @@ export function KatalogMergerBrowser({
       </div>
 
       {/* Daftar */}
-      <div className="grid gap-4 md:grid-cols-2">
+      {data === null && (
+        <div className="grid gap-4 md:grid-cols-2" aria-busy="true" aria-label="Memuat data katalog merger">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="rounded-2xl border bg-card p-5 animate-pulse">
+              <div className="flex gap-2">
+                <div className="h-5 w-20 rounded bg-muted" />
+                <div className="h-5 w-16 rounded bg-muted" />
+              </div>
+              <div className="mt-3 h-4 w-3/4 rounded bg-muted" />
+              <div className="mt-2 h-3 w-full rounded bg-muted" />
+              <div className="mt-1 h-3 w-1/2 rounded bg-muted" />
+            </div>
+          ))}
+        </div>
+      )}
+      <div className={data === null ? "hidden" : "grid gap-4 md:grid-cols-2"}>
         {tab === "kbli"
           ? (rows as MergerKbli[]).map((k) => (
               <article key={k.kode} className="flex flex-col rounded-2xl border bg-card p-5">

@@ -33,16 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function KbliCatalogPage() {
-  const items = KBLI_PAGES.map((p) => ({
-    code: p.code,
-    slug: p.slug,
-    title: p.h1.replace(/^KBLI \d+ — /, ""),
-    category: p.category.id,
-    categoryIcon: p.category.icon,
-    risk: p.risk,
-    // Truncate agar payload RSC 1.559 kartu tetap ramping (grid hanya butuh teaser)
-    desc: p.desc.length > 90 ? p.desc.slice(0, 90).trimEnd() + "…" : p.desc,
-  }));
+  // P1 (Task 77): 1.559 kartu TIDAK lagi dikirim sebagai props RSC —
+  // data berat diambil KbliBrowser on-demand dari /api/kbli-index.
+  // Jalur crawl tetap ada: seksi di bawah merender link halaman KBLI
+  // per seksi secara server-side (diprerender penuh di HTML awal).
+  const seksiEntries = KBLI_CATEGORIES.map((c) => {
+    const first = KBLI_PAGES.find((p) => p.category.id === c.id);
+    return first ? { id: c.id, name: c.name, icon: c.icon, slug: first.slug, code: first.code } : null;
+  }).filter((x): x is NonNullable<typeof x> => x !== null);
 
   return (
     <main className="min-h-screen bg-background">
@@ -114,9 +112,29 @@ export default function KbliCatalogPage() {
         </div>
       </section>
 
-      {/* Browser */}
+      {/* Browser (data 1.559 kode via fetch on-demand /api/kbli-index) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <KbliBrowser items={items} categories={KBLI_CATEGORIES.map((c) => ({ id: c.id, name: c.name, icon: c.icon }))} />
+        <KbliBrowser categories={KBLI_CATEGORIES.map((c) => ({ id: c.id, name: c.name, icon: c.icon }))} />
+      </section>
+
+      {/* Peta seksi server-rendered — jalur crawl ke halaman per kode tetap hidup di HTML awal */}
+      <section aria-labelledby="seksi-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10">
+        <h2 id="seksi-heading" className="text-lg font-bold mb-3">
+          Jelajah {KBLI_CATEGORIES.length} Seksi KBLI 2025
+        </h2>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {seksiEntries.map((s) => (
+            <Link
+              key={s.id}
+              href={`/kbli/${s.slug}`}
+              className="group flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm transition-all hover:border-primary/40 hover:shadow-sm"
+            >
+              <span aria-hidden className="text-base">{s.icon}</span>
+              <span className="font-mono text-xs font-bold text-primary shrink-0">{s.code}</span>
+              <span className="truncate text-muted-foreground group-hover:text-foreground">Seksi {s.name}</span>
+            </Link>
+          ))}
+        </div>
       </section>
     </main>
   );

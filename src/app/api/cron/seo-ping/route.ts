@@ -5,8 +5,10 @@ import { runDailyCycle } from "@/lib/seo-ping-core.mjs";
 // PUSATPERIZINAN.COM — CRON SEO AUTO-PING (IndexNow + Rotasi GSC)
 // ============================================================
 // Pemicu cron eksternal (cPanel cron / cron-job.org / uptime pinger):
-//   curl "https://pusatperizinan.com/api/cron/seo-ping?secret=CRON_SECRET"
-//   atau header Authorization: Bearer <CRON_SECRET>
+//   curl -H "Authorization: Bearer <CRON_SECRET>" \
+//     "https://pusatperizinan.com/api/cron/seo-ping"
+//   (P-02 Task 77: Bearer = pilihan utama; `?secret=` deprecated —
+//   masih diterima demi cron lama, dicatat deprecation di log)
 //
 // Yang dilakukan tiap eksekusi:
 //   1. Tarik seluruh URL sitemap (15 seksi, sekuensial — OOM-safe)
@@ -25,10 +27,19 @@ export const maxDuration = 300;
 
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET || "";
-  if (!secret) return true; // pola sama dengan /api/cron/followup — tanpa secret, terbuka (hanya laporan)
+  // P-01 (Task 77): tanpa CRON_SECRET → fail-closed (dulu terbuka).
+  // Jalur harian tetap hidup: npm run seo:ping (CLI lokal) atau cron
+  // dengan Bearer CRON_SECRET terpasang.
+  if (!secret) {
+    console.warn("[cron/seo-ping] CRON_SECRET kosong — endpoint ditolak (fail-closed, P-01); gunakan npm run seo:ping");
+    return false;
+  }
   const auth = req.headers.get("authorization") || "";
   if (auth === `Bearer ${secret}`) return true;
-  if (req.nextUrl.searchParams.get("secret") === secret) return true;
+  if (req.nextUrl.searchParams.get("secret") === secret) {
+    console.warn("[cron/seo-ping] secret via query string — DEPRECATED, migrasi ke header Bearer (P-02)");
+    return true;
+  }
   return false;
 }
 
