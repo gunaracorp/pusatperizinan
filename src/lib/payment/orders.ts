@@ -58,53 +58,78 @@ export type PublicOrder = ReturnType<typeof publicOrder>;
 /**
  * Terapkan status baru pada order dengan aturan idempoten.
  * Mengembalikan order terbaru + apakah status berubah.
+ *
+ * FIX Task 76 (v1.45.0) — race condition webhook ditutup: pola lama
+ * findUnique → cek → update TIDAK atomik; dua webhook yang datang
+ * hampir bersamaan (mis. PAID dan EXPIRED) bisa saling menimpa
+ * (lost-update) karena keduanya lolos cek berdasarkan status lama
+ * yang sama. Kini update bersifat Compare-And-Set: hanya dieksekusi
+ * bila status di DB MASIH SAMA dengan yang baru dibaca (WHERE
+ * status = lama); bila 0 baris berubah, baca ulang dan ulangi
+ * maksimum 3 kali.
  */
 export async function applyOrderStatus(
   orderNo: string,
   next: string,
   extra?: { paymentMethod?: string; rawPayload?: string; providerRef?: string }
 ): Promise<{ ok: boolean; changed: boolean; order?: Order; error?: string }> {
+  const MAX_CAS_RETRIES = 3;
   try {
-    const order = await db.order.findUnique({ where: { orderNo } });
-    if (!order) return { ok: false, changed: false, error: "Order tidak ditemukan" };
+    for (let attempt = 0; attempt <= MAX_CAS_RETRIES; attempt++) {
+      const order = await db.order.findUnique({ where: { orderNo } });
+      if (!order) return { ok: false, changed: false, error: "Order tidak ditemukan" };
 
-    // Lindungi status sukses: PAID hanya boleh berubah jadi REFUNDED
-    if (order.status === FINAL_SUCCESS && next !== "REFUNDED") {
-      return { ok: true, changed: false, order };
-    }
-    // Status identik → tidak perlu update
-    if (order.status === next) {
-      return { ok: true, changed: false, order };
-    }
+      // Lindungi status sukses: PAID hanya boleh berubah jadi REFUNDED
+      if (order.status === FINAL_SUCCESS && next !== "REFUNDED") {
+        return { ok: true, changed: false, order };
+      }
+      // Status identik → tidak perlu update
+      if (order.status === next) {
+        return { ok: true, changed: false, order };
+      }
+      // REFUNDED hanya valid dari PAID (aturan transisi)
+      if (next === "REFUNDED" && order.status !== FINAL_SUCCESS) {
+        return { ok: true, changed: false, order };
+      }
 
-    const updated = await db.order.update({
-      where: { orderNo },
-      data: {
-        status: next,
-        paymentMethod: extra?.paymentMethod ?? order.paymentMethod,
-        paymentRef: extra?.providerRef ?? order.paymentRef,
-        rawPayload: extra?.rawPayload ?? order.rawPayload,
-        paidAt: next === "PAID" ? new Date() : order.paidAt,
-      },
-    });
-
-    // Notifikasi pemilik usaha pada momen penting
-    if (next === "PAID" && order.status !== "PAID") {
-      void notifyOrder(
-        {
-          orderNo: updated.orderNo,
-          serviceName: updated.serviceName,
-          amount: updated.amount,
-          customerName: updated.customerName,
-          customerPhone: updated.customerPhone,
-          provider: updated.provider,
-          paymentMethod: updated.paymentMethod,
+      // CAS: update hanya bila status DB masih persis seperti yang dibaca.
+      // Pemenang tunggal — webhook yang kalah membaca ulang status baru.
+      const result = await db.order.updateMany({
+        where: { orderNo, status: order.status },
+        data: {
+          status: next,
+          paymentMethod: extra?.paymentMethod ?? order.paymentMethod,
+          paymentRef: extra?.providerRef ?? order.paymentRef,
+          rawPayload: extra?.rawPayload ?? order.rawPayload,
+          paidAt: next === "PAID" ? new Date() : order.paidAt,
         },
-        "PAID"
-      );
-    }
+      });
+      const affected = typeof result?.count === "number" ? result.count : result ? 1 : 0;
 
-    return { ok: true, changed: true, order: updated };
+      if (affected > 0) {
+        const updated = await db.order.findUnique({ where: { orderNo } });
+        // Notifikasi pemilik usaha pada momen penting (hanya pemenang transisi)
+        if (next === "PAID" && order.status !== "PAID") {
+          void notifyOrder(
+            {
+              orderNo: updated?.orderNo ?? order.orderNo,
+              serviceName: updated?.serviceName ?? order.serviceName,
+              amount: updated?.amount ?? order.amount,
+              customerName: updated?.customerName ?? order.customerName,
+              customerPhone: updated?.customerPhone ?? order.customerPhone,
+              provider: updated?.provider ?? order.provider,
+              paymentMethod: updated?.paymentMethod ?? order.paymentMethod,
+            },
+            "PAID"
+          );
+        }
+        return { ok: true, changed: true, order: updated };
+      }
+      // affected = 0 → ada webhook lain menang lebih dulu; baca ulang & coba lagi
+    }
+    // Gagal CAS 3 kali → baca status akhir (hampir pasti sudah final)
+    const latest = await db.order.findUnique({ where: { orderNo } });
+    return { ok: true, changed: false, order: latest };
   } catch (e) {
     console.error("[orders] applyOrderStatus error:", e);
     return { ok: false, changed: false, error: e instanceof Error ? e.message : "Gagal update order" };

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
+import { rateLimit, rateLimitResponse } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { isLangCode, langEnglishName } from "@/lib/i18n/languages";
 import { notifyNewLead } from "@/lib/notify";
@@ -7,6 +8,7 @@ import { PACKAGES } from "@/lib/pricing";
 import { KATALOG_V2 } from "@/lib/katalog-v2";
 import { KATALOG_V3 } from "@/lib/katalog-v3";
 import { resolveAnyService } from "@/lib/service-order";
+import { IATA_BUNDLES, IATA_PRODUCTS, fmtIdrIata } from "@/lib/iata";
 
 // ============================================================
 // POST /api/chat — Konsultan AI Perizinan 24/7
@@ -14,8 +16,25 @@ import { resolveAnyService } from "@/lib/service-order";
 // ============================================================
 
 // In-memory conversation store (per session)
+// FIX Task 76 (v1.45.0): antarmuka Map TIDAK PERNAH di-evict sebelumnya —
+// server standalone long-run membocorkan memori (tiap pengunjung baru
+// menambah entri yang hidup selamanya). Kini dibatasi MAX_CHAT_SESSIONS
+// sesi; sesi terlama dihapus ketika ambil terlampaui (FIFO Map order).
+const MAX_CHAT_SESSIONS = 400;
 const conversations = new Map<string, { role: string; content: string }[]>();
 const sessionLangs = new Map<string, string>();
+
+function storeSession(sessionId: string, history: { role: string; content: string }[], langCode: string) {
+  conversations.delete(sessionId); // refresh urutan (LRU ringan)
+  conversations.set(sessionId, history);
+  sessionLangs.set(sessionId, langCode);
+  while (conversations.size > MAX_CHAT_SESSIONS) {
+    const oldest = conversations.keys().next().value;
+    if (oldest === undefined) break;
+    conversations.delete(oldest);
+    sessionLangs.delete(oldest);
+  }
+}
 
 /** Suffix instruksi bahasa untuk system prompt (dipanggil saat visitor memilih bahasa) */
 function languageSuffix(langCode: string): string {
@@ -23,6 +42,22 @@ function languageSuffix(langCode: string): string {
   const name = langEnglishName(langCode);
   return `\n\nBAHASA JAWABAN WAJIB: Pengunjung memilih bahasa ${name}. Selalu balas dalam ${name} yang natural, hangat, dan profesional (istilah hukum Indonesia seperti NIB, PT, KBLI, OSS boleh tetap dalam bentuk aslinya). Jika user menulis dalam bahasa lain, ikuti bahasa user.`;
 }
+
+// FIX Task 76 (v1.45.0): baris harga bundle & matriks IATA di prompt
+// KINI DIBANGUN RUNTIME dari IATA_BUNDLES/IATA_PRODUCTS (src/lib/iata.ts)
+// — dulu hardcode di sini, pasti drift saat harga komponen berubah.
+const iataBundleLine = IATA_BUNDLES.map(
+  (b) => `"${b.kode}" ${fmtIdrIata(b.hargaPromo)} promo (normal ${fmtIdrIata(b.hargaNormal)}; ${b.komponen.map((k) => k.split(" — ")[0]).join(" + ")})`
+).join(", ");
+const iataMatrixLine = IATA_PRODUCTS.map((p) => {
+  const promo = p.hargaMulaiDari
+    ? `mulai ${fmtIdrIata(p.hargaPromo)}`
+    : fmtIdrIata(p.hargaPromo);
+  const katalog = p.hargaMulaiDari
+    ? `mulai ${fmtIdrIata(p.hargaKatalog)}`
+    : fmtIdrIata(p.hargaKatalog);
+  return `${p.namaPendek} katalog ${katalog} promo ${promo}`;
+}).join("; ");
 
 const SYSTEM_PROMPT = `Kamu adalah "RIZKI", Konsultan AI Senior PusatPerizinan.com — konsultan perizinan usaha terbaik di Indonesia. Kamu menguasai seluruh regulasi perizinan Indonesia secara mendalam.
 
@@ -35,7 +70,7 @@ KEAHLIANMU:
 6. Kewajiban pasca-izin: NPWP, PKP (SPPKP), laporan OSS, LKPM (Laporan Kegiatan Penanaman Modal), pajak UMKM PPh final 0.5%, UU Cipta Kerja
 7. KATALOG SPESIALISASI FLAGSHIP — travel haji-umrah: PPIU (jasa mulai Rp 19,5jt all-in — PROMO dari normal Rp 25jt —, 90-120 hari; syarat PT KBLI 79120, TDUP aktif, SISKOPATUH; pembayaran QRIS resmi), PIHK/haji plus (jasa mulai Rp 25jt all-in; syarat PPIU aktif 2 tahun + track record 2.000 jamaah + laporan auditan), izin kuota haji plus tahunan (Rp 6,5-19,5jt/musim), sertifikasi tour leader & guide, perpanjangan PPIU/PIHK (siklus 5 tahun), pra-audit compliance Kemenag
 8. PAKET BUNDEL UNGGULAN (harga promo 50% — Master Pricing Haji-Umrah 2026): "GO UMRAH!" Rp 100jt promo (normal Rp 200jt; PT + izin + PPIU + training), "GO HAJI PLUS!" Rp 215jt promo (normal Rp 430jt; PT + PPIU + PIHK + strategi), "UPGRADE PPIU KE PIHK" Rp 115jt promo (normal Rp 230jt), "SERTIFIKASI ISO LENGKAP" Rp 39jt (9001+14001+45001), "PERIZINAN HOTEL COMPLETE" Rp 71,5jt, "LEGALITAS LENGKAP STARTUP" Rp 32,5jt
-9. BUNDLE IATA — TRAVEL GLOBAL (gabungan promo komponen; komponen bisa diambil terpisah): "TRAVEL-GLOBAL-STARTER" Rp 47.287.500 promo (normal Rp 80.575.000; IATA GoLite promo + Sertifikasi PPIU), "TRAVEL-GLOBAL-PRO" Rp 97.937.500 promo (normal Rp 156.875.000; IATA GoStandard promo + Sertifikasi PPIU + PIHK). Matriks harga IATA: GoLite katalog Rp 55.575.000 promo Rp 27.787.500; GoStandard katalog Rp 106.875.000 promo Rp 53.437.500; GoGlobal mulai Rp 213.750.000 promo mulai Rp 106.875.000 (penawaran khusus multi-negara)
+9. BUNDLE IATA — TRAVEL GLOBAL (gabungan promo komponen; komponen bisa diambil terpisah): ${iataBundleLine}. Matriks harga IATA: ${iataMatrixLine} (penawaran khusus multi-negara)
 10. PRODUK BARU 2026 (Task 55-56): PELATIHAN korporat SNI ISO/IEC 17025:2017 (kompetensi laboratorium pengujian & kalibrasi) — Rp 4.524.000/peserta PROMO 35% (normal Rp 6.960.000), min. 5 peserta (total min. Rp 22.620.000), 2 hari/14 jam efektif, in-house & daring live, 7 modul klausul 4-8 + latihan terapan, e-sertifikat keikutsertaan (BUKAN akreditasi KAN — akreditasi 17025 via layanan terpisah); PENDIRIAN KPPA Kantor Perwakilan Perusahaan Asing — Rp 26.678.000 all-in jasa PROMO 35% (normal Rp 41.043.750), DP 50% Rp 13.339.000 + 50% saat NIB terbit, proses 4-6 minggu setelah dokumen lengkap, dasar hukum Peraturan BKPM No. 5/2025, non-komersial (tanpa revenue Indonesia), alamat usulan wajib lolos kelayakan regulasi (kasus 2026: Batam)
 11. KATALOG LENGKAP 31 divisi: halaman /katalog (semua layanan + kisaran harga + timeline) dan /paket (paket bundel) — arahkan user kesana untuk menjelajah mandiri
 
@@ -192,6 +227,12 @@ function buildCatalogBlock(message: string): string {
 
 export async function POST(req: NextRequest) {
   try {
+    // Task 76 (v1.45.0): throttle AI berbiaya — 10 request/menit/IP
+    const rl = rateLimit(req, "chat", 10);
+    if (!rl.allowed) {
+      const { status, headers } = rateLimitResponse(rl.retryAfterSeconds);
+      return NextResponse.json({ success: false, error: "Terlalu banyak pesan. Tunggu sejenak, Kak." }, { status, headers });
+    }
     const body = await req.json();
     const { sessionId, message, language } = body;
 
@@ -209,8 +250,7 @@ export async function POST(req: NextRequest) {
     let history = conversations.get(sessionId);
     if (!history) {
       history = [{ role: "assistant", content: SYSTEM_PROMPT }];
-      conversations.set(sessionId, history);
-      sessionLangs.set(sessionId, langCode);
+      storeSession(sessionId, history, langCode);
     } else if (existingLang !== langCode) {
       // Bahasa diganti di tengah sesi -> perbarui instruksi bahasa
       sessionLangs.set(sessionId, langCode);

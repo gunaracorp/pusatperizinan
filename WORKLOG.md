@@ -1,18 +1,13 @@
-# 📌 File ini dipindah — Moved
+# 📌 WORKLOG — pusatperizinan.com
 
-Dokumen rekam jejak resmi proyek **PusatPerizinan.com** sekarang bernama:
+Rekam jejak resmi seluruh tugas proyek **PusatPerizinan.com** — satu entri per tugas,
+dipisah `---`, Task ID berurutan selaras ROADMAP-99.md dan CHANGELOG.md (urut terlama → terbaru).
 
-## 👉 [`WORKLOG.md`](./WORKLOG.md)
-
-Perubahan dilakukan pada **v1.4.0 "Version Master" (2026-10-22)** sebagai bagian dari standardisasi internasional:
-
-- `worklog.md` → **`WORKLOG.md`** (nama kapital, standard open-source internasional)
-- Semua entri kini **ber-versi SemVer 2.0.0** (tag `🏷️ Rilis` pada tiap entri)
-- Riwayat versi naratif: [`CHANGELOG.md`](./CHANGELOG.md) · identitas versi di kode: `src/lib/version.ts` · API: `GET /api/version`
-
-Stub ini dipertahankan agar semua tautan lama & kebiasaan agent tetap valid.
-
----
+> Provenance (v1.45.0, Task 76): file ini menggantikan `worklog.md` — penggabungan sejak
+> v1.4.0 "Version Master" (2026-10-22); dulu berkas dibuka stub "dipindah → WORKLOG.md"
+> yang menunjuk dirinya sendiri (melingkar) — kini header resmi. Riwayat versi naratif:
+> [CHANGELOG.md](./CHANGELOG.md) · identitas versi di kode: `src/lib/version.ts` ·
+> API mesin-baca: `GET /api/version`.
 
 Task ID: 21
 Agent: Z.ai Code (main agent — Master Polymath mode)
@@ -936,4 +931,21 @@ Work Log:
 Stage Summary:
 - v1.44.0 — dua katalog kini satu katalog merger super lengkap (website interaktif + Excel terverifikasi); dashboard admin berdiri sendiri di pusatperizinan.web.id dengan 6 akun RBAC + Master Operations 17 register, satu database dengan situs publik, dan jalur sinkron webhook terbukti; repo publik bersih dari admin UI/artefak. Owner tinggal: (1) arahkan DNS pusatperizinan.web.id ke VPS, (2) deploy app kedua di Hostinger Node.js (panduan README repo web.id), (3) set REVALIDATE_SECRET di kedua env, (4) ganti 6 password default, (5) revoke kedua token GitHub.
 
+---
+Task ID: 76
+Agent: main (mode god tier max — mandat owner: fix semua bug di kedua repo, README web.id disetaraikan bahkan dilewati dibanding README pusatperizinan.com, naikkan versi aplikasi setiap update, worklog updates, super tutorial lengkap)
+Task: Perisai Publik — audit keamanan + perbaikan seluruh bug repo publik + sinkronisasi versi total (v1.45.0).
 
+Work Log:
+- KEAMANAN #1: kredensial HRD literal "PPZ2026" dihapus dari /api/rekrutmen/final-test (dulu ter-commit di kode publik — GET ?key=PPZ2026 menarik seluruh PII kandidat: nama, WhatsApp, jawaban); kini env REKRUTMEN_HRD_KEY (min 12 karakter) + timingSafeEqual node:crypto, tanpa fallback ADMIN_PASSWORD.
+- KEAMANAN #2: rate limit per-IP modul baru src/lib/api-rate-limit.ts (sliding window node murni, GC bucket, 429 + Retry-After) → /api/chat 10, /api/roadmap 10, /api/license-checker 8, /api/document-checker 6, /api/indexnow 10 per menit (dulu semua tanpa guard — kuota AI & IndexNow bisa dibakar siapa pun).
+- FIXED race condition webhook order: applyOrderStatus (src/lib/payment/orders.ts) pola find→cek→update bisa lost-update saat PAID/EXPIRED datang bersamaan — kini Compare-And-Set: update bersyarat WHERE status = lama (updateMany), 0 baris = baca ulang, maksimum 3 percobaan; notifikasi PAID hanya dikirim pemenang transisi.
+- FIXED kebocoran memori /api/chat: Map conversations/sessionLangs tidak pernah di-evict (server standalone long-run membengkak) — kini maks 400 sesi, eviction FIFO + refresh urutan saat sesi lama aktif kembali.
+- FIXED bug sintaks asli trim riwayat chat: `const trimmed = istory[0], ...history.slice(-20)];` (kurang `[` dan `h`) → `[history[0], ...history.slice(-20)]` — dulu pasti mematahkan build bila jalur trim dieksekusi parser.
+- ANTI-DRIFT harga: blok bundle & matriks IATA di system prompt chat kini dibangun RUNTIME dari IATA_BUNDLES/IATA_PRODUCTS (dulu hardcode di prompt — angka normal lama 80.575.000/156.875.000 tidak cocok perhitungan komponen manapun; verifikasi aritmetika komponen: GOLITE promo 27.787.500 + PPIU 19.500.000 = STARTER promo 47.287.500 / normal 75.075.000; GOSTANDARD promo 53.437.500 + PPIU + PIHK 25.000.000 = PRO promo 97.937.500 / normal 151.375.000) — harga prompt kini selalu = harga halaman produk.
+- VERSIONING 8 titik sinkron: version.ts (APP_VERSION 1.45.0 "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi", +entri Task 76, NEXT_RELEASE_NOTE anti-stale, PLATFORM_STATS koreksi prismaModels 15→30 / sitemapSections 15→16 / indexedUrls 11.897→11.898) · package.json 1.45.0 (+script npm run ver:gen) · scripts/ver.json REGENERASI PENUH via script baru scripts/gen-ver-json.ts (mirror 1:1 dari version.ts — dulu releases.current stale 1.42.0 dan entri 1.44.0 bolong dari history) · /api/version nextRelease kini turunan konstanta (dulu hardcode "v1.42.0" saat versi berjalan 1.44 — regresi kelas bug Task 66) · CHANGELOG (badges header, seksi [1.45.0] lengkap, ladder baris 69, "Rilis berikutnya" v1.46.0) · STATE.md (§2 panel admin kini = redirect web.id, §7 token cookie di-set dashboard, §10 harga IATA dikoreksi salah Rp 500.000) · README (badge v1.45.0 + stats 30 model/16 seksi/11.898 URL + seksi keamanan baru) · robots.txt (+2 sitemap seksi glosarium & layanan-cms yang hilang — kini indeks + 16 seksi) · WORKLOG (entri ini + header resmi).
+- HOUSEKEEPING: WORKLOG.md stub melingkar dibereskan (header resmi + provenance, seluruh 50 entri sejarah dipertahankan); PDF duplikat ±1,2 MB public/Katalog_Layanan_Pusatperizinan.pdf dihapus (0 referensi di seluruh repo; salinan terpakai public/download/katalog-500-layanan-pusatperizinan.pdf tetap hidup — 3 referensi); .env.example dilengkapi 10 variabel yang dipakai kode tanpa dokumentasi (REVALIDATE_SECRET — dulu operator mengikuti template pasti dapat webhook 501, REKRUTMEN_HRD_KEY, ADMIN_SITE_URL, WHATSAPP_TARGET, NEXT_PUBLIC_BING/YANDEX/BAIDU/NAVER/SEZNAM_VERIFICATION, ZAI_VISION_MODEL, catatan NEXT_PUBLIC_SITE_URL/BUILD_STATIC); komentar kontrak cron (/api/cron/followup, /api/cron/recovery) dikoreksi: jalur cookie pp_admin_token tidak lagi terkirim pasca-pemisahan dashboard, CRON_SECRET jalur utama.
+- QA BUKTI: prisma contract emit ✓ (30 model) · tsc --noEmit 0 error full project · eslint 0 temuan · ver.json diverifikasi programatik (current 1.45.0, releases.total 69, history[0] 1.45.0, history[1] 1.44.0 — entri bolong pulih) · robots 17 baris Sitemap · nol URL terindeks berubah · nol dependensi baru (rate limit = node murni).
+
+Stage Summary:
+- v1.45.0 — repo publik berlapis perisai: nol kredensial ter-commit, lima endpoint publik ber-rate-limit, race webhook ditutup transaksional CAS, memori chat ter-evict, harga prompt anti-drift runtime, dan seluruh ketidaksesuaian versi/dokumen (12 temuan) tersinkron ke satu sumber kebenaran version.ts. URL terindeks 11.898 tidak berubah satu pun. Owner WAJIB: (1) revoke token GitHub yang dibagikan di percakapan (pola keamanan Task 43/47/70/75), (2) set REKRUTMEN_HRD_KEY baru di env produksi, (3) set REVALIDATE_SECRET yang sama di kedua env bila belum.

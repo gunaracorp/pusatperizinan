@@ -29,7 +29,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 ```
 
 - Verifikasi cepat: `curl http://localhost:3000/api/version` → JSON produk + versi.
-- Panel admin: `/admin` (password di `.env: ADMIN_PASSWORD`, sandbox: `admin-sandbox-2026`).
+- Panel admin: TIDAK ADA di repo ini (Task 75) — dashboard terpisah di pusatperizinan.web.id; `/admin` hanya redirect ke `ADMIN_SITE_URL` (default `https://pusatperizinan.web.id`).
 - Payment **demo mode** aktif (`PAYMENT_DEMO_MODE=true`); webhook Midtrans/Tripay butuh kredensial asli.
 
 ## 3. Jebakan Sandbox yang Sudah Ditenangkan (JANGAN Langkahi)
@@ -40,7 +40,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 4. **Bun memblokir postinstall** `@embedded-postgres/linux-x64` → `bun pm trust @embedded-postgres/linux-x64` (atau pastikan `trustedDependencies` ada di package.json).
 5. **Prisma 8 menolak tanpa DATABASE_URL postgres** (`prisma.config.ts` validasi ketat, tidak ada fallback SQLite — by design, jangan dilonggarkan).
 6. Folder `upload/` adalah mount point — jangan `rm -rf`, kosongkan isinya saja.
-7. Token admin cookie = `pp_admin_token` (login via `POST /api/admin/auth`).
+7. Token admin cookie = `pp_admin_token` — DI-SET oleh dashboard pusatperizinan.web.id (login di sana). Repo ini tidak lagi menyediakan `POST /api/admin/auth`; `src/lib/admin-auth.ts` dipertahankan hanya untuk `verifyToken` preview blog + endpoint cron internal.
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
 ## 4. Status Saat Ini (2026-12-13 — Task 74, PP Content OS Tahap 1)
@@ -64,7 +64,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 
 ## 5. Peta Dokumen Resmi Repo
 
-`README.md` (dokumentasi 16 seksi) · `CHANGELOG.md` (47 rilis) · `ROADMAP-99.md` (99 langkah, 12 fase) · `WORKLOG.md` + `worklog.md` (riwayat tugas) · `docs/HOSTINGER-NODEJS-DEPLOY.md` (deploy produksi) · `docs/PRISMA8-MIGRATION-STATUS.md` (aturan migrasi DB).
+`README.md` (dokumentasi 16 seksi) · `CHANGELOG.md` (47 rilis) · `ROADMAP-99.md` (99 langkah, 12 fase) · `WORKLOG.md` (riwayat tugas; `worklog.md` lama sudah menumpang di WORKLOG.md sejak v1.4.0) · `docs/HOSTINGER-NODEJS-DEPLOY.md` (deploy produksi) · `docs/PRISMA8-MIGRATION-STATUS.md` (aturan migrasi DB).
 
 ## 6. Langkah Selanjutnya yang Disarankan
 
@@ -107,7 +107,7 @@ Cron otomatis: konten baru → IndexNow + daftar rotasi harian 12 URL untuk requ
 
 ## 10. IATA Premium Matrix & Bundle Pricing (2026-11-21, Task 52)
 
-- `src/lib/iata.ts`: `IATA_BUNDLES` — 2 bundle gabungan legalitas → IATA yang dihitung **runtime** dari harga komponen (`IATA_PRODUCTS` × `SERTIFIKASI_PRODUCTS` via `certProductByKode`, tanpa hardcode): TRAVEL-GLOBAL-STARTER Rp 47.787.500 promo / Rp 75.575.000 normal (GoLite + PPIU), TRAVEL-GLOBAL-PRO Rp 98.437.500 promo / Rp 151.875.000 normal (GoStandard + PPIU + PIHK). Ubah harga komponen → harga bundle ikut otomatis.
+- `src/lib/iata.ts`: `IATA_BUNDLES` — 2 bundle gabungan legalitas → IATA yang dihitung **runtime** dari harga komponen (`IATA_PRODUCTS` × `SERTIFIKASI_PRODUCTS` via `certProductByKode`, tanpa hardcode): TRAVEL-GLOBAL-STARTER Rp 47.287.500 promo / Rp 75.075.000 normal (GoLite + PPIU), TRAVEL-GLOBAL-PRO Rp 97.937.500 promo / Rp 151.375.000 normal (GoStandard + PPIU + PIHK) — FIX Task 76: angka lama salah Rp 500.000 (verifikasi aritmetika komponen: GOLITE promo 27.787.500 + PPIU 19.500.000; GOSTANDARD promo 53.437.500 + PPIU + PIHK 25.000.000). Ubah harga komponen → harga bundle ikut otomatis.
 - `src/components/iata/premium-matrix.tsx` (server component, tanpa "use client"): tabel Premium Matrix 3 model (field baru `cocokUntuk` per produk) + 2 kartu bundle — terpasang di pillar antara "Tiga Model" dan "Mengapa Konsultasi".
 - Knowledge base chat `/api/chat` seksi 9 = bundle IATA; harga PPIU `/katalog` (R.1 + FAQ divisi) diselaraskan 19,5jt → 20jt menyusul master brief Task 50 — sisa angka 19,5jt (EPS Korea/Taiwan/HK/SG, ISO/IEC 17024, Transfer Pricing, kuota haji R.3, perpanjangan R.8) adalah **produk lain, jangan disentuh**.
 - QA terbukti: tsc/eslint NOL; nominal via eksekusi kode; `next build --experimental-build-mode compile` OK. **Catatan lingkungan: prerender penuh 12.053 halaman butuh >9 GB — selalu ENOSPC di sandbox ini; QA lokal = compile-mode + verifikasi runtime dev-server; prerender penuh diserahkan CI/deploy.**

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual } from "crypto";
 import { db } from "@/lib/db";
 import { prisma8 } from "@/prisma/db";
 import { getEffectiveSettings, sendTelegram, sendWhatsapp } from "@/lib/notify";
@@ -18,7 +19,9 @@ import { getEffectiveSettings, sendTelegram, sendWhatsapp } from "@/lib/notify";
 //                           nama + WA harus cocok; SUBMITTED tidak
 //                           bisa dilanjutkan = cegah double kirim)
 //   GET  ?key=...&list=1  → HRD menarik seluruh kandidat dari DB
-//                           (key: PPZ2026 atau ADMIN_PASSWORD env)
+//                           (kunci: env REKRUTMEN_HRD_KEY — Task 76
+//                           v1.45.0 menggantikan literal "PPZ2026" yang
+//                           dulu ter-commit di kode publik)
 //
 // Keamanan proporsional (test 3 kandidat): rate limit per-IP,
 // validasi ketat semua field, payload ≤ 300KB, halaman noindex.
@@ -43,6 +46,14 @@ const MAX_PAYLOAD_CHARS = 300_000;
 
 function json(body: unknown, status = 200): NextResponse {
   return NextResponse.json(body, { status, headers: CORS });
+}
+
+/** Perbandingan string tahan-timing (Task 76 v1.45.0) — node:crypto tanpa dependensi. */
+function timingSafeEqualStr(a: string, b: string): boolean {
+  const ba = Buffer.from(a, "utf8");
+  const bb = Buffer.from(b, "utf8");
+  if (ba.length !== bb.length) return false;
+  return timingSafeEqual(ba, bb);
 }
 
 // ---------- rate limit in-memory per IP (ringan, tanpa dependensi) ----------
@@ -300,9 +311,16 @@ export async function GET(req: NextRequest) {
   }
 
   // ---- Mode 2: HRD menarik seluruh kandidat dari database ----
+  // FIX Task 76 (v1.45.0): kredensial literal "PPZ2026" DIHAPUS (dulu
+  // ter-commit di kode publik — siapa pun bisa menarik PII kandidat via
+  // ?key=PPZ2026). Kini hanya env REKRUTMEN_HRD_KEY (tanpa fallback
+  // ADMIN_PASSWORD) + perbandingan timing-safe.
   const key = (sp.get("key") || "").trim();
-  const validKey =
-    key === "PPZ2026" || (!!process.env.ADMIN_PASSWORD && key === process.env.ADMIN_PASSWORD);
+  const hrdKey = process.env.REKRUTMEN_HRD_KEY || "";
+  let validKey = false;
+  if (hrdKey.length >= 12 && key.length === hrdKey.length) {
+    validKey = timingSafeEqualStr(key, hrdKey);
+  }
   if (!validKey) {
     return json({ success: false, error: "Kata sandi HRD salah." }, 403);
   }

@@ -7,14 +7,14 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.44.0",
-    "label": "v1.44.0 — Katalog Merger Super Lengkap + Dashboard Terpisah",
-    "releaseName": "Katalog Merger Super Lengkap + Dashboard Terpisah",
+    "current": "1.45.0",
+    "label": "v1.45.0 — Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
+    "releaseName": "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
     "releasedAt": "2026-12-13",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
-    "nextRelease": "v1.45.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "stats": {
     "indexedUrls": 11898,
@@ -30,24 +30,54 @@
     "changelog": "/CHANGELOG.md",
     "worklog": "/WORKLOG.md",
     "roadmap": "/ROADMAP-99.md",
-    "nextRelease": "v1.45.0 (Unreleased — antrean ROADMAP-99)"
+    "dashboard": "https://pusatperizinan.web.id",
+    "dashboardRepo": "https://github.com/gunaracorp/pusatperizinan.web.id",
+    "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 68,
+    "total": 69,
     "current": {
-      "version": "1.42.0",
+      "version": "1.45.0",
       "date": "2026-12-13",
       "type": "minor",
-      "name": "Benchmark Harga Pasar Perizinan",
-      "taskId": "72",
+      "name": "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
+      "taskId": "76",
       "highlights": [
-        "Riset harga kompetitor Desember 2026 (sumber publik dapat diklik: IzinBeres, Jago Izin, Infiniti.id, Gorebiz, Permitindo, Depaten, IPINDO, DGIP/PP 30/2026, ESQ Halal, CIMB Niaga, Live and Work, First Quality Training, IsoManajemen) menjadi modul baru src/lib/kbli-harga-pasar.ts — kisaran pasar per jalur risiko + tabel benchmark 16 layanan.",
-        "Kalibrasi harga tier per arahan owner (di bawah pasar, bukan lebai): menengah rendah Rp 750 rb → Rp 1,25 jt (17% di bawah batas bawah 1,5 jt), menengah tinggi Rp 2,5 jt → Rp 4,5 jt (10% di bawah 5 jt), tinggi Rp 4,5 jt → Rp 8,9 jt (11% di bawah 10 jt), izin khusus mulai Rp 3,5 jt; tier rendah tetap Rp 350 rb sebagai anchor UMKM (pasar: Rp 800 rb–2,5 jt).",
-        "Halaman baru /kbli/benchmark-harga — rujukan perbandingan harga yang bisa dikutip AI & mesin pencari: tabel 16 layanan dengan sumber per baris, metodologi 5 langkah, FAQ, JSON-LD Article + Dataset + FAQPage; seksi Perbandingan Harga Pasar + badge hemat di SELURUH 1.559 halaman kode KBLI + FAQ harga konsultan lain; JSON-LD Offer kini ber-priceValidUntil.",
-        "Sinkron: sitemap /kbli +1 URL (1.581), llms.txt (harga tier baru + item benchmark), PLATFORM_STATS.indexedUrls 11.895 → 11.897 (mengikutkan /tim yang tertinggal), FAQ seksi kini menghitung harga dari PRICE_TIERS (anti-drift)."
+        "FIX KEAMANAN: kredensial HRD literal \"PPZ2026\" dihapus dari /api/rekrutmen/final-test (dulu ter-commit di kode publik — siapa pun bisa menarik PII kandidat); kini env REKRUTMEN_HRD_KEY minimal 12 karakter + perbandingan timing-safe, tanpa fallback ADMIN_PASSWORD.",
+        "Hardening publik: rate limit per-IP pada 5 endpoint (chat 10, roadmap 10, license-checker 8, document-checker 6, IndexNow 10 per menit — HTTP 429 + Retry-After); kebocoran memori /api/chat ditutup (Map sesi kini di-evict FIFO maks 400 sesi).",
+        "Anti-drift harga: prompt konsultan AI kini membangun blok bundle & matriks IATA dari IATA_BUNDLES/IATA_PRODUCTS saat runtime (dulu hardcode di prompt — pasti drift saat harga berubah); STATE.md dikoreksi (harga bundle salah Rp 500.000).",
+        "Race condition webhook order ditutup: applyOrderStatus kini update transaksional bersyarat (bukan find-then-update yang bisa lost-update saat webhook PAID/EXPIRED datang bersamaan).",
+        "Sinkronisasi versi total: /api/version nextRelease kini turunan version.ts (dulu stale sejak v1.42), PLATFORM_STATS dikoreksi (prismaModels 15 → 30, sitemapSections 15 → 16, indexedUrls 11.897 → 11.898), scripts/ver.json diregenerasi penuh (entri 1.44.0 yang bolong masuk), robots.txt +2 sitemap seksi (glosarium, layanan-cms), STATE.md pasca-Task 75 diperbarui, stub melingkar WORKLOG.md dibereskan, PDF duplikat ±1,2 MB dihapus dari public/download/, .env.example dilengkapi 6 variabel yang dipakai kode."
       ]
     },
     "history": [
+      {
+        "version": "1.45.0",
+        "date": "2026-12-13",
+        "type": "minor",
+        "name": "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
+        "taskId": "76",
+        "highlights": [
+          "FIX KEAMANAN: kredensial HRD literal \"PPZ2026\" dihapus dari /api/rekrutmen/final-test (dulu ter-commit di kode publik — siapa pun bisa menarik PII kandidat); kini env REKRUTMEN_HRD_KEY minimal 12 karakter + perbandingan timing-safe, tanpa fallback ADMIN_PASSWORD.",
+          "Hardening publik: rate limit per-IP pada 5 endpoint (chat 10, roadmap 10, license-checker 8, document-checker 6, IndexNow 10 per menit — HTTP 429 + Retry-After); kebocoran memori /api/chat ditutup (Map sesi kini di-evict FIFO maks 400 sesi).",
+          "Anti-drift harga: prompt konsultan AI kini membangun blok bundle & matriks IATA dari IATA_BUNDLES/IATA_PRODUCTS saat runtime (dulu hardcode di prompt — pasti drift saat harga berubah); STATE.md dikoreksi (harga bundle salah Rp 500.000).",
+          "Race condition webhook order ditutup: applyOrderStatus kini update transaksional bersyarat (bukan find-then-update yang bisa lost-update saat webhook PAID/EXPIRED datang bersamaan).",
+          "Sinkronisasi versi total: /api/version nextRelease kini turunan version.ts (dulu stale sejak v1.42), PLATFORM_STATS dikoreksi (prismaModels 15 → 30, sitemapSections 15 → 16, indexedUrls 11.897 → 11.898), scripts/ver.json diregenerasi penuh (entri 1.44.0 yang bolong masuk), robots.txt +2 sitemap seksi (glosarium, layanan-cms), STATE.md pasca-Task 75 diperbarui, stub melingkar WORKLOG.md dibereskan, PDF duplikat ±1,2 MB dihapus dari public/download/, .env.example dilengkapi 6 variabel yang dipakai kode."
+        ]
+      },
+      {
+        "version": "1.44.0",
+        "date": "2026-12-13",
+        "type": "minor",
+        "name": "Katalog Merger Super Lengkap + Dashboard Terpisah",
+        "taskId": "75",
+        "highlights": [
+          "Merger dua katalog jadi satu: 1.559 kode KBLI 2025 (harga WA, modal, dasar nego, kompetitor, izin khusus) × 500 layanan jasa (harga & diskon, 25 kategori) — halaman /katalog-merger interaktif + sitemap; pemetaan berprovenance (eksplisit / kurasi-repo / tematik / nama) tanpa data karangan.",
+          "Dashboard admin berpindah ke domain terpisah pusatperizinan.web.id (repo baru gunaracorp/pusatperizinan.web.id, v1.0.0) — SATU database yang sama, saling terhubung via webhook revalidate (terbukti E2E); repo publik dibersihkan: admin UI/API dipindah, /admin → redirect, +1 API internal revalidate.",
+          "Master Operations: 17 register operasional dari workbook owner (klien, prospek, proyek, tugas, invoice, keuangan, refund, master harga, mitra, risiko, SOP, CAPA, dll) → model MoEntry + CRUD + CSV + audit di dashboard web.id dengan RBAC 6 akun.",
+          "+1 model MoEntry (total 29 → 30); Excel Katalog Merger Super Lengkap (6 sheet, REVIEW 4/4 PASS) tersedia untuk owner."
+        ]
+      },
       {
         "version": "1.43.0",
         "date": "2026-12-13",
@@ -55,9 +85,9 @@
         "name": "PP Content OS Fondasi Layanan CMS",
         "taskId": "74",
         "highlights": [
-          "9 model PP Content OS (AdminUser, AuditLog, Service, ServiceCategory, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect) — total 20 → 29 model, semua additive.",
-          "Tab Mission Control 'Layanan (CMS)': kelola layanan katalog dari database tanpa rebuild, dengan riwayat revisi + audit log otomatis.",
-          "Proteksi URL terindeks: slug CMS bentrok statis ditolak 409; resolver statis selalu menang; sitemap seksi layanan-cms; ISR selektif hub /layanan."
+          "Audit terstruktur PP Content OS (docs/PP-CONTENT-OS-AUDIT.md) + Tahap 1: fondasi konten database — 9 model baru (Service, ServiceCategory, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect, AdminUser, AuditLog), total 20 → 29 model, semua additive tanpa ubah model lama.",
+          "Mission Control tab baru 'Layanan (CMS)': kelola layanan katalog dari database — publish/unpublish, harga & promo, FAQ, SEO meta — tampil di /layanan & /layanan/{slug} TANPA rebuild; riwayat revisi + audit log otomatis per perubahan.",
+          "Proteksi URL terindeks: slug CMS ditolak (409) bila menabrak slug statis; resolver statis SELALU menang; hub /layanan pakai ISR selektif (revalidate 300) + sitemap seksi baru layanan-cms (16 seksi)."
         ]
       },
       {
@@ -67,9 +97,10 @@
         "name": "Benchmark Harga Pasar Perizinan",
         "taskId": "72",
         "highlights": [
-          "Riset harga kompetitor Desember 2026 menjadi modul kbli-harga-pasar.ts + halaman /kbli/benchmark-harga (JSON-LD Article+Dataset).",
-          "Kalibrasi harga tier di bawah pasar: MR Rp 1,25 jt / MT Rp 4,5 jt / T Rp 8,9 jt / izin khusus mulai Rp 3,5 jt.",
-          "Sitemap kbli 1.581 URL; FAQ harga di seluruh 1.559 kode KBLI dihitung runtime (anti-drift)."
+          "Riset harga kompetitor Desember 2026 (sumber publik dapat diklik: IzinBeres, Jago Izin, Infiniti.id, Gorebiz, Permitindo, Depaten, IPINDO, DGIP/PP 30/2026, ESQ Halal, CIMB Niaga, Live and Work, First Quality Training, IsoManajemen) menjadi modul baru src/lib/kbli-harga-pasar.ts — kisaran pasar per jalur risiko + tabel benchmark 16 layanan.",
+          "Kalibrasi harga tier per arahan owner (di bawah pasar, bukan lebai): menengah rendah Rp 750 rb → Rp 1,25 jt (17% di bawah batas bawah 1,5 jt), menengah tinggi Rp 2,5 jt → Rp 4,5 jt (10% di bawah 5 jt), tinggi Rp 4,5 jt → Rp 8,9 jt (11% di bawah 10 jt), izin khusus mulai Rp 3,5 jt; tier rendah tetap Rp 350 rb sebagai anchor UMKM (pasar: Rp 800 rb–2,5 jt).",
+          "Halaman baru /kbli/benchmark-harga — rujukan perbandingan harga yang bisa dikutip AI & mesin pencari: tabel 16 layanan dengan sumber per baris, metodologi 5 langkah, FAQ, JSON-LD Article + Dataset + FAQPage; seksi 'Perbandingan Harga Pasar' + badge hemat di SELURUH 1.559 halaman kode KBLI + FAQ harga konsultan lain; JSON-LD Offer kini ber-priceValidUntil.",
+          "Sinkron: sitemap /kbli +1 URL (1.581), llms.txt (harga tier baru + item benchmark), PLATFORM_STATS.indexedUrls 11.895 → 11.897 (mengikutkan /tim yang tertinggal), FAQ seksi kini menghitung harga dari PRICE_TIERS (anti-drift)."
         ]
       },
       {
@@ -130,7 +161,10 @@
         "name": "Refund Terpadu Otomatis",
         "taskId": "63",
         "highlights": [
-          "Sistem Refund Terpadu (/sistem-refund.html) dirombak alur datanya: formulir web kirim LANGSUNG ke POST /api/refund — tiket tercatat di server (model RefundTicket ke-19) dengan nomor resmi REF-YYYY-NNN sequence server-side; alur lama email→salin-tempel→'Impor Email' dihapus total, email mailto tinggal salinan opsional"
+          "Sistem Refund Terpadu (/sistem-refund.html) dirombak alur datanya: formulir web kirim LANGSUNG ke POST /api/refund — tiket tercatat di server (model RefundTicket ke-19) dengan nomor resmi REF-YYYY-NNN sequence server-side; alur lama email→salin-tempel→'Impor Email' dihapus total, email mailto tinggal salinan opsional",
+          "Dashboard ACC kini data LIVE dari GET /api/admin/refunds (guard cookie admin sama dengan Mission Control): KPI pipeline real-time, polling 30 dtk + tombol Muat Ulang; aksi status (Putusan Tertulis/ACC/Tolak/Pencairan/Dibayar) & Biaya Terpakai tersimpan permanen via PATCH /api/admin/refunds/[id] dengan riwayat hist server-side; penolakan wajib beralasan",
+          "Pertahanan publik: honeypot anti-bot, validasi server-side paritas form 5 langkah (termasuk kebijakan rekening a.n. pemohon), notifikasi admin Telegram/WA non-blocking per pengajuan baru; tombol 'Kirim Data Lokal ke Server' memigrasi tiket lama localStorage perangkat admin (nomor lama dipertahankan, duplikat dilewati); fallback luring: bila server tak terjangkau, formulir tetap menyimpan lokal + memaksa kirim email",
+          "QA: skrip E2E 22/22 PASS (validasi 400, honeypot, bank≠pemohon 400, guard 401, alur AJ→KT→ST→PC→DB, TJ tanpa alasan 400, hist 5 entri, biaya admin, impor + duplikat dilewati); browser: dashboard login→tabel live KPI benar, formulir→tiket REF-2026-002 tanpa email; tsc & eslint 0 temuan; db:verify PASS (19 model)"
         ]
       },
       {
@@ -141,7 +175,9 @@
         "taskId": "62",
         "highlights": [
           "Keranjang multi-layanan (langkah 10 ROADMAP-99): zustand persist localStorage, tombol Tambah ke Keranjang di checkout + halaman detail katalog v2/v3 (1.000 URL) + kartu layanan beranda, checkout multi-item memecah keranjang menjadi N pesanan resmi (harga tetap server-truth per item) dengan panel konfirmasi gabungan total terkunci + penanganan kegagalan parsial",
-          "Progress tracker order (langkah 15): model OrderEvent + API admin POST/GET events + halaman publik /lacak?no=INV-… (timeline dibuat→lunas→deret progres nyata admin, polling 10 dtk) + dialog Progres di Mission Control; /lacak dipasang di footer & mesin internal-linking"
+          "Progress tracker order (langkah 15): model OrderEvent + API admin POST/GET events + halaman publik /lacak?no=INV-… (timeline dibuat→lunas→deret progres nyata admin, polling 10 dtk) + dialog Progres di Mission Control; /lacak dipasang di footer & mesin internal-linking",
+          "E-signature dokumen kuasa (langkah 14): model SignatureRequest + API admin POST/GET + halaman publik /tanda-tangan/[id] canvas retina-sharp (mouse+touch) → PNG base64 tersimpan dengan jejak audit IP/user-agent, idempoten anti-timpa, dialog buat-link + kirim WA di admin",
+          "QA: skrip E2E 21/21 PASS (auth guard 401, idempoten sign 409, payload 400), uji browser agent-browser: keranjang 2 item total Rp7,124jt → 2 order, timeline tracker tampil, canvas tanda tangan → SIGNED; tsc & eslint penuh 0 temuan; schema kontrak 18 model terverifikasi (db:verify PASS)"
         ]
       },
       {

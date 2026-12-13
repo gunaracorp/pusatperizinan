@@ -5,21 +5,21 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.44.0_Katalog_Merger-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-44-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.45.0_Perisai_Publik-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-45-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-68_(0.1.0_%E2%86%92_1.44.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-75_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.45.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-69_(0.1.0_%E2%86%92_1.45.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-76_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.46.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.44.0 — "Katalog Merger Super Lengkap + Dashboard Terpisah"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.45.0 — "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi"`**
 
-<sub>Versi terlihat hidup di: footer setiap halaman (11.897 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
+<sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:059669,100:f59e0b&height=3&section=footer" width="100%" alt=""/>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.45.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.46.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 68 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 69 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -97,6 +97,40 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ---
 
+<a id="v1-45-0"></a>
+
+## 🛡️ [1.45.0] — 2026-12-13 — 🔒 "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi" (Task 76)
+
+Mandat owner: fix semua bug di kedua repo, naikkan versi setiap update, rapikan dokumen. Audit keamanan & konsistensi menyeluruh menemukan 1 kredensial ter-commit, 5 endpoint tanpa batas, 1 kebocoran memori, 1 race condition, dan 12 ketidaksesuaian versi/dokumen — semuanya ditutup di rilis ini tanpa mengubah satu pun URL terindeks.
+
+### 🔒 Security
+- **Kredensial HRD literal dihapus dari kode publik** — `src/app/api/rekrutmen/final-test/route.ts` memuat fallback `key === "PPZ2026"` yang ter-commit: siapa pun bisa menarik seluruh data kandidat (nama, WhatsApp, jawaban — PII) via `GET ?key=PPZ2026`. Kini kunci HRD hanya dari env `REKRUTMEN_HRD_KEY` (minimal 12 karakter, diperiksa `timingSafeEqual`), tanpa fallback `ADMIN_PASSWORD`.
+- **Rate limit 5 endpoint publik** (modul baru `src/lib/api-rate-limit.ts`, per-IP sliding window): `/api/chat` 10/menit, `/api/roadmap` 10/menit, `/api/license-checker` 8/menit, `/api/document-checker` 6/menit (semua AI berbiaya), `/api/indexnow` 10/menit (melindungi kuota IndexNow dari penyalahgunaan; dulu tanpa guard) — melewati batas = `429` + header `Retry-After`.
+
+### 🛠️ Fixed
+- **Race condition webhook pembayaran ditutup** (`src/lib/payment/orders.ts`): `applyOrderStatus` pola find→cek→update tidak atomik — dua webhook bersamaan (PAID vs EXPIRED) bisa saling menimpa (lost-update). Kini Compare-And-Set transaksional: update hanya jalan bila status DB masih persis sama dengan yang baru dibaca (baca ulang maksimum 3 kali).
+- **Kebocoran memori `/api/chat`** — Map `conversations`/`sessionLangs` tidak pernah di-evict; server standalone long-run membengkak tanpa batas. Kini maksimum 400 sesi dengan eviction FIFO + refresh urutan.
+- **Bug sintaks asli di trim riwayat chat** — `const trimmed = istory[0], ...history.slice(-20)];` (kurang `[` dan `h`) sudah benar menjadi `[history[0], ...history.slice(-20)]`.
+- **`/api/version` `nextRelease` stale** (regresi kelas Task 66) — dulu hardcode `"v1.42.0"` saat versi berjalan 1.44; kini `nextRelease` turunan konstanta `NEXT_RELEASE_NOTE` di version.ts (anti-stale struktural).
+- **`PLATFORM_STATS` dikoreksi** — `prismaModels` 15 → **30** (MoEntry masuk sejak Task 75), `sitemapSections` 15 → **16** (seksi `layanan-cms` sejak Task 74), `indexedUrls` 11.897 → **11.898** (mengikuti ver.json Task 75).
+- **`scripts/ver.json` diregenerasi penuh dari version.ts** (script baru `scripts/gen-ver-json.ts` + `npm run ver:gen`) — dulu setengah ter-update: `releases.current` masih 1.42.0, entri 1.44.0 bolong dari history. Kini 69 rilis, mirror 1:1, tak bisa lagi berbeda.
+- **`public/robots.txt` +2 sitemap seksi yang hilang** (`glosarium`, `layanan-cms`) — komentar "14 seksi" kini "16 seksi"; crawl-direct kedua seksi pulih.
+- **STATE.md pasca-Task 75 diperbarui** — §2 "Panel admin `/admin` password env" dan §7 "login via POST /api/admin/auth" sudah tidak berlaku (dashboard pindah ke web.id); §10 harga bundle IATA dikoreksi (angka lama salah Rp 500.000 — kini diverifikasi aritmetika komponen: STARTER promo **47.287.500** / normal **75.075.000**, PRO promo **97.937.500** / normal **151.375.000**).
+- **Stub melingkar `WORKLOG.md` dibereskan** — dulu membuka "file ini dipindah → WORKLOG.md" menunjuk dirinya sendiri; kini header resmi + provenance.
+- **PDF duplikat ±1,2 MB dihapus** — `public/Katalog_Layanan_Pusatperizinan.pdf` (0 referensi) dibuang; salinan terpakai `public/download/katalog-500-layanan-pusatperizinan.pdf` tetap hidup (3 referensi).
+- **`.env.example` dilengkapi 10 variabel yang dipakai kode tapi tak terdokumentasi** — `REVALIDATE_SECRET` (dulu: operator mengikuti template pasti dapat webhook 501), `REKRUTMEN_HRD_KEY`, `ADMIN_SITE_URL`, `WHATSAPP_TARGET`, verifikasi Bing/Yandex/Baidu/Naver/Seznam, `ZAI_VISION_MODEL`, catatan `NEXT_PUBLIC_SITE_URL`/`BUILD_STATIC`.
+
+### 🛠️ Changed
+- **Anti-drift harga chat AI** — blok bundle & matriks IATA di system prompt kini dibangun runtime dari `IATA_BUNDLES`/`IATA_PRODUCTS` (dulu hardcode di prompt: normal 80.575.000/156.875.000 tidak cocok dengan perhitungan komponen manapun) — harga prompt selalu = harga halaman produk.
+- Komentar kontrak cron (`/api/cron/followup`, `/api/cron/recovery`) dikoreksi: jalur cookie `pp_admin_token` tidak lagi terkirim ke situs publik pasca-pemisahan dashboard; `CRON_SECRET` adalah jalur utama.
+
+### 📊 Stats
+- URL terindeks: 11.898 (tetap — nol URL berubah) · Model data: 30 · Sitemap seksi: 16 · Endpoint ber-rate-limit: 0 → **5** · Kredensial ter-commit: **0** · Dependensi baru: 0 (rate limit = node murni).
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · regenerasi `ver.json` diverifikasi (current 1.45.0, history[0] 1.45.0, history[1] 1.44.0 — entri bolong pulih).
+
+---
 <a id="v1-44-0"></a>
 
 ## 🚀 [1.44.0] — 2026-12-13 — 🗃️ "Katalog Merger Super Lengkap + Dashboard Terpisah" (Task 75)
@@ -1302,11 +1336,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 68 Rilis
+## 🪜 Tabel Lengkap 69 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 68 | **[1.44.0](#v1-44-0)** | 2026-12-13 | minor | Katalog Merger Super Lengkap + Dashboard Terpisah | Task 75 | **🟢 AKTIF — versi berjalan** |
+| 69 | **[1.45.0](#v1-45-0)** | 2026-12-13 | minor | Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi | Task 76 | **🟢 AKTIF — versi berjalan** |
+| 68 | **[1.44.0](#v1-44-0)** | 2026-12-13 | minor | Katalog Merger Super Lengkap + Dashboard Terpisah | Task 75 | ✅ Rilis |
 | 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | ✅ Rilis |
 | 66 | **[1.42.0](#v1-42-0)** | 2026-12-13 | minor | Benchmark Harga Pasar Perizinan | Task 72 | ✅ Rilis |
 | 65 | **1.41.0** | 2026-12-11 | minor | KBLI 2025 Total 1.559 Kode | Task 67 | ✅ Rilis |

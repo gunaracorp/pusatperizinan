@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
+import { rateLimit, rateLimitResponse } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 
 // ============================================================
@@ -27,6 +28,12 @@ interface CheckResult {
 
 export async function POST(req: NextRequest) {
   try {
+    // Task 76 (v1.45.0): throttle AI berbiaya — 8 request/menit/IP
+    const rl = rateLimit(req, "license-checker", 8);
+    if (!rl.allowed) {
+      const { status, headers } = rateLimitResponse(rl.retryAfterSeconds);
+      return NextResponse.json({ success: false, error: "Terlalu banyak pemeriksaan. Coba lagi sebentar lagi." }, { status, headers });
+    }
     const body = await req.json();
     const { businessInput, sector, location, scale } = body;
 

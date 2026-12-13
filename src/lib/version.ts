@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.44.0";
+export const APP_VERSION = "1.45.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Katalog Merger Super Lengkap + Dashboard Terpisah";
+export const RELEASE_NAME = "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-13";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,20 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.45.0",
+      date: "2026-12-13",
+      type: "minor",
+      name: "Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi",
+      taskId: "76",
+      highlights: [
+        "FIX KEAMANAN: kredensial HRD literal \"PPZ2026\" dihapus dari /api/rekrutmen/final-test (dulu ter-commit di kode publik — siapa pun bisa menarik PII kandidat); kini env REKRUTMEN_HRD_KEY minimal 12 karakter + perbandingan timing-safe, tanpa fallback ADMIN_PASSWORD.",
+        "Hardening publik: rate limit per-IP pada 5 endpoint (chat 10, roadmap 10, license-checker 8, document-checker 6, IndexNow 10 per menit — HTTP 429 + Retry-After); kebocoran memori /api/chat ditutup (Map sesi kini di-evict FIFO maks 400 sesi).",
+        "Anti-drift harga: prompt konsultan AI kini membangun blok bundle & matriks IATA dari IATA_BUNDLES/IATA_PRODUCTS saat runtime (dulu hardcode di prompt — pasti drift saat harga berubah); STATE.md dikoreksi (harga bundle salah Rp 500.000).",
+        "Race condition webhook order ditutup: applyOrderStatus kini update transaksional bersyarat (bukan find-then-update yang bisa lost-update saat webhook PAID/EXPIRED datang bersamaan).",
+        "Sinkronisasi versi total: /api/version nextRelease kini turunan version.ts (dulu stale sejak v1.42), PLATFORM_STATS dikoreksi (prismaModels 15 → 30, sitemapSections 15 → 16, indexedUrls 11.897 → 11.898), scripts/ver.json diregenerasi penuh (entri 1.44.0 yang bolong masuk), robots.txt +2 sitemap seksi (glosarium, layanan-cms), STATE.md pasca-Task 75 diperbarui, stub melingkar WORKLOG.md dibereskan, PDF duplikat ±1,2 MB dihapus dari public/download/, .env.example dilengkapi 6 variabel yang dipakai kode.",
+      ],
+    },
     {
       version: "1.44.0",
       date: "2026-12-13",
@@ -835,16 +849,17 @@ export const CURRENT_RELEASE: ReleaseEntry = RELEASES[0];
 
 /** Statistik platform yang dikirim /api/version — singkron dengan site.ts. */
 export const PLATFORM_STATS = {
-  // Task 72: +1 URL halaman benchmark /kbli/benchmark-harga; 11.895 → 11.897
-  // (mengikutkan /tim yang belum tercatat di konstanta ini sejak Task 64).
-  indexedUrls: 11897,
-  sitemapSections: 15,
+  // FIX Task 76 (v1.45.0): tiga angka stale dikoreksi — prismaModels 15 → 30
+  // (MoEntry masuk sejak Task 75), sitemapSections 15 → 16 (seksi layanan-cms
+  // sejak Task 74), indexedUrls 11.897 → 11.898 (mengikuti ver.json Task 75).
+  indexedUrls: 11898,
+  sitemapSections: 16,
   orderableServices: 1500,
   subscriptionSkus: 6,
   languages: 30,
   aiTools: 5,
   provinces: 38,
-  prismaModels: 15,
+  prismaModels: 30,
 } as const;
 
 /** Ringkasan ringkas untuk tampilan footer/chip. */
@@ -861,3 +876,8 @@ export function versionFullLabel(): string {
 export function isSemVer(v: string): boolean {
   return /^\d+\.\d+\.\d+$/.test(v);
 }
+
+/** Rilis berikutnya pada antrean ROADMAP-99 (turunan konstanta — anti-stale,
+ * FIX Task 76: dulu /api/version menampilkan "v1.42.0" saat versi berjalan 1.44). */
+export const NEXT_RELEASE_NOTE =
+  "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)";

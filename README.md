@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.44.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.45.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.44.0 ("Katalog Merger Super Lengkap + Dashboard Terpisah" — merger 1.559 KBLI × 500 layanan jasa di <code>/katalog-merger</code> + Excel untuk owner; dashboard admin berpindah ke repo terpisah <code>gunaracorp/pusatperizinan.web.id</code> dengan satu database yang sama; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.45.0 ("Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi" — kredensial HRD ter-commit dihapus + rate limit 5 endpoint + race webhook ditutup CAS + anti-drift harga prompt + 12 ketidaksesuaian versi tersinkron; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>. Rilis sebelumnya: v1.44.0 "Katalog Merger Super Lengkap + Dashboard Terpisah" (merger 1.559 KBLI × 500 layanan di <code>/katalog-merger</code>; dashboard admin pindah ke <code>gunaracorp/pusatperizinan.web.id</code> — satu database yang sama).
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -823,6 +823,8 @@ Saat melaporkan masalah, sertakan:
 ## 15. Keamanan dan Data Produksi
 
 - **Security headers sitewide** (v1.21.0 "Benteng Digital", ROADMAP-99 langkah 69): CSP granular + HSTS + X-Frame-Options DENY + nosniff + Referrer-Policy + Permissions-Policy + COOP dikelola di <code>next.config.ts → headers()</code> (jalur Node standalone VPS Hostinger — jalur statis <code>.htaccess</code> dihapus di v1.32.0). Rollout produksi nol-risiko: set <code>CSP_REPORT_ONLY="true"</code> untuk mode laporan dulu, pantau pelanggaran, lalu enforce. Bila menambah origin integrasi pihak ketiga (GA4/Clarity/Sentry/Midtrans sudah terdaftar), perbarui blok CSP di <code>next.config.ts</code>.
+- **Rate limit endpoint publik (v1.45.0)**: lima endpoint berbiaya kini dibatasi per-IP via <code>src/lib/api-rate-limit.ts</code> (sliding window node murni, tanpa dependensi) — <code>/api/chat</code> 10, <code>/api/roadmap</code> 10, <code>/api/license-checker</code> 8, <code>/api/document-checker</code> 6, <code>/api/indexnow</code> 10 per menit; melewati batas = HTTP 429 + <code>Retry-After</code>. Menambah endpoint AI baru? Panggil <code>rateLimit(req, "nama-endpoint", limit)</code> di awal handler.
+- **Nol kredensial di kode (v1.45.0)**: fallback HRD literal di <code>/api/rekrutmen/final-test</code> dihapus — kunci HRD kini hanya env <code>REKRUTMEN_HRD_KEY</code> (minimal 12 karakter, dibandingkan <code>timingSafeEqual</code>). Webhook pembayaran kini update status transaksional Compare-And-Set (<code>src/lib/payment/orders.ts</code>) — dua webhook bersamaan tidak lagi bisa saling menimpa status.
 - Jangan commit <code>.env</code>, kredensial database, API key, backup, token webhook, atau data pelanggan.
 - Gunakan <code>ADMIN_SECRET</code> acak dengan panjang minimal 32 karakter pada produksi.
 - Password dan secret admin produksi wajib diatur melalui environment.

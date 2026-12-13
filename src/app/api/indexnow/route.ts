@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/site";
+import { rateLimit, rateLimitResponse } from "@/lib/api-rate-limit";
 import { INDEXNOW_LIMITS } from "@/lib/webmaster-tools";
 
 // ============================================================
@@ -36,6 +37,13 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  // Task 76 (v1.45.0): endpoint ini membakar kuota IndexNow mesin pencari —
+  // tanpa batas, siapa pun bisa menyalahgunakan kuota situs (dulu: tanpa guard).
+  const rl = rateLimit(req, "indexnow", 10);
+  if (!rl.allowed) {
+    const { status, headers } = rateLimitResponse(rl.retryAfterSeconds);
+    return NextResponse.json({ ok: false, error: "Terlalu banyak ping. Coba lagi nanti." }, { status, headers });
+  }
   const key = process.env.INDEXNOW_KEY;
   if (!key) {
     return NextResponse.json(
