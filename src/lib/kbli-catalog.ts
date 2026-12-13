@@ -11,6 +11,8 @@
 import { KBLI_RAW } from "./kbli-database";
 import type { KbliRisk, KbliRaw } from "./kbli-database";
 import { KBLI2025_ITEMS, KBLI2025_SECTIONS, KBLI2025_TOTAL } from "./kbli2025-data";
+import { MARKET_BANDS, marketPosition, BENCH_SURVEI_BULAN } from "./kbli-harga-pasar";
+import type { MarketTierBand, MarketPosition } from "./kbli-harga-pasar";
 import { slugify } from "./catalog/generators";
 import { CURRENT_YEAR } from "@/lib/site";
 
@@ -49,6 +51,8 @@ export interface KbliPage {
   pricing: KbliPricingItem[];
   /** Harga terendah — untuk Offer JSON-LD */
   priceFrom: number;
+  /** Benchmark harga pasar (survei konsultan lain, Desember 2026) untuk jalur risiko ini */
+  market: { band: MarketTierBand; position: MarketPosition };
   taxNotes: string[];
   incentives: string[];
   faq: KbliFaq[];
@@ -98,19 +102,23 @@ const RISK_META: Record<KbliRisk, { label: string; licenses: { name: string; not
 };
 
 // ============================================================
-// HARGA JASA — selaras harga berjalan situs (llms.txt & katalog A.1)
-// dan harga pasar jasa perizinan Indonesia. Garansi mengikuti
-// kebijakan situs: terbit atau biaya jasa kembali 100%.
+// HARGA JASA — kalibrasi hasil survei pasar Desember 2026 (lihat
+// kbli-harga-pasar.ts & halaman /kbli/benchmark-harga), disetujui
+// owner 2026-12-13: tier menengah-tinggi KE ATAS ditempatkan TEPAT
+// di bawah batas bawah harga konsultan lain (diskon 10–17%, terasa
+// premium — BUKAN diskon besar yang terkesan lebai); tier rendah
+// tetap 350 rb sebagai anchor UMKM (konsisten /layanan/nib).
+// Garansi mengikuti kebijakan situs: terbit atau biaya jasa kembali 100%.
 // ============================================================
 const PRICE_TIERS: Record<KbliRisk, { price: number; days: string }> = {
   rendah: { price: 350_000, days: "1–2 hari kerja" },
-  "menengah-rendah": { price: 750_000, days: "3–7 hari kerja" },
-  "menengah-tinggi": { price: 2_500_000, days: "10–20 hari kerja" },
-  tinggi: { price: 4_500_000, days: "20–40 hari kerja" },
+  "menengah-rendah": { price: 1_250_000, days: "3–7 hari kerja" },
+  "menengah-tinggi": { price: 4_500_000, days: "10–20 hari kerja" },
+  tinggi: { price: 8_900_000, days: "20–40 hari kerja" },
 };
 
 /** Harga mulai izin khusus (di luar jalur risk-based) — final setelah review */
-const SPECIFIC_PERMIT_FROM = 2_500_000;
+const SPECIFIC_PERMIT_FROM = 3_500_000;
 
 const BUNDLE_PACKAGES: { name: string; price: number; note: string }[] = [
   { name: "PT Perorangan + KBLI ini", price: 2_600_000, note: "Pengecekan nama, SK Menteri, hingga 20 kode KBLI" },
@@ -400,9 +408,17 @@ function buildFaq(code: string, title: string, risk: KbliRisk, sectionId: string
     },
     {
       q: `Berapa biaya pengurusan KBLI ${code}?`,
-      a: `Jasa pengurusan perizinan untuk kode ini mulai ${rupiah(tier.price)} (${tier.days}) pada jalur ${RISK_META[risk].label.toLowerCase()}, termasuk konsultasi pemetaan kode dan pengisian OSS sampai NIB terbit. Bila sekalian mendirikan badan usaha: PT Perorangan mulai Rp 2,6 juta, PT Sederhana Rp 3,9 juta, CV Rp 2,9 juta. Semua paket bergaransi — terbit atau biaya jasa kembali 100%.`,
+      a: `Jasa pengurusan perizinan untuk kode ini mulai ${rupiah(tier.price)} (${tier.days}) pada jalur ${RISK_META[risk].label.toLowerCase()}, termasuk konsultasi pemetaan kode dan pengisian OSS sampai NIB terbit. Bila sekalian mendirikan badan usaha: ${BUNDLE_PACKAGES[0].name} ${rupiah(BUNDLE_PACKAGES[0].price)}, ${BUNDLE_PACKAGES[1].name} ${rupiah(BUNDLE_PACKAGES[1].price)}, dan ${BUNDLE_PACKAGES[2].name} ${rupiah(BUNDLE_PACKAGES[2].price)}. Semua paket bergaransi — terbit atau biaya jasa kembali 100%.`,
     },
   ];
+
+  // Benchmark pasar — jawaban FAQ harga konsultan lain (survei Desember 2026)
+  const band = MARKET_BANDS[risk];
+  const pos = marketPosition(tier.price, band);
+  faq.push({
+    q: `Berapa harga jasa konsultan lain untuk mengurus KBLI ${code}?`,
+    a: `Survei harga ${BENCH_SURVEI_BULAN} kami atas konsultan perizinan lain: jalur ${band.label.toLowerCase()} dibanderol ${rupiah(band.min)}–${rupiah(band.max)} (tipikal ${rupiah(band.typical)}${band.est ? " — estimasi agregat penawaran" : ""}). Harga kami ${rupiah(tier.price)} — ${pos.label.toLowerCase()}. Rincian sumber dan metodologi survei ada di halaman Benchmark Harga (/kbli/benchmark-harga).`,
+  });
 
   if (halal) {
     faq.push({
@@ -502,6 +518,10 @@ function buildKbliPages(): KbliPage[] {
     pricing.push(...BUNDLE_PACKAGES.slice(0, 2));
     const priceFrom = tier.price;
 
+    // ---------- BENCHMARK PASAR (survei konsultan lain) ----------
+    const band = MARKET_BANDS[risk];
+    const position = marketPosition(tier.price, band);
+
     // ---------- KONTEN ----------
     const desc = richDesc?.d ?? synthesizeDesc(item, section);
     const includes = richDesc?.inc?.length ? richDesc.inc : synthesizeIncludes(title, section);
@@ -544,6 +564,7 @@ function buildKbliPages(): KbliPage[] {
       licenses,
       pricing,
       priceFrom,
+      market: { band, position },
       taxNotes: buildTaxNotes(risk, richDesc?.halal),
       incentives: buildIncentives(richDesc?.halal),
       faq: buildFaq(item.c, title, risk, section.id, richDesc?.halal, richDesc?.d),
@@ -828,11 +849,11 @@ function buildKbliCategoryPages(): KbliCategoryPage[] {
       icon: sec.icon,
       title: `KBLI Seksi ${sec.letter} ${sec.name} ${CURRENT_YEAR} — ${members.length} Kode, Izin & Biayanya`,
       h1: `Kode KBLI Seksi ${sec.letter} — ${sec.name}`,
-      metaDesc: `Daftar lengkap ${members.length} kode KBLI Seksi ${sec.letter} (${sec.officialName}) KBLI 2025: risiko, izin, pajak & biaya pengurusan mulai Rp 350 ribu. Cari kode usaha Anda di sini.`,
+      metaDesc: `Daftar lengkap ${members.length} kode KBLI Seksi ${sec.letter} (${sec.officialName}) KBLI 2025: risiko, izin, pajak & biaya pengurusan mulai ${rupiah(PRICE_TIERS.rendah.price)} — di bawah harga konsultan lain (survei ${BENCH_SURVEI_BULAN}). Cari kode usaha Anda di sini.`,
       intro: narrative.intro,
       longDesc: [
         ...narrative.long,
-        `Distribusi risiko di seksi ini: ${spreadText}. Skala risiko menentukan perizinan & biaya: risiko rendah cukup NIB (mulai Rp 350 ribu), menengah butuh sertifikat standar, tinggi menuntut izin khusus & verifikasi instansi.`,
+        `Distribusi risiko di seksi ini: ${spreadText}. Skala risiko menentukan perizinan & biaya: risiko rendah cukup NIB (mulai ${rupiah(PRICE_TIERS.rendah.price)}), menengah rendah mulai ${rupiah(PRICE_TIERS["menengah-rendah"].price)}, menengah tinggi mulai ${rupiah(PRICE_TIERS["menengah-tinggi"].price)}, dan risiko tinggi mulai ${rupiah(PRICE_TIERS.tinggi.price)} — seluruhnya diposisikan di bawah kisaran jasa konsultan lain hasil survei ${BENCH_SURVEI_BULAN} (metodologi di /kbli/benchmark-harga).`,
       ],
       members: members.map((m) => ({ code: m.code, slug: m.slug, title: m.h1, riskLabel: m.riskLabel })),
       riskSpread,
@@ -848,7 +869,11 @@ function buildKbliCategoryPages(): KbliCategoryPage[] {
         },
         {
           q: `Berapa biaya pengurusan kode KBLI di Seksi ${sec.letter}?`,
-          a: `Tergantung tingkat risiko kodenya: risiko rendah mulai Rp 350 ribu (1–2 hari kerja), menengah rendah Rp 750 ribu (3–7 hari), menengah tinggi mulai Rp 2,5 juta (10–20 hari), dan risiko tinggi mulai Rp 4,5 juta (20–40 hari). Semua paket bergaransi — terbit atau biaya jasa kembali 100%.`,
+          a: `Tergantung tingkat risiko kodenya: risiko rendah mulai ${rupiah(PRICE_TIERS.rendah.price)} (1–2 hari kerja), menengah rendah mulai ${rupiah(PRICE_TIERS["menengah-rendah"].price)} (3–7 hari), menengah tinggi mulai ${rupiah(PRICE_TIERS["menengah-tinggi"].price)} (10–20 hari), dan risiko tinggi mulai ${rupiah(PRICE_TIERS.tinggi.price)} (20–40 hari) — semuanya di bawah kisaran jasa konsultan lain hasil survei ${BENCH_SURVEI_BULAN} (tabel & sumber: /kbli/benchmark-harga). Semua paket bergaransi — terbit atau biaya jasa kembali 100%.`,
+        },
+        {
+          q: `Apakah harga PusatPerizinan.com benar-benar di bawah konsultan lain?`,
+          a: `Ya — dan kami tampilkan pembandingnya secara terbuka. Survei ${BENCH_SURVEI_BULAN} kami atas penyedia jasa perizinan nasional menunjukkan kisaran Rp 800 ribu–Rp 25 juta tergantung jalur; harga kami per tingkat risiko diposisikan 22–56% di bawah batas bawah kisaran itu, tetapi tetap di atas level freelancer marketplace agar kualitas & garansi terjaga. Perbandingan per layanan beserta tautan sumber tersedia di /kbli/benchmark-harga.`,
         },
         {
           q: `Bagaimana cara mengurus NIB untuk kegiatan di Seksi ${sec.letter}?`,

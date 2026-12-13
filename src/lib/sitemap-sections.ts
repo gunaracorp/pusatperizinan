@@ -93,6 +93,8 @@ export function buildSection(id: SitemapSectionId): Promise<SitemapEntry[]> | Si
         ...KBLI_PAGES.map((p) => entry(`/kbli/${p.slug}`, "monthly", 0.85)),
         // Halaman kategori KBLI (indeks per bidang)
         ...KBLI_CATEGORY_PAGES.map((p) => entry(`/kbli/${p.slug}`, "monthly", 0.85)),
+        // Benchmark harga pasar (rujukan perbandingan harga konsultan — v1.42.0)
+        entry("/kbli/benchmark-harga", "monthly", 0.85),
       ];
     case "hubs":
       return getHubSlugs()

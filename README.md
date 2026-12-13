@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.41.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.42.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-20-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
@@ -97,7 +97,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.41.0 ("Database KBLI 2025 Total" — 1.559 halaman jasa per kode KBLI lengkap dengan harga pasar; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.42.0 ("Benchmark Harga Pasar Perizinan" — riset harga konsultan lain Desember 2026 + halaman `/kbli/benchmark-harga` + kalibrasi harga tier per KBLI di bawah pasar; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -160,6 +160,7 @@ Antarmuka katalog mendukung pencarian, filter, pengurutan, navigasi kategori, se
 - **Glosarium:** istilah perizinan, badan usaha, perpajakan, perdagangan, proses, sektor, ketenagakerjaan, dan regulasi di <code>src/lib/glosarium/</code>.
 - **KBLI:** katalog/kategori dan halaman detail yang sumbernya berada di <code>src/lib/kbli-catalog.ts</code> serta <code>src/lib/kbli-database.ts</code>.
 - **KBLI 2025 (v1.41.0):** database lengkap 1.559 kode resmi (Peraturan BPS No. 7/2025) di <code>src/lib/kbli2025-data.ts</code> — index <code>/kbli</code> dengan pencarian + filter, 21 halaman seksi A–U, halaman detail per kode berisi deskripsi, rentang modal usaha, dan harga jasa mulai (1 KBLI = 1 layanan), alias kategori lama tetap hidup, sitemap <code>/sitemap/kbli.xml</code> (1.580 URL), JSON-LD Service/Offer/FAQ/BreadcrumbList.
+- **Benchmark harga pasar (v1.42.0):** riset harga konsultan lain Desember 2026 di <code>src/lib/kbli-harga-pasar.ts</code> (MARKET_BANDS per risiko + BENCH_ROWS 16 layanan + sumber publik per baris) — halaman rujukan <code>/kbli/benchmark-harga</code> (JSON-LD Article + Dataset), seksi "Perbandingan Harga Pasar" + badge hemat di seluruh halaman kode KBLI, harga tier dikalibrasi di bawah pasar: risiko rendah mulai Rp 350 rb · menengah rendah Rp 1,25 jt · menengah tinggi Rp 4,5 jt · tinggi Rp 8,9 jt · izin khusus mulai Rp 3,5 jt; sitemap kbli kini 1.581 URL.
 - **Panduan:** daftar panduan dan konten SEO di <code>src/lib/seo-content.ts</code>.
 - **Kalender kepatuhan:** <code>/kalender-kepatuhan</code>.
 - **Testimoni:** halaman kategori dan detail masing-masing.

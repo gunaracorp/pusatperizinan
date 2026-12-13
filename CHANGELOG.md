@@ -5,21 +5,21 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.41.0_KBLI_2025_Total_1559_Kode-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-40-1)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.42.0_Benchmark_Harga_Pasar-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-42-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-63_(0.1.0_%E2%86%92_1.40.1)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-60_ber_versi-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.41.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-66_(0.1.0_%E2%86%92_1.42.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-72_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.43.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.40.1 — "Perpanjangan Khusus Final Test"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.42.0 — "Benchmark Harga Pasar Perizinan"`**
 
-<sub>Versi terlihat hidup di: footer setiap halaman (11.895 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
+<sub>Versi terlihat hidup di: footer setiap halaman (11.897 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:059669,100:f59e0b&height=3&section=footer" width="100%" alt=""/>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.33.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.43.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 59 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 66 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -94,6 +94,28 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ### 📚 Docs
 - Konsistensi pola: batas tier dinyatakan eksplisit sebagai batas layanan kontraktual (bukan tenggat undang-undang), tanpa penghangusan dana otomatis, tanpa pemotongan persentase default — sesuai mandat kepatuhan UUPK (klausula baku).
+
+---
+
+<a id="v1-42-0"></a>
+
+## [1.42.0] — 2026-12-13 — 💰 "Benchmark Harga Pasar Perizinan" (Task 72)
+
+Riset harga konsultan lain (Desember 2026) kini menjadi sumber kebenaran tersendiri: **modul `src/lib/kbli-harga-pasar.ts`** + halaman rujukan **`/kbli/benchmark-harga`** — dan harga tier per KBLI dikalibrasi ulang atas arahan owner: **di bawah pasar, bukan lebai**.
+
+### ✨ Added
+- **Halaman `/kbli/benchmark-harga`** — tabel perbandingan 16 layanan (NIB, PT, CV, merek, halal, BPOM, SNI-proxy, SBUJK-proxy, TKA, PBG, SLF, API-U, PSE, UKL-UPL, ISO) dengan kisaran konsultan lain **ber-sumber per baris** (13 sumber publik dapat diklik), metodologi 5 langkah, FAQ 5, dan JSON-LD **Article + Dataset + FAQPage + BreadcrumbList** — dirancang untuk dikutip ChatGPT/Gemini/Perplexity & mesin pencari sebagai sumber perbandingan harga perizinan Indonesia.
+- **Seksi "Perbandingan Harga Pasar" di seluruh 1.559 halaman kode KBLI**: kartu kisaran pasar (min–max + tipikal), harga kami, badge "Hemat N% vs termurah", kalimat basis survei (label jujur "estimasi agregat" untuk rentang agregat), chip sumber, dan tautan ke halaman benchmark; sidebar kini menampilkan baris "Posisi harga".
+- **FAQ baru per kode KBLI**: "Berapa harga jasa konsultan lain untuk mengurus KBLI {kode}?" — jawaban berisi kisaran pasar + posisi harga kami (dihitung runtime dari data benchmark).
+- **Modul benchmark** `src/lib/kbli-harga-pasar.ts`: MARKET_BANDS per tingkat risiko (dengan status published vs estimasi agregat), marketPosition() perhitungan hemat, BENCH_ROWS 16 layanan, BENCH_FACTS untuk llms.txt.
+
+### 🔧 Changed
+- **Kalibrasi harga tier (disetujui owner 2026-12-13)** — menengah rendah Rp 750 rb → **Rp 1.250.000** (17% di bawah batas bawah pasar Rp 1,5 jt); menengah tinggi Rp 2,5 jt → **Rp 4.500.000** (10% di bawah Rp 5 jt); tinggi Rp 4,5 jt → **Rp 8.900.000** (11% di bawah Rp 10 jt); izin khusus mulai Rp 2,5 jt → **Rp 3.500.000**; tier risiko rendah **tetap Rp 350 rb** sebagai anchor UMKM (pasar Rp 800 rb–2,5 jt). Semua FAQ/metadata seksi kini menghitung harga dari `PRICE_TIERS` (anti-drift, tidak ada lagi harga hardcode).
+- **JSON-LD Offer** per halaman kode kini membawa `priceValidUntil` (2027-12-31) untuk kepatuhan data harga di SERP.
+- **Sitemap**: seksi `/kbli` +1 URL benchmark → **1.581 URL**; **llms.txt** diperbarui (harga tier baru + item benchmark + freshness v1.42.0); **PLATFORM_STATS.indexedUrls 11.895 → 11.897** (mengikutkan /tim yang belum tercatat sejak Task 64).
+
+### 📌 Basis survei (semua dapat diverifikasi)
+IzinBeres (NIB mulai 800 rb, PT 6,5 jt, PT Perorangan 1,5 jt) · Jago Izin (mulai 1,5 jt) · Infiniti.id (OSS-NIB 2,5 jt) · Gorebiz (BPOM MD 6–10 jt, SBUJK K1 6,5 jt / M1 10 jt / B 12,5 jt) · Permitindo (SNI 20 jt) · Depaten & IPINDO (merek 3,6 jt / 3,95 jt) + DGIP PNBP merek PP 30/2026 (UMK 500 rb/kelas, umum 2,8 jt/kelas) · ESQ Halal (980 rb) · CIMB Niaga (halal reguler UMK ±650 rb) · Live and Work (TKA 2–5 jt) · Hukumonline/Easybiz (TKA mulai 7,5 jt) · First Quality Training & IsoManajemen (ISO 15–50 jt).
 
 ---
 

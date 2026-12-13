@@ -16,6 +16,7 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
+  TrendingDown,
   Users,
   Wallet,
 } from "lucide-react";
@@ -28,6 +29,7 @@ import {
 } from "@/components/ui/accordion";
 import { getKbliBySlug, getAllKbliSlugs, KBLI_PAGES, KBLI_CATEGORY_PAGES, getKbliCategoryPage, rupiah } from "@/lib/kbli-catalog";
 import type { KbliCategoryPage } from "@/lib/kbli-catalog";
+import { BENCH_ROWS } from "@/lib/kbli-harga-pasar";
 import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { SITE_URL } from "@/lib/site";
 import { langAlternates, stableLastmod, formatLastmodId } from "@/lib/seo";
@@ -127,6 +129,7 @@ function KbliJsonLd({ page }: { page: NonNullable<ReturnType<typeof getKbliBySlu
         "@type": "Offer",
         price: page.priceFrom,
         priceCurrency: "IDR",
+        priceValidUntil: "2027-12-31",
         url: `${SITE_URL}/kbli/${page.slug}`,
         availability: "https://schema.org/InStock",
       },
@@ -430,6 +433,60 @@ export default async function KbliDetailPage({
               </p>
             </section>
 
+            {/* Perbandingan harga pasar — survei konsultan lain (Desember 2026) */}
+            <section aria-labelledby="harga-pasar">
+              <h2 id="harga-pasar" className="flex items-center gap-2 text-xl font-bold mb-4">
+                <TrendingDown className="h-5 w-5 text-primary" aria-hidden />
+                Perbandingan Harga Pasar — KBLI {page.code}
+              </h2>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border bg-card p-4">
+                  <p className="text-xs font-medium text-muted-foreground">Kisaran konsultan lain</p>
+                  <p className="mt-1 font-bold leading-snug">
+                    {rupiah(page.market.band.min)}–{rupiah(page.market.band.max)}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{page.market.band.label}</p>
+                </div>
+                <div className="rounded-xl border bg-card p-4">
+                  <p className="text-xs font-medium text-muted-foreground">Tipikal pasar</p>
+                  <p className="mt-1 font-bold">{rupiah(page.market.band.typical)}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">median penawaran survei</p>
+                </div>
+                <div className="rounded-xl border-2 border-primary/40 bg-gradient-to-br from-primary/5 to-gold/5 p-4 shadow-sm">
+                  <p className="text-xs font-semibold text-primary">Harga PusatPerizinan</p>
+                  <p className="mt-1 text-lg font-extrabold text-primary">{rupiah(page.priceFrom)}</p>
+                  <Badge className="mt-2 border border-emerald-200 bg-emerald-100 text-emerald-800 gap-1">
+                    <TrendingDown className="h-3 w-3" aria-hidden />
+                    Hemat {page.market.position.savingVsMinPct}% vs termurah
+                  </Badge>
+                </div>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {page.market.band.basis}
+                {page.market.band.est ? " Rentang ini estimasi agregat penawaran — bukan satu harga published." : ""}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-muted-foreground">Sumber survei:</span>
+                {page.market.band.sumber.map((s) => (
+                  <a
+                    key={s.url}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border bg-card px-3 py-1.5 text-xs transition-colors hover:border-primary/50"
+                  >
+                    {s.nama}
+                  </a>
+                ))}
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                <Link href="/kbli/benchmark-harga" className="font-semibold text-primary hover:underline">
+                  Lihat tabel benchmark {BENCH_ROWS.length} layanan &amp; metodologi lengkap
+                </Link>{" "}
+                — seluruh harga = jasa konsultan (di luar PNBP negara), bergaransi terbit.
+              </p>
+            </section>
+
             {/* Cakupan */}
             <section aria-labelledby="cakupan">
               <h2 id="cakupan" className="flex items-center gap-2 text-xl font-bold mb-4">
@@ -625,6 +682,12 @@ export default async function KbliDetailPage({
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">Biaya pengurusan</dt>
                   <dd className="font-bold text-right text-primary">mulai {rupiah(page.priceFrom)}</dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt className="text-muted-foreground">Posisi harga</dt>
+                  <dd className="font-medium text-right text-emerald-700">
+                    Di bawah pasar · hemat {page.market.position.savingVsMinPct}%
+                  </dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-muted-foreground">Legal inti</dt>

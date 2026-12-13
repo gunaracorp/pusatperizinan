@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.41.0";
+export const APP_VERSION = "1.42.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "KBLI 2025 Total 1.559 Kode";
+export const RELEASE_NAME = "Benchmark Harga Pasar Perizinan";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-11";
+export const RELEASE_DATE = "2026-12-13";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -42,10 +42,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 65 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 66 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.42.0",
+      date: "2026-12-13",
+      type: "minor",
+      name: "Benchmark Harga Pasar Perizinan",
+      taskId: "72",
+      highlights: [
+      "Riset harga kompetitor Desember 2026 (sumber publik dapat diklik: IzinBeres, Jago Izin, Infiniti.id, Gorebiz, Permitindo, Depaten, IPINDO, DGIP/PP 30/2026, ESQ Halal, CIMB Niaga, Live and Work, First Quality Training, IsoManajemen) menjadi modul baru src/lib/kbli-harga-pasar.ts — kisaran pasar per jalur risiko + tabel benchmark 16 layanan.",
+      "Kalibrasi harga tier per arahan owner (di bawah pasar, bukan lebai): menengah rendah Rp 750 rb → Rp 1,25 jt (17% di bawah batas bawah 1,5 jt), menengah tinggi Rp 2,5 jt → Rp 4,5 jt (10% di bawah 5 jt), tinggi Rp 4,5 jt → Rp 8,9 jt (11% di bawah 10 jt), izin khusus mulai Rp 3,5 jt; tier rendah tetap Rp 350 rb sebagai anchor UMKM (pasar: Rp 800 rb–2,5 jt).",
+      "Halaman baru /kbli/benchmark-harga — rujukan perbandingan harga yang bisa dikutip AI & mesin pencari: tabel 16 layanan dengan sumber per baris, metodologi 5 langkah, FAQ, JSON-LD Article + Dataset + FAQPage; seksi 'Perbandingan Harga Pasar' + badge hemat di SELURUH 1.559 halaman kode KBLI + FAQ harga konsultan lain; JSON-LD Offer kini ber-priceValidUntil.",
+      "Sinkron: sitemap /kbli +1 URL (1.581), llms.txt (harga tier baru + item benchmark), PLATFORM_STATS.indexedUrls 11.895 → 11.897 (mengikutkan /tim yang tertinggal), FAQ seksi kini menghitung harga dari PRICE_TIERS (anti-drift).",
+      ],
+    },
     {
       version: "1.41.0",
       date: "2026-12-11",
@@ -797,11 +810,9 @@ export const CURRENT_RELEASE: ReleaseEntry = RELEASES[0];
 
 /** Statistik platform yang dikirim /api/version — singkron dengan site.ts. */
 export const PLATFORM_STATS = {
-  // Sinkron Task 58: duo profil digital (+2 URL) dari hitungan Task 57 (11.893).
-  // +1 URL: lowongan Admin Media Sosial (Task 57).
-  // +1 URL: halaman produk Paket All-In KBLI 85520 + 2 Website (PP-KBLI85520-ALLIN).
-  // +14 URL: ekosistem IATA Accreditation (pillar + 3 produk + 2 konversi + 8 panduan).
-  indexedUrls: 11895,
+  // Task 72: +1 URL halaman benchmark /kbli/benchmark-harga; 11.895 → 11.897
+  // (mengikutkan /tim yang belum tercatat di konstanta ini sejak Task 64).
+  indexedUrls: 11897,
   sitemapSections: 15,
   orderableServices: 1500,
   subscriptionSkus: 6,

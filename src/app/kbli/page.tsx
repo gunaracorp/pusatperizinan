@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, PhoneCall, Search, Sparkles, ArrowRight } from "lucide-react";
+import { BookOpen, PhoneCall, Search, Sparkles, ArrowRight, TrendingDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { KBLI_PAGES, KBLI_CATEGORIES, KBLI_TOTAL } from "@/lib/kbli-catalog";
 import { WHATSAPP_NUMBER } from "@/lib/landing-data";
@@ -97,6 +97,12 @@ export default function KbliCatalogPage() {
             >
               <Sparkles className="h-4 w-4" aria-hidden /> Bingung KBLI apa? Coba AI Roadmap
               <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <Link
+              href="/kbli/benchmark-harga"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-primary/30 bg-card px-5 py-2.5 text-sm font-semibold shadow-sm transition-all hover:border-primary"
+            >
+              <TrendingDown className="h-4 w-4 text-primary" aria-hidden /> Benchmark Harga Konsultan 2026
             </Link>
             <Link
               href="/kalkulator-pajak"
