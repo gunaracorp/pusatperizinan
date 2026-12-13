@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.42.0";
+export const APP_VERSION = "1.43.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Benchmark Harga Pasar Perizinan";
+export const RELEASE_NAME = "PP Content OS Fondasi Layanan CMS";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-13";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +42,22 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 66 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 67 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.43.0",
+      date: "2026-12-13",
+      type: "minor",
+      name: "PP Content OS Fondasi Layanan CMS",
+      taskId: "74",
+      highlights: [
+        "Audit terstruktur PP Content OS (docs/PP-CONTENT-OS-AUDIT.md) + Tahap 1: fondasi konten database — 9 model baru (Service, ServiceCategory, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect, AdminUser, AuditLog), total 20 → 29 model, semua additive tanpa ubah model lama.",
+        "Mission Control tab baru 'Layanan (CMS)': kelola layanan katalog dari database — publish/unpublish, harga & promo, FAQ, SEO meta — tampil di /layanan & /layanan/{slug} TANPA rebuild; riwayat revisi + audit log otomatis per perubahan.",
+        "Proteksi URL terindeks: slug CMS ditolak (409) bila menabrak slug statis; resolver statis SELALU menang; hub /layanan pakai ISR selektif (revalidate 300) + sitemap seksi baru layanan-cms (16 seksi).",
+      ],
+    },
     {
       version: "1.42.0",
       date: "2026-12-13",

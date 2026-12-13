@@ -419,3 +419,201 @@ model FinalTestSubmission {
   @@index([status])
   @@index([createdAt])
 }
+
+// ============================================================
+// PP CONTENT OS — Tahap 1 (v1.43.0): fondasi konten database.
+// Semua model ADDITIVE — tidak ada tabel/model lama yang diubah.
+// Konten kompleks (features/faq/blocks) = JSON string + sanitasi
+// server-side (pola yang sama dengan model Post yang terbukti).
+// ============================================================
+
+// AdminUser: akun admin multi-user + role (mandat RBAC).
+// Tahap 1: model + infra saja — login produksi MASIH password tunggal
+// (admin-auth.ts). Switchover bertahap di Tahap 2: akun diisi → login baru
+// → password lama dimatikan. Tidak ada jalur lama dimatikan prematur.
+model AdminUser {
+  id           String    @id @onCreate(cuid(2))
+  email        String    @unique
+  name         String
+  passwordHash String    // scrypt node:crypto + salt per-user: "scrypt$N$salt$hash"
+  role         String    @default("EDITOR") // OWNER | ADMIN | EDITOR | SEO | CATALOG
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    temporal.updatedAt()
+
+  @@index([role])
+  @@index([isActive])
+}
+
+// AuditLog: jejak audit semua aksi admin (siapa / aksi apa / entitas mana /
+// kapan / konteks IP-UA). Mandat PP Content OS #9 — ditulis otomatis oleh
+// semua endpoint CMS baru (services/categories) sejak Tahap 1.
+model AuditLog {
+  id        String   @id @onCreate(cuid(2))
+  actor     String   @default("admin") // admin | email AdminUser | sistem
+  action    String   // CREATE | UPDATE | PUBLISH | UNPUBLISH | DELETE | LOGIN | SEED | ROLLBACK
+  entity    String   // Service | ServiceCategory | Post | ContentPage | ...
+  entityId  String?
+  summary   String?  // ringkasan manusiawi utk daftar audit
+  diff      String?  // JSON ringkas {field: {before, after}} utk field penting
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@index([actor])
+}
+
+// ServiceCategory: kategori layanan yang dikelola CMS (mandat B).
+// Layanan statis dari src/lib/catalog TIDAK disentuh — kategori DB hanya
+// untuk layanan DB (iri hanyalah namespace "cms").
+model ServiceCategory {
+  id          String  @id @onCreate(cuid(2))
+  slug        String  @unique
+  name        String
+  description String?
+  icon        String? // nama ikon lucide (opsional, dipilih dari daftar aman)
+  sortOrder   Int     @default(0)
+  isActive    Boolean @default(true)
+  services    Service[]
+  createdAt   DateTime @default(now())
+  updatedAt   temporal.updatedAt()
+}
+
+// Service: layanan katalog yang dikelola penuh dari Mission Control —
+// muncul di /layanan dan /layanan/{slug} TANPA rebuild (mandat #12).
+// Resolver publik memakai pola blog yang terbukti: DB menang untuk slug
+// baru; konten statis repo TIDAK diganti (URL terindeks aman — mandat #4).
+// Field JSON sanitasi server-side; harga di sini HANYA tampilan katalog —
+// harga checkout tetap server-side (pricing.ts → Tahap 4 bermigrasi).
+model Service {
+  id              String    @id @onCreate(cuid(2))
+  slug            String    @unique // /layanan/{slug} — slug baru, bukan pengganti slug statis
+  categoryId      String?
+  category        ServiceCategory? @relation(fields: [categoryId], references: [id])
+  title           String
+  subtitle        String?
+  summary         String    // ringkasan kartu katalog (1-2 kalimat)
+  description     String?   // deskripsi panjang, paragraf dipisah baris kosong
+  features        String    @default("[]")  // JSON string[] fitur/keuntungan
+  requirements    String    @default("[]")  // JSON string[] syarat dokumen
+  procedure       String    @default("[]")  // JSON string[] langkah proses (→ HowTo JSON-LD)
+  faq             String    @default("[]")  // JSON [{question, answer}] (→ FAQPage JSON-LD)
+  timeline        String?   // estimasi masa proses (teks bebas, mis. "3-5 hari kerja")
+  authority       String?   // instansi penerbit (mis. OSS, Kemenkumham)
+  priceFrom       Int?      // harga mulai (Rupiah) — tampilan katalog
+  promoPrice      Int?      // harga promo (tampilan) — checkout TIDAK dari sini
+  promoUntil      DateTime?
+  ctaText         String    @default("Konsultasi Sekarang")
+  ctaAnchor       String    @default("#konsultasi")
+  metaTitle       String?   // fallback: title
+  metaDescription String?   // fallback: summary
+  keywords        String?   // dipisah koma
+  noindex         Boolean   @default(false)
+  status          String    @default("DRAFT") // DRAFT | PUBLISHED | ARCHIVED
+  featured        Boolean   @default(false)  // tampil di seksi unggulan hub
+  sortOrder       Int       @default(0)
+  publishedAt     DateTime?
+  createdBy       String    @default("admin")
+  prices          ServicePrice[]
+  createdAt       DateTime  @default(now())
+  updatedAt       temporal.updatedAt()
+
+  @@index([status])
+  @@index([categoryId])
+  @@index([featured])
+}
+
+// ServicePrice: riwayat harga per layanan (mandat C — riwayat + approval
+// dasar). Setiap perubahan harga menulis baris baru (ACTIVE) dan menandai
+// baris sebelumnya SUPERSEDED — riwayat harga terjaga tanpa menghapus apa pun.
+model ServicePrice {
+  id            String    @id @onCreate(cuid(2))
+  serviceId     String
+  service       Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  normalPrice   Int       // harga normal (Rupiah)
+  promoPrice    Int?
+  promoUntil    DateTime?
+  note          String?   // alasan perubahan (audit)
+  status        String    @default("ACTIVE") // ACTIVE | SUPERSEDED
+  effectiveFrom DateTime  @default(now())
+  createdBy     String    @default("admin")
+  createdAt     DateTime  @default(now())
+
+  @@index([serviceId, status])
+}
+
+// ContentPage: halaman terstruktur Visual Page Builder (mandat D) —
+// TAHAP 1 hanya model fondasi; renderer blok & UI menyusul Tahap 7.
+// blocks = JSON [{type: hero|richtext|image|features|pricing|steps|faq|
+// testimonial|cta|related|...}] dengan validasi schema saat di-render.
+model ContentPage {
+  id              String    @id @onCreate(cuid(2))
+  slug            String    @unique
+  title           String
+  blocks          String    @default("[]") // JSON blok terstruktur
+  metaTitle       String?
+  metaDescription String?
+  noindex         Boolean   @default(false)
+  status          String    @default("DRAFT") // DRAFT | PUBLISHED | ARCHIVED
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       temporal.updatedAt()
+
+  @@index([status])
+}
+
+// ContentRevision: snapshot revisi untuk riwayat + rollback (mandat #8).
+// Ditulis otomatis SEBELUM setiap update Service/ContentPage — snapshot JSON
+// payload lengkap baris lama. Rollback = tulis snapshot sebagai data baru
+// (tidak pernah menghapus riwayat).
+model ContentRevision {
+  id        String   @id @onCreate(cuid(2))
+  entity    String   // Service | ContentPage | Post
+  entityId  String
+  snapshot  String   // JSON payload lengkap baris SEBELUM diubah
+  note      String?  // catatan editor
+  createdBy String   @default("admin")
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId, createdAt])
+}
+
+// MediaAsset: metadata media — FILE FISIK di penyimpanan eksternal
+// (R2/S3/OSS via env), BUKAN folder build/deploy (mandat #10). Tahap 1:
+// model + katalog metadata; upload & konversi WebP/AVIF menyusul Tahap 6.
+model MediaAsset {
+  id        String  @id @onCreate(cuid(2))
+  url       String  @unique // URL absolut penyimpanan eksternal
+  provider  String  @default("external") // external | r2 | s3 | oss
+  fileName  String
+  mimeType  String
+  sizeBytes Int     @default(0)
+  width     Int?
+  height    Int?
+  alt       String? // wajib diisi di UI (aksesibilitas + SEO)
+  caption   String?
+  folder    String  @default("umum")
+  createdBy String  @default("admin")
+  createdAt DateTime @default(now())
+
+  @@index([folder])
+}
+
+// Redirect: redirect 301/308 yang dikelola CMS — tanpa ubah next.config.ts
+// dan tanpa deploy (mandat E). Dikonsumsi middleware/handler dinamis Tahap 5;
+// sejak Tahap 1 data redirect bisa diisi + diaudit dari admin.
+model Redirect {
+  id          String  @id @onCreate(cuid(2))
+  source      String  @unique // path lama, mis. /layanan-lama
+  destination String  // path/URL baru
+  permanent   Boolean @default(true) // true = 308, false = 307
+  note        String?
+  hits        Int     @default(0)
+  createdBy   String  @default("admin")
+  createdAt   DateTime @default(now())
+
+  @@index([source])
+}

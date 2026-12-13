@@ -19,6 +19,17 @@ import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { CatalogBrowser } from "./catalog-browser";
 import { langAlternates } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og-template";
+import { safeGetPublishedServices } from "@/lib/content-cms"; // PP Content OS Tahap 1
+import type { CmsService } from "@/lib/content-cms";
+
+// PP CONTENT OS Tahap 1 (v1.43.0) — ISR selektif (1 halaman, ter-audit di
+// docs/PP-CONTENT-OS-AUDIT.md): daftar layanan CMS menyegarkan maksimal
+// tiap 5 menit + revalidatePath saat publish → perubahan konten terlihat
+// TANPA rebuild. Konten statis lain di halaman ini tetap prerendered.
+export const revalidate = 300;
+
+const fmtRpCms = (n: number) =>
+  new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -46,6 +57,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function LayananCatalogPage() {
+  // ---- PP Content OS: layanan yang dikelola Mission Control (database) ----
+  // Safe read: DB kosong/tak tersedia → [] → seksi tak dirender (halaman
+  // identik dengan sebelum Tahap 1 — nol risiko untuk halaman existing).
+  const cmsServices = await safeGetPublishedServices();
+  const cmsFeatured = cmsServices.filter((s) => s.featured).concat(
+    cmsServices.filter((s) => !s.featured)
+  ).slice(0, 12);
+
   // ---- Katalog utama ----
   const basePages = ALL_SERVICE_PAGES.filter((p) => p.kind === "base");
   const byCategory: Record<CatalogCategory, typeof basePages> = {
@@ -147,6 +166,61 @@ export default async function LayananCatalogPage() {
           }}
         />
       </section>
+
+      {/* PP CONTENT OS Tahap 1 — layanan CMS (hanya bila ada; DB kosong = seksi tidak dirender) */}
+      {cmsFeatured.length > 0 && (
+        <section aria-labelledby="cms-heading" className="border-t bg-gradient-to-br from-primary/5 via-transparent to-gold/5">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+            <h2 id="cms-heading" className="flex items-center gap-2 text-xl font-bold mb-2">
+              <Sparkles className="h-5 w-5 text-primary" aria-hidden />
+              Layanan Unggulan Terbaru
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              Layanan yang diperbarui langsung oleh tim PusatPerizinan.com — informasi selalu terkini.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {cmsFeatured.map((s: CmsService) => (
+                <Link
+                  key={s.id}
+                  href={`/layanan/${s.slug}`}
+                  className="group flex flex-col rounded-2xl border bg-card p-5 transition-all hover:border-primary/40 hover:shadow-md"
+                >
+                  <div className="mb-2 flex items-center gap-2">
+                    {s.categoryName && (
+                      <Badge variant="outline" className="border-primary/25 bg-primary/5 text-primary text-[11px]">
+                        {s.categoryName}
+                      </Badge>
+                    )}
+                    {s.featured && (
+                      <Badge variant="outline" className="border-gold/40 bg-gold/10 text-gold text-[11px]">
+                        Unggulan
+                      </Badge>
+                    )}
+                  </div>
+                  <h3 className="font-bold leading-snug group-hover:text-primary transition-colors">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">{s.summary}</p>
+                  <div className="mt-auto flex items-center justify-between pt-4">
+                    {s.priceFrom !== null ? (
+                      <span className="text-sm font-bold text-primary">
+                        {s.promoPrice !== null && s.promoPrice < s.priceFrom
+                          ? `${new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(s.promoPrice)}`
+                          : fmtRpCms(s.priceFrom)}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">Harga via konsultasi</span>
+                    )}
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+                      Detail <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Wilayah */}
       <section aria-labelledby="wilayah-heading" className="border-t bg-card/30">

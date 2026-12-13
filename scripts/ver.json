@@ -7,14 +7,14 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.42.0",
-    "label": "v1.42.0 — Benchmark Harga Pasar Perizinan",
-    "releaseName": "Benchmark Harga Pasar Perizinan",
+    "current": "1.43.0",
+    "label": "v1.43.0 — PP Content OS Fondasi Layanan CMS",
+    "releaseName": "PP Content OS Fondasi Layanan CMS",
     "releasedAt": "2026-12-13",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
-    "nextRelease": "v1.43.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.44.0 (Unreleased — antrean ROADMAP-99)"
   },
   "stats": {
     "indexedUrls": 11897,
@@ -24,16 +24,16 @@
     "languages": 30,
     "aiTools": 5,
     "provinces": 38,
-    "prismaModels": 19
+    "prismaModels": 29
   },
   "docs": {
     "changelog": "/CHANGELOG.md",
     "worklog": "/WORKLOG.md",
     "roadmap": "/ROADMAP-99.md",
-    "nextRelease": "v1.43.0 (Unreleased — antrean ROADMAP-99)"
+    "nextRelease": "v1.44.0 (Unreleased — antrean ROADMAP-99)"
   },
   "releases": {
-    "total": 66,
+    "total": 67,
     "current": {
       "version": "1.42.0",
       "date": "2026-12-13",
@@ -48,6 +48,18 @@
       ]
     },
     "history": [
+      {
+        "version": "1.42.0",
+        "date": "2026-12-13",
+        "type": "minor",
+        "name": "Benchmark Harga Pasar Perizinan",
+        "taskId": "72",
+        "highlights": [
+          "Riset harga kompetitor Desember 2026 menjadi modul kbli-harga-pasar.ts + halaman /kbli/benchmark-harga (JSON-LD Article+Dataset).",
+          "Kalibrasi harga tier di bawah pasar: MR Rp 1,25 jt / MT Rp 4,5 jt / T Rp 8,9 jt / izin khusus mulai Rp 3,5 jt.",
+          "Sitemap kbli 1.581 URL; FAQ harga di seluruh 1.559 kode KBLI dihitung runtime (anti-drift)."
+        ]
+      },
       {
         "version": "1.41.0",
         "date": "2026-12-11",

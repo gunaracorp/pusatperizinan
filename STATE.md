@@ -12,10 +12,10 @@
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
 | Lokasi sandbox | `/home/z/my-project/repos/pusatperizinan` (clone ulang penuh Task 51 — `.git` utuh, origin terpasang) |
-| Versi aplikasi | v1.25.0 "AI Everywhere" (`src/lib/version.ts`, `package.json`) |
+| Versi aplikasi | v1.43.0 "PP Content OS Fondasi Layanan CMS" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
-| Model data | **16 model** (Lead, Consultation, ChatMessage, LicenseCheck, Subscriber, Testimonial, DocumentCheck, RoadmapRequest, NotificationSetting, Order, Post, FollowUpLog, RecoveryLog, NotificationLog, EditorialSlot, CurrencyRate) — koreksi Task 49: catatan lama "15 model" meleset, CurrencyRate tak tercantum |
+| Model data | **29 model** — 20 lama (Lead … FinalTestSubmission) + 9 PP Content OS v1.43.0 (AdminUser, AuditLog, ServiceCategory, Service, ServicePrice, ContentPage, ContentRevision, MediaAsset, Redirect) — semua additive, model lama tidak berubah |
 | Kanonik skema | `src/prisma/contract.prisma` → artefak `generated/prisma8/` (jangan edit manual) |
 
 ## 2. Cara Menjalankan (teruji)
@@ -42,7 +42,16 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 7. Token admin cookie = `pp_admin_token` (login via `POST /api/admin/auth`).
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
-## 4. Status Saat Ini (2026-11-20 — Task 51, master pricing haji-umrah)
+## 4. Status Saat Ini (2026-12-13 — Task 74, PP Content OS Tahap 1)
+
+- ✅ Mandat "PP Content Operating System" dieksekusi sesuai FIRST EXECUTION: audit terstruktur 9 output di `docs/PP-CONTENT-OS-AUDIT.md` (inventaris modul, 20→29 model, matriks CMS, peta statis-vs-DB, prerender, disk/build, security, backlog 9 tahap, proposal file-by-file), lalu Tahap 1 implementasi penuh.
+- ✅ **Layanan CMS end-to-end tanpa rebuild**: 9 model additive (total 29) + facade + `content-cms.ts` + API admin (services/[id]/categories dengan snapshot revision + audit log + riwayat harga + revalidatePath + ping IndexNow) + tab admin "Layanan (CMS)" + resolver DB di `/layanan/[...slug]` (statis SELALU menang, CMS resolver terakhir) + hub seksi CMS + ISR `revalidate=300` + sitemap seksi `layanan-cms` (16 seksi).
+- ✅ URL terindeks dilindungi: `src/lib/layanan-static-slugs.ts` menolak 409 slug CMS yang menabrak slug statis v1/v2/v3; terbukti E2E (slug "nib" ditolak, /layanan/nib tetap 200 utuh).
+- ✅ QA: `verify-content-os` 9/9 PASS · `db:verify` PASS · smoke prisma8 PASS · tsc 0 error · eslint 0 · E2E dev-server 11/11 PASS (login→publish→tampil tanpa rebuild→sitemap→draft 404→audit/revision tercatat→cleanup).
+- ⏳ Backlog lanjutan (urut): T2 RBAC AdminUser switchover + rate-limit login · T3 revision UI + rollback + scheduled publishing · T4 Pricing Manager DB (checkout server-side tetap) · T5 SEO Manager + Redirect DB handler · T6 Media Library external storage · T7 Page Builder + FAQ global · T8 KBLI override · T9 migrasi konten sisa.
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
+
+## 4a. Status Arsip (2026-11-20 — Task 51, master pricing haji-umrah)
 
 - ✅ Clone ulang bersih dari GitHub (origin di `a6881f7` = v1.23.0 "Trilogi Travel Ibadah") + instalasi penuh: `npm install` + `prisma contract emit` (`.env` sandbox dibuat manual — tidak ikut repo).
 - ✅ **Repricing bundle (Task 51, rilis v1.23.1)** atas komplain pasar harga terlalu murah: Paket PT+PPIU normal **Rp200jt → promo 50% Rp100jt**; Upgrade PIHK normal **Rp230jt → promo 50% Rp115jt**; GO HAJI PLUS Rp215jt promo (gabungan; normal Rp430jt); GO UMRAH Rp100jt; disinkron 4 file: CertEntry katalog (halaman + provinsi + JSON-LD otomatis), BUNDLES /paket, kartu /paket-usaha, knowledge base AI chat (jasa flagship PPIU mulai Rp20jt & PIHK mulai Rp25jt).

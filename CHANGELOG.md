@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.42.0_Benchmark_Harga_Pasar-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-42-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.43.0_PP_Content_OS-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-43-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-66_(0.1.0_%E2%86%92_1.42.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-72_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.43.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-67_(0.1.0_%E2%86%92_1.43.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-74_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.44.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.42.0 — "Benchmark Harga Pasar Perizinan"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.43.0 — "PP Content OS Fondasi Layanan CMS"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.897 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.43.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.44.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 66 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 67 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -97,6 +97,31 @@ Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling c
 
 ---
 
+<a id="v1-43-0"></a>
+
+## 🚀 [1.43.0] — 2026-12-13 — 🗄️ "PP Content OS Fondasi Layanan CMS" (Task 74)
+
+Eksekusi mandat owner "PP Content Operating System": audit terstruktur menyeluruh (dokumen 9 bagian di [`docs/PP-CONTENT-OS-AUDIT.md`](./docs/PP-CONTENT-OS-AUDIT.md)) lalu implementasi **Tahap 1** — fondasi konten database + Service Manager, dengan prinsip non-negotiable dijaga penuh: tanpa CMS kedua, tanpa URL terindeks berubah, tanpa data produksi disentuh, semua perubahan additive.
+
+### 🛠️ Added
+- **9 model database baru** (`src/prisma/contract.prisma`, total 20 → **29**, semua additive tanpa ubah model lama): `Service`, `ServiceCategory`, `ServicePrice` (riwayat ACTIVE→SUPERSEDED), `ContentPage` + `ContentRevision` (snapshot rollback — fondasi Tahap 3), `MediaAsset` (metadata media penyimpanan eksternal — mandat "bukan folder build"), `Redirect` (301/308 via CMS — konsumsi handler dinamis Tahap 5), `AdminUser` (RBAC 5 role — switchover auth Tahap 2), `AuditLog` (siapa/aksi/entitas/diff/IP-UA).
+- **API admin CMS**: `GET/POST /api/admin/services` + `GET/PATCH/DELETE /api/admin/services/[id]` + `GET/POST/PATCH /api/admin/service-categories` — guard cookie admin, validasi server-side (sanitasi JSON arrays/FAQ, harga ≥ 0, promo < normal, status enum), **snapshot revision SEBELUM setiap update**, **AuditLog dengan diff field penting** pada setiap aksi, riwayat harga otomatis saat harga berubah, `revalidatePath("/layanan")` + per-slug saat terbit/ubah/hapus, **ping IndexNow otomatis saat publish** (pola `after()` yang sudah terbukti di posts).
+- **Tab baru Mission Control "Layanan (CMS)"** (`src/components/admin/services.tsx` + wiring `dashboard.tsx`): daftar + search + filter status/kategori, form lengkap (identitas, fitur/syarat/proses/FAQ editor, harga & promo + masa berlaku, SEO meta + live counter, noindex/unggulan switch, urutan), publish/unpublish 1-klik, hapus dengan konfirmasi (snapshot tetap tersimpan), link halaman live, statistik ringkas. Responsif mobile (pola admin existing).
+- **Integrasi publik "DB menang, statis aman"**: resolver layanan CMS menjadi simpul TERAKHIR di chain `/layanan/[...slug]` (dataset statis v1/v2/v3 SELALU menang → URL terindeks mustahil berubah); slug CMS dirender on-demand (tanpa rebuild); halaman detail baru `CmsServiceDetail` (JSON-LD Service/Offer + HowTo ≥3 langkah + FAQPage + BreadcrumbList, harga promo + masa berlaku, CTA WhatsApp). Draft/arsip → noindex metadata + 404 publik.
+- **Hub `/layanan`**: seksi "Layanan Unggulan Terbaru" (hanya muncul bila ada layanan CMS terbit — DB kosong = halaman identik dengan sebelumnya) + **ISR selektif `revalidate = 300`** (1 halaman, ter-audit; bukan force-dynamic global).
+- **Sitemap seksi baru `layanan-cms`** (16 seksi): safe DB read ikut pola `safeGetPublishedPosts`, noindex=false saja, lastmod = updatedAt nyata; indeks `/sitemap.xml` ikut menambah entri otomatis.
+- **Skrip verifikasi `scripts/verify-content-os.ts`**: 9 pemeriksaan end-to-end schema+CRUD+revision+audit+price-history+sanitizer (pola `verify-*` repo).
+- **Dokumen audit PP Content OS** `docs/PP-CONTENT-OS-AUDIT.md`: inventaris modul, 20 model, matriks kemampuan CMS, peta konten statis-vs-DB, analisis prerender, rencana disk/build, security gap assessment, backlog 9 tahap, proposal file-by-file.
+
+### 🔒 Security
+- **Proteksi URL terindeks (mandat #4)**: modul `src/lib/layanan-static-slugs.ts` — API menolak (409) slug layanan CMS yang menabrak slug statis `/layanan` (dataset v1/v2/v3); tidak ada slug statis yang bisa tertimpa konten DB.
+- Setiap aksi CMS kini meninggalkan jejak audit (actor/action/entity/diff/IP/UA) — fondasi accountability mandate H.
+- `AdminUser.passwordHash` dirancang scrypt node:crypto + salt per-user (aktif di Tahap 2); login produksi TIDAK diubah di tahap ini (zero risk terhadap jalur auth berjalan).
+
+### 📊 Stats
+- Model data: 20 → **29** · Sitemap: 15 → **16 seksi** · Tab admin: 10 → **11** · Verifikasi: `verify-content-os` 9/9 PASS + smoke prisma8 tetap hijau + E2E QA 11/11 PASS (login→publish→tampil tanpa rebuild→sitemap→proteksi slug→draft tersembunyi→audit tercatat→regresi statis aman).
+
+---
 <a id="v1-42-0"></a>
 
 ## [1.42.0] — 2026-12-13 — 💰 "Benchmark Harga Pasar Perizinan" (Task 72)
@@ -1253,11 +1278,19 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 59 Rilis
+## 🪜 Tabel Lengkap 67 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 59 | **[1.32.0](#v1-32-0)** | 2026-11-27 | minor | VPS Hostinger | Task 61 | **🟢 AKTIF — versi berjalan** |
+| 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | **🟢 AKTIF — versi berjalan** |
+| 66 | **[1.42.0](#v1-42-0)** | 2026-12-13 | minor | Benchmark Harga Pasar Perizinan | Task 72 | ✅ Rilis |
+| 65 | **1.41.0** | 2026-12-11 | minor | KBLI 2025 Total 1.559 Kode | Task 67 | ✅ Rilis |
+| 64 | **1.40.2** | 2026-12-11 | patch | Sinkron Versi & Audit Nol-Bug | Task 66 | ✅ Rilis |
+| 63 | **1.40.1** | 2026-12-08 | patch | Perpanjangan Khusus Final Test | Task 65 | ✅ Rilis |
+| 62 | **1.40.0** | 2026-12-07 | minor | Tim & Redaksi | Task 64 | ✅ Rilis |
+| 61 | **[1.34.0](#v1-34-0)** | 2026-12-04 | minor | Refund Terpadu Otomatis | Task 63 | ✅ Rilis |
+| 60 | **[1.33.0](#v1-33-0)** | 2026-12-04 | minor | Keranjang & Lacak | Task 62 | ✅ Rilis |
+| 59 | **[1.32.0](#v1-32-0)** | 2026-11-27 | minor | VPS Hostinger | Task 61 | ✅ Rilis |
 | 58 | **1.31.0** | 2026-11-27 | minor | KBLI 2025 di Sistem Refund | Task 60 | ✅ Rilis |
 | 57 | **1.30.1** | 2026-11-27 | patch | Kantor Koresponden | Task 59 | ✅ Rilis |
 | 56 | **1.30.0** | 2026-11-27 | minor | Duo Profil Digital | Task 58 | ✅ Rilis |

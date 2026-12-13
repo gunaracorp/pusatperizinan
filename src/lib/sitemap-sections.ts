@@ -8,6 +8,7 @@ import { TESTIMONIAL_CATEGORIES } from "@/lib/testimonials-data";
 import { PERMIT_GUIDES } from "@/lib/seo-content";
 import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { safeGetPublishedPosts } from "@/lib/blog-cms";
+import { safeGetPublishedServices } from "@/lib/content-cms"; // PP Content OS Tahap 1
 import { CATEGORIES } from "@/lib/katalog-lengkap";
 import { ALL_LAYANAN_SLUGS } from "@/lib/layanan-500";
 import { KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
@@ -54,6 +55,7 @@ export const SITEMAP_SECTION_IDS = [
   "layanan500",
   "layanan-pp",
   "layanan-pp3",
+  "layanan-cms",
   "seo-expansion",
 ] as const;
 
@@ -121,6 +123,21 @@ export function buildSection(id: SitemapSectionId): Promise<SitemapEntry[]> | Si
     case "layanan-pp3":
       // KATALOG PRO v3 — 500 halaman detail PP3-XXX di /layanan/{slug}-pp3-*
       return KATALOG_V3_SLUGS.map((slug) => entry(`/layanan/${slug}`, "monthly", 0.85));
+    case "layanan-cms":
+      // PP CONTENT OS Tahap 1 (v1.43.0) — layanan yang dikelola Mission Control.
+      // Safe DB read (fallback kosong bila DB tak tersedia — build tak pernah crash).
+      // noindex=false saja; lastmod = updatedAt nyata (bukan stableLastmod) karena
+      // konten ini memang berubah via CMS.
+      return safeGetPublishedServices().then((services) =>
+        services
+          .filter((s) => !s.noindex)
+          .map((s) => ({
+            url: `${SITE_URL}/layanan/${s.slug}`,
+            lastModified: s.updatedAt ? new Date(s.updatedAt) : stableLastmod(`/layanan/${s.slug}`),
+            changeFrequency: "weekly" as const,
+            priority: 0.85,
+          }))
+      );
     case "seo-expansion":
       // Ekspansi Tier-2/3: biaya (110) + syarat (110) + industri (16) + matriks layanan×industri (145+)
       return ALL_SEO_PAGES.map((p) =>

@@ -51,6 +51,8 @@ import { geoMetaForSlug } from "@/lib/geo";
 import { resolveKatalogV2, KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
 import { KatalogV2Detail } from "@/components/catalog/katalog-v2-detail";
 import { resolveKatalogV3, KATALOG_V3_SLUGS } from "@/lib/katalog-v3";
+import { safeGetCmsServiceBySlug } from "@/lib/content-cms";
+import { CmsServiceDetail } from "@/components/catalog/cms-service-detail";
 // OG image dinamis via /api/og — file-convention opengraph-image di
 // dalam catch-all ini memicu panic Turbopack 16 (boot mati total),
 // sehingga gambar per-halaman kini disuntik lewat generateMetadata.
@@ -127,7 +129,36 @@ export async function generateMetadata({
     };
   }
 
-  if (!page) return {};
+  if (!page) {
+    // PP CONTENT OS Tahap 1 (v1.43.0): layanan CMS (database) — resolver
+    // TERAKHIR: dataset statis selalu menang agar URL terindeks Google tak
+    // pernah berubah; slug CMS dijamin bebas tabrakan oleh API
+    // (layanan-static-slugs.ts). Slug CMS dirender on-demand → tanpa rebuild.
+    const cms = await safeGetCmsServiceBySlug(slug.join("/"));
+    if (cms) {
+      if (cms.status !== "PUBLISHED") {
+        // Draft/arsip tidak dapat diakses publik — noindex eksplisit
+        return { robots: { index: false, follow: false } };
+      }
+      const title = cms.metaTitle || cms.title;
+      const description = cms.metaDescription || cms.summary;
+      return {
+        title,
+        description,
+        keywords: cms.keywords
+          ? cms.keywords.split(",").map((k) => k.trim()).filter(Boolean)
+          : undefined,
+        alternates: langAlternates(`/layanan/${cms.slug}`),
+        openGraph: {
+          title, description, url: `/layanan/${cms.slug}`, type: "article", siteName: "PusatPerizinan.com", locale: "id_ID",
+          images: [{ url: ogImageUrl({ title: cms.title, subtitle: "Dikerjakan konsultan berpengalaman — garansi 100% bila gagal karena kesalahan kami.", category: "Layanan Perizinan" }), width: 1200, height: 630, alt: cms.title }],
+        },
+        twitter: { card: "summary_large_image", title, description, images: [ogImageUrl({ title: cms.title, category: "Layanan Perizinan" })] },
+        robots: cms.noindex ? { index: false, follow: true } : undefined,
+      };
+    }
+    return {};
+  }
 
   // M05: meta geo dinamis — provinsi/kota diekstrak dari slug halaman
   // (base/region/city/hub wilayah); halaman tanpa lokasi → geo undefined.
@@ -547,6 +578,12 @@ export default async function ServiceDetailPage({
   // Katalog Pro v3 (PP3-XXX) — komponen detail bersama (v2/v3)
   const v3 = page ? undefined : resolveKatalogV3(slug.join("/"));
   if (v3) return <KatalogV2Detail service={v3} />;
+  // PP CONTENT OS Tahap 1: layanan CMS (resolver terakhir — statis menang)
+  const cms = page || v2 || v3 ? undefined : await safeGetCmsServiceBySlug(slug.join("/"));
+  if (cms) {
+    if (cms.status !== "PUBLISHED") notFound();
+    return <CmsServiceDetail service={cms} />;
+  }
   if (!page) notFound();
 
   const isHub = page.kind === "hub";

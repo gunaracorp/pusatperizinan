@@ -35,6 +35,16 @@ const MODEL_NAMES = {
   refundTicket: "RefundTicket",
   // v1.38.0 — rekrutmen Tim WFH: jawaban Final Test tersimpan permanen
   finalTestSubmission: "FinalTestSubmission",
+  // v1.43.0 — PP Content OS Tahap 1: fondasi konten database
+  adminUser: "AdminUser",
+  auditLog: "AuditLog",
+  serviceCategory: "ServiceCategory",
+  service: "Service",
+  servicePrice: "ServicePrice",
+  contentPage: "ContentPage",
+  contentRevision: "ContentRevision",
+  mediaAsset: "MediaAsset",
+  redirect: "Redirect",
 } as const;
 
 type ModelName = keyof typeof MODEL_NAMES;
@@ -58,7 +68,11 @@ function normalizeInput(value: any): any {
   return value;
 }
 
-const DATETIME_FIELDS = new Set(["createdAt", "updatedAt", "paidAt", "expiresAt", "signedAt"]);
+const DATETIME_FIELDS = new Set([
+  "createdAt", "updatedAt", "paidAt", "expiresAt", "signedAt",
+  // PP Content OS Tahap 1 (v1.43.0)
+  "promoUntil", "publishedAt", "effectiveFrom", "lastLoginAt",
+]);
 
 /**
  * Ratakan kunci compound-unique gaya Prisma 7 (mis. "weekStart_slotIndex":

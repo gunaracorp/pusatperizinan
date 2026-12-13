@@ -34,9 +34,9 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.42.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.43.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
-[![Model Data](https://img.shields.io/badge/Model_Data-20-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
+[![Model Data](https://img.shields.io/badge/Model_Data-29-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
 ![Roadmap](https://img.shields.io/badge/Roadmap-12_Fase_%C2%B7_99_Langkah-7C3AED?style=flat-square)
 ![Animasi](https://img.shields.io/badge/Motion-Reduced_Motion_Siap-059669?style=flat-square)
@@ -97,7 +97,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.42.0 ("Benchmark Harga Pasar Perizinan" — riset harga konsultan lain Desember 2026 + halaman `/kbli/benchmark-harga` + kalibrasi harga tier per KBLI di bawah pasar; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.43.0 ("PP Content OS Fondasi Layanan CMS" — audit terstruktur PP Content OS + Tahap 1: 9 model konten database baru, tab admin "Layanan (CMS)", integrasi publik tanpa rebuild dengan proteksi URL terindeks; lihat [CHANGELOG](./CHANGELOG.md) dan [docs/PP-CONTENT-OS-AUDIT.md](./docs/PP-CONTENT-OS-AUDIT.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -161,6 +161,7 @@ Antarmuka katalog mendukung pencarian, filter, pengurutan, navigasi kategori, se
 - **KBLI:** katalog/kategori dan halaman detail yang sumbernya berada di <code>src/lib/kbli-catalog.ts</code> serta <code>src/lib/kbli-database.ts</code>.
 - **KBLI 2025 (v1.41.0):** database lengkap 1.559 kode resmi (Peraturan BPS No. 7/2025) di <code>src/lib/kbli2025-data.ts</code> — index <code>/kbli</code> dengan pencarian + filter, 21 halaman seksi A–U, halaman detail per kode berisi deskripsi, rentang modal usaha, dan harga jasa mulai (1 KBLI = 1 layanan), alias kategori lama tetap hidup, sitemap <code>/sitemap/kbli.xml</code> (1.580 URL), JSON-LD Service/Offer/FAQ/BreadcrumbList.
 - **Benchmark harga pasar (v1.42.0):** riset harga konsultan lain Desember 2026 di <code>src/lib/kbli-harga-pasar.ts</code> (MARKET_BANDS per risiko + BENCH_ROWS 16 layanan + sumber publik per baris) — halaman rujukan <code>/kbli/benchmark-harga</code> (JSON-LD Article + Dataset), seksi "Perbandingan Harga Pasar" + badge hemat di seluruh halaman kode KBLI, harga tier dikalibrasi di bawah pasar: risiko rendah mulai Rp 350 rb · menengah rendah Rp 1,25 jt · menengah tinggi Rp 4,5 jt · tinggi Rp 8,9 jt · izin khusus mulai Rp 3,5 jt; sitemap kbli kini 1.581 URL.
+- **PP Content OS — Layanan CMS (v1.43.0):** layanan katalog kini dapat dikelola dari Mission Control (tab "Layanan (CMS)") langsung ke database — 9 model baru (<code>Service</code>, <code>ServiceCategory</code>, <code>ServicePrice</code>, <code>ContentPage</code>, <code>ContentRevision</code>, <code>MediaAsset</code>, <code>Redirect</code>, <code>AdminUser</code>, <code>AuditLog</code>; total 29) dengan snapshot revisi + audit log otomatis per perubahan. Layanan terbit tampil di <code>/layanan</code> (ISR selektif <code>revalidate=300</code> + <code>revalidatePath</code> saat publish) dan <code>/layanan/{slug}</code> (render on-demand + JSON-LD Service/HowTo/FAQ) TANPA rebuild. URL terindeks aman: slug CMS yang menabrak slug statis ditolak 409 (<code>src/lib/layanan-static-slugs.ts</code>) dan resolver statis selalu menang; sitemap seksi baru <code>layanan-cms</code>; ping IndexNow otomatis saat terbit. Riwayat harga ACTIVE→SUPERSEDED tersimpan di <code>ServicePrice</code>. Rencana lanjutan 9 tahap: <code>docs/PP-CONTENT-OS-AUDIT.md</code>.
 - **Panduan:** daftar panduan dan konten SEO di <code>src/lib/seo-content.ts</code>.
 - **Kalender kepatuhan:** <code>/kalender-kepatuhan</code>.
 - **Testimoni:** halaman kategori dan detail masing-masing.
@@ -582,9 +583,9 @@ Nama variabel berikut ditemukan pada konfigurasi dan source aplikasi. Isi hanya 
 | Emisi kontrak | <code>generated/prisma8/contract.json</code> dan <code>contract.d.ts</code> |
 | Verifikasi artefak build | <code>scripts/verify-prisma-contract.mjs</code> |
 
-Dua puluh model data yang didefinisikan pada kontrak dan dilayani facade saat ini:
+Dua puluh sembilan model data yang didefinisikan pada kontrak dan dilayani facade saat ini:
 
-<code>Lead</code>, <code>Consultation</code>, <code>ChatMessage</code>, <code>LicenseCheck</code>, <code>Subscriber</code>, <code>Testimonial</code>, <code>DocumentCheck</code>, <code>RoadmapRequest</code>, <code>NotificationSetting</code>, <code>Order</code>, <code>Post</code>, <code>FollowUpLog</code>, <code>NotificationLog</code>, <code>EditorialSlot</code>, <code>RecoveryLog</code>, <code>CurrencyRate</code>, <code>OrderEvent</code>, <code>SignatureRequest</code>, <code>RefundTicket</code>, dan <code>FinalTestSubmission</code>.
+<code>Lead</code>, <code>Consultation</code>, <code>ChatMessage</code>, <code>LicenseCheck</code>, <code>Subscriber</code>, <code>Testimonial</code>, <code>DocumentCheck</code>, <code>RoadmapRequest</code>, <code>NotificationSetting</code>, <code>Order</code>, <code>Post</code>, <code>FollowUpLog</code>, <code>NotificationLog</code>, <code>EditorialSlot</code>, <code>RecoveryLog</code>, <code>CurrencyRate</code>, <code>OrderEvent</code>, <code>SignatureRequest</code>, <code>RefundTicket</code>, <code>FinalTestSubmission</code> — plus 9 model PP Content OS (v1.43.0): <code>AdminUser</code>, <code>AuditLog</code>, <code>ServiceCategory</code>, <code>Service</code>, <code>ServicePrice</code>, <code>ContentPage</code>, <code>ContentRevision</code>, <code>MediaAsset</code>, dan <code>Redirect</code>.
 
 ### Pilihan hosting database
 
@@ -596,7 +597,7 @@ Runtime Prisma ORM 8 di <code>src/prisma/db.ts</code> memakai driver PostgreSQL 
 | PostgreSQL di VPS sendiri | Produksi sederhana | Kontrol penuh, backup mandiri |
 | Prisma Postgres (managed, <code>prisma.io</code>) | Produksi/staging tanpa admin DB | Free tier: 200k operasi/bulan, 2 GB, hingga 50 database/workspace, tanpa kartu kredit; **tanpa backup otomatis di Free** — wajib jadwal <code>db:backup</code>; panduan lengkap: [PRISMA-POSTGRES-GRATIS.md](./docs/PRISMA-POSTGRES-GRATIS.md) |
 
-Aplikasi selalu terhubung ke **satu** database per <code>DATABASE_URL</code>; untuk isolasi, buat database terpisah (mis. produksi vs staging) dan pisahkan <code>.env</code>-nya. Hasil audit koneksi Task 69 (sandbox): <code>db:verify</code> PASS, smoke CRUD 18/18 PASS, audit 20/20 model dapat di-query.
+Aplikasi selalu terhubung ke **satu** database per <code>DATABASE_URL</code>; untuk isolasi, buat database terpisah (mis. produksi vs staging) dan pisahkan <code>.env</code>-nya. Hasil audit koneksi Task 69 (sandbox): <code>db:verify</code> PASS, smoke CRUD 18/18 PASS, audit 20/20 model dapat di-query. Task 74 (v1.43.0): 9 model PP Content OS tervalidasi <code>db:verify</code> PASS + <code>npx tsx scripts/verify-content-os.ts</code> 9/9 PASS.
 
 ### Perintah yang tersedia
 
