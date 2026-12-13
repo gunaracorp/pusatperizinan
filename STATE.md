@@ -46,7 +46,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 ## 4. Status Saat Ini (2026-12-14 — Task 77, Eksekusi Rencana Arsitektur P0-P2)
 
 - ✅ RENCANA ARSITEKTUR hasil audit read-only DISETUJUI owner ("SETUJUI RENCANA ARSITEKTUR") dan dieksekusi di branch `fix/public-build-optimization` (repo internal: `fix/internal-vercel-hardening`).
-- ✅ **P2 selective prerender**: `generateStaticParams` /layanan kini `getCoreSlugs()` + hub + katalog v2/v3 (±1.300 path; dulu ±9.900) + `revalidate = 300` (ISR) — matriks wilayah/kota/VO/negara (±6.900 path, ±20 GB) on-demand; proyeksi build ±29 GB → ±7-10 GB; URL & sitemap TIDAK berubah.
+- ✅ **P2 selective prerender**: `generateStaticParams` /layanan kini `getCoreSlugs()` + hub + katalog v2/v3 (±1.300 path; dulu ±9.900) + `revalidate = 300` (ISR) — matriks wilayah/kota/VO/negara (±6.900 path, ±20 GB) on-demand; TERUKUR CI 2026-12-14: 4.633 halaman diprerender (dulu ±13.700, −66%) & .next 14,7 GB (dulu 25-29 GB) — build-report otomatis; URL & sitemap TIDAK berubah.
 - ✅ **P1 payload**: /kbli 1.559 kartu & /katalog-merger JSON 1,3 MB kini via endpoint statis `/api/kbli-index` & `/api/katalog-merger-data` (cache 1 hari, skeleton client) — crawl path tetap (seksi server-rendered di /kbli).
 - ✅ **P0**: lockfile di-commit (P-08); `scripts/build-report.mjs` menempel di build (baseline terukur otomatis); .env.example +CSP_REPORT_ONLY/NEXT_CPU_COUNT.
 - ✅ **P3 receiver + P-01/P-02**: /api/internal/revalidate ber-whitelist 17 seksi + logging; 3 endpoint cron fail-closed + preferensi Bearer.

@@ -126,7 +126,10 @@ Eksekusi rencana optimasi hasil AUDIT ARSITEKTUR (P0–P2 + P3/P6) yang disetuju
 - URL terindeks: 11.898 (tetap — **nol URL berubah**) · Halaman diprerender: ±13.700 → **±4.000** (proyeksi; terukur via build-report) · Model data: 30 · Sitemap seksi: 16 · Dependensi baru: 0.
 
 ### 🧪 QA
-- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `next build --experimental-build-mode compile` OK · `ver.json` regenerasi OK (v1.46.0, 70 rilis) · smoke `/api/kbli-index` & `/api/katalog-merger-data` dirancang force-static + `Cache-Control` publik.
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `ver.json` regenerasi OK (v1.46.0, 70 rilis).
+- **Build produksi penuh GitHub Actions (ubuntu, npm run build) = SUCCESS** — build-report terukur: **4.633 halaman diprerender** (/layanan 1.720 · /kbli 1.582 · /glosarium 215 · industri 162 · biaya 119 · syarat 119 · bandingkan 79 · katalog 32 · panduan 25 · sitemap 16), **ukuran .next akhir 14,7 GB** (dulu ±25-29 GB untuk ±13.700 halaman — −48%; cache 0 B karena pasca-build dibersihkan). Inti SEO utuh: /kbli 1.582, glosarium 215, landing, biaya/syarat/industri diprerender penuh.
+- Smoke runtime lokal: `/kbli`, `/katalog-merger`, `/layanan/nib`, `/layanan/nib-jawa-barat` (matriks on-demand) = 200; `/api/kbli-index` 1.559 item; `/api/katalog-merger-data` 1.559×500; whitelist revalidate menolak `/api/stats` & traversal `../`, menerima `/blog` & `/layanan/nib`.
+- Fix lanjutan pasca-push (Task 77): nama step CI hash gate dikutip — dulu `kanonik: repo` di dalam nama memecah parse YAML (workflow invalid → run gagal tanpa job).
 
 ---
 <a id="v1-45-0"></a>
