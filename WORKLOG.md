@@ -878,3 +878,19 @@ Work Log:
 Stage Summary:
 - Deliverable: v1.42.0 — perbandingan harga kini SISTEM, bukan klaim: 1.559 halaman kode KBLI + halaman seksi + halaman benchmark semuanya menampilkan kisaran pasar konsultan lain dengan sumber yang bisa diklik, dan harga kita diposisikan sesuai keputusan owner (UMKM anchor 350 rb; jalur premium diskon kecil 10–17% tepat di bawah pasar).
 - Catatan owner: rentang bertanda "estimasi agregat" adalah agregasi penawaran pasar (jujur dilabeli, tidak pernah dicampur sebagai harga published) — bila punya akses daftar resmi risiko OSS per kode, kirim untuk menghapus label estimasi; PAT GitHub yang di-share di percakapan sebaiknya di-revoke setelah push (pola keamanan Task 70).
+
+---
+Task ID: 73
+Agent: main (mode Master Polymath + Sage Universal — owner: "buatkan katalog 1559 services untuk kerjaan semua karyawan, patokan KBLI 2025, cek pusatperizinan.com baru berapa layanan, buat katalog WA Business dalam Excel yang sangat rapih, bukti link 1.559 katalog, buatkan harga modal, harga dasar, harga jual di Excel lengkap dengan link & nama jasa, riset juga harga kompetitor")
+Task: Ekspor data katalog 1.559 kode KBLI 2025 dari library situs → Excel katalog WA Business 5 sheet dengan harga kompetitor (survei 13 sumber Des 2026), harga modal/dasar/jual per baris, dan 1.559 link bukti halaman produk.
+
+Work Log:
+- VERIFIKASI JUMLAH: dump KBLI_PAGES via npx tsx → 1.559 halaman = 1.559 kode (semua live di HEAD b5e2b66); distribusi jalur: menengah-rendah 901 / rendah 459 / tinggi 103 / menengah-tinggi 96; 903 kode punya izin khusus tambahan.
+- TOOL BARU scripts/dump-kbli-export.ts — dump JSON (kode/judul/slug/URL/risiko/priceFrom/band pasar/benchmark/sumber) dari sumber kebenaran situs, anti-drift: Excel selalu sinkron dengan harga berjalan.
+- EXCEL (Katalog-WA-1559-Layanan-KBLI-2025.xlsx, 5 sheet, 0,3 MB): PANDUAN (hasil verifikasi situs, 8 langkah kerja WA Business per layanan, 5 aturan harga, ringkasan 4 tier, definisi 20 kolom, tips) · KATALOG 1.559 baris × 20 kolom (No / Kode / Nama Jasa / Seksi / Risiko / Nama Produk WA / Link bukti hyperlink / kompetitor min-tipikal-maks / hemat vs pasar / harga modal / harga dasar / harga jual / margin / izin khusus / status dropdown + conditional formatting / petugas / catatan) · REKAP (KPI potensi pendapatan & margin + progres status + distribusi risiko + per seksi A–U, semua live formula) · RISET HARGA (4 band pasar + 16 benchmark layanan populer + 15 sumber link publik + metodologi) · REVIEW (7 pemeriksaan otomatis, tab amber).
+- MODEL HARGA (konsisten keputusan owner Task 72 — "menengah tinggi, di bawah harga tinggi, jangan terlalu murah"): harga jual = harga berjalan situs (rendah 350 rb / MR 1,25 jt / MT 4,5 jt / T 8,9 jt); harga dasar = batas bawah nego (300 rb / 1 jt / 3,5 jt / 6,5 jt); harga modal = estimasi internal (150 rb / 450 rb / 1,75 jt / 4,2 jt); izin khusus penawaran terpisah mulai 3,5 jt.
+- QA: recalc LibreOffice 3.237 formula 0 error · audit 0 error · scan hanya pola baris TOTAL (by design) · validate exit 0 · REVIEW 7/7 PASS (1.559 baris · total status = kode · potensi pendapatan Rp 2.635.600.000 · semua link berdomain pusatperizinan.com/kbli · harga jual > 0 · dasar ≤ jual · seksi = total) · render visual 57 halaman diperiksa: tanpa "###", teks panjang auto-fit, tabel tier/sumber tidak terpotong.
+- Tanpa perubahan kode aplikasi — APP_VERSION tetap 1.42.0; Excel tersimpan di workspace owner (bukan artefak repo).
+
+Stage Summary:
+- Deliverable: Excel katalog WA Business siap dibagikan ke karyawan — 1 baris = 1 produk = 1 link bukti halaman; harga terkunci sesuai strategi "di bawah pasar, bukan lebai" dan selalu bisa diregenerasi sinkron dengan situs via dump-kbli-export.ts.
