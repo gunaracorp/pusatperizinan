@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 
 // ============================================================
@@ -36,7 +37,10 @@ async function safeCount(model: () => Promise<number>): Promise<number> {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/stats");
+    if (guard) return guard;
   // allSettled-paralel per model: satu kegagalan TIDAK membatalkan lainnya
   const [totalLeads, totalChecks, totalConsults] = await Promise.all([
     safeCount(() => db.lead.count()),

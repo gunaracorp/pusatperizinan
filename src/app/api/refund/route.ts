@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { getEffectiveSettings, sendTelegram, sendWhatsapp } from "@/lib/notify";
 
@@ -27,6 +28,10 @@ function str(v: unknown, max = 300): string {
 }
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/refund");
+  if (guard) return guard;
+
   try {
     const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body) {

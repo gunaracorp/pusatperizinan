@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 
 // ============================================================
@@ -15,9 +16,12 @@ import { db } from "@/lib/db";
 const MAX_SIGNATURE_CHARS = 1_500_000; // ±1,1 MB PNG — lebih dari cukup utk canvas 600×200
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/signature/[id]");
+    if (guard) return guard;
   try {
     const { id } = await params;
     const sig = await db.signatureRequest.findUnique({ where: { id } });
@@ -52,6 +56,10 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/signature/[id]");
+  if (guard) return guard;
+
   try {
     const { id } = await params;
     const sig = await db.signatureRequest.findUnique({ where: { id } });

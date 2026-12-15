@@ -91,3 +91,6 @@ dev.log
 download/
 examples/
 mini-services/
+
+# Runtime data (kupon kuota store dsb.) — jangan ikut repo
+.data/

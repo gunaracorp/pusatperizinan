@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { applyOrderStatus } from "@/lib/payment/orders";
 
@@ -12,6 +13,10 @@ import { applyOrderStatus } from "@/lib/payment/orders";
 // ============================================================
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/payment/demo-pay");
+  if (guard) return guard;
+
   try {
     if (process.env.PAYMENT_DEMO_MODE !== "true") {
       return NextResponse.json(

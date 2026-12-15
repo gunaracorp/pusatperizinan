@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.46.0";
+export const APP_VERSION = "1.49.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh";
+export const RELEASE_NAME = "Transparansi Patuh PDP — Status Publik & Cookie Consent";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-14";
+export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -46,6 +46,45 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.49.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Transparansi Patuh PDP — Status Publik & Cookie Consent",
+      taskId: "80",
+      highlights: [
+        "ROADMAP-99 langkah 71: halaman status publik /status — 5 komponen (Database PostgreSQL, Gateway Pembayaran, Notifikasi ops Telegram/WA, IndexNow, penjaga endpoint cron) dievaluasi LIVE saat halaman dimuat (force-dynamic, bukan cache); GET /api/health JSON untuk uptime monitor eksternal (200 sehat / 503 terdegradasi); GET /api/cron/uptime fail-closed CRON_SECRET → alert Telegram env-gated dengan dedup 30 menit per komponen; mesin tunggal src/lib/uptime.ts; tautan 'Status Sistem' di footer; noindex agar indeks SEO tetap.",
+        "ROADMAP-99 langkah 72: banner persetujuan cookie UU 27/2022 (PDP) sitewide — 'Terima Semua' / 'Hanya Esensial', keputusan di localStorage pp-consent-v1 + CustomEvent live (banner menutup tanpa reload), tunda tampil 1,2 detik demi LCP, sembunyi di /admin & /webmaster.",
+        "GA4 + Microsoft Clarity kini fail-closed DI BELAKANG persetujuan: tanpa keputusan → nol script pihak ketiga dimuat; loader gtag.js hardcode di root layout (dobel loader era PERF-10) dihapus — pemuatan kini tunggal via <Analytics/> setelah consent, tetap lazyOnload (CWV terjaga); dataLayer stub di <head> dipertahankan agar event yang lebih dulu tetap antre & replay.",
+        "Kebijakan Privasi v2.1: seksi 'Cookie, LocalStorage & Teknologi Serupa' direvisi (id+en) — membedakan penyimpanan esensial (pp-lang, pp-cart-v1, pp-consent-v1) vs analitik opsional, cara mengubah keputusan; PRIVACY_VERSION 2.0 → 2.1, tanggal kebijakan 15 Desember 2026.",
+        "ROADMAP-99 langkah 73 dicentang retroaktif (koreksi pencatatan): /ketentuan-refund + checkbox persetujuan checkout sudah terpenuhi pada rilis sebelumnya — kotaknya terlewat karena rilis masuk seksi [Unreleased] tanpa bump SemVer; WORKLOG Task 71 sudah mencatatnya.",
+      ],
+    },
+    {
+      version: "1.48.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Perisai API Total — Rate Limit Semua /api/*",
+      taskId: "79",
+      highlights: [
+        "ROADMAP-99 langkah 70: rate limiting diperluas dari 5 endpoint (Task 76) menjadi PERISAI SEMUA /api/* — tabel tier terpusat API_TIER_LIMITS di src/lib/api-rate-limit.ts: ai 10 (chat/roadmap/license-checker/document-checker), restricted 10, indexnow 10, write 12 (payment/create, demo-pay, refund, subscribe, signature, leads, coupon), read 60 (config, service-resolve, status, activity, stats, og, health), cron/internal/webhook 120, beacon 300 (vitals) — request/menit/IP, sliding window in-memory (pola repo; multi-replika nanti → Redis).",
+        "Guard satu baris enforceRateLimit(pathname) terpasang di 25 handler route dinamis; 5 endpoint ber-guard lama kini membaca limit dari tabel terpusat (nol drift, nol dobel hitung); route force-static (kbli-index, katalog-merger-data, sitemap-index, version) dieksekusi saat build sehingga tidak berjalan per-request — tidak dipasangi guard; /api/rekrutmen/final-test mempertahankan limiter lokalnya sebagai defense-in-depth.",
+        "Respons throttle standar HTTP 429 + Retry-After + X-RateLimit-Limit-Per-Minute, body JSON aman untuk semua konsumen (browser, gateway, monitor).",
+      ],
+    },
+    {
+      version: "1.47.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Mesin Promo — Kupon Flash Sale & Upsell Cerdas",
+      taskId: "78",
+      highlights: [
+        "ROADMAP-99 langkah 11: kupon & flash sale engine server-only src/lib/coupons.ts — kode promo dengan jendela waktu (startsAt/endsAt → countdown di checkout), kuota total per kode tersimpan .data/coupon-usage.json (tulis atomik tmp+rename, idempoten per orderNo), scope per kategori paket / id paket / prefix kode katalog v1-v3, minAmount, maxDiscount, saklar aktif — owner mengubah kupon tanpa deploy database (skema contract.prisma TIDAK tersentuh, hash-gate lintas repo aman).",
+        "Anti-tamper penuh: validasi + perhitungan diskon SELALU server-side di /api/payment/create (kupon dikirim hanya sebagai kode; invalid/expired/kuota-habis/out-of-scope = HTTP 400 dengan alasan berbahasa Indonesia — tidak ada diskon diam-diam); endpoint pratinjau POST /api/coupon/validate me-resolve ulang harga tiap item via pricing.ts/service-order.ts; kupon tercatat di notes order ('Kupon: CODE (−Rp N)') untuk visibilitas ops.",
+        "UI checkout: input kode promo + badge diskon berlabel, countdown berjalan (client-only, anti SSR mismatch), sisa kuota, total bayar setelah kupon, revalidasi senyap saat keranjang berubah (kupon out-of-scope dilepas otomatis dengan pesan); 3 kupon starter: TUTUPTAHUN (10%, maks Rp500rb, kuota 100), UMKM150 (Rp150rb untuk NIB/SS/PT Perorangan, kuota 50), BADANUSAHA15 (15% CV/PT, maks Rp1jt, kuota 20).",
+        "ROADMAP-99 langkah 13: upsell cerdas 'Klien seperti Anda juga mengambil…' — src/lib/upsell.ts deterministik FNV-1a (pola social-proof.ts) dengan peta pelengkap antar-kategori; 2 kartu rekomendasi (Pilih / +Keranjang) otomatis mengecualikan item terpilih & isi keranjang; harga tampilan selalu di-resolve ulang server.",
+      ],
+    },
     {
       version: "1.46.0",
       date: "2026-12-14",

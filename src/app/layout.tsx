@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
@@ -7,6 +6,7 @@ import { SeoJsonLd } from "@/components/landing/seo-jsonld";
 import { Analytics } from "@/components/landing/analytics";
 import { FloatingWhatsApp } from "@/components/landing/floating-whatsapp";
 import { ActivityFeed } from "@/components/landing/activity-feed";
+import { CookieConsent } from "@/components/landing/cookie-consent";
 import VitalsReporter from "@/components/seo/vitals-reporter";
 import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
@@ -22,18 +22,17 @@ const geistMono = Geist_Mono({
 });
 
 // ============================================================
-// GOOGLE ANALYTICS 4 — G-KMZRQJQXCB (AKTIF DI SETIAP HALAMAN)
-// Ditulis langsung di <head> root layout → tercetak di HTML semua
-// halaman (satu pintu, nol terlewat). NEXT_PUBLIC_GA_ID bisa menimpa
-// bila kelak ganti properti; fallback hardcode menjamin GA tetap
-// aktif walau .env tidak ikut saat deploy statis cPanel.
+// GOOGLE ANALYTICS 4 — G-KMZRQJQXCB (ROADMAP-99 langkah 72, v1.49.0)
+// Loader gtag.js PINDAH ke <Analytics /> (client) yang kini berada
+// DI BELAKANG persetujuan cookie UU PDP — tanpa consent, script
+// pihak ketiga tidak dimuat (fail-closed). Fallback hardcode
+// G-KMZRQJQXCB dipindah ke Analytics; NEXT_PUBLIC_GA_ID bisa menimpa.
 // Event konversi yang mengalir otomatis dari komponen situs:
 //   generate_lead  (hero, lead-form, final-cta, kalkulator, kontak)
 //   sign_up        (kursus email)
 //   chat_message   (AI chat RIZKI)
 //   whatsapp_click (tombol WhatsApp mengambang)
 // ============================================================
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-KMZRQJQXCB";
 
 // ============================================================
 // PUSATPERIZINAN.COM — Metadata SEO Supercharged
@@ -239,21 +238,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {/* PERF-10: GA4 (194KB) di-lazy-load via next/script strategy
-            "lazyOnload" — unduh & evaluasi setelah window.onload + idle
-            browser. Data layer stub tetap inline di <head>, sehingga
-            SEMUA event (generate_lead, sign_up, whatsapp_click) yang
-            terjadi lebih dulu tetap terkirim saat gtag.js aktif.
-            Dampak PSI: TBT turun tajam (script pihak ketiga keluar dari
-            jalur kritis interaksi). */}
-        <Script
-          strategy="lazyOnload"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        />
-        <Script id="ga-init" strategy="lazyOnload">
-          {`gtag('js', new Date());
-  gtag('config', '${GA_ID}');`}
-        </Script>
+        {/* ROADMAP-99 langkah 72 (UU PDP): GA4/Clarity kini di-behind
+            persetujuan cookie — komponen <Analytics /> (client, di bawah)
+            memuat gtag.js lazyOnload HANYA setelah consent "granted";
+            tanpa keputusan → tanpa script pihak ketiga (fail-closed).
+            Data layer stub di <head> tetap: event trackEvent() yang
+            lebih dulu antre & replay otomatis saat script aktif. */}
         <LanguageProvider>
           {children}
           <SeoJsonLd />
@@ -267,6 +257,9 @@ export default function RootLayout({
           {/* ROADMAP-99 langkah 46: Live activity feed (data nyata
               ter-anonimkan; sembunyi di /, /admin, /webmaster, /checkout). */}
           <ActivityFeed />
+          {/* ROADMAP-99 langkah 72: banner persetujuan cookie UU PDP —
+              keputusan pengunjung menentukan pemuatan analytics. */}
+          <CookieConsent />
         </LanguageProvider>
       </body>
     </html>

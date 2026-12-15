@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 
 // ============================================================
@@ -20,6 +21,10 @@ function normalizeWa(raw: string): string | null {
 }
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/subscribe");
+  if (guard) return guard;
+
   try {
     const body = await req.json();
     const name = String(body?.name ?? "").trim();
@@ -70,7 +75,10 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/subscribe");
+    if (guard) return guard;
   try {
     const count = await db.subscriber.count();
     return NextResponse.json({ ok: true, count: BASELINE + count });

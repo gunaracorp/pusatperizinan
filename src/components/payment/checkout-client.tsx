@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import {
   ShieldCheck, Clock, BadgeCheck, Loader2, ChevronRight, Users,
   Wallet, Landmark, QrCode, Store, Sparkles, Lock, ShoppingCart, Trash2, Plus,
+  Tag, Timer, TrendingUp,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -15,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { PACKAGES, getPackage, fmtRupiah, PAKET_LABEL, type PaketLayanan } from "@/lib/pricing";
 import { socialProofFor } from "@/lib/social-proof";
+import { upsellFor } from "@/lib/upsell";
 import { useCartStore, cartTotal, type CartItem } from "@/lib/cart";
 
 // ============================================================
@@ -41,6 +43,15 @@ interface CreateResponse {
   manualMode?: boolean;
   demoMode?: boolean;
   error?: string;
+}
+
+/** Pratinjau kupon dari server (langkah 11 — harga & diskon server-truth). */
+interface CouponPreview {
+  code: string;
+  label: string;
+  totalDiscount: number;
+  endsAt: string | null;
+  remaining: number | null;
 }
 
 const CATEGORY_ORDER: PaketLayanan["category"][] = ["kepatuhan", "konsultasi", "izin", "legalitas", "sertifikasi"];
@@ -159,6 +170,110 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
 
   const orderTotal = useMemo(() => cartTotal(orderItems), [orderItems]);
 
+  // ---------- ROADMAP-99 langkah 11 — kupon & flash sale ----------
+  // Kode diketik klien → divalidasi server (/api/coupon/validate dengan
+  // daftar id; harga di-resolve ulang server). Client hanya menampilkan
+  // hasil: diskon, sisa kuota, dan countdown endsAt (flash sale).
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<CouponPreview | null>(null);
+  const [couponMsg, setCouponMsg] = useState<string | null>(null);
+  const [couponChecking, setCouponChecking] = useState(false);
+  /** Tick countdown — null saat SSR/hidrasi agar tidak mismatch. */
+  const [nowTick, setNowTick] = useState<number | null>(null);
+
+  async function validateCoupon(code: string): Promise<boolean> {
+    setCouponChecking(true);
+    setCouponMsg(null);
+    try {
+      const res = await fetch("/api/coupon/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, items: orderItems.map((i) => i.id) }),
+      });
+      const j = await res.json();
+      if (j.ok) {
+        setCoupon({
+          code: j.code,
+          label: j.label,
+          totalDiscount: j.totalDiscount,
+          endsAt: j.endsAt ?? null,
+          remaining: j.remaining ?? null,
+        });
+        setCouponMsg(null);
+        return true;
+      }
+      setCoupon(null);
+      setCouponMsg(j.error || "Kupon tidak dapat diterapkan");
+      return false;
+    } catch {
+      setCoupon(null);
+      setCouponMsg("Gagal memeriksa kupon — periksa koneksi");
+      return false;
+    } finally {
+      setCouponChecking(false);
+    }
+  }
+
+  // Revalidasi senyap saat isi pesanan berubah (kupon ber-scope bisa
+  // tak lagi mencakup item baru) — kupon bermasalah dilepas otomatis.
+  useEffect(() => {
+    if (!coupon) return;
+    let alive = true;
+    fetch("/api/coupon/validate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: coupon.code, items: orderItems.map((i) => i.id) }),
+    })
+      .then((r) => r.json())
+      .then((j) => {
+        if (!alive) return;
+        if (j.ok) {
+          setCoupon({ code: j.code, label: j.label, totalDiscount: j.totalDiscount, endsAt: j.endsAt ?? null, remaining: j.remaining ?? null });
+        } else {
+          setCoupon(null);
+          setCouponMsg(j.error || "Kupon dilepas: tidak berlaku untuk isi pesanan saat ini");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [orderItems]);
+
+  // Countdown flash sale — hanya jalan di client setelah mount (anti SSR mismatch).
+  useEffect(() => {
+    if (!coupon?.endsAt) return;
+    setNowTick(Date.now());
+    const t = setInterval(() => setNowTick(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [coupon?.endsAt]);
+
+  const couponDiscount = coupon?.totalDiscount ?? 0;
+  const finalOrderTotal = Math.max(0, orderTotal - couponDiscount);
+  // Countdown flash sale — dihitung langsung (tanpa memo): render ulang
+  // tiap detik sudah dipicu nowTick, memoisasi hanya menambah aturan lint.
+  let countdown: string | null = null;
+  if (coupon?.endsAt && nowTick != null) {
+    const diff = new Date(coupon.endsAt).getTime() - nowTick;
+    if (diff <= 0) {
+      countdown = "Berakhir";
+    } else {
+      const d = Math.floor(diff / 86_400_000);
+      const h = Math.floor((diff % 86_400_000) / 3_600_000);
+      const m = Math.floor((diff % 3_600_000) / 60_000);
+      const s = Math.floor((diff % 60_000) / 1000);
+      countdown = d > 0 ? `${d} hari ${h} jam ${m} mnt` : `${h} jam ${m} mnt ${s} dtk`;
+    }
+  }
+
+  // ---------- ROADMAP-99 langkah 13 — upsell cerdas ----------
+  // "Klien seperti Anda juga mengambil…" — deterministik FNV-1a dari
+  // bundle & kategori (lib/upsell.ts); harga server-truth pricing.ts.
+  const upsellItems = useMemo(
+    () => upsellFor(paket.id, orderItems.map((i) => i.id), 2),
+    [paket.id, orderItems]
+  );
+
   async function submit() {
     setError(null);
     if (name.trim().length < 3) return setError("Mohon isi nama lengkap (min. 3 huruf).");
@@ -183,6 +298,7 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
             email: email.trim() || undefined,
             notes: notes.trim() || undefined,
             method: method || undefined,
+            couponCode: coupon?.code || undefined, // langkah 11 — kode saja; diskon dihitung server
           }),
         });
         const json: CreateResponse = await res.json();
@@ -210,9 +326,10 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
       return;
     }
 
-    // Total gabungan DIKUNCI saat submit — keranjang dikosongkan setelah ini
-    // sehingga memo orderTotal tak lagi merepresentasikan pesanan.
-    const totalAtSubmit = orderTotal;
+    // Total gabungan DIKUNCI saat submit (sudah termasuk diskon kupon) —
+    // keranjang dikosongkan setelah ini sehingga memo orderTotal tak lagi
+    // merepresentasikan pesanan.
+    const totalAtSubmit = finalOrderTotal;
     if (first) setCreated(first);
     setCreatedMulti({ ok, failed, total: totalAtSubmit });
     cartClear();
@@ -462,6 +579,44 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
               );
             })}
           </div>
+          {/* ROADMAP-99 langkah 13 — upsell cerdas: rekomendasi pelengkap
+              deterministik dari data bundle & kategori (lib/upsell.ts);
+              harga tampilan — server selalu resolve ulang. */}
+          <div className="rounded-xl border border-dashed border-primary/30 bg-primary/5 p-4">
+            <p className="flex items-center gap-1.5 text-sm font-bold">
+              <TrendingUp className="h-4 w-4 text-primary" aria-hidden /> Klien seperti Anda juga mengambil
+            </p>
+            <div className="mt-3 grid sm:grid-cols-2 gap-3">
+              {upsellItems.map((u) => (
+                <div key={u.id} className="flex flex-col gap-2 rounded-lg border bg-card p-3">
+                  <p className="text-xs font-bold leading-snug">{u.name}</p>
+                  <p className="flex-1 text-[11px] text-muted-foreground line-clamp-2">{u.tagline}</p>
+                  <p className="text-sm font-extrabold text-primary">{fmtRupiah(u.price)}</p>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 rounded-lg text-[11px] font-bold"
+                      onClick={() => setSelectedId(u.id)}
+                    >
+                      Pilih
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 rounded-lg text-[11px] font-bold"
+                      onClick={() =>
+                        cartAdd({ id: u.id, name: u.name, price: u.price, strike: u.strike, duration: u.duration })
+                      }
+                      disabled={cartItems.some((i) => i.id === u.id)}
+                    >
+                      <Plus className="h-3 w-3" /> Keranjang
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* KANAN: data + ringkasan */}
@@ -594,7 +749,7 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                 ) : (
                   <>
                     {cartHydrated && cartItems.length > 0 && <ShoppingCart className="h-4 w-4" />}
-                    Bayar Sekarang — {fmtRupiah(orderTotal)}
+                    Bayar Sekarang — {fmtRupiah(finalOrderTotal)}
                   </>
                 )}
               </Button>
@@ -661,6 +816,53 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                 ))}
               </ul>
 
+              {/* ROADMAP-99 langkah 11 — kupon & flash sale: input kode,
+                  validasi server, countdown jendela promo. Diskon final
+                  selalu dihitung ulang server saat order dibuat. */}
+              <div className="border-t border-primary/20 pt-3 space-y-2">
+                <Label htmlFor="ck-coupon" className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                  <Tag className="h-3.5 w-3.5" aria-hidden /> Kode promo / flash sale
+                </Label>
+                <div className="flex gap-2">
+                  <Input
+                    id="ck-coupon"
+                    placeholder="cth: TUTUPTAHUN"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                    className="font-mono uppercase"
+                    autoComplete="off"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => (couponInput.trim() ? validateCoupon(couponInput.trim()) : undefined)}
+                    disabled={couponChecking || !couponInput.trim()}
+                    className="shrink-0 rounded-lg text-xs font-bold"
+                  >
+                    {couponChecking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Pakai"}
+                  </Button>
+                </div>
+                {coupon && (
+                  <div className="rounded-lg border border-primary/30 bg-primary/5 px-3 py-2 text-xs space-y-1">
+                    <p className="flex items-center justify-between gap-2 font-semibold text-primary">
+                      <span className="min-w-0 truncate">{coupon.label}</span>
+                      <span className="shrink-0">−{fmtRupiah(coupon.totalDiscount)}</span>
+                    </p>
+                    <p className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1">
+                        <Timer className="h-3 w-3" aria-hidden />
+                        {countdown ? (countdown === "Berakhir" ? "Promo berakhir" : `Berakhir dalam ${countdown}`) : "Promo terbatas waktu"}
+                      </span>
+                      {coupon.remaining != null && <span className="shrink-0">sisa kuota {coupon.remaining}×</span>}
+                    </p>
+                  </div>
+                )}
+                {couponMsg && (
+                  <p role="alert" className="text-[11px] font-semibold text-destructive">{couponMsg}</p>
+                )}
+              </div>
+
               {/* ROADMAP-99 langkah 10 — keranjang multi-layanan: tambah layanan,
                   hapus, dan total gabungan. Hanya dirender setelah rehidrasi
                   persist (anti flash SSR). */}
@@ -711,6 +913,14 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                     {cartItems.some((i) => i.id === paket.id) ? "Sudah ada di keranjang" : "Tambah layanan ini ke keranjang"}
                   </Button>
                 </div>
+              )}
+              {/* ROADMAP-99 langkah 11/10 — total akhir setelah diskon kupon
+                  (1 layanan = 1 pesanan; diskon server-truth per pesanan). */}
+              {(coupon || (cartHydrated && cartItems.length > 0)) && (
+                <p className="flex items-center justify-between border-t border-primary/20 pt-3 text-sm font-bold">
+                  <span>Total bayar{coupon ? " setelah kupon" : " gabungan"}</span>
+                  <span className="text-primary">{fmtRupiah(finalOrderTotal)}</span>
+                </p>
               )}
             </CardContent>
           </Card>

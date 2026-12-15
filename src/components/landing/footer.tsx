@@ -139,6 +139,7 @@ const COMPANY_LINKS = [
   { label: "Tim & Redaksi", href: "/tim" },
   { label: "Lowongan Kerja Khusus Wanita", href: "/lowongan-kerja" },
   { label: "FAQ", href: "/faq" },
+  { label: "Status Sistem (Real-Time)", href: "/status" },
   { label: "Webmaster Tools Master (26 Mesin)", href: "/webmaster" },
 ];
 

@@ -973,3 +973,61 @@ Work Log:
 
 Stage Summary:
 - v1.46.0 — repo publik menutup akar masalah pembengkakan storage: build hanya membakar ±4.000 halaman inti (proyeksi ±7-10 GB, dari ±29 GB), halaman matriks hidup via on-demand + ISR 300 s, payload /kbli & /katalog-merger dipecah ke endpoint statis cacheable, webhook revalidate ber-whitelist, cron fail-closed, lockfile terkunci, kontrak DB ber-hash-gate dua repo. Rekomendasi owner berikutnya: merge ke main → pantau build-report pertama di Hostinger (target < 10 GB) + retensi salinan hbuilds 2 (P4, via hPanel) + rotasi 6 password lama dashboard (P5 lanjutan).
+
+---
+
+Task ID: 78
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 2 langkah 11 (kupon & flash sale engine) + langkah 13 (upsell cerdas di checkout) — rilis v1.47.0 "Mesin Promo". Konversi checkout naik kelas dengan harga & diskon tetap server-truth, tanpa menyentuh skema database (hash-gate lintas repo aman).
+
+Work Log:
+- Baca ulang ROADMAP-99.md + STATE.md + WORKLOG 3 entri terakhir; pemetaan sisa langkah yang TIDAK terblokir kredensial owner (1/2/4 = Midtrans/GSC/GA4 produksi) → terpilih langkah 11+13 (P2, dampak revenue langsung, self-contained di repo ini)
+- Engine src/lib/coupons.ts (server-only): CouponDef (code/label/kind percent|fixed/value/maxDiscount/minAmount/categories/packageIds/catalogPrefixes/startsAt/endsAt/quota/active) + evaluateCoupon (9 alasan penolakan ber-slug) + computeDiscount (klamp final ≥ Rp 1.000 — gateway menolak Rp 0) + recordCouponUse idempoten per orderNo + kuota tersimpan .data/coupon-usage.json ATOMIK (write tmp → rename; cache memori; ENOENT → store kosong; kegagalan disk tak meledakkan order)
+- Endpoint baru POST /api/coupon/validate (tier write 12/mnt): menerima {code, items[]} MAKS 12 item — harga di-resolve ulang server via getPackage/resolveAnyService (anti-tamper), balik diskon per item + total + endsAt + sisa kuota; pesan error berbahasa Indonesia per alasan penolakan
+- /api/payment/create: body +couponCode; evaluasi kupon SETELAH harga server resolved (category/isCatalog ikut ke evaluator untuk scope); invalid/expired/kuota-habis/scope/min_amount/no_effect = HTTP 400 + alasan (tanpa diskon diam-diam); amount = finalAmount; gateway Midtrans/Tripay + Order.amount memakai amount terdiskon; notes order di-suffix "Kupon: CODE (−Rp N)"; recordCouponUse dipanggil hanya setelah order sukses (try/catch terpisah)
+- UI checkout-client.tsx: state kupon (input uppercase, status checking/ok/error) + validateCoupon() ke endpoint pratinjau; badge diskon berlabel + sisa kuota; countdown endsAt via tick 1 dtk (nowTick null saat SSR — anti hydration mismatch); baris "Total bayar setelah kupon"; tombol Bayar memakai finalOrderTotal; submit mengirim couponCode per item; useEffect revalidasi senyap saat orderItems berubah (kupon out-of-scope dilepas + pesan); 3 kupon starter: TUTUPTAHUN 10% maks 500rb kuota 100 s/d 31-12-2026 · UMKM150 Rp150rb (NIB/SS-NPWP/PT Perorangan + BU-*) kuota 50 · BADANUSAHA15 15% maks 1jt (legalitas) kuota 20 s/d 15-01-2027
+- Upsell src/lib/upsell.ts (langkah 13): FNV-1a 32-bit (pola social-proof.ts) + peta pelengkap antar-kategori COMPLEMENT (izin→legalitas/kepatuhan, legalitas→izin/kepatuhan, kepatuhan→izin/konsultasi, sertifikasi→izin/kepatuhan, konsultasi→izin/kepatuhan); upsellFor(seed, excludeIds, 2) — rotasi deterministik per seed, 2 kartu "Klien seperti Anda juga mengambil" di kolom pilih-layanan dengan tombol Pilih/+Keranjang, otomatis mengecualikan item terpilih & keranjang
+- VERSIONING: version.ts (APP_VERSION 1.47.0 + entri RELEASES Task 78) · package.json 1.47.0 · CHANGELOG seksi [1.47.0] + ladder baris 71 · WORKLOG (entri ini) · (versi berjalan final 1.49.0 disinkron di Task 80)
+- QA: tsc --noEmit 0 error · eslint 0 temuan (fix react-hooks preserve-manual-memoization: countdown useMemo → perhitungan langsung; hapus eslint-disable tak terpakai) · build compile-mode SUCCESS · smoke dev-server: validate TUTUPTAHUN (diskon terhitung) / kode palsu (unknown) / UMKM150 vs KepatuhanPRO (scope) / order demo dengan kupon (amount terdiskon + notes kupon + kuota naik di .data/coupon-usage.json)
+
+Stage Summary:
+- v1.47.0 — checkout kini punya jalur flash sale lengkap (kode → pratinjau → countdown → order terdiskon) yang anti-tamper end-to-end dan upsell deterministik; owner bisa menjalankan/promosi kupon hanya dengan mengedit array COUPONS (tanpa DB, tanpa deploy tambahan); kuota kupon mengikuti pola file atomik (tmp+rename). URL terindeks tidak berubah.
+
+---
+
+Task ID: 79
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 9 langkah 70 — rate limiting SEMUA /api/* (anti-abuse & anti-scraping) — rilis v1.48.0 "Perisai API Total". Melanjutkan Task 76 yang baru melindungi 5 endpoint berbiaya.
+
+Work Log:
+- Inventarisasi seluruh 30 route.ts API: diklasifikasi force-static (kbli-index, katalog-merger-data, sitemap-index, version — dieksekusi saat build, tak berjalan per-request → tak diguard) vs dinamis (25 file)
+- src/lib/api-rate-limit.ts diperluas: API_TIER_LIMITS (ai 10 · restricted 10 · indexnow 10 · write 12 · read 60 · cron 120 · internal 120 · webhook 120 · beacon 300 req/mnt/IP) + ROUTE_TIERS (28 rute terdaftar) + tierForApiPath (fallback read untuk rute tak terdaftar — fail-safe rute masa depan) + enforceRateLimit(req, pathname) → NextResponse 429 | null (guard satu baris, body JSON ok:false + Retry-After + X-RateLimit-Limit-Per-Minute)
+- Guard dipasang di 25 handler dinamis via skrip terukur (di luar repo): 2 handler cron followup/recovery, seo-ping, internal/revalidate, leads POST+GET, order/track, payment demo-pay/service-resolve/status/[orderNo]/config, webhook midtrans/tripay, refund, signature GET+POST, subscribe POST+GET, stats, activity, vitals POST+GET, og, health, cron/uptime (baru)
+- 3 file perlu import NextRequest ditambah (activity, payment/config, stats — tertangkap tsc)
+- 5 endpoint ber-guard lama (chat 10, roadmap 10, license-checker 8, document-checker 6, indexnow 10 — Task 76) kini limitnya dari tabel terpusat (API_TIER_LIMITS.ai/.indexnow) — respons 429 lama (success:false khas tiap client) DIPERTAHANKAN persis, nol dobel hitung; /api/rekrutmen/final-test mempertahankan limiter lokal 60/mnt sebagai defense-in-depth (GET menarik PII — tak diperketat tanpa arahan owner)
+- VERSIONING: version.ts (entri RELEASES Task 79) · CHANGELOG seksi [1.48.0] + ladder baris 72 · WORKLOG (entri ini)
+- QA: tsc --noEmit 0 error · eslint 0 temuan · build compile-mode SUCCESS · smoke 429 (pump 13 POST /api/coupon/validate → 429 + Retry-After) + endpoint lain tetap 200
+
+Stage Summary:
+- v1.48.0 — seluruh permukaan API dinamis berperisai tier terpusat: scraper/abuser ketemu 429 sebelum menyentuh DB/gateway/AI; batas kini satu sumber kebenaran (tabel) sehingga dokumentasi ≠ kode mustahil drift; webhook pembayaran diberi angkatan longgar 120/mnt agar retry gateway tidak terthrottle. URL terindeks tidak berubah.
+
+---
+
+Task ID: 80
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 9 langkah 71 (status page publik + uptime monitoring & alert) + langkah 72 (kepatuhan UU PDP: cookie consent + kebijakan privasi diperbarui) + pelunasan langkah 73 (retroaktif) — rilis v1.49.0 "Transparansi Patuh PDP".
+
+Work Log:
+- Langkah 71 — mesin tunggal src/lib/uptime.ts: runHealthChecks() 5 komponen (database via query termurah notificationSetting.findFirst — runtime Prisma 8 ini tanpa $queryRaw; payment = status konfigurasi getPaymentConfig tanpa memanggil gateway; notify = TELEGRAM_BOT_TOKEN+CHAT_ID / FONNTE|WABLAS; indexnow = INDEXNOW_KEY; cron = CRON_SECRET fail-closed) + alertFailures() Telegram env-gated dedup 30 menit/komponen (CRITICAL_KEYS = database+payment; komponen opsional tak memicu alert)
+- GET /api/health (force-dynamic, no-store, tier read): 200 sehat / 503 terdegradasi, boolean/enum saja (nol kredensial) — siap UptimeRobot/Better Stack
+- GET /api/cron/uptime (fail-closed 401 tanpa CRON_SECRET, Bearer didahulukan + ?secret= legacy): komponen kritis merah → alert Telegram (dedup)
+- Halaman publik /status (force-dynamic, noindex): ringkasan hijau/merah + 5 kartu komponen (ikon, badge status Operasional/Belum aktif/Terdegradasi, detail aman) + uptime proses/memori + stempel WIB + panduan konsumsi health/cron; tautan "Status Sistem (Real-Time)" ditambahkan di footer COMPANY_LINKS
+- Langkah 72 — src/lib/consent.ts (type ConsentDecision granted|essential, localStorage pp-consent-v1, CustomEvent pp-consent-change) + komponen client CookieConsent (banner bawah; dua tombol; tunda 1,2 dtk demi LCP; sembunyi /admin & /webmaster; reduced-motion safe)
+- analytics.tsx jadi "use client" + consent gating: fail-closed (belum memutuskan → NOL script pihak ketiga); hooks dipanggil tanpa syarat (aturan hooks) sebelum early return; loader gtag hardcode di layout (GA_ID fallback + dobel loader era PERF-10) DIHAPUS — fallback G-KMZRQJQXCB pindah ke Analytics; dataLayer stub di <head> dipertahankan (event antre & replay); script tetap lazyOnload (CWV aman); 13 pengimpor trackEvent diverifikasi semua "use client" (server-safe)
+- Kebijakan Privasi v2.1: seksi cookie id+en direvisi (esensial pp-lang/pp-cart-v1/pp-consent-v1 vs analitik GA4 anonymize_ip + Clarity; cara ubah keputusan; janji update SEBELUM teknologi baru); PRIVACY_VERSION 2.0→2.1; PRIVACY_UPDATED 15 Desember 2026
+- Langkah 73 dilunasi retroaktif (pencatatan): /ketentuan-refund + checkbox persetujuan checkout sudah terpenuhi rilis sebelumnya (masuk [Unreleased] tanpa bump SemVer — WORKLOG Task 71 sudah menandai "kotaknya tinggal dicentang"); ROADMAP-99.md kini 33/99
+- VERSIONING 8 titik: version.ts (APP_VERSION 1.49.0, RELEASE_NAME, RELEASE_DATE 2026-12-15, +3 entri RELEASES 70→73) · package.json 1.49.0 · scripts/ver.json regen via npm run ver:gen · CHANGELOG (badge Versi Saat Ini, Total Rilis 73, Entri Worklog 80, Rilis Berikutnya v1.50.0, seksi [1.47.0]/[1.48.0]/[1.49.0], ladder 3 baris) · WORKLOG (entri ini + Task 78/79) · STATE.md · README badge · ROADMAP-99.md (6 kotak: 11, 13, 70, 71, 72, 73)
+- QA: tsc --noEmit 0 error · eslint 0 temuan · build compile-mode SUCCESS · smoke dev-server: /status 200 (5 komponen live, DB OK), /api/health 200, banner consent tampil → pilihan tersimpan → analytics hanya setelah granted
+
+Stage Summary:
+- v1.49.0 — situs kini transparan (status publik + health JSON untuk monitor) dan patuh UU PDP (analytics fail-closed di belakang persetujuan; kebijakan privasi v2.1); ROADMAP-99 33/99 (dari 27); sisa langkah besar berikutnya: 1/2/4 (kredensial owner), 9 (checkout 1 halaman), 51-52 (akun klien), 53 (search universal), 61/64/66/67 (sisi dashboard web.id). Owner WAJIB revoke token GitHub dari percakapan (pola Task 43/47/70/75/77).

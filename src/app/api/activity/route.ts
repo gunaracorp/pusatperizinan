@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { TRUST_METRICS } from "@/lib/site";
 
@@ -50,7 +51,10 @@ function minutesAgo(d: Date): number {
   return Math.max(1, Math.floor(ms / 60_000));
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/activity");
+    if (guard) return guard;
   try {
     const since = new Date(Date.now() - 24 * 3_600_000); // jendela 24 jam
 

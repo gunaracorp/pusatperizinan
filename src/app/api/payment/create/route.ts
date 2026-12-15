@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getPackage, generateOrderNo, normalizeWa, type PaketLayanan } from "@/lib/pricing";
 import { resolveAnyService } from "@/lib/service-order";
+import { evaluateCoupon, recordCouponUse } from "@/lib/coupons";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { getPaymentConfig } from "@/lib/payment/config";
 import { createMidtransTransaction } from "@/lib/payment/midtrans";
 import { createTripayTransaction } from "@/lib/payment/tripay";
@@ -10,14 +12,18 @@ import { notifyOrder } from "@/lib/notify";
 
 // ============================================================
 // POST /api/payment/create — buat order + sesi pembayaran
-// Body: { paketId, name, phone, email?, notes?, method? }
+// Body: { paketId, name, phone, email?, notes?, method?, couponCode? }
 // paketId = id paket pricing.ts ATAU kode item katalog
 // (BU-XX-NNN / PP-XX-NNN / PP3-XX-NNN — 1.500 layanan).
 // Harga SELALU dari server (pricing.ts / service-order.ts) —
-// input client tidak dipercaya.
+// input client tidak dipercaya. Kupon divalidasi server-side
+// (langkah 11 ROADMAP-99, anti-tamper — engine di lib/coupons.ts).
 // ============================================================
 
 export async function POST(req: NextRequest) {
+  const guard = enforceRateLimit(req, "/api/payment/create");
+  if (guard) return guard;
+
   try {
     const body = (await req.json().catch(() => null)) as {
       paketId?: string;
@@ -26,13 +32,17 @@ export async function POST(req: NextRequest) {
       email?: string;
       notes?: string;
       method?: string;
+      couponCode?: string;
     } | null;
 
     const rawId = String(body?.paketId || "");
     const pkg = getPackage(rawId);
     let paket: Pick<PaketLayanan, "id" | "name" | "price">;
+    let paketCategory: PaketLayanan["category"] | undefined;
+    let isCatalog = false;
     if (pkg) {
       paket = pkg;
+      paketCategory = pkg.category;
     } else {
       // Kode katalog (1.500 layanan) — resolve harga server-side
       const svc = resolveAnyService(rawId);
@@ -40,6 +50,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "Paket atau kode layanan tidak ditemukan" }, { status: 400 });
       }
       paket = { id: svc.id, name: svc.name, price: svc.price };
+      isCatalog = true;
     }
 
     const name = String(body?.name || "").trim();
@@ -59,7 +70,47 @@ export async function POST(req: NextRequest) {
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ ok: false, error: "Format email tidak valid" }, { status: 400 });
     }
-    const notes = body?.notes ? String(body.notes).trim().slice(0, 500) : null;
+    const userNotes = body?.notes ? String(body.notes).trim().slice(0, 500) : null;
+
+    // ---------- KUPON (langkah 11 ROADMAP-99) ----------
+    // Ditolak keras bila kode dikirim tapi tidak valid — klien sadar
+    // diskonnya tidak masuk, tidak ada "kupon diam-diam diabaikan".
+    let couponEval = null as Awaited<ReturnType<typeof evaluateCoupon>> | null;
+    const rawCoupon = String(body?.couponCode || "").trim();
+    if (rawCoupon) {
+      couponEval = await evaluateCoupon(rawCoupon, {
+        packageId: paket.id,
+        category: paketCategory,
+        isCatalog,
+        catalogCode: isCatalog ? paket.id : undefined,
+        amount: paket.price,
+      });
+      if (!couponEval.ok) {
+        const text: Record<string, string> = {
+          format: "Format kode kupon tidak valid",
+          unknown: "Kode kupon tidak dikenal",
+          inactive: "Kode kupon sudah dinonaktifkan",
+          not_started: "Kupon belum mulai berlaku",
+          expired: "Masa berlaku kupon sudah habis",
+          quota: "Kuota kupon sudah penuh — coba kode lain",
+          scope: "Kupon tidak berlaku untuk layanan ini",
+          min_amount: "Nilai pesanan belum mencapai minimum kupon",
+          no_effect: "Kupon tidak memberi potongan untuk layanan ini",
+        };
+        return NextResponse.json(
+          { ok: false, error: text[couponEval.reason ?? "unknown"] ?? "Kupon tidak dapat diterapkan", reason: couponEval.reason },
+          { status: 400 }
+        );
+      }
+    }
+
+    // Harga final = harga server − diskon kupon (server truth).
+    const amount = couponEval?.ok ? (couponEval.finalAmount ?? paket.price) : paket.price;
+    const notes = couponEval?.ok
+      ? [userNotes, `Kupon: ${couponEval.code} (−Rp ${(couponEval.discount ?? 0).toLocaleString("id-ID")})`]
+          .filter(Boolean)
+          .join(" · ")
+      : userNotes;
 
     const cfg = getPaymentConfig();
     const appUrl = appUrlFromHeaders(req.headers);
@@ -76,7 +127,7 @@ export async function POST(req: NextRequest) {
     if (provider === "midtrans") {
       const snap = await createMidtransTransaction({
         orderNo,
-        amount: paket.price,
+        amount, // harga server − diskon kupon (server truth)
         itemName: paket.name,
         customerName: name,
         customerPhone: phone,
@@ -107,7 +158,7 @@ export async function POST(req: NextRequest) {
       paymentMethod = method;
       const tp = await createTripayTransaction({
         orderNo,
-        amount: paket.price,
+        amount, // harga server − diskon kupon (server truth)
         itemName: paket.name,
         customerName: name,
         customerPhone: phone,
@@ -137,7 +188,7 @@ export async function POST(req: NextRequest) {
         orderNo,
         serviceId: paket.id,
         serviceName: paket.name,
-        amount: paket.price, // server-side source of truth
+        amount, // server-side source of truth (sudah dikurangi diskon kupon bila ada)
         customerName: name,
         customerPhone: phone,
         customerEmail: email,
@@ -151,6 +202,17 @@ export async function POST(req: NextRequest) {
         expiresAt,
       },
     });
+
+    // Kunci kuota kupon hanya setelah order benar-benar tercatat
+    // (gagal di sini tidak membatalkan order — kuota tetap berlaku
+    // via cache memori sampai tulis ulang berhasil).
+    if (couponEval?.ok && couponEval.code) {
+      try {
+        await recordCouponUse(couponEval.code, order.orderNo);
+      } catch (e) {
+        console.error("[payment/create] recordCouponUse gagal:", e);
+      }
+    }
 
     // Notifikasi "pesanan baru dibuat" (fire-and-forget, tak menahan respons)
     void notifyOrder(

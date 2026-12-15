@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { publicOrder, applyOrderStatus } from "@/lib/payment/orders";
 import { checkMidtransStatus, mapMidtransStatus } from "@/lib/payment/midtrans";
@@ -11,9 +12,12 @@ import { checkTripayStatus, mapTripayStatus } from "@/lib/payment/tripay";
 // ============================================================
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ orderNo: string }> }
 ) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/payment/status/[orderNo]");
+    if (guard) return guard;
   try {
     const { orderNo } = await params;
     let order = await db.order.findUnique({ where: { orderNo: orderNo.toUpperCase() } });

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { applyOrderStatus } from "@/lib/payment/orders";
 import { verifyTripayWebhook, mapTripayStatus } from "@/lib/payment/tripay";
 
@@ -12,6 +13,10 @@ import { verifyTripayWebhook, mapTripayStatus } from "@/lib/payment/tripay";
 // ============================================================
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/payment/webhook/tripay");
+  if (guard) return guard;
+
   try {
     const body = (await req.json().catch(() => null)) as {
       merchant_ref?: string;

@@ -1,15 +1,21 @@
 // ============================================================
-// PUSATPERIZINAN.COM — API RATE LIMIT BERSAMA (Task 76, v1.45.0)
+// PUSATPERIZINAN.COM — API RATE LIMIT BERSAMA
 // ------------------------------------------------------------
-// Throttle in-memory per-IP untuk endpoint publik yang berbiaya
-// (AI: chat/roadmap/license-checker/document-checker) dan endpoint
-// yang bisa mengeksploitasi kuota pihak ketiga (IndexNow).
+// Task 76 (v1.45.0): throttle in-memory per-IP untuk 5 endpoint
+// berbiaya (AI chat/roadmap/license-checker/document-checker) dan
+// IndexNow.
+// ROADMAP-99 langkah 70 (v1.48.0 "Perisai API Total"): diperluas
+// jadi PERISAI SEMUA /api/* — tabel tier terpusat + enforceRateLimit()
+// yang dipasang di SETIAP route dinamis (route force-static dieksekusi
+// saat build, tidak berjalan per-request → tidak dipasangi guard).
 // Tanpa dependency; server standalone Node.js tunggal per VPS —
 // state proses-lokal memadai (bila nanti multi-replika → Redis).
 //
 // Pola: sliding window sederhana per key "endpoint|ip".
 // Saat melewati batas: HTTP 429 + header Retry-After.
 // ============================================================
+
+import { NextResponse } from "next/server";
 
 interface Bucket {
   hits: number[];
@@ -70,4 +76,105 @@ export function rateLimitResponse(retryAfterSeconds: number): {
     status: 429,
     headers: { "Retry-After": String(retryAfterSeconds), "X-RateLimit-Limit-Per-Minute": "true" },
   };
+}
+
+// ============================================================
+// LANGKAH 70 — TABEL TIER TERPUSAT + GUARD SATU BARIS
+// ============================================================
+// Tier menentukan limit per menit per IP. Endpoint yang sudah
+// punya guard lama (Task 76) kini memakai tier yang sama persis
+// (tidak ada dobel hitung — guard lama DIGANTI tier, bukan
+// ditumpuk).
+
+export const API_TIER_LIMITS = {
+  /** AI berbiaya (chat/roadmap/license-checker/document-checker). */
+  ai: 10,
+  /** Endpoint terbatas ketat (rekrutmen final-test — data PII). */
+  restricted: 10,
+  /** IndexNow (kuota pihak ketiga). */
+  indexnow: 10,
+  /** Tulisan mahal: buat order, pembayaran, klaim refund, tanda tangan. */
+  write: 12,
+  /** Endpoint cron internal (fail-closed CRON_SECRET). */
+  cron: 120,
+  /** Webhook gateway pembayaran (signature-verified, retry gateway). */
+  webhook: 120,
+  /** Sinkronisasi lintas-app dashboard. */
+  internal: 120,
+  /** Bacaan ringan dinamis (config, resolve, status, activity, stats). */
+  read: 60,
+  /** Beacon browser (web-vitals) — NAT kantor ramai. */
+  beacon: 300,
+} as const;
+
+export type ApiTier = keyof typeof API_TIER_LIMITS;
+
+/** Rute → tier. Rute tak terdaftar = fallback `read` (aman default). */
+const ROUTE_TIERS: Record<string, ApiTier> = {
+  "/api/chat": "ai",
+  "/api/roadmap": "ai",
+  "/api/license-checker": "ai",
+  "/api/document-checker": "ai",
+  "/api/rekrutmen/final-test": "restricted",
+  "/api/indexnow": "indexnow",
+  "/api/coupon/validate": "write",
+  "/api/payment/create": "write",
+  "/api/payment/demo-pay": "write",
+  "/api/refund": "write",
+  "/api/subscribe": "write",
+  "/api/signature/[id]": "write",
+  "/api/leads": "write",
+  "/api/order/track": "read",
+  "/api/payment/config": "read",
+  "/api/payment/service-resolve": "read",
+  "/api/payment/status/[orderNo]": "read",
+  "/api/activity": "read",
+  "/api/stats": "read",
+  "/api/og": "read",
+  "/api/health": "read",
+  "/api/cron/followup": "cron",
+  "/api/cron/recovery": "cron",
+  "/api/cron/seo-ping": "cron",
+  "/api/cron/uptime": "cron",
+  "/api/internal/revalidate": "internal",
+  "/api/payment/webhook/midtrans": "webhook",
+  "/api/payment/webhook/tripay": "webhook",
+  "/api/vitals": "beacon",
+};
+
+/** Resolusi tier dari pathname — rute dinamis `[x]` dicocokkan prefix. */
+export function tierForApiPath(pathname: string): { tier: ApiTier; limit: number } {
+  if (ROUTE_TIERS[pathname]) {
+    const tier = ROUTE_TIERS[pathname];
+    return { tier, limit: API_TIER_LIMITS[tier] };
+  }
+  // Cocokkan rute berparameter: /api/payment/status/INV-1 → /api/payment/status/[orderNo]
+  for (const [route, tier] of Object.entries(ROUTE_TIERS)) {
+    if (!route.includes("[") ) continue;
+    const base = route.slice(0, route.indexOf("["));
+    if (pathname.startsWith(base)) return { tier, limit: API_TIER_LIMITS[tier] };
+  }
+  return { tier: "read", limit: API_TIER_LIMITS.read };
+}
+
+/**
+ * Guard satu baris untuk semua route dinamis:
+ *   const guard = enforceRateLimit(req, "/api/payment/create");
+ *   if (guard) return guard;
+ * @returns NextResponse 429 bila melewati batas, atau null bila lolos.
+ */
+export function enforceRateLimit(
+  req: { headers: { get(name: string): string | null } },
+  pathname: string
+): NextResponse | null {
+  const { limit } = tierForApiPath(pathname);
+  const rl = rateLimit(req, pathname, limit);
+  if (rl.allowed) return null;
+  return NextResponse.json(
+    {
+      ok: false,
+      error: "Terlalu banyak permintaan — coba lagi beberapa saat (rate limit per menit).",
+    },
+    { status: 429, headers: rateLimitResponse(rl.retryAfterSeconds).headers }
+  );
 }

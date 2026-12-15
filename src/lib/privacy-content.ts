@@ -28,11 +28,11 @@ export interface PrivacySection {
   blocks: PrivacyBlock[];
 }
 
-export const PRIVACY_VERSION = "2.0";
+export const PRIVACY_VERSION = "2.1";
 
 export const PRIVACY_UPDATED: Record<PrivacyContentLang, string> = {
-  id: "13 Oktober 2026",
-  en: "13 October 2026",
+  id: "15 Desember 2026",
+  en: "15 December 2026",
 };
 
 // Alamat lengkap satu baris — dari site.ts agar NAP konsisten.
@@ -181,15 +181,16 @@ const SECTIONS_ID: PrivacySection[] = [
     blocks: [
       {
         type: "p",
-        text: "Jujur saja: saat ini satu-satunya teknologi penyimpanan yang kami gunakan di peramban Anda adalah localStorage dengan kunci \"pp-lang\", yang menyimpan pilihan bahasa situs (mis. \"en\" atau \"jv\"). Ini bukan pelacak: isinya tidak dapat dibaca pihak lain, tidak berisi identitas Anda, dan tidak dikirim ke server kami.",
+        text: "Kami memakai penyimpanan di peramban Anda secara minimalis dan berbasis persetujuan. Sejak 15 Desember 2026, kunjungan pertama Anda disambut banner persetujuan cookie (kepatuhan UU 27/2022 tentang PDP): analytics pihak ketiga TIDAK diaktifkan sebelum Anda memilih — tanpa keputusan, tidak ada script analitik yang dimuat (prinsip fail-closed).",
       },
       {
         type: "bullets",
         items: [
-          "Kami belum memasang cookie iklan pihak ketiga, pixel iklan, maupun fingerprinting.",
+          "Penyimpanan esensial (selalu aktif, tanpa persetujuan): localStorage \"pp-lang\" (pilihan bahasa), \"pp-cart-v1\" (isi keranjang belanja — teknis, bukan pelacak), dan keputusan cookie \"pp-consent-v1\". Isinya tidak dapat dibaca pihak lain dan tidak dikirim ke server kami.",
+          "Analitik opsional (hanya setelah Anda menekan \"Terima Semua\"): Google Analytics 4 dengan anonymize_ip aktif (oktet terakhir IP dihapus), plus Microsoft Clarity (heatmap & rekaman sesi yang dianonimkan) bila keduanya diaktifkan. Tidak ada cookie iklan, pixel iklan, maupun fingerprinting.",
+          "Menekan \"Hanya Esensial\" menonaktifkan seluruh analitik; pilihan Anda tersimpan dan bisa diubah kapan saja dengan menghapus \"pp-consent-v1\" dari localStorage peramban (situs akan menampilkan banner lagi).",
           "Anda dapat menghapus/memblokir localStorage dan cookie kapan saja lewat pengaturan peramban (mis. Chrome: Pengaturan → Privasi dan keamanan → Cookie situs).",
-          "Menghapus \"pp-lang\" hanya membuat situs kembali ke Bahasa Indonesia.",
-          "Bila di kemudian hari kami memasang analytics pihak ketiga (mis. statistik kunjungan), kebijakan ini akan diperbarui lebih dulu di halaman ini sebelum teknologinya aktif.",
+          "Perubahan teknologi penyimpanan di masa depan akan selalu diumumkan lewat pembaruan kebijakan ini SEBELUM teknologinya aktif.",
         ],
       },
     ],
@@ -527,15 +528,16 @@ const SECTIONS_EN: PrivacySection[] = [
     blocks: [
       {
         type: "p",
-        text: "To be honest: the only storage technology we currently use in your browser is localStorage with the key \"pp-lang\", which remembers your site language choice (e.g. \"en\" or \"jv\"). It is not a tracker: its contents cannot be read by other parties, it contains no identity data, and it is never sent to our servers.",
+        text: "We use browser storage minimally and on a consent basis. Since 15 December 2026, your first visit is greeted by a cookie-consent banner (Indonesian PDP Law 27/2022 compliance): third-party analytics are NOT activated until you choose — with no decision made, no analytics script is loaded (fail-closed principle).",
       },
       {
         type: "bullets",
         items: [
-          "We run no third-party advertising cookies, ad pixels, or fingerprinting.",
+          "Essential storage (always active, no consent needed): localStorage \"pp-lang\" (site language), \"pp-cart-v1\" (shopping cart contents — technical, not a tracker), and your cookie decision \"pp-consent-v1\". Their contents cannot be read by other parties and are never sent to our servers.",
+          "Optional analytics (only after pressing \"Accept All\"): Google Analytics 4 with anonymize_ip enabled (last IP octet removed), plus Microsoft Clarity (anonymized heatmaps & session recordings) when enabled. No advertising cookies, ad pixels, or fingerprinting.",
+          "Pressing \"Essential Only\" disables all analytics; your choice is stored and can be changed anytime by removing \"pp-consent-v1\" from your browser's localStorage (the banner will appear again).",
           "You can clear or block localStorage and cookies at any time via your browser settings (e.g. Chrome: Settings → Privacy and security → Site cookies).",
-          "Deleting \"pp-lang\" simply resets the site to Bahasa Indonesia.",
-          "If we ever add third-party analytics (e.g. traffic statistics), this policy will be updated on this page before the technology goes live.",
+          "Future storage-technology changes will always be announced through an update of this policy BEFORE the technology goes live.",
         ],
       },
     ],

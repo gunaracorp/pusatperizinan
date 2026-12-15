@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { runDailyCycle } from "@/lib/seo-ping-core.mjs";
 
 // ============================================================
@@ -44,6 +45,10 @@ function authorized(req: NextRequest): boolean {
 }
 
 export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/cron/seo-ping");
+  if (guard) return guard;
+
   if (!authorized(req)) {
     return NextResponse.json({ success: false, error: "Secret cron tidak valid" }, { status: 401 });
   }

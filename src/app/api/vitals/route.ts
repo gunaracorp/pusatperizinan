@@ -14,6 +14,7 @@
 // ============================================================
 
 import { NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,6 +64,10 @@ function round1(n: number): number {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/vitals");
+  if (guard) return guard;
+
   const contentLength = Number(req.headers.get("content-length") ?? "0");
 
   let raw: string;
@@ -104,7 +109,10 @@ export async function POST(req: Request): Promise<Response> {
   return new Response(null, { status: 204 });
 }
 
-export async function GET(): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/vitals");
+    if (guard) return guard;
   const metrics: Record<
     string,
     { count: number; p50: number | null; p75: number | null; p90: number | null; avg: number | null }

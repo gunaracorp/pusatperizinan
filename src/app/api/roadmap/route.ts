@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import ZAI from "z-ai-web-dev-sdk";
-import { rateLimit, rateLimitResponse } from "@/lib/api-rate-limit";
+import { API_TIER_LIMITS, rateLimit, rateLimitResponse  } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { notifyNewLead } from "@/lib/notify";
 
@@ -154,7 +154,7 @@ function fallbackRoadmap(businessField: string, province: string, scale: string)
 export async function POST(req: NextRequest) {
   try {
     // Task 76 (v1.45.0): throttle AI berbiaya — 10 request/menit/IP
-    const rl = rateLimit(req, "roadmap", 10);
+    const rl = rateLimit(req, "roadmap", API_TIER_LIMITS.ai);
     if (!rl.allowed) {
       const { status, headers } = rateLimitResponse(rl.retryAfterSeconds);
       return NextResponse.json({ success: false, error: "Terlalu banyak permintaan. Coba lagi sebentar lagi." }, { status, headers });

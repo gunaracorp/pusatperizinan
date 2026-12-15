@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 
 // ============================================================
@@ -13,6 +14,10 @@ import { db } from "@/lib/db";
 // ============================================================
 
 export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/order/track");
+  if (guard) return guard;
+
   try {
     const no = req.nextUrl.searchParams.get("no")?.trim() || "";
     if (!no) {

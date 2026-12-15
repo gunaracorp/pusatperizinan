@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { cookies } from "next/headers";
 import { ADMIN_COOKIE, verifyToken } from "@/lib/admin-auth";
 import { sweepFollowUps } from "@/lib/followup";
@@ -62,9 +63,17 @@ async function run(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/cron/followup");
+  if (guard) return guard;
+
   return run(req);
 }
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/cron/followup");
+  if (guard) return guard;
+
   return run(req);
 }

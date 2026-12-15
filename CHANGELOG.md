@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.46.0_Hemat_%26_Ramping-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-46-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.49.0_Transparansi_Patuh_PDP-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-49-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-70_(0.1.0_%E2%86%92_1.46.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-77_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.47.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-73_(0.1.0_%E2%86%92_1.49.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-80_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.50.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.46.0 — "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.49.0 — "Transparansi Patuh PDP — Status Publik & Cookie Consent"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,70 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.46.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.50.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 70 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 73 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+
+---
+
+<a id="v1-49-0"></a>
+
+## 🪶 [1.49.0] — 2026-12-15 — 🛡️ "Transparansi Patuh PDP — Status Publik & Cookie Consent" (Task 80)
+
+Rilis kepercayaan: website kini **menunjukkan kesehatannya sendiri secara publik** dan **mematuhi UU PDP untuk semua analytics**. ROADMAP-99 langkah 71 + 72 selesai (plus langkah 73 dilunasi secara pencatatan).
+
+### ✨ Added (langkah 71 — status page & uptime)
+- **Halaman publik `/status`** — 5 komponen dievaluasi LIVE saat halaman dimuat (bukan cache): Database PostgreSQL, Gateway Pembayaran (midtrans/tripay/demo/manual — status konfigurasi, tanpa kredensial), Notifikasi ops Telegram/WA, IndexNow, Penjaga endpoint cron (CRON_SECRET fail-closed). Ringkasan besar hijau/merah, uptime proses + memori, stempel waktu WIB. `noindex` — halaman operasional, indeks SEO tetap 11.898.
+- **`GET /api/health`** — JSON kesehatan untuk uptime monitor eksternal (UptimeRobot/Better Stack/panel VPS): `200` sehat · `503` terdegradasi · `Cache-Control: no-store`. Respons boolean/enum saja — nol kebocoran kredensial.
+- **`GET /api/cron/uptime`** — cron pemantau fail-closed (401 tanpa `CRON_SECRET`; Bearer didahulukan, pola v1.46.0 P-01/P-02): komponen kritis merah → alert Telegram env-gated dengan **dedup 30 menit per komponen** (cron per menit tidak membanjiri grup ops). Mesin tunggal `src/lib/uptime.ts` dipakai ketiga konsumen (halaman, health, cron).
+- Tautan **"Status Sistem (Real-Time)"** di footer (COMPANY_LINKS).
+
+### ✨ Added / 🔒 Security (langkah 72 — cookie consent UU PDP)
+- **Banner persetujuan cookie sitewide** (`src/components/landing/cookie-consent.tsx` + `src/lib/consent.ts`): dua pilihan — **"Terima Semua"** / **"Hanya Esensial"**; keputusan tersimpan `localStorage pp-consent-v1` (bukan cookie — nol cookie non-esensial sebelum persetujuan) + `CustomEvent pp-consent-change` sehingga analitik aktif tanpa reload; tampil ditunda 1,2 detik agar tidak berebut LCP; sembunyi di `/admin` & `/webmaster`; link ke Kebijakan Privasi.
+- **GA4 + Microsoft Clarity kini fail-closed di belakang persetujuan**: `<Analytics/>` (client) hanya memuat gtag.js/Clarity setelah consent "granted"; tanpa keputusan → **nol script pihak ketiga**. Sekaligus beres: loader gtag.js hardcode di root layout (sisa era PERF-10) menyebabkan **dobel pemuatan** bila env terpasang — kini pemuatan tunggal; `dataLayer` stub di `<head>` dipertahankan (event yang lebih dulu antre & replay otomatis); tetap `lazyOnload` — CWV tidak terdampak.
+- **Kebijakan Privasi v2.1** (`privacy-content.ts`, id+en): seksi "Cookie, LocalStorage & Teknologi Serupa" direvisi jujur & lengkap — membedakan penyimpanan esensial (`pp-lang`, `pp-cart-v1`, `pp-consent-v1`) vs analitik opsional (GA4 `anonymize_ip`, Clarity), cara mengubah keputusan, janji pembaruan kebijakan SEBELUM teknologi baru aktif; `PRIVACY_VERSION` 2.0 → 2.1, tanggal 15 Desember 2026. Tabel Retensi Data sudah ada (tetap).
+- **Langkah 73 dicentang retroaktif** (koreksi pencatatan, bukan fitur baru): `/ketentuan-refund` (5 tier, 14 pasal, SOP klaim) + checkbox persetujuan di checkout + tautan footer sudah terpenuhi pada rilis sebelumnya yang masuk seksi [Unreleased] tanpa bump SemVer — WORKLOG Task 71 sudah mencatat; kotak ROADMAP kini dilunasi.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `next build --experimental-build-mode compile` SUCCESS.
+- Smoke: `/status` 200 dengan 5 komponen live; `/api/health` 200 (database OK); banner consent tampil & pilihan tersimpan; analytics tidak dimuat sebelum consent.
+
+---
+<a id="v1-48-0"></a>
+
+## 🪶 [1.48.0] — 2026-12-15 — 🚧 "Perisai API Total — Rate Limit Semua /api/*" (Task 79)
+
+Melanjutkan hardening publik Task 76 (yang hanya melindungi 5 endpoint berbiaya), seluruh permukaan `/api/*` kini berperisai. ROADMAP-99 langkah 70 selesai.
+
+### 🔒 Security
+- **Tabel tier terpusat `API_TIER_LIMITS`** di `src/lib/api-rate-limit.ts` (request/menit/IP, sliding window in-memory — pola repo; bila nanti multi-replika → Redis): `ai` 10 (chat, roadmap, license-checker, document-checker) · `restricted` 10 · `indexnow` 10 · `write` 12 (payment/create, payment/demo-pay, refund, subscribe, signature, leads, coupon/validate) · `read` 60 (payment/config, payment/service-resolve, payment/status, order/track, activity, stats, og, health) · `cron` 120 · `internal` 120 (revalidate) · `webhook` 120 (midtrans/tripay — signature-verified, retry gateway aman) · `beacon` 300 (vitals — ramai NAT kantor).
+- **Guard satu baris `enforceRateLimit(req, pathname)`** terpasang di **25 handler route dinamis**; fallback default tier `read` untuk rute baru yang belum terdaftar (fail-safe: rute masa depan tidak pernah tanpa perisai).
+- **5 endpoint ber-guard lama (Task 76) kini membaca limit dari tabel terpusat** (`API_TIER_LIMITS.ai` dst.) — batas tidak lagi bisa drift antara kode dan dokumentasi, dan tidak ada dobel hitung (guard lama diganti, bukan ditumpuk).
+- Route `force-static` (`/api/kbli-index`, `/api/katalog-merger-data`, `/api/sitemap-index`, `/api/version`) dieksekusi saat build — tidak berjalan per-request, sehingga tidak dipasangi guard (guard di sana = kode mati). `/api/rekrutmen/final-test` mempertahankan limiter lokalnya (60/mnt) sebagai defense-in-depth.
+- Respons throttle standar: **HTTP 429 + `Retry-After` + `X-RateLimit-Limit-Per-Minute`** — body JSON `ok:false` yang aman untuk browser, gateway, maupun monitor.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS; smoke 429 manual pada tier `write` dan lintas endpoint terverifikasi.
+
+---
+<a id="v1-47-0"></a>
+
+## 🪶 [1.47.0] — 2026-12-15 — 🎟️ "Mesin Promo — Kupon Flash Sale & Upsell Cerdas" (Task 78)
+
+Konversi checkout naik kelas: kupon & flash sale engine (ROADMAP-99 langkah 11) + upsell cerdas (langkah 13) — keduanya server-truth, nol ketergantungan skema database.
+
+### ✨ Added (langkah 11 — kupon & flash sale)
+- **Engine `src/lib/coupons.ts` (server-only)**: kode promo dengan `startsAt`/`endsAt` (jendela waktu → countdown di UI), **kuota total per kode** (`used` tersimpan `.data/coupon-usage.json` — tulis atomik tmp+rename, cache memori, idempoten per `orderNo`), scope `categories`/`packageIds`/`catalogPrefixes` (v1 `BU-*`, v2 `PP-*`, v3 `PP3-*`), `minAmount`, `maxDiscount`, saklar `active`. Owner cukup edit array `COUPONS` — tanpa deploy database; **skema `contract.prisma` TIDAK tersentuh** (CI hash-gate lintas repo tetap hijau).
+- **Anti-tamper penuh**: diskon SELALU dihitung server di `/api/payment/create` — client hanya mengirim kode; kupon invalid/expired/kuota-habis/out-of-scope/bawah-minimum = **HTTP 400 dengan alasan berbahasa Indonesia** (tidak ada diskon "diam-diam diabaikan"); harga final = harga server − diskon, dicatat sebagai `amount` order (server truth); kupon tercatat di `notes` order (`Kupon: CODE (−Rp N)`) untuk visibilitas ops; kuota dikunci hanya setelah order sukses dibuat.
+- **Endpoint pratinjau `POST /api/coupon/validate`** (tier `write`): menerima daftar id item, me-resolve ulang seluruh harga via pricing.ts/service-order.ts, mengembalikan diskon per item + total + `endsAt` + sisa kuota — respons yang sama yang ditampilkan UI.
+- **UI checkout**: input kode promo (uppercase), badge diskon berlabel, **countdown berjalan** (client-only setelah mount — anti SSR mismatch), sisa kuota, baris "Total bayar setelah kupon", **revalidasi senyap** saat isi keranjang berubah (kupon out-of-scope dilepas otomatis dengan pesan jelas). 3 kupon starter siap flash sale: `TUTUPTAHUN` (10%, maks Rp 500 rb, kuota 100, s/d 31 Des 2026) · `UMKM150` (Rp 150 rb untuk NIB/SS-NPWP/PT Perorangan, kuota 50) · `BADANUSAHA15` (15% CV/PT, maks Rp 1 jt, kuota 20).
+
+### ✨ Added (langkah 13 — upsell cerdas)
+- **`src/lib/upsell.ts`** — "Klien seperti Anda juga mengambil…": rekomendasi **deterministik FNV-1a** (pola repo: social-proof.ts) dari peta pelengkap antar-kategori (izin↔legalitas↔kepatuhan; sertifikasi→izin; konsultasi→kepatuhan/izin); 2 kartu di checkout dengan tombol **Pilih** / **+ Keranjang**, otomatis mengecualikan item terpilih & isi keranjang; harga tampilan selalu di-resolve ulang server saat order dibuat.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS.
+- Smoke: `/api/coupon/validate` terima `TUTUPTAHUN` (diskon terhitung), tolak kode palsu ("tidak dikenal"), tolak scope (UMKM150 vs KepatuhanPRO); `/api/payment/create` dengan kupon membuat order dengan amount terdiskon + notes berisi kupon; kuota naik per pemakaian di `.data/coupon-usage.json`; countdown tampil di checkout.
 
 ---
 
@@ -1371,11 +1432,14 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 70 Rilis
+## 🪜 Tabel Lengkap 73 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 70 | **[1.46.0](#v1-46-0)** | 2026-12-14 | minor | Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh | Task 77 | **🟢 AKTIF — versi berjalan** |
+| 73 | **[1.49.0](#v1-49-0)** | 2026-12-15 | minor | Transparansi Patuh PDP — Status Publik & Cookie Consent | Task 80 | **🟢 AKTIF — versi berjalan** |
+| 72 | **[1.48.0](#v1-48-0)** | 2026-12-15 | minor | Perisai API Total — Rate Limit Semua /api/* | Task 79 | ✅ Rilis |
+| 71 | **[1.47.0](#v1-47-0)** | 2026-12-15 | minor | Mesin Promo — Kupon Flash Sale & Upsell Cerdas | Task 78 | ✅ Rilis |
+| 70 | **[1.46.0](#v1-46-0)** | 2026-12-14 | minor | Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh | Task 77 | ✅ Rilis |
 | 69 | **[1.45.0](#v1-45-0)** | 2026-12-13 | minor | Perisai Publik — Keamanan, Anti-Drift & Sinkronisasi | Task 76 | ✅ Rilis |
 | 68 | **[1.44.0](#v1-44-0)** | 2026-12-13 | minor | Katalog Merger Super Lengkap + Dashboard Terpisah | Task 75 | ✅ Rilis |
 | 67 | **[1.43.0](#v1-43-0)** | 2026-12-13 | minor | PP Content OS Fondasi Layanan CMS | Task 74 | ✅ Rilis |

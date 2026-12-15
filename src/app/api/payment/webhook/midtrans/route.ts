@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { applyOrderStatus } from "@/lib/payment/orders";
 import { verifyMidtransSignature, mapMidtransStatus } from "@/lib/payment/midtrans";
 
@@ -12,6 +13,10 @@ import { verifyMidtransSignature, mapMidtransStatus } from "@/lib/payment/midtra
 // ============================================================
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/payment/webhook/midtrans");
+  if (guard) return guard;
+
   try {
     const body = (await req.json().catch(() => null)) as {
       order_id?: string;

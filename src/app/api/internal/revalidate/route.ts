@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { revalidatePath } from "next/cache";
 
 // ============================================================
@@ -47,6 +48,10 @@ function isAllowedPath(p: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/internal/revalidate");
+  if (guard) return guard;
+
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) {
     return NextResponse.json(

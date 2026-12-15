@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
 import { SECTORS } from "@/lib/landing-data";
 import { notifyNewLead } from "@/lib/notify";
@@ -13,6 +14,10 @@ const BUSINESS_TYPES = SECTORS;
 const PACKAGES = ["UMKM", "Bisnis", "Enterprise", "Belum tahu"];
 
 export async function POST(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+  const guard = enforceRateLimit(req, "/api/leads");
+  if (guard) return guard;
+
   try {
     const body = await req.json();
     const { name, whatsapp, email, businessType, businessDesc, package: pkg, source } = body;
@@ -96,7 +101,10 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Langkah 70 ROADMAP-99 — perisai rate limit semua /api/* (tier terpusat).
+    const guard = enforceRateLimit(req, "/api/leads");
+    if (guard) return guard;
   try {
     const [total, byStatus] = await Promise.all([
       db.lead.count(),
