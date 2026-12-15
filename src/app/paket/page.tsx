@@ -159,6 +159,26 @@ export default function PaketPage() {
               </Link>
             ))}
           </div>
+
+          {/* ROADMAP-99 langkah 81 (v1.57.0) — strip lini ekspansi: PayrollPRO, HR Retainer, Legal Retainer */}
+          <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4">
+            <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+              Baru — Ekspansi (naikkan kapasitas usahamu)
+            </p>
+            <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+              {PACKAGES.filter((p) => p.category === "ekspansi").map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/checkout?paket=${p.id}`}
+                  className="group rounded-xl border border-emerald-200 bg-white p-3.5 transition hover:border-emerald-500 hover:shadow-md"
+                >
+                  <p className="text-sm font-bold text-stone-900 leading-snug">{p.name}</p>
+                  <p className="mt-1 text-base font-extrabold text-emerald-700">{fmtRupiah(p.price)}<span className="text-[11px] font-semibold text-stone-500">/bln</span></p>
+                  <p className="mt-1 text-[11px] font-semibold text-emerald-600 group-hover:underline">Pesan & bayar sekarang →</p>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

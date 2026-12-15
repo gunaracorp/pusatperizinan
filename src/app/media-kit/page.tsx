@@ -110,7 +110,7 @@ export default function MediaKitPage() {
           <h2 className="text-xl font-bold">Identitas Visual</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
-              <img src="/logo-icon.png" alt="Logo ikon PusatPerizinan.com" className="h-12 w-12" />
+              <img src="/logo-icon.png" alt="Logo ikon PusatPerizinan.com" width={48} height={48} className="h-12 w-12" />
               <div className="min-w-0">
                 <p className="text-sm font-bold">Logo ikon (PNG)</p>
                 <a href="/logo-icon.png" download className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
@@ -120,7 +120,7 @@ export default function MediaKitPage() {
             </div>
             <div className="flex items-center gap-4 rounded-xl border bg-card p-4">
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-900">
-                <img src="/logo-icon-white.png" alt="Logo ikon versi putih" className="h-8 w-8" />
+                <img src="/logo-icon-white.png" alt="Logo ikon versi putih" width={32} height={32} className="h-8 w-8" />
               </span>
               <div className="min-w-0">
                 <p className="text-sm font-bold">Logo ikon putih (PNG)</p>

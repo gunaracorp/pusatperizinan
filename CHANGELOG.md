@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.56.0_Checkout_Sekali_Jalan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-56-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.59.0_Kepercayaan_Terukur-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-59-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-80_(0.1.0_%E2%86%92_1.56.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-87_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.57.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-83_(0.1.0_%E2%86%92_1.59.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-90_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.60.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.56.0 — "Checkout Sekali Jalan — Profil, Trial, Industri & DPA"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.59.0 — "Kepercayaan Terukur — SLA, Ekspansi & Afiliasi"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,64 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.57.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.60.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 80 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 83 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+
+---
+
+<a id="v1-59-0"></a>
+
+## 🪶 [1.59.0] — 2026-12-15 — 🤝 "Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari" (Task 90)
+
+Rilis pertumbuhan: jalur distribusi baru tanpa iklan — afiliator dikomisikan, atribusi terekam server-truth di setiap pesanan. ROADMAP-99 langkah 77 selesai.
+
+### ✨ Added (langkah 77 — program afiliasi/referral)
+- **`src/lib/referral.ts`** (client): klik `?ref=KODE` → localStorage `pp-ref-v1` dengan masa geser **90 hari** (klik terakhir menang antar kode); `RefCapture` dipasang sitewide di layout (`trackEvent("referral_capture")`).
+- **Atribusi server**: `/api/payment/create` menerima field opsional `referral` (validasi 3–24 alfanumerik; format invalid **diabaikan**, bukan error) → dicatat sebagai `Ref: KODE` di catatan pesanan — **terverifikasi di DB**: `Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM` (gabung rapi dengan mesin kupon langkah 11; tanpa perubahan skema — gate hash kontrak lintas-repo aman).
+- **Halaman `/afiliasi`**: 4 kartu keunggulan (komisi 10–15% — 15% KepatuhanPRO berulang 3 bulan; atribusi 90 hari; dibayar bulanan; tanpa biaya & target) + **generator tautan afiliator** (kode → tautan beranda + 6 paket populer siap-salin) + pendaftaran via jalur leads resmi (`source: afiliasi`) + FAQ 5 (perhitungan, rekap komisi, batasan iklan berbayar, minimum pencairan Rp 250rb).
+- Footer "Program Afiliasi". Dashboard afiliator self-service menyusul bersama portal akun klien (langkah 51).
+
+### 🧪 QA
+- `tsc --noEmit` 0 · `eslint .` 0 · build SUCCESS · smoke 28/28 (termasuk verifikasi atribusi ke DB via postgres single-user mode; referral invalid diabaikan) · E2E browser: `?ref=` tersimpan, pendaftaran terkirim, generator menampilkan tautan ber-tag, checkout mengirim referral.
+
+---
+<a id="v1-58-0"></a>
+
+## 🪶 [1.58.0] — 2026-12-15 — ⏳ "Perasaan Cepat — Skeleton, Empty States & CWV" (Task 89)
+
+Rilis polish UX/performa: setiap fetch async kini punya wujud. ROADMAP-99 langkah 59 + 75 (parsial, jujur) selesai.
+
+### ✨ Added (langkah 59 — skeleton & empty states)
+- **KBLI recommender**: skeleton 4 kartu (layout sama dengan hasil) selagi fetch + **empty state 0 hasil** (SearchX + ajakan deskripsi spesifik → /kbli & konsultasi) + `aria-live` pada counter.
+- **Halaman status pesanan**: spinner diganti **skeleton sesuai bentuk akhir** (header, badge status, aksi — `aria-busy`).
+- **Checkout**: skeleton grid metode pembayaran selagi config dimuat — hilang sendiri di mode demo/manual (tanpa flash berlebihan).
+
+### ✨ Changed (langkah 75 — CWV targeted)
+- `width`/`height` eksplisit di **28 `<img>` logo** (26 halaman layanan/KBLI + media-kit + not-found) — insurance CLS.
+- Preconnect GA4 + Clarity + wa.me **terverifikasi sudah terpasang** sejak sesi PERF-10.
+- Jujur di tick roadmap: audit PSI penuh (LCP < 2,5 s semua template) butuh URL produksi — didokumentasikan, bukan diklaim.
+
+### 🧪 QA
+- `tsc --noEmit` 0 · build SUCCESS · smoke 28/28 · regresi alur lama hijau.
+
+---
+<a id="v1-57-0"></a>
+
+## 🪶 [1.57.0] — 2026-12-15 — 📏 "SLA Terukur & Lini Ekspansi — Payroll, HR, Legal Retainer" (Task 88)
+
+Rilis kepercayaan & LTV: komitmen layanan yang bisa ditagih + 3 lini layanan baru. ROADMAP-99 langkah 63 + 81 selesai.
+
+### ✨ Added (langkah 63 — SOP & SLA terukur)
+- **Halaman `/sla`**: tabel SLA **7 lini layanan** (respons awal / deliverable / update — angka SAMA dengan janji di checkout ≤15 mnt, kepatuhan ≤30 mnt, Enterprise ≤15 mnt kontrak); tahapan standar **T0–T5** (konsisten skema refund); **checklist QA 10 titik** sebelum serah terima (verifikasi keaslian di portal instansi, kalender kewajiban, briefing penggunaan, arsip 90 hari, konfirmasi tertulis); jalur eskalasi **L1→L2→L3** dengan penalti + CTA eskalasi langsung.
+- Footer "SLA & Standar Layanan".
+
+### ✨ Added (langkah 81 — ekspansi lini layanan)
+- Kategori baru **`ekspansi`** di `pricing.ts` (+ `PAKET_LABEL` + `COMPLEMENT` upsell) dengan **3 paket**: **PayrollPRO Bulanan** (Rp 1,25jt — ≤10 karyawan: slip gaji, BPJS TK+Kes, PPh 21), **HR Retainer** (Rp 2,15jt — kontrak kerja, handbook, SOP HR, kepatuhan UU 13/2003 jo. UU Cipta Kerja & PP 35/2021), **Legal Retainer** (Rp 4,75jt — review kontrak tanpa kuota halaman, legal opinion, somasi, pendampingan negosiasi).
+- Strip **"Baru — Ekspansi"** di `/paket`; otomatis mengalir ke checkout, search index & JSON-LD Offer (dipakai `Record<PaketCategory>` TS — tsc memaksa seluruh konsumen ikut, nol titik putus).
+
+### 🧪 QA
+- `tsc --noEmit` 0 · `eslint .` 0 · build SUCCESS · smoke 28/28 · regresi: trial/enterprise/solusi/newsroom/dpa/sw.js tetap hijau.
 
 ---
 
@@ -1575,11 +1630,14 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 80 Rilis
+## 🪜 Tabel Lengkap 83 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 80 | **[1.56.0](#v1-56-0)** | 2026-12-15 | minor | Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search | Task 87 | **🟢 AKTIF — versi berjalan** |
+| 83 | **[1.59.0](#v1-59-0)** | 2026-12-15 | minor | Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari | Task 90 | **🟢 AKTIF — versi berjalan** |
+| 82 | **[1.58.0](#v1-58-0)** | 2026-12-15 | minor | Perasaan Cepat — Skeleton, Empty States & CWV | Task 89 | ✅ Rilis |
+| 81 | **[1.57.0](#v1-57-0)** | 2026-12-15 | minor | SLA Terukur & Lini Ekspansi — Payroll, HR, Legal Retainer | Task 88 | ✅ Rilis |
+| 80 | **[1.56.0](#v1-56-0)** | 2026-12-15 | minor | Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search | Task 87 | ✅ Rilis |
 | 79 | **[1.55.0](#v1-55-0)** | 2026-12-15 | minor | Solusi Industri & Newsroom Regulasi | Task 86 | ✅ Rilis |
 | 78 | **[1.54.0](#v1-54-0)** | 2026-12-15 | minor | Gratis untuk Mencoba — Trial 7 Hari & Enterprise Plan | Task 85 | ✅ Rilis |
 | 77 | **[1.53.0](#v1-53-0)** | 2026-12-15 | minor | Checkout Sekali Jalan — Profil Tersimpan | Task 84 | ✅ Rilis |

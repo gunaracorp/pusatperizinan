@@ -33,6 +33,7 @@ export async function POST(req: NextRequest) {
       notes?: string;
       method?: string;
       couponCode?: string;
+      referral?: string;
     } | null;
 
     const rawId = String(body?.paketId || "");
@@ -72,6 +73,12 @@ export async function POST(req: NextRequest) {
     }
     const userNotes = body?.notes ? String(body.notes).trim().slice(0, 500) : null;
 
+    // ---------- REFERRAL (langkah 77 ROADMAP-99, v1.59.0) ----------
+    // Kode afiliator yang menangkap klik (?ref=KODE → localStorage pp-ref-v1).
+    // Atribusi disimpan di catatan pesanan (TANPA ubah skema — gate hash
+    // kontrak lintas-repo); terlihat di panel admin = dasar komisi afiliasi.
+    const referral = /^[A-Za-z0-9_-]{3,24}$/.test(String(body?.referral || "")) ? String(body?.referral || "") : null;
+
     // ---------- KUPON (langkah 11 ROADMAP-99) ----------
     // Ditolak keras bila kode dikirim tapi tidak valid — klien sadar
     // diskonnya tidak masuk, tidak ada "kupon diam-diam diabaikan".
@@ -106,11 +113,13 @@ export async function POST(req: NextRequest) {
 
     // Harga final = harga server − diskon kupon (server truth).
     const amount = couponEval?.ok ? (couponEval.finalAmount ?? paket.price) : paket.price;
-    const notes = couponEval?.ok
-      ? [userNotes, `Kupon: ${couponEval.code} (−Rp ${(couponEval.discount ?? 0).toLocaleString("id-ID")})`]
-          .filter(Boolean)
-          .join(" · ")
-      : userNotes;
+    const notes = [
+      userNotes,
+      couponEval?.ok ? `Kupon: ${couponEval.code} (−Rp ${(couponEval.discount ?? 0).toLocaleString("id-ID")})` : null,
+      referral ? `Ref: ${referral}` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ") || null;
 
     const cfg = getPaymentConfig();
     const appUrl = appUrlFromHeaders(req.headers);

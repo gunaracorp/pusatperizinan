@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.56.0",
-    "label": "v1.56.0 — Checkout Sekali Jalan — Profil, Trial, Industri & DPA",
-    "releaseName": "Checkout Sekali Jalan — Profil, Trial, Industri & DPA",
+    "current": "1.59.0",
+    "label": "v1.59.0 — Kepercayaan Terukur — SLA, Ekspansi & Afiliasi",
+    "releaseName": "Kepercayaan Terukur — SLA, Ekspansi & Afiliasi",
     "releasedAt": "2026-12-15",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,56 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 80,
+    "total": 83,
     "current": {
-      "version": "1.56.0",
+      "version": "1.59.0",
       "date": "2026-12-15",
       "type": "minor",
-      "name": "Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search",
-      "taskId": "87",
+      "name": "Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari",
+      "taskId": "90",
       "highlights": [
-        "ROADMAP-99 langkah 57: PWA installable + offline shell — service worker baru public/sw.js (navigasi network-first fallback /offline.html; aset immutable stale-while-revalidate; API & segala non-GET network-only), registrasi SwRegister HANYA di production build (HMR dev aman), halaman offline.html berbahasa Indonesia bergaya brand; manifest sudah ada sejak lama kini punya pendamping nyata.",
-        "ROADMAP-99 langkah 74: halaman legal /dpa — Perjanjian Perlindungan Data kerangka pengendali-prosesor UU PDP Art. 20-26 (7 pasal) + tabel 5 sub-prosesor aktif (GA4/Clarity fail-closed, gateway pembayaran tanpa simpan kartu, IndexNow tanpa data pribadi, WhatsApp) konsisten Kebijakan Privasi v2.1; jalur 'Minta DPA Tertandatangani' via WA + e-signature (langkah 14); footer +1 link.",
-        "ROADMAP-99 langkah 76: Lighthouse CI — .github/workflows/lighthouse.yml (workflow_dispatch + mingguan Senin, sengaja bukan per-push agar CI utama tetap ramping) + lighthouserc.json audit 4 halaman kunci (/, /kbli, /kepatuhan-pro, /kalkulator-kebutuhan) dengan ASSERTION ERROR bila performance/accessibility/best-practices/seo < 90.",
-        "ROADMAP-99 langkah 88: voice search Bahasa Indonesia — tombol mic di dialog pencarian (Web Speech API id-ID, dictation → isi query → cari otomatis), progressive enhancement (tombol tersembunyi bila browser tidak mendukung), trackEvent voice_search; 100% client-side tanpa biaya."
+        "ROADMAP-99 langkah 77: program afiliasi/referral — src/lib/referral.ts (klik ?ref=KODE → localStorage pp-ref-v1, masa geser 90 hari standar industri, klik terakhir menang antar kode) + RefCapture dipasang sitewide di layout (trackEvent referral_capture).",
+        "Atribusi server: /api/payment/create menerima field opsional referral (validasi format 3-24 alfanumerik; format invalid DIABAIKAN — bukan error) dan mencatat 'Ref: KODE' di catatan pesanan — TERBUKTI di DB: 'Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM' (gabung rapi dengan kupon langkah 11; tanpa ubah skema — gate hash kontrak lintas-repo aman).",
+        "Halaman /afiliasi: 4 kartu keunggulan (komisi 10-15% / atribusi 90 hari / dibayar bulanan / tanpa biaya & target) + generator tautan afiliator (kode → tautan beranda + 6 paket populer siap-salin via clipboard) + pendaftaran via jalur leads resmi (source afiliasi) + FAQ 5 (perhitungan, rekap komisi, batasan iklan berbayar, minimum pencairan Rp 250rb); footer 'Program Afiliasi'. Dashboard afiliator self-service menyusul bersama portal akun klien (langkah 51) — atribusi sudah terekam tertulis di setiap pesanan sejak sekarang.",
+        "E2E browser: ?ref=BUDIUMKM → localStorage tersimpan; /afiliasi daftar → 'Pendaftaran terkirim'; generator → tautan ber-tag beranda & per-paket tampil; checkout mengirim referral ke /api/payment/create (terverifikasi di DB)."
       ]
     },
     "history": [
+      {
+        "version": "1.59.0",
+        "date": "2026-12-15",
+        "type": "minor",
+        "name": "Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari",
+        "taskId": "90",
+        "highlights": [
+          "ROADMAP-99 langkah 77: program afiliasi/referral — src/lib/referral.ts (klik ?ref=KODE → localStorage pp-ref-v1, masa geser 90 hari standar industri, klik terakhir menang antar kode) + RefCapture dipasang sitewide di layout (trackEvent referral_capture).",
+          "Atribusi server: /api/payment/create menerima field opsional referral (validasi format 3-24 alfanumerik; format invalid DIABAIKAN — bukan error) dan mencatat 'Ref: KODE' di catatan pesanan — TERBUKTI di DB: 'Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM' (gabung rapi dengan kupon langkah 11; tanpa ubah skema — gate hash kontrak lintas-repo aman).",
+          "Halaman /afiliasi: 4 kartu keunggulan (komisi 10-15% / atribusi 90 hari / dibayar bulanan / tanpa biaya & target) + generator tautan afiliator (kode → tautan beranda + 6 paket populer siap-salin via clipboard) + pendaftaran via jalur leads resmi (source afiliasi) + FAQ 5 (perhitungan, rekap komisi, batasan iklan berbayar, minimum pencairan Rp 250rb); footer 'Program Afiliasi'. Dashboard afiliator self-service menyusul bersama portal akun klien (langkah 51) — atribusi sudah terekam tertulis di setiap pesanan sejak sekarang.",
+          "E2E browser: ?ref=BUDIUMKM → localStorage tersimpan; /afiliasi daftar → 'Pendaftaran terkirim'; generator → tautan ber-tag beranda & per-paket tampil; checkout mengirim referral ke /api/payment/create (terverifikasi di DB)."
+        ]
+      },
+      {
+        "version": "1.58.0",
+        "date": "2026-12-15",
+        "type": "minor",
+        "name": "Perasaan Cepat — Skeleton, Empty States & CWV",
+        "taskId": "89",
+        "highlights": [
+          "ROADMAP-99 langkah 59: skeleton loading & empty states menyeluruh — KBLI recommender: skeleton 4 kartu (layout sama dengan hasil) selagi fetch + empty state 0 hasil (SearchX + ajakan deskripsi spesifik → /kbli & konsultasi) + aria-live di counter hasil; status pesanan: spinner diganti skeleton sesuai bentuk akhir (header, badge status, aksi — aria-busy); checkout: skeleton grid metode pembayaran selagi config dimuat (hilang sendiri di mode demo/manual).",
+          "ROADMAP-99 langkah 75: CWV targeted — width/height eksplisit di 28 <img> logo (26 halaman layanan/KBLI + media-kit + not-found) untuk CLS nol; preconnect GA4+Clarity+wa.me terverifikasi sudah terpasang sejak sesi PERF-10; audit PSI penuh (LCP < 2,5 s semua template) butuh URL produksi — didokumentasikan jujur di tick roadmap."
+        ]
+      },
+      {
+        "version": "1.57.0",
+        "date": "2026-12-15",
+        "type": "minor",
+        "name": "SLA Terukur & Lini Ekspansi — Payroll, HR, Legal Retainer",
+        "taskId": "88",
+        "highlights": [
+          "ROADMAP-99 langkah 63: halaman /sla — tabel SLA 7 lini layanan (respons awal / deliverable / update; angka SAMA dengan janji di checkout ≤15 mnt, kepatuhan ≤30 mnt, enterprise ≤15 mnt kontrak) + tahapan standar T0-T5 (konsisten skema refund) + checklist QA 10 titik sebelum serah terima (verifikasi keaslian di portal instansi, kalender kewajiban, briefing penggunaan, arsip 90 hari, konfirmasi tertulis) + jalur eskalasi L1→L2→L3 dengan penalti & CTA eskalasi; footer 'SLA & Standar Layanan'.",
+          "ROADMAP-99 langkah 81: ekspansi lini layanan (naikkan LTV per klien) — kategori baru 'ekspansi' di pricing.ts + PAKET_LABEL + COMPLEMENT upsell: PayrollPRO Bulanan (Rp 1,25jt, ≤10 karyawan: slip gaji, BPJS TK+Kes, PPh 21), HR Retainer (Rp 2,15jt: kontrak kerja, handbook, SOP HR, kepatuhan UU 13/2003 jo. UU Cipta Kerja & PP 35/2021), Legal Retainer (Rp 4,75jt: review kontrak tanpa kuota halaman, legal opinion, somasi, pendampingan negosiasi); strip 'Baru — Ekspansi' di /paket; otomatis mengalir ke checkout, search index & JSON-LD Offer."
+        ]
+      },
       {
         "version": "1.56.0",
         "date": "2026-12-15",

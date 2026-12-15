@@ -92,7 +92,7 @@ export default function GlosariumIndexPage() {
             className="flex items-center gap-2.5"
             aria-label="Kembali ke beranda"
           >
-            <img src="/logo-icon.png" alt="Logo PusatPerizinan.com" className="h-8 w-8" />
+            <img src="/logo-icon.png" alt="Logo PusatPerizinan.com" width={32} height={32} className="h-8 w-8" />
             <span className="text-[15px] font-bold tracking-tight">
               Pusat<span className="text-primary">Perizinan</span>
               <span className="text-gold">.com</span>

@@ -35,6 +35,7 @@ const COMPLEMENT: Record<PaketCategory, PaketCategory[]> = {
   kepatuhan: ["izin", "konsultasi"],
   sertifikasi: ["izin", "kepatuhan"],
   konsultasi: ["izin", "kepatuhan"],
+  ekspansi: ["kepatuhan", "konsultasi"],
 };
 
 export interface UpsellItem {

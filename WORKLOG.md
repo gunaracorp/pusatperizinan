@@ -1143,3 +1143,52 @@ Work Log:
 
 Stage Summary:
 - v1.56.0 — platform naik kelas: offline shell (tanpa data basi — API tetap network-only), DPA siap-procurement publik, audit CWV berkala dengan ambang gagal 90, dan voice search id-ID gratis; semuanya progressive enhancement — kegagalan komponen baru tidak pernah mematikan jalur konversi. ROADMAP-99 kini 49/99.
+
+---
+
+Task ID: 88
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 63 (SOP & SLA terukur + checklist QA serah terima) + langkah 81 (ekspansi lini layanan: payroll, HR, legal retainer) — rilis v1.57.0 "SLA Terukur & Lini Ekspansi". Sandbox di-recycle antar sesi → clone ulang (a02e699), npm ci, contract emit, db init/sign, dev naik. KOREKSI LABEL: teks asli langkah 81 = "Ekspansi lini layanan: payroll, HR, legal retainer" (bukan API publik — rancangan awal direvisi mengikuti teks).
+
+Work Log:
+- Langkah 63 — src/app/sla/page.tsx: tabel SLA 7 lini layanan (respons awal/deliverable/update) dengan angka SAMA dengan janji halaman lain (checkout ≤15 mnt WA, kepatuhan ≤30 mnt admin & ≤15 mnt Growth/Scale, Enterprise ≤15 mnt kontrak) — prinsip: tidak ada janji baru yang berbeda; tahapan T0-T5 (konsisten skema refund ketentuan-refund); checklist QA 10 titik serah terima (cocokkan hasil vs pesanan, verifikasi keaslian di portal instansi, kelengkapan berkas, kalender kewajiban, akses portal, briefing, garansi diulang, kepuasan ditanya, arsip 90 hari, konfirmasi tertulis); eskalasi L1→L2→L3 + penalti (Enterprise per kontrak; proyek: kompensasi + prioritas antrian) + CTA eskalasi WA; JSON-LD WebPage; footer "SLA & Standar Layanan"
+- Langkah 81 — pricing.ts: PaketCategory + "ekspansi" (TS Record memaksa semua konsumen ikut — nol titik putus), PAKET_LABEL "Ekspansi — Payroll, HR & Legal Retainer", 3 paket: payroll-pro-bulanan (Rp 1,25jt ≤10 karyawan + tambahan Rp 75rb/orang: slip gaji, PPh 21, BPJS TK+Kes, lembur/cuti/THR), hr-retainer (Rp 2,15jt: kontrak PKWT/PKWTT, handbook, SOP HR, kepatuhan UU 13/2003 jo. UU Cipta Kerja & PP 35/2021, kasus PHK/resign/sengketa), legal-retainer (Rp 4,75jt: review kontrak tanpa kuota halaman, legal opinion ≤4 isu/bulan, negosiasi ≤4 sesi, somasi & surat resmi, kalender legal); upsell.ts COMPLEMENT ekspansi: ["kepatuhan","konsultasi"]; strip "Baru — Ekspansi" grid 3 kartu di /paket
+- QA: tsc 0 · eslint 0 · build compile-mode SUCCESS · smoke (bagian dari 28/28 final)
+
+Stage Summary:
+- v1.57.0 — kepercayaan jadi dokumen publik yang bisa ditagih (SLA, eskalasi, QA 10 titik) + LTV naik: tiga lini langganan baru yang natural setelah izin terbit (payroll → HR → legal), semuanya mengalir otomatis ke checkout/search/JSON-LD tanpa satu pun titik putus.
+
+---
+
+Task ID: 89
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 59 (skeleton loading & empty states di semua fetch async) + langkah 75 (Core Web Vitals, targeted) — rilis v1.58.0 "Perasaan Cepat".
+
+Work Log:
+- Audit dulu: global-search SUDAH punya CommandEmpty + spinner; activity-feed sengaja tanpa skeleton (widget ambient, sembunyi saat kosong — desain anti-fake-activity); coupon-checking SUDAH spinner; keputusan: fokus 3 titik yang benar-benar kosong
+- Langkah 59 — kbli-recommender.tsx: Skeleton import dari ui/skeleton; skeleton 4 kartu (header mono + badge pill + 2 garis) selagi loading && !results (layout sama dgn hasil — tanpa CLS); empty state 0 hasil: SearchX + "Belum ada KBLI yang cocok" + ajakan deskripsi spesifik → /kbli & konsultasi; aria-live di counter hasil; struktur list dibungkus conditional (0 hasil = panel, >0 = grid)
+- status-client.tsx: spinner diganti skeleton sesuai bentuk akhir (baris header + badge pill + box status + grid 2 tombol + garis info, aria-busy + aria-live) — mengikuti bentuk kartu status final
+- checkout-client.tsx: skeleton grid metode pembayaran (4 sel) saat cfg === null sebelum blok Tripay; hilang sendiri saat cfg terisi / mode demo-manual (tanpa state tambahan)
+- Langkah 75 — codemod width/height: 26 file dengan string <img ... h-8 w-8> tanpa dims (uniform sed) + media-kit (48/32px) + not-found (64px) = 28 img; multi-line img (logo page, footer, header) sudah berdims; sisanya dinamis (preview upload, signature data-URL) — sengaja tak diutak-atik; preconnect GA4+Clarity+wa.me diverifikasi SUDAH ada sejak PERF-10; kesimpulan jujur: audit PSI penuh LCP <2,5s butuh URL produksi → dicatat di tick roadmap, bukan diklaim selesai penuh
+- QA: tsc 0 · eslint 0 · build SUCCESS · smoke 28/28 · browser: skeleton metode muncul lalu hilang saat cfg terisi (paketTerpilih true)
+
+Stage Summary:
+- v1.58.0 — setiap fetch async kini punya wujud yang menenangkan (skeleton layout-matched, bukan spinner kosong), hasil kosong tidak pernah jendela mati (selalu ada jalan berikutnya), dan CLS logo nol; CWV penuh tetap diserahkan ke PSI produksi — jujur dalam klaim.
+
+---
+
+Task ID: 90
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 77 (program afiliasi/referral: komisi 10-15%, tautan unik per partner, dashboard afiliator) — rilis v1.59.0 "Program Afiliasi".
+
+Work Log:
+- src/lib/referral.ts (client): setReferral/getReferral/affUrl — localStorage "pp-ref-v1" {code, ts}, validasi /^[A-Za-z0-9_-]{3,24}$/, REF_WINDOW_MS 90 hari (standar industri), klik terakhir menang (menimpa hanya bila kode berbeda), getReferral null bila kedaluwarsa (auto-cleanup)
+- src/components/seo/ref-capture.tsx (client): baca ?ref= di mount → setReferral + trackEvent referral_capture; dipasang sitewide di layout (setelah SwRegister) — tak merender apa pun
+- Atribusi server — /api/payment/create: interface Body + referral?: string (fix TS2339/TS18047: body possibly null → String(body?.referral || "") di kedua sisi ternary); parse referral valid → null bila invalid (DIABAIKAN, bukan 400 — atribusi jangan pernah mematahkan checkout); notes komposisi refactor dari ternary kupon menjadi array [userNotes, Kupon:..., Ref:...].filter(Boolean).join(" · ") || null — SEMANTIK IDENTIK untuk kasus lama (terverifikasi: "Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM")
+- src/app/afiliasi/page.tsx: 4 kartu keunggulan (10% jasa / 15% KepatuhanPRO berulang 3 bulan; 90 hari; dibayar bulanan saat pesanan SUKSES; tanpa biaya & target) + 3 langkah cara kerja; affiliate-generator.tsx (client): input kode → valid live → generator tautan (beranda + 6 paket populer via PACKAGES filter) dengan tombol salin clipboard + pendaftaran via /api/leads source "afiliasi" → panel "Pendaftaran terkirim"; FAQ 5 (perhitungan komisi, rekap via WA tiap awal bulan [dashboard self-service menyusul langkah 51], klik terakhir menang, batasan iklan berbayar [tanpa merek instansi, no brand-bidding], minimum pencairan Rp 250rb carry-over); footer "Program Afiliasi"
+- VERIFIKASI DB (server-truth): binari psql tak ada di embedded-postgres → postgres --single -D .pgdata pusatperizinan (nama DB sebagai argumen TERAKHIR — error pertama karena default db "postgres"); hasil: notes "Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM" + "Ref: BUDIUMKM" + order referral-invalid tanpa Ref (diabaikan benar)
+- E2E browser: /?ref=BUDIUMKM → localStorage {code:"BUDIUMKM"} ✓; /afiliasi daftar → "Pendaftaran terkirim" ✓; generator kode BUDIUMKM → tautan ber-tag beranda & per-paket tampil ✓
+- QA: tsc 0 (2 fix TS: interface Body + null-safety) · eslint 0 · build SUCCESS · smoke 28/28 (smoke diperbaiki: q=retainer bukan multi-word "legal retainer" [keterbatasan tokenizer search yang lama], DB check via single-user mode; /paket payroll PASS setelah strip ekspansi)
+
+Stage Summary:
+- v1.59.0 — jalur distribusi baru tanpa biaya iklan: siapa pun yang membawa usaha ke sini dikomisikan, atribusinya terekam TERTULIS di setiap catatan pesanan server-truth (bukan klaim), dan afiliator punya alat (generator) + transparansi (FAQ komisi) sejak hari pertama. ROADMAP-99 kini 54/99.

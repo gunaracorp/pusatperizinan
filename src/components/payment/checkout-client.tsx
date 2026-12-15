@@ -19,6 +19,7 @@ import { socialProofFor } from "@/lib/social-proof";
 import { upsellFor } from "@/lib/upsell";
 import { useCartStore, cartTotal, type CartItem } from "@/lib/cart";
 import { loadProfil, saveProfil, clearProfil } from "@/lib/profil";
+import { getReferral } from "@/lib/referral";
 import { trackEvent } from "@/components/landing/analytics";
 
 // ============================================================
@@ -324,6 +325,7 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
             notes: [notes.trim(), namaUsaha.trim() ? `Badan usaha: ${namaUsaha.trim()}` : ""].filter(Boolean).join("\n") || undefined,
             method: method || undefined,
             couponCode: coupon?.code || undefined, // langkah 11 — kode saja; diskon dihitung server
+            referral: getReferral() || undefined, // langkah 77 — atribusi afiliator (90 hari di perangkat)
           }),
         });
         const json: CreateResponse = await res.json();
@@ -743,6 +745,18 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                   onChange={(e) => setNotes(e.target.value)}
                 />
               </div>
+
+              {/* ROADMAP-99 langkah 59 — skeleton metode pembayaran selagi config dimuat */}
+              {cfg === null && (
+                <div className="space-y-2" aria-hidden>
+                  <Label>3. Metode pembayaran</Label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[0, 1, 2, 3].map((i) => (
+                      <div key={i} className="h-[52px] rounded-lg border border-border bg-accent/60 animate-pulse" />
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Metode Tripay */}
               {cfg?.provider === "tripay" && cfg.methods.length > 0 && (

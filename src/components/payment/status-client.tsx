@@ -152,11 +152,27 @@ export function StatusClient({ orderNo }: { orderNo: string }) {
 
   // ---------- Loading ----------
   if (loading) {
+    // ROADMAP-99 langkah 59 — skeleton sesuai bentuk akhir (bukan spinner kosong)
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="text-center space-y-3">
-          <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground">Memuat status pesanan…</p>
+      <div className="mx-auto max-w-lg px-4 py-16" aria-busy="true" aria-live="polite">
+        <div className="rounded-2xl border bg-card p-6 space-y-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="space-y-2">
+              <div className="h-4 w-32 rounded bg-accent animate-pulse" />
+              <div className="h-3 w-44 rounded bg-accent animate-pulse" />
+            </div>
+            <div className="h-7 w-24 rounded-full bg-accent animate-pulse" />
+          </div>
+          <div className="h-16 rounded-xl bg-accent animate-pulse" />
+          <div className="grid grid-cols-2 gap-2.5">
+            <div className="h-9 rounded-lg bg-accent animate-pulse" />
+            <div className="h-9 rounded-lg bg-accent animate-pulse" />
+          </div>
+          <div className="space-y-2">
+            <div className="h-3 w-full rounded bg-accent animate-pulse" />
+            <div className="h-3 w-4/5 rounded bg-accent animate-pulse" />
+          </div>
+          <p className="text-center text-xs text-muted-foreground">Memuat status pesanan…</p>
         </div>
       </div>
     );

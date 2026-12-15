@@ -10,7 +10,7 @@
 // order lama menyimpan amount-nya sendiri di tabel Order.
 // ============================================================
 
-export type PaketCategory = "kepatuhan" | "konsultasi" | "legalitas" | "izin" | "sertifikasi";
+export type PaketCategory = "kepatuhan" | "konsultasi" | "legalitas" | "izin" | "sertifikasi" | "ekspansi";
 
 export interface PaketLayanan {
   /** id unik — dipakai sebagai ?paket= di /checkout */
@@ -35,6 +35,7 @@ export const PAKET_LABEL: Record<PaketCategory, string> = {
   legalitas: "Badan Usaha",
   izin: "Perizinan Dasar",
   sertifikasi: "Sertifikasi",
+  ekspansi: "Ekspansi — Payroll, HR & Legal Retainer",
 };
 
 export const PACKAGES: PaketLayanan[] = [
@@ -127,6 +128,73 @@ export const PACKAGES: PaketLayanan[] = [
       "Diskusi kebutuhan 30 menit dengan account manager (gratis)",
       "Proposal + draft kontrak SLA maks. 3 hari kerja",
       "Onboarding multi-entitas: inventaris seluruh izin grup & kalender kewajiban",
+    ],
+  },
+  // ============ EKSPANSI — PAYROLL, HR & LEGAL RETAINER (ROADMAP-99 langkah 21->81, v1.57.0) ============
+  {
+    id: "payroll-pro-bulanan",
+    name: "PayrollPRO Bulanan",
+    tagline: "Payroll karyawan tepat tanggal gajian — slip, BPJS, PPh 21 semua beres tiap bulan.",
+    price: 1_250_000,
+    strike: 1_500_000,
+    duration: "Langganan bulanan (hingga 10 karyawan)",
+    category: "ekspansi",
+    features: [
+      "Proses payroll bulanan hingga 10 karyawan (tambahan karyawan Rp 75rb/orang/bulan)",
+      "Slip gaji digital + rekap untuk pemberi kerja",
+      "PPh 21 karyawan dihitung & dilaporkan (SPT Masa PPh 21)",
+      "Pendaftaran & tagihan BPJS TK + Kesehatan dikelola (SIP, penyesuaian upah)",
+      "Perhitungan lembur, cuti, THR & komponen variabel",
+      "Tanya-jawab payroll via WhatsApp (respons ≤ 30 menit jam kerja)",
+    ],
+    nextSteps: [
+      "Tim menghubungi WhatsApp maks. 15 menit (jam kerja)",
+      "Onboarding data karyawan & skema gaji (formulir ringkas)",
+      "Payroll pertama dijalankan siklus gajian terdekat",
+    ],
+  },
+  {
+    id: "hr-retainer",
+    name: "HR Retainer — Dokumen & SOP",
+    tagline: "Kontrak kerja, handbooks & SOP HR rapi — tim tumbuh tanpa risiko ketenagakerjaan.",
+    price: 2_150_000,
+    strike: 2_500_000,
+    duration: "Langganan bulanan (retainer)",
+    category: "ekspansi",
+    features: [
+      "Kontrak kerja & perjanjian kerja kustom (PKWT/PKWTT/percobaan) per bulan",
+      "Employee handbook + SOP HR (rekrutmen, onboarding, offboarding, disiplin)",
+      "Review kepatuhan ketenagakerjaan: UU 13/2003 jo. UU Cipta Kerja, PP 35/2021",
+      "Dokumen wajib karyawan (payroll register, absensi, evaluasi) dibakukan",
+      "Konsultasi kasus HR (sanksi, PHK, resign, sengketa) via WhatsApp & Zoom",
+      "Update dokumen saat regulasi ketenagakerjaan berubah (dipantau newsroom)",
+    ],
+    nextSteps: [
+      "Tim menghubungi WhatsApp maks. 15 menit (jam kerja)",
+      "Audit dokumen HR yang ada + daftar gap prioritas",
+      "Dokumen pertama diserahkan maks. 5 hari kerja setelah data lengkap",
+    ],
+  },
+  {
+    id: "legal-retainer",
+    name: "Legal Retainer Usaha",
+    tagline: "Pengacara/konsultan hukum on-call untuk bisnismu — review kontrak & legal opinion tiap bulan.",
+    price: 4_750_000,
+    strike: 5_500_000,
+    duration: "Langganan bulanan (retainer)",
+    category: "ekspansi",
+    features: [
+      "Review & redraft kontrak bisnis tanpa batas kuota halaman (mitra, vendor, klien)",
+      "Legal opinion tertulis untuk keputusan usaha (maks. 4 isu bulan)",
+      "Pendampingan negosiasi penting (Zoom/telepon, maks. 4 sesi bulan)",
+      "Surat resmi: somasi, peringatan, perjanjian tambahan, surat kuasa umum",
+      "Monitoring sengketa & tenggat hukum perusahaan (kalender legal)",
+      "Konsultasi prioritas via WhatsApp (respons ≤ 15 menit jam kerja)",
+    ],
+    nextSteps: [
+      "Tim menghubungi WhatsApp maks. 15 menit (jam kerja)",
+      "Sesi pemetaan kebutuhan legal 30 menit (gratis)",
+      "Kontrak retainer + akses jalur prioritas aktif hari itu juga",
     ],
   },
   // ============ KEPATUHANPRO — PAKET TAHUNAN (2 bulan gratis) ============

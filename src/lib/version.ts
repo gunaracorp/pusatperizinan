@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.56.0";
+export const APP_VERSION = "1.59.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Checkout Sekali Jalan — Profil, Trial, Industri & DPA";
+export const RELEASE_NAME = "Kepercayaan Terukur — SLA, Ekspansi & Afiliasi";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,41 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.59.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari",
+      taskId: "90",
+      highlights: [
+        "ROADMAP-99 langkah 77: program afiliasi/referral — src/lib/referral.ts (klik ?ref=KODE → localStorage pp-ref-v1, masa geser 90 hari standar industri, klik terakhir menang antar kode) + RefCapture dipasang sitewide di layout (trackEvent referral_capture).",
+        "Atribusi server: /api/payment/create menerima field opsional referral (validasi format 3-24 alfanumerik; format invalid DIABAIKAN — bukan error) dan mencatat 'Ref: KODE' di catatan pesanan — TERBUKTI di DB: 'Kupon: TUTUPTAHUN (−Rp 45.500) · Ref: BUDIUMKM' (gabung rapi dengan kupon langkah 11; tanpa ubah skema — gate hash kontrak lintas-repo aman).",
+        "Halaman /afiliasi: 4 kartu keunggulan (komisi 10-15% / atribusi 90 hari / dibayar bulanan / tanpa biaya & target) + generator tautan afiliator (kode → tautan beranda + 6 paket populer siap-salin via clipboard) + pendaftaran via jalur leads resmi (source afiliasi) + FAQ 5 (perhitungan, rekap komisi, batasan iklan berbayar, minimum pencairan Rp 250rb); footer 'Program Afiliasi'. Dashboard afiliator self-service menyusul bersama portal akun klien (langkah 51) — atribusi sudah terekam tertulis di setiap pesanan sejak sekarang.",
+        "E2E browser: ?ref=BUDIUMKM → localStorage tersimpan; /afiliasi daftar → 'Pendaftaran terkirim'; generator → tautan ber-tag beranda & per-paket tampil; checkout mengirim referral ke /api/payment/create (terverifikasi di DB).",
+      ],
+    },
+    {
+      version: "1.58.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Perasaan Cepat — Skeleton, Empty States & CWV",
+      taskId: "89",
+      highlights: [
+        "ROADMAP-99 langkah 59: skeleton loading & empty states menyeluruh — KBLI recommender: skeleton 4 kartu (layout sama dengan hasil) selagi fetch + empty state 0 hasil (SearchX + ajakan deskripsi spesifik → /kbli & konsultasi) + aria-live di counter hasil; status pesanan: spinner diganti skeleton sesuai bentuk akhir (header, badge status, aksi — aria-busy); checkout: skeleton grid metode pembayaran selagi config dimuat (hilang sendiri di mode demo/manual).",
+        "ROADMAP-99 langkah 75: CWV targeted — width/height eksplisit di 28 <img> logo (26 halaman layanan/KBLI + media-kit + not-found) untuk CLS nol; preconnect GA4+Clarity+wa.me terverifikasi sudah terpasang sejak sesi PERF-10; audit PSI penuh (LCP < 2,5 s semua template) butuh URL produksi — didokumentasikan jujur di tick roadmap.",
+      ],
+    },
+    {
+      version: "1.57.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "SLA Terukur & Lini Ekspansi — Payroll, HR, Legal Retainer",
+      taskId: "88",
+      highlights: [
+        "ROADMAP-99 langkah 63: halaman /sla — tabel SLA 7 lini layanan (respons awal / deliverable / update; angka SAMA dengan janji di checkout ≤15 mnt, kepatuhan ≤30 mnt, enterprise ≤15 mnt kontrak) + tahapan standar T0-T5 (konsisten skema refund) + checklist QA 10 titik sebelum serah terima (verifikasi keaslian di portal instansi, kalender kewajiban, briefing penggunaan, arsip 90 hari, konfirmasi tertulis) + jalur eskalasi L1→L2→L3 dengan penalti & CTA eskalasi; footer 'SLA & Standar Layanan'.",
+        "ROADMAP-99 langkah 81: ekspansi lini layanan (naikkan LTV per klien) — kategori baru 'ekspansi' di pricing.ts + PAKET_LABEL + COMPLEMENT upsell: PayrollPRO Bulanan (Rp 1,25jt, ≤10 karyawan: slip gaji, BPJS TK+Kes, PPh 21), HR Retainer (Rp 2,15jt: kontrak kerja, handbook, SOP HR, kepatuhan UU 13/2003 jo. UU Cipta Kerja & PP 35/2021), Legal Retainer (Rp 4,75jt: review kontrak tanpa kuota halaman, legal opinion, somasi, pendampingan negosiasi); strip 'Baru — Ekspansi' di /paket; otomatis mengalir ke checkout, search index & JSON-LD Offer.",
+      ],
+    },
     {
       version: "1.56.0",
       date: "2026-12-15",

@@ -145,7 +145,7 @@ export default async function ComparisonDetailPage({ params }: { params: Promise
       <div className="border-b bg-card/50">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
           <Link href="/bandingkan" className="flex items-center gap-2.5" aria-label="Kembali ke daftar perbandingan">
-            <img src="/logo-icon.png" alt="Logo PusatPerizinan.com" className="h-8 w-8" />
+            <img src="/logo-icon.png" alt="Logo PusatPerizinan.com" width={32} height={32} className="h-8 w-8" />
             <span className="font-bold text-[15px] tracking-tight">
               Pusat<span className="text-primary">Perizinan</span>
               <span className="text-gold">.com</span>
