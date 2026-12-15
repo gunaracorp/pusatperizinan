@@ -139,6 +139,9 @@ const COMPANY_LINKS = [
   { label: "Tim & Redaksi", href: "/tim" },
   { label: "Lowongan Kerja Khusus Wanita", href: "/lowongan-kerja" },
   { label: "FAQ", href: "/faq" },
+  { label: "Template Dokumen Gratis", href: "/template-dokumen" },
+  { label: "Kalkulator Kebutuhan Usaha", href: "/kalkulator-kebutuhan" },
+  { label: "Media Kit (Pers)", href: "/media-kit" },
   { label: "Status Sistem (Real-Time)", href: "/status" },
   { label: "Webmaster Tools Master (26 Mesin)", href: "/webmaster" },
 ];

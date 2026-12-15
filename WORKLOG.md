@@ -1031,3 +1031,54 @@ Work Log:
 
 Stage Summary:
 - v1.49.0 — situs kini transparan (status publik + health JSON untuk monitor) dan patuh UU PDP (analytics fail-closed di belakang persetujuan; kebijakan privasi v2.1); ROADMAP-99 33/99 (dari 27); sisa langkah besar berikutnya: 1/2/4 (kredensial owner), 9 (checkout 1 halaman), 51-52 (akun klien), 53 (search universal), 61/64/66/67 (sisi dashboard web.id). Owner WAJIB revoke token GitHub dari percakapan (pola Task 43/47/70/75/77).
+
+---
+
+Task ID: 81
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 7 langkah 53 (search universal dengan typo tolerance) + langkah 55 (rekomendasi KBLI cerdas) — rilis v1.50.0 "Temukan & Pahami". 3.000+ konten situs bisa dicari dari satu kotak; "KBLI apa untuk usahaku?" dijawab mesin deterministik tanpa biaya AI.
+
+Work Log:
+- Langkah 53 — src/lib/search-index.ts (server-only, index memori dibangun sekali saat module-load): SearchDoc menyatukan 13 paket (pricing.ts) + 1.518 layanan katalog (KATALOG_V2/V3: code/slug/name/category/harga/deskripsi) + 1.559 KBLI (KBLI_PAGES: code/slug/judul/risiko/deskripsi) — nol IO/DB
+- Typo tolerance 3 lapis di scoreDoc(): prefix (+60) → substring norm (+34) → token match (+12, bonus startsWith +8) → fuzzyTokenMatch Levenshtein terpotong (boundedLevenshtein DP dengan early-abort: distan ≤1 utk token ≥5, ≤2 utk ≥8, ≤3 utk ≥10 huruf — kata-gabung "ptperorangn" tetap menemukan "perorangan") + bonus semua-token-penuh +15
+- GET /api/search (force-dynamic, no-store, tier read): q<2 → respons kosong ok; ≥2 → searchUniversal per-type 6; respons {ok,q,tookMs,total,groups{paket,katalog,kbli}} — hasil id/type/title/group/price/url/hint/score
+- UI global-search.tsx: trigger desktop (xl:flex di CTA bar, kbd Ctrl K) + mobile (xl:hidden di samping hamburger) — SATU instance dua trigger (menghindari dobel listener Ctrl+K); debounce 250 ms; Dialog+DialogContent+Command manual shouldFilter={false} (BUKAN CommandDialog bawaan — filter cmdk lokal menyembunyikan hasil server, ditemukan saat smoke browser: 10 hasil tapi 0 item dirender); grup Paket/Layanan/KBLI dengan harga + teaser; "Paling dicari" saat input kosong; CommandEmpty saat tidak ada; klik → router.push + trackEvent site_search_click
+- Langkah 55 — src/lib/kbli-recommend.ts (server-only): tokenizer Bahasa Indonesia (stopword 40+ kata umum) + kamus sinonim kurasi 60+ entri (jualan/kafe/skincare/aplikasi/kontraktor/kurir/impor/bimbel/klinik/ternak/wisata/dll → istilah KBLI); skor = token asli ×2 + ekspansi ×1 overlap terhadap judul+kategori+deskripsi(300 char) 1.559 kode; bonus +40 bila kode KBLI ditulis langsung di deskripsi; hasil 3-5 dengan alasan pencocokan transparan
+- POST /api/kbli-recommend (force-dynamic, tier read): body {deskripsi ≤600}; <5 char → 400; respons {ok, results[{code,slug,title,section,risk,reason,score}], keywords, tip}
+- Widget kbli-recommender.tsx di /kbli (antara hero dan browser): textarea + 4 contoh sekali-klik + tombol Sarankan; kartu hasil (kode mono, badge risiko warna, alasan italic, CTA ke /kbli/slug); trackEvent kbli_recommend
+- QA: tsc 0 · eslint 0 · build compile-mode SUCCESS · smoke: "nib" ketemu, typo "ptperorangn" fuzzy OK, "56101" → KBLI, "kopi kedai" → 10 hasil lintas grup (STDB Kopi, KBLI 01271/10761), deskripsi kopi → rekomendasi relevan; browser: Ctrl+K → hasil dirender penuh (fix shouldFilter), klik hasil navigasi ke /checkout?paket=pt
+
+Stage Summary:
+- v1.50.0 — discoverability naik kelas: SATU kotak cari untuk 3.090 konten dengan typo tolerance, dan pertanyaan "KBLI apa?" terjawab instan dengan alasan transparan (bukan kotak hitam AI); keduanya nol biaya infrastruktur (index memori + skor deterministik). URL terindeks tidak berubah; /kbli tetap no-perubahan struktur (widget tambah, konten SEO tetap).
+
+---
+
+Task ID: 82
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 2 langkah 16 (framework A/B testing) + FASE 7 langkah 60 (bottom navigation ala mobile-app) — rilis v1.51.0 "Navigasi Mobile & Percobaan".
+
+Work Log:
+- Langkah 60 — src/components/landing/bottom-nav.tsx (client): fixed bottom <md, 5 slot (Beranda /, Katalog /katalog-merger, Paket /paket, Konsultasi /konsultasi, WhatsApp wa.me langsung); slot "Akun" disiapkan untuk portal klien (langkah 51); state aktif per path (exact "/" / startsWith); safe-area iOS env(safe-area-inset-bottom); spacer h-16 md:hidden agar konten tidak tertutup; HIDDEN_PREFIXES /checkout /admin /webmaster; slot WA → trackEvent whatsapp_click source bottom_nav
+- Mount di layout.tsx setelah CookieConsent; FloatingWhatsApp bottom-5 → bottom-[4.75rem] di mobile (tidak bertabrakan dengan nav 64px; md:bottom-6 desktop tidak berubah); z-order jelas: consent banner z-60 > nav z-50 > WA z-40
+- Langkah 16 — src/lib/ab.ts (client): abAssign() FNV-1a(experiment|uid) % count — UID anonim persist localStorage "pp-uid" (fallback "anon" saat localStorage diblokir); useAbVariant() SSR-safe (kontrol 0 sebelum mount — anti hydration mismatch) + ab_view sekali per sesi (sessionStorage guard "pp-ab-<exp>"); abConvert() untuk konversi
+- Eksperimen pertama live di hero.tsx: "hero-cta-label" varian 0 = t("btnSubmit") (kontrol) vs varian 1 = "Minta Estimasi Harga — Gratis" (framing nilai-harga); abConvert dipanggil di jalur generate_lead sukses; analisis di GA4 Explorations; catatan: GrowthBook/Edge Config menyusul bila traffic membesar
+- QA: tsc 0 · eslint 0 · build compile-mode SUCCESS · browser 375px: nav 5 tautan fixed full-width (rect.bottom = innerHeight), spacer aktif, WA button tidak tertutup, tanpa horizontal overflow (scrollWidth == clientWidth 375)
+
+Stage Summary:
+- v1.51.0 — jalur konversi mobile sependek aplikasi (5 slot selalu di bawah jempol) dan setiap eksperimen CTA kini TERUKUR (varian stabil + event view/convert di GA4); fondasi untuk eksperimen berikutnya (harga, badge, urutan paket) tanpa deploy service eksternal. URL terindeks tidak berubah.
+
+---
+
+Task ID: 83
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 FASE 5 langkah 37 (kalkulator interaktif baru) + langkah 42 (template dokumen gratis auto-fill) + FASE 6 langkah 49 (media kit & halaman pers) — rilis v1.52.0 "Perangkat Konversi".
+
+Work Log:
+- Langkah 37 — src/lib/wizard-kebutuhan.ts (server-only): WizardAnswer 4 dimensi (bentuk/sektor/skala/alamat); PROFILES kata kunci berbobot per pilihan; skor atas 1.518 item KATALOG_V2/V3 (nama ×3, deskripsi ×1) → diversifikasi maks 2/kategori → tiebreak termurah → fallback aman BU-PT-001/PP-BU-003; POST /api/wizard-kebutuhan (tier read) — harga server-truth, client tak pernah kirim angka
+- Halaman /kalkulator-kebutuhan: metadata + FAQ JSON-LD (WebApplication + FAQPage 3 Q&A) + breadcrumb ke /kalkulator; wizard client 4 langkah (progress bar, tombol besar, loading "menghitung 1.500+ layanan"); hasil: 3 kartu (kode mono, kategori, estimasi waktu, alasan) + Keranjang/Pesan + baris Estimasi total + disclaimer biaya resmi negara terpisah; footer link di COMPANY_LINKS
+- Langkah 42 — halaman /template-dokumen: 3 template auto-fill dalam satu client component (tab): (1) Checklist Dokumen — 24 layanan terkurasi server-side (4/kategori dari KATALOG_V2 field requirements, split serdikasa) dengan checkbox + nama usaha + salin/cetak; (2) Surat Pernyataan Kepemilikan Usaha — nama/NIK/alamat/usaha/kota → teks surat + pasal tanggung jawab + blok tanda tangan; (3) Kuitansi Jasa — nomor/tanggal/dari/kepada/deskripsi/jumlah + konverter angka→terbilang Indonesia (fungsi terbilang lokal, sampai miliaran, kasus seribu/sebelas benar); cetak via iframe tersembunyi srcdoc + stylesheet serif + blok ttd (anti popup-blocker); semua proses di perangkat — nol upload server; disclaimer bukan-nasihat-hukum + CTA konsultasi
+- Langkah 49 — halaman /media-kit: fakta kunci dari TRUST_METRICS (klien/izin/rating/jangkauan/katalog/KBLI + sumber angka), boilerplate siap salin, identitas visual (logo-icon.png terang + logo-icon-white.png gelap + kode warna #059669/#f59e0b + aturan penulisan nama), LEGAL_ENTITY + kantor SCBD, kontak pers WhatsApp/email (text prefill media), versi situs; footer +3 link (Template Dokumen, Kalkulator Kebutuhan, Media Kit (Pers))
+- QA: tsc 0 (fix: export WizardAnswer; ikon MessageCircleText→MessagesSquare tak ada di lucide) · eslint 0 · build compile-mode SUCCESS · smoke 20/20 (search 3 skenario incl. typo fuzzy, kbli-recommend, wizard 2 kombinasi, 3 halaman 200 + marker, footer link, header trigger, bottom nav SSR) · browser: wizard 4 jawaban → Rp 11.271.000 total, checklist toggle + strikethrough, 24 layanan di select, /kbli recommender SSR, tanpa overflow 375px
+
+Stage Summary:
+- v1.52.0 — pengunjung kini self-service: cari apa pun (typo pun ketemu), jawab 4 pertanyaan → 3 izin + estimasi biaya siap bayar, cetak checklist/surat/kuitansi sendiri, dan wartawan punya satu halaman fakta+logo+kontak; semua harga tetap server-truth dan semua data pribadi template diproses lokal di perangkat. ROADMAP-99 kini 40/99. URL terindeks tidak berubah (3 halaman baru di luar sitemap statis, noindex tidak diperlukan — mengikuti pola halaman tools: indexable, canonical terpasang).

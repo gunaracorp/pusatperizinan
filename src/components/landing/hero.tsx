@@ -15,6 +15,7 @@ import {
   Leaf,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAbVariant, abConvert } from "@/lib/ab";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -42,6 +43,9 @@ interface HeroFormState {
 export function Hero() {
   const { toast } = useToast();
   const { t } = useLanguage();
+  // ROADMAP-99 langkah 16 — A/B eksperimen pertama: label CTA form hero.
+  // Varian 0 (kontrol) = t("btnSubmit") · Varian 1 = framing "estimasi harga".
+  const { variant: abVariantHero } = useAbVariant("hero-cta-label", 2);
   const [form, setForm] = useState<HeroFormState>({
     name: "",
     whatsapp: "",
@@ -65,6 +69,7 @@ export function Hero() {
       if (json.success) {
         // GA4 conversion — lead dari form hero (recommended event).
         trackEvent("generate_lead", { source: "hero" });
+        abConvert("hero-cta-label", abVariantHero, "lead_submit");
         setDone(true);
         toast({
           title: t("toastSuccess"),
@@ -359,7 +364,7 @@ export function Hero() {
                         </>
                       ) : (
                         <>
-                          {t("btnSubmit")}
+                          {abVariantHero === 1 ? "Minta Estimasi Harga — Gratis" : t("btnSubmit")}
                           <ChevronDown className="h-5 w-5 rotate-[-90deg]" />
                         </>
                       )}

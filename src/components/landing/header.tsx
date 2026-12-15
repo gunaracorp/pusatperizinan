@@ -27,6 +27,7 @@
 // ============================================================
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GlobalSearch } from "@/components/landing/global-search";
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -479,6 +480,9 @@ export function Header() {
             </Button>
           </div>
 
+          {/* ROADMAP-99 langkah 53 — search universal (cmdk ⌘K): SATU instance,
+              dua trigger (desktop xl:flex di CTA-bar, mobile xl:hidden di sini). */}
+          <GlobalSearch />
           {/* Mobile toggle — xl:hidden (menutup celah 1024–1280) */}
           <button
             className="xl:hidden p-2 rounded-md hover:bg-accent transition-colors"

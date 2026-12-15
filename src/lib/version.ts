@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.49.0";
+export const APP_VERSION = "1.52.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Transparansi Patuh PDP — Status Publik & Cookie Consent";
+export const RELEASE_NAME = "Perangkat Konversi — Cari, Kalkulator & Template";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,40 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.52.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Perangkat Konversi — Kalkulator Kebutuhan, Template Dokumen & Media Kit",
+      taskId: "83",
+      highlights: [
+        "ROADMAP-99 langkah 37: kalkulator interaktif BARU /kalkulator-kebutuhan — wizard 4 pertanyaan (bentuk usaha, sektor, skala, alamat) → 3 rekomendasi layanan katalog + estimasi total fee jasa; skor deterministik via profil kata kunci atas 1.518 item KATALOG_V2/V3 di src/lib/wizard-kebutuhan.ts (nama ×3, deskripsi ×1, diversifikasi kategori, fallback NIB/konsultasi); harga server-truth via POST /api/wizard-kebutuhan (tier read) — hasil bisa langsung masuk keranjang; FAQ JSON-LD; melengkapi /kalkulator (biaya single) & /kalkulator-pajak.",
+        "ROADMAP-99 langkah 42: /template-dokumen — 3 template gratis auto-fill: checklist dokumen pengurusan per layanan (24 layanan terkurasi server-side dari requirements katalog), surat pernyataan kepemilikan usaha, dan kuitansi jasa dengan konverter angka→terbilang Indonesia; semua diproses 100% di perangkat (tanpa upload server), cetak via iframe tersembunyi (anti popup-blocker) + salin teks; disclaimer jelas + CTA konsultasi.",
+        "ROADMAP-99 langkah 49: /media-kit — halaman pers resmi: fakta kunci terukur dari TRUST_METRICS (klien, izin, rating, jangkauan, katalog, KBLI), boilerplate siap salin, identitas visual (logo PNG terang/gelap + kode warna brand), badan usaha & kantor, kontak pers; footer +3 link baru (Template Dokumen, Kalkulator Kebutuhan, Media Kit).",
+      ],
+    },
+    {
+      version: "1.51.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Navigasi Mobile & Percobaan — Bottom Nav & A/B Testing",
+      taskId: "82",
+      highlights: [
+        "ROADMAP-99 langkah 60: bottom navigation ala mobile-app di breakpoint <md — 5 slot (Beranda/Katalog/Paket/Konsultasi/WhatsApp), state aktif per path, safe-area iOS (env(safe-area-inset-bottom)), spacer anti-konten-tertutup, sembunyi di /checkout & /admin & /webmaster, trackEvent whatsapp_click dari slot WA; FloatingWhatsApp dinaikkan bottom-[4.75rem] di mobile agar tidak bertabrakan (md:bottom-6 tetap).",
+        "ROADMAP-99 langkah 16: framework A/B testing ringan src/lib/ab.ts — penetapan varian deterministik FNV-1a atas UID anonim localStorage (pp-uid) + id eksperimen (stabil lintas muat, nol flicker acak), hook useAbVariant SSR-safe (kontrol sebelum mount — anti hydration mismatch), event ab_view sekali per sesi + ab_convert; EKS PERIMEN PERTAMA live: label CTA form hero 'hero-cta-label' (kontrol vs 'Minta Estimasi Harga — Gratis') dengan konversi terukur via generate_lead — analisis di GA4 Explorations; GrowthBook/Edge Config menyusul bila traffic membesar.",
+      ],
+    },
+    {
+      version: "1.50.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Temukan & Pahami — Search Universal & Rekomendasi KBLI",
+      taskId: "81",
+      highlights: [
+        "ROADMAP-99 langkah 53: search universal di header — dialog cmdk (⌘K/Ctrl+K) + trigger desktop (xl:flex) & mobile (xl:hidden), debounced 250 ms ke GET /api/search (tier read, no-store); index memori src/lib/search-index.ts menyatukan 13 paket + 1.518 layanan katalog + 1.559 kode KBLI tanpa IO/DB; TYPO TOLERANCE 3 lapis (prefix, substring token, Levenshtein terpotong ≤1/2/3 utk token ≥5/8/10 huruf — 'ptperorangn' tetap ketemu); hasil tergrup (Paket/Layanan/KBLI) dengan harga & hint; dialog memakai Dialog+Command manual shouldFilter={false} (ranking server, bukan filter cmdk lokal); hasil terpopuler saat kosong; trackEvent site_search_click.",
+        "ROADMAP-99 langkah 55: rekomendasi KBLI cerdas — pengguna menulis deskripsi usaha bebas ('jualan kopi kecil-kecilan di Bandung') → 3-5 kode KBLI relevan: POST /api/kbli-recommend (tier read) memakai tokenizer Bahasa Indonesia + stopword + kamus sinonim kurasi (60+ kata percakapan → istilah KBLI) + bonus kode langsung; widget src/components/catalog/kbli-recommender.tsx di /kbli (contoh klik, alasan pencocokan transparan, badge risiko, tip kombinasi KBLI); deterministik & nol biaya — jalur AI penuh tetap via /roadmap.",
+      ],
+    },
     {
       version: "1.49.0",
       date: "2026-12-15",

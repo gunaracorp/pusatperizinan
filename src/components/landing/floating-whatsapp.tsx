@@ -43,7 +43,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat WhatsApp — konsultasi perizinan gratis"
-      className="fixed bottom-5 right-5 z-40 md:bottom-6 md:right-6"
+      className="fixed bottom-[4.75rem] right-5 z-40 md:bottom-6 md:right-6"
       onClick={(e) => {
         if (typeof window === "undefined") return; // keamanan ekstra SSR
         e.preventDefault();

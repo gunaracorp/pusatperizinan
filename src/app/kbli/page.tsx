@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { KBLI_PAGES, KBLI_CATEGORIES, KBLI_TOTAL } from "@/lib/kbli-catalog";
 import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { KbliBrowser } from "./kbli-browser";
+import { KbliRecommender } from "@/components/catalog/kbli-recommender";
 import { langAlternates } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og-template";
 
@@ -110,6 +111,12 @@ export default function KbliCatalogPage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* ROADMAP-99 langkah 55 — rekomendasi KBLI cerdas (deskripsi bebas → kode cocok) */}
+      <section aria-labelledby="rekom-heading" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
+        <h2 id="rekom-heading" className="sr-only">Rekomendasi KBLI dari deskripsi usaha</h2>
+        <KbliRecommender />
       </section>
 
       {/* Browser (data 1.559 kode via fetch on-demand /api/kbli-index) */}

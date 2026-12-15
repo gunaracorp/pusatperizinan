@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.49.0_Transparansi_Patuh_PDP-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-49-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.52.0_Perangkat_Konversi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-52-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-73_(0.1.0_%E2%86%92_1.49.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-80_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.50.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-76_(0.1.0_%E2%86%92_1.52.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-83_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.53.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.49.0 — "Transparansi Patuh PDP — Status Publik & Cookie Consent"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.52.0 — "Perangkat Konversi — Cari, Kalkulator & Template"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,74 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.50.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.53.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 73 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 76 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+
+---
+
+<a id="v1-52-0"></a>
+
+## 🪶 [1.52.0] — 2026-12-15 — 🧰 "Perangkat Konversi — Kalkulator Kebutuhan, Template Dokumen & Media Kit" (Task 83)
+
+Rilis perangkat self-service: pengunjung kini bisa MENEMUKAN kebutuhannya sendiri sebelum bicara dengan konsultan. ROADMAP-99 langkah 37 + 42 + 49 selesai.
+
+### ✨ Added (langkah 37 — kalkulator kebutuhan usaha)
+- **Halaman baru `/kalkulator-kebutuhan`** — wizard 4 pertanyaan (bentuk usaha → sektor → skala → alamat) → **3 rekomendasi layanan katalog + estimasi total fee jasa**, langsung bisa masuk keranjang (`+Keranjang` / `Pesan`) atau dibayar bersama di `/checkout`.
+- Mesin `src/lib/wizard-kebutuhan.ts` (server-only, deterministik): profil kata kunci per jawaban menandai 1.518 item KATALOG_V2/V3 (nama ×3, deskripsi ×1), diversifikasi kategori, tiebreak termurah, fallback aman NIB/konsultasi; harga **server-truth** via `POST /api/wizard-kebutuhan` (tier `read`) — client tidak pernah mengirim angka.
+- FAQ 3 Q&A dengan JSON-LD (`WebApplication` + `FAQPage`); breadcrumb ke `/kalkulator`; melengkapi — bukan menggantikan — `/kalkulator` (biaya single-service) dan `/kalkulator-pajak`.
+
+### ✨ Added (langkah 42 — template dokumen gratis)
+- **Halaman baru `/template-dokumen`** — 3 template auto-fill: **Checklist Dokumen Pengurusan** per layanan (24 layanan terkurasi server-side dari field `requirements` katalog, checkbox interaktif), **Surat Pernyataan Kepemilikan Usaha** (nama/NIK/alamat/usaha/kota), dan **Kuitansi Jasa** dengan konverter angka→terbilang Indonesia (maks miliaran).
+- Semua diproses **100% di perangkat pengguna** — tanpa upload, tanpa daftar; cetak via iframe tersembunyi (anti popup-blocker) dengan stylesheet dokumen serif + blok tanda tangan; tombol Salin Teks + `trackEvent template_copy`; disclaimer "template umum, bukan nasihat hukum" + CTA konsultasi.
+
+### ✨ Added (langkah 49 — media kit & halaman pers)
+- **Halaman baru `/media-kit`** — fakta kunci terukur dari `TRUST_METRICS` (klien 1.247, izin 3.890, rating 4,9/5 dari 890 ulasan, 38 provinsi/514 kota, katalog 1.500+, KBLI 1.559), boilerplate siap-salin (boleh dikutip dengan kredit), identitas visual (logo terang/gelap + kode warna `#059669`/`#f59e0b` + aturan nama), badan usaha & kantor pusat, kontak pers WhatsApp/email.
+- Footer: +3 tautan (Template Dokumen Gratis, Kalkulator Kebutuhan Usaha, Media Kit (Pers)).
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `next build --experimental-build-mode compile` SUCCESS.
+- Smoke 20/20 + browser: wizard 4 jawaban → 3 rekomendasi + total terhitung; checklist 24 layanan toggle & salin; 3 halaman baru HTTP 200 dengan marker konten; tanpa horizontal overflow di 375px.
+
+---
+<a id="v1-51-0"></a>
+
+## 🪶 [1.51.0] — 2026-12-15 — 📱 "Navigasi Mobile & Percobaan — Bottom Nav & A/B Testing" (Task 82)
+
+Rilis mobile-first + fondasi eksperimen: jalur konversi di ponsel kini sependek aplikasi, dan setiap perubahan CTA kini bisa DIUKUR, bukan ditebak. ROADMAP-99 langkah 60 + 16 selesai.
+
+### ✨ Added (langkah 60 — bottom navigation mobile)
+- **`src/components/landing/bottom-nav.tsx`** — nav ala aplikasi di breakpoint `<md`: Beranda · Katalog · Paket · Konsultasi · WhatsApp (slot "Akun" disiapkan untuk portal klien langkah 51); state aktif per path; `env(safe-area-inset-bottom)` untuk iPhone; spacer agar konten bawah tidak tertutup; sembunyi di `/checkout`, `/admin`, `/webmaster`; slot WA memicu `trackEvent("whatsapp_click", {source:"bottom_nav"})`.
+- `FloatingWhatsApp` dinaikkan `bottom-[4.75rem]` di mobile (sebelumnya `bottom-5`) agar tidak bertabrakan dengan nav; desktop tidak berubah.
+
+### ✨ Added (langkah 16 — framework A/B testing)
+- **`src/lib/ab.ts`** — A/B ringan tanpa service eksternal: varian **deterministik FNV-1a** atas UID anonim localStorage (`pp-uid`) + id eksperimen → stabil lintas muat & halaman; `useAbVariant` SSR-safe (kontrol sebelum mount — nol hydration mismatch); `ab_view` sekali per sesi (sessionStorage guard), `ab_convert` saat konversi; GrowthBook/Vercel Edge Config menyusul bila traffic membesar.
+- **Eksperimen pertama live**: `hero-cta-label` — label tombol submit form hero (kontrol `t("btnSubmit")` vs varian "Minta Estimasi Harga — Gratis"), konversi ditandai di jalur `generate_lead` sukses. Analisis: GA4 Explorations (dimensi custom event params).
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS.
+- Browser 375px: nav tampil 5 tautan fixed full-width, tanpa tabrakan dengan FloatingWhatsApp, tanpa horizontal overflow.
+
+---
+<a id="v1-50-0"></a>
+
+## 🪶 [1.50.0] — 2026-12-15 — 🔎 "Temukan & Pahami — Search Universal & Rekomendasi KBLI" (Task 81)
+
+Rilis discoverability: 3.000+ konten situs (paket, 1.500 layanan katalog, 1.559 KBLI) kini bisa dicari dari SATU kotak, dan "KBLI apa untuk usahaku?" kini bisa dijawab mesin tanpa antre konsultasi. ROADMAP-99 langkah 53 + 55 selesai.
+
+### ✨ Added (langkah 53 — search universal di header)
+- **Dialog pencarian cmdk** di header (⌘K/Ctrl+K; trigger desktop `xl:flex` + mobile `xl:hidden`), debounced 250 ms → `GET /api/search?q=` (tier `read`, `no-store`).
+- **Index memori `src/lib/search-index.ts`** (server-only, dibangun sekali saat module-load): 13 paket + 1.518 layanan katalog (V2/V3) + 1.559 kode KBLI — **tanpa IO/DB** (respons ±9 ms).
+- **Typo tolerance 3 lapis**: prefix (+60) → substring (+34) → token match (+12) → **Levenshtein terpotong** (distan ≤1 utk token ≥5 huruf, ≤2 utk ≥8, ≤3 utk ≥10 — "ptperorangn" tetap menemukan PT Perorangan); bonus multi-token penuh.
+- UI: hasil tergrup **Paket Siap-Bayar / Layanan Katalog (1.500+) / Kode KBLI (1.559)** dengan harga & teaser; daftar "Paling dicari" saat kosong; footer hitungan+latensi; klik → navigasi (paket langsung ke `/checkout?paket=`); Dialog+Command manual `shouldFilter={false}` (ranking di server, bukan filter cmdk lokal); `trackEvent("site_search_click")`.
+
+### ✨ Added (langkah 55 — rekomendasi KBLI cerdas)
+- **`POST /api/kbli-recommend`** — deskripsi usaha bahasa bebas → 3–5 kode KBLI: tokenizer Bahasa Indonesia + stopword + **kamus sinonim kurasi (60+ kata percakapan → istilah KBLI)** + bonus bila kode ditulis langsung; skor overlap terhadap judul + kategori + deskripsi 1.559 kode; **deterministik, nol biaya AI** — jalur pendampingan penuh tetap ke AI Roadmap `/roadmap`.
+- **Widget `KbliRecommender` di `/kbli`**: textarea + contoh sekali-klik, hasil berupa kartu (kode, judul, seksi, badge tingkat risiko, **alasan pencocokan transparan** "cocok karena: kopi, kedai…"), tip kombinasi KBLI; `trackEvent("kbli_recommend")`.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS.
+- Smoke + browser: query "nib" ketemu; typo "ptperorangn" fuzzy OK; kode "56101" langsung ke KBLI; "kopi kedai" → 10 hasil lintas grup; klik hasil navigasi ke `/checkout?paket=pt`; deskripsi kopi → KBLI pertanian/pengolahan kopi.
 
 ---
 
@@ -1432,11 +1497,14 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 73 Rilis
+## 🪜 Tabel Lengkap 76 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 73 | **[1.49.0](#v1-49-0)** | 2026-12-15 | minor | Transparansi Patuh PDP — Status Publik & Cookie Consent | Task 80 | **🟢 AKTIF — versi berjalan** |
+| 76 | **[1.52.0](#v1-52-0)** | 2026-12-15 | minor | Perangkat Konversi — Kalkulator Kebutuhan, Template Dokumen & Media Kit | Task 83 | **🟢 AKTIF — versi berjalan** |
+| 75 | **[1.51.0](#v1-51-0)** | 2026-12-15 | minor | Navigasi Mobile & Percobaan — Bottom Nav & A/B Testing | Task 82 | ✅ Rilis |
+| 74 | **[1.50.0](#v1-50-0)** | 2026-12-15 | minor | Temukan & Pahami — Search Universal & Rekomendasi KBLI | Task 81 | ✅ Rilis |
+| 73 | **[1.49.0](#v1-49-0)** | 2026-12-15 | minor | Transparansi Patuh PDP — Status Publik & Cookie Consent | Task 80 | ✅ Rilis |
 | 72 | **[1.48.0](#v1-48-0)** | 2026-12-15 | minor | Perisai API Total — Rate Limit Semua /api/* | Task 79 | ✅ Rilis |
 | 71 | **[1.47.0](#v1-47-0)** | 2026-12-15 | minor | Mesin Promo — Kupon Flash Sale & Upsell Cerdas | Task 78 | ✅ Rilis |
 | 70 | **[1.46.0](#v1-46-0)** | 2026-12-14 | minor | Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh | Task 77 | ✅ Rilis |
