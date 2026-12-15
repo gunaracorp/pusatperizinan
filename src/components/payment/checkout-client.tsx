@@ -18,6 +18,8 @@ import { PACKAGES, getPackage, fmtRupiah, PAKET_LABEL, type PaketLayanan } from 
 import { socialProofFor } from "@/lib/social-proof";
 import { upsellFor } from "@/lib/upsell";
 import { useCartStore, cartTotal, type CartItem } from "@/lib/cart";
+import { loadProfil, saveProfil, clearProfil } from "@/lib/profil";
+import { trackEvent } from "@/components/landing/analytics";
 
 // ============================================================
 // CHECKOUT CLIENT — pilih paket → isi data → bayar
@@ -89,6 +91,13 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
   const [createdMulti, setCreatedMulti] = useState<{ ok: { res: CreateResponse; item: CartItem }[]; failed: CartItem[]; total: number } | null>(null);
   const [agreedRefund, setAgreedRefund] = useState(false);
 
+  // ROADMAP-99 langkah 9 — profil tersimpan (localStorage perangkat,
+  // UU PDP: tidak pernah jadi entitas server; bisa dihapus dari UI).
+  const [namaUsaha, setNamaUsaha] = useState("");
+  const [saveOptIn, setSaveOptIn] = useState(true);
+  const [profilRestored, setProfilRestored] = useState(false);
+  const [profilSavedAt, setProfilSavedAt] = useState<string | null>(null);
+
   // ROADMAP-99 langkah 10 — keranjang multi-layanan. Item disimpan
   // localStorage (zustand persist); harga tampilan saja — server selalu
   // me-resolve ulang saat order dibuat (anti-manipulasi pricing.ts).
@@ -106,6 +115,21 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
         if (j.methods.length > 0) setMethod(j.methods[0].code);
       })
       .catch(() => setError("Gagal memuat konfigurasi pembayaran"));
+  }, []);
+
+  // ROADMAP-99 langkah 9 — isi otomatis dari profil tersimpan (repeat
+  // order: pengunjung lama hanya menekan "Bayar Sekarang").
+  useEffect(() => {
+    const p = loadProfil();
+    if (!p) return;
+    setName((cur) => cur || p.name);
+    setPhone((cur) => cur || p.phone);
+    setEmail((cur) => cur || p.email);
+    setNotes((cur) => cur || p.notes);
+    setNamaUsaha(p.namaUsaha);
+    setProfilRestored(true);
+    setProfilSavedAt(p.savedAt || null);
+    trackEvent("profil_autofill", {});
   }, []);
 
   // Kode katalog (bukan paket siap-jual) → resolve via API (display)
@@ -296,7 +320,8 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
             name: name.trim(),
             phone,
             email: email.trim() || undefined,
-            notes: notes.trim() || undefined,
+            // langkah 9 — nama badan usaha ikut ke catatan pesanan (API tak berubah)
+            notes: [notes.trim(), namaUsaha.trim() ? `Badan usaha: ${namaUsaha.trim()}` : ""].filter(Boolean).join("\n") || undefined,
             method: method || undefined,
             couponCode: coupon?.code || undefined, // langkah 11 — kode saja; diskon dihitung server
           }),
@@ -321,6 +346,18 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
     // Redirect provider (Midtrans Snap / Tripay) hanya untuk pesanan pertama;
     // pesanan lain punya halaman status & link bayar sendiri.
     const first = ok[0]?.res ?? null;
+
+    // ROADMAP-99 langkah 9 — simpan profil bila opt-in (SEBELUM redirect
+    // agar repeat order berikutnya otomatis terisi).
+    if (saveOptIn) {
+      const savedOk = saveProfil({ name: name.trim(), phone, email: email.trim(), notes: notes.trim(), namaUsaha: namaUsaha.trim() });
+      if (savedOk) {
+        setProfilSavedAt(new Date().toISOString());
+        setProfilRestored(false);
+        trackEvent("profil_saved", {});
+      }
+    }
+
     if (ok.length === 1 && first?.redirectUrl) {
       window.location.href = first.redirectUrl;
       return;
@@ -622,6 +659,28 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
         {/* KANAN: data + ringkasan */}
         <div className="lg:col-span-2 space-y-4 lg:sticky lg:top-24">
           <h2 className="font-bold text-lg">2. Data pemesan</h2>
+          {/* ROADMAP-99 langkah 9 — banner profil tersimpan (perangkat pengguna) */}
+          {profilRestored && (
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/25 bg-primary/5 px-3.5 py-2.5 text-xs">
+              <BadgeCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+              <span className="min-w-0 flex-1 font-semibold text-foreground">
+                Data diisi otomatis dari profil tersimpan di perangkat ini
+                {profilSavedAt ? ` (terakhir disimpan ${new Date(profilSavedAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })})` : ""}.
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  clearProfil();
+                  setProfilRestored(false);
+                  setProfilSavedAt(null);
+                  trackEvent("profil_cleared", {});
+                }}
+                className="shrink-0 rounded-lg border border-border bg-card px-2.5 py-1 font-semibold text-muted-foreground transition-colors hover:text-destructive"
+              >
+                Lupakan data saya
+              </button>
+            </div>
+          )}
           <Card className="border-border/70 shadow-sm">
             <CardContent className="p-5 space-y-4">
               <div className="space-y-1.5">
@@ -659,6 +718,20 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
                 />
+              </div>
+              {/* ROADMAP-99 langkah 9 — badan usaha untuk repeat order */}
+              <div className="space-y-1.5">
+                <Label htmlFor="ck-usaha">Nama badan usaha (opsional)</Label>
+                <Input
+                  id="ck-usaha"
+                  placeholder="cth: PT Kopi Kita Sejahtera"
+                  value={namaUsaha}
+                  onChange={(e) => setNamaUsaha(e.target.value)}
+                  autoComplete="organization"
+                />
+                <p className="text-[11px] text-muted-foreground">
+                  Diikutkan ke catatan pesanan & tersimpan untuk pesanan berikutnya.
+                </p>
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="ck-notes">Catatan (opsional)</Label>
@@ -706,6 +779,23 @@ export function CheckoutClient({ initialPaket }: { initialPaket: string }) {
                   {error}
                 </p>
               )}
+
+              {/* ROADMAP-99 langkah 9 — opt-in simpan profil (localStorage perangkat) */}
+              <label
+                htmlFor="ck-save-profil"
+                className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2.5 text-[11px] leading-relaxed text-foreground/85"
+              >
+                <input
+                  id="ck-save-profil"
+                  type="checkbox"
+                  checked={saveOptIn}
+                  onChange={(e) => setSaveOptIn(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
+                />
+                <span>
+                  <strong className="font-bold">Simpan data pemesan di perangkat ini</strong> — pesanan berikutnya terisi otomatis. Data hanya tersimpan di browser Anda (bukan di server) dan bisa dihapus kapan saja.
+                </span>
+              </label>
 
               {/* Persetujuan Ketentuan Refund — PP 80/2019 Pasal 71 & UU 8/1999 Pasal 18:
                   syarat refund harus terlihat & disetujui SEBELUM pembayaran */}

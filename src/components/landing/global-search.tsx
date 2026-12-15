@@ -2,17 +2,35 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Package, BookOpen, ShoppingCart, Loader2, CornerDownLeft } from "lucide-react";
+import { Search, Package, BookOpen, ShoppingCart, Loader2, CornerDownLeft, Mic, MicOff } from "lucide-react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { trackEvent } from "@/components/landing/analytics";
 
 // ============================================================
-// PUSATPERIZINAN.COM — SEARCH UNIVERSAL DI HEADER (langkah 53)
+// PUSATPERIZINAN.COM — SEARCH UNIVERSAL DI HEADER (langkah 53 + 88)
 // Dialog cmdk (⌘K/Ctrl+K) + tombol di header desktop & mobile.
 // Query di-fetch debounced ke /api/search (index memori server:
 // paket + 1.500 layanan katalog + 1.559 KBLI, typo-tolerant).
+// Voice search (langkah 88): Web Speech API id-ID — 100% client.
 // ============================================================
+
+/** Bentuk minimal Web Speech API yang dipakai (tanpa @types eksternal). */
+interface SpeechResultLike {
+  0: { transcript: string };
+  isFinal: boolean;
+}
+interface RecognitionLike {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  start(): void;
+  stop(): void;
+  onresult: ((e: { results: { length: number; [i: number]: SpeechResultLike } }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+}
+type RecognitionCtor = new () => RecognitionLike;
 
 interface SearchItem {
   id: string;
@@ -45,8 +63,45 @@ export function GlobalSearch() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [res, setRes] = useState<SearchResponse | null>(null);
+  const [listening, setListening] = useState(false);
+  const [voiceSupported, setVoiceSupported] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const recognitionRef = useRef<RecognitionLike | null>(null);
   const router = useRouter();
+
+  // Web Speech API tersedia? (Chrome/Edge/Safari; Firefox belum)
+  useEffect(() => {
+    const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+    setVoiceSupported(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
+  }, []);
+
+  // ROADMAP-99 langkah 88 — dictation Bahasa Indonesia → isi query.
+  const startVoice = useCallback(() => {
+    const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+    const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!Ctor) return;
+    recognitionRef.current?.stop();
+    const rec = new Ctor();
+    rec.lang = "id-ID";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      const transcript = e.results[0]?.[0]?.transcript ?? "";
+      if (transcript) {
+        setQuery(transcript);
+        trackEvent("voice_search", { length: transcript.length });
+      }
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    recognitionRef.current = rec;
+    setListening(true);
+    try {
+      rec.start();
+    } catch {
+      setListening(false);
+    }
+  }, []);
 
   // ⌘K / Ctrl+K membuka dialog (polanya sama dengan situs developer modern).
   useEffect(() => {
@@ -156,6 +211,22 @@ export function GlobalSearch() {
           <DialogDescription>Cari layanan, kode KBLI, dan paket di seluruh situs</DialogDescription>
         </DialogHeader>
         <DialogContent className="overflow-hidden p-0 sm:max-w-[560px]">
+          {/* ROADMAP-99 langkah 88 — voice search id-ID (Web Speech API) */}
+          {voiceSupported && (
+            <button
+              type="button"
+              onClick={startVoice}
+              aria-label={listening ? "Mendengarkan — bicara sekarang" : "Cari dengan suara (Bahasa Indonesia)"}
+              title={listening ? "Mendengarkan… bicara sekarang" : "Cari dengan suara (id-ID)"}
+              className={`absolute right-11 top-2 z-10 rounded-full p-2 transition-colors ${
+                listening
+                  ? "bg-destructive/10 text-destructive motion-safe:animate-pulse"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              }`}
+            >
+              {listening ? <MicOff className="h-4 w-4" aria-hidden /> : <Mic className="h-4 w-4" aria-hidden />}
+            </button>
+          )}
           <Command shouldFilter={false} className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
             <CommandInput
               placeholder="Cari layanan, kode KBLI, paket… (cth: NIB, pendirian PT, sertifikasi halal)"

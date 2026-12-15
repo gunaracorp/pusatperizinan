@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.52.0";
+export const APP_VERSION = "1.56.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Perangkat Konversi — Cari, Kalkulator & Template";
+export const RELEASE_NAME = "Checkout Sekali Jalan — Profil, Trial, Industri & DPA";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,52 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.56.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search",
+      taskId: "87",
+      highlights: [
+        "ROADMAP-99 langkah 57: PWA installable + offline shell — service worker baru public/sw.js (navigasi network-first fallback /offline.html; aset immutable stale-while-revalidate; API & segala non-GET network-only), registrasi SwRegister HANYA di production build (HMR dev aman), halaman offline.html berbahasa Indonesia bergaya brand; manifest sudah ada sejak lama kini punya pendamping nyata.",
+        "ROADMAP-99 langkah 74: halaman legal /dpa — Perjanjian Perlindungan Data kerangka pengendali-prosesor UU PDP Art. 20-26 (7 pasal) + tabel 5 sub-prosesor aktif (GA4/Clarity fail-closed, gateway pembayaran tanpa simpan kartu, IndexNow tanpa data pribadi, WhatsApp) konsisten Kebijakan Privasi v2.1; jalur 'Minta DPA Tertandatangani' via WA + e-signature (langkah 14); footer +1 link.",
+        "ROADMAP-99 langkah 76: Lighthouse CI — .github/workflows/lighthouse.yml (workflow_dispatch + mingguan Senin, sengaja bukan per-push agar CI utama tetap ramping) + lighthouserc.json audit 4 halaman kunci (/, /kbli, /kepatuhan-pro, /kalkulator-kebutuhan) dengan ASSERTION ERROR bila performance/accessibility/best-practices/seo < 90.",
+        "ROADMAP-99 langkah 88: voice search Bahasa Indonesia — tombol mic di dialog pencarian (Web Speech API id-ID, dictation → isi query → cari otomatis), progressive enhancement (tombol tersembunyi bila browser tidak mendukung), trackEvent voice_search; 100% client-side tanpa biaya.",
+      ],
+    },
+    {
+      version: "1.55.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Solusi Industri & Newsroom Regulasi",
+      taskId: "86",
+      highlights: [
+        "ROADMAP-99 langkah 20: 5 landing vertikal industri — /solusi (hub crawl) + /solusi/{konstruksi,fnb,klinik,logistik,digital} (SSG generateStaticParams): 3 pain point khas per industri + rekomendasi layanan yang DI-RESOLVE dari katalog resmi via kode (24 kode terverifikasi, harga & slug server-truth, bukan hardcode) + estimasi total paket inti + kewajiban pasca-terbit + FAQ 3 dengan JSON-LD (Service AggregateOffer + FAQPage); footer 'Solusi per Industri'.",
+        "ROADMAP-99 langkah 36: newsroom regulasi /newsroom — 8 regulasi yang PALING mengenai klien (UU PDP 27/2022, PP 80/2019 PMSE, UU 8/1999, UU 25/2009, Permeninvest/BKPM 5/2025 OSS-RBA, Peraturan BPS 7/2025 KBLI 2025, Permendag 19/2026, UU 6/2023 Cipta Kerja) — semuanya sudah dikutip di halaman legal situs; tautan ke PENCARIAN JDIH/BPK (selalu valid, bukan deep-link yang bisa mati); dampak praktis bahasa awam + halaman internal tempat regulasi diterapkan; form langganan alert via /api/subscribe (jalur subscriber resmi); footer 'Newsroom Regulasi'.",
+      ],
+    },
+    {
+      version: "1.54.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Gratis untuk Mencoba — Trial 7 Hari & Enterprise Plan",
+      taskId: "85",
+      highlights: [
+        "ROADMAP-99 langkah 17: trial 7 hari KepatuhanPRO tanpa kartu — komponen TrialKepatuhan di /kepatuhan-pro (CTA hero 'Coba 7 Hari Gratis'): pilih paket trial Starter/Growth → registrasi via jalur leads resmi /api/leads (source trial-kepatuhanpro, server-truth di pipeline CRM) → status trial localStorage pp-trial-v1 ('hari X dari 7' + tanggal berakhir); transparan: kartu TIDAK diminta, hari ke-7 tim kirim tautan pembayaran bulan pertama — tanpa konfirmasi berhenti otomatis tanpa tagihan (auto-charge penuh menyusul bersama gateway owner, langkah 1/2).",
+        "ROADMAP-99 langkah 21: Enterprise plan — paket baru 'kepatuhan-enterprise' Rp 12,5jt/bln (kontrak tahunan) di pricing.ts: SLA terukur dalam kontrak (respons ≤15 mnt + eskalasi), invoicing termin 2×/bulan per PO, dedicated account manager senior, multi-entitas ≤5 badan usaha, laporan siap-audit/due diligence; section khusus di /kepatuhan-pro (4 value props + CTA /checkout?paket=kepatuhan-enterprise); otomatis masuk PACKAGES → /paket, checkout, search index, JSON-LD Offer.",
+      ],
+    },
+    {
+      version: "1.53.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Checkout Sekali Jalan — Profil Tersimpan",
+      taskId: "84",
+      highlights: [
+        "ROADMAP-99 langkah 9 (P1): checkout 1 halaman + profil tersimpan untuk repeat order — checkout memang sudah satu halaman sejak awal; yang dilunasi: PROFIL. src/lib/profil.ts (client, localStorage 'pp-profil-v1': name/phone/email/notes/namaUsaha/savedAt; load/save/clear) + integrasi checkout-client: autofill saat mount (bidang kosong diisi dari profil), banner 'Data diisi otomatis dari profil tersimpan di perangkat ini' dengan tombol 'Lupakan data saya' (hapus instan — UU PDP friendly, data tak pernah jadi entitas server), field baru 'Nama badan usaha (opsional)' dengan autoComplete=organization (ikut ke catatan pesanan: 'Badan usaha: X'), opt-in 'Simpan data pemesan di perangkat ini' (default ON) menyimpan profil di jalur sukses SEBELUM redirect gateway, autoComplete HTML standar (name/tel/email), trackEvent profil_autofill/profil_saved/profil_cleared.",
+        "E2E terverifikasi browser: isi form → pesan (mode demo INV-...) → profil tersimpan → kembali ke /checkout → banner muncul + seluruh bidang terisi otomatis.",
+      ],
+    },
     {
       version: "1.52.0",
       date: "2026-12-15",

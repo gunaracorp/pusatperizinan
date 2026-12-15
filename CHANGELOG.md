@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.52.0_Perangkat_Konversi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-52-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.56.0_Checkout_Sekali_Jalan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-56-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-76_(0.1.0_%E2%86%92_1.52.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-83_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.53.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-80_(0.1.0_%E2%86%92_1.56.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-87_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.57.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.52.0 — "Perangkat Konversi — Cari, Kalkulator & Template"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.56.0 — "Checkout Sekali Jalan — Profil, Trial, Industri & DPA"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,87 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.53.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.57.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 76 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 80 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+
+---
+
+<a id="v1-56-0"></a>
+
+## 🪶 [1.56.0] — 2026-12-15 — 🛰️ "Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search" (Task 87)
+
+Rilis platform: situs kini TETAP TERPAKAI saat koneksi hilang, punya halaman legal DPA siap-procurement, audit CWV otomatis berkala, dan pencarian bisa lewat SUARA. ROADMAP-99 langkah 57 + 74 + 76 + 88 selesai.
+
+### ✨ Added (langkah 57 — PWA offline shell)
+- **Service worker baru `public/sw.js`** — strategi konservatif: navigasi network-first dengan fallback halaman `/offline.html`; aset immutable (`/_next/static`, ikon, webp/svg) stale-while-revalidate; **API & semua non-GET network-only** (harga/status pesanan tidak pernah basi).
+- `SwRegister` dipasang sitewide di layout — registrasi HANYA pada build production (dev HMR tidak terganggu); kegagalan SW = situs tetap normal (progressive enhancement).
+- Halaman offline `public/offline.html` berbahasa Indonesia bergaya brand; manifest (sudah ada sejak lama) kini punya pendamping nyata.
+
+### ✨ Added (langkah 74 — halaman DPA)
+- **`/dpa`** — Perjanjian Perlindungan Data kerangka pengendali–prosesor mengacu UU PDP Art. 20–26: 7 pasal (ruang lingkup, objek, keamanan, sub-prosesor, hak individu, pengembalian data, pengaktifan) + **tabel 5 sub-prosesor aktif** (GA4 & Clarity fail-closed, gateway pembayaran tanpa menyimpan kartu, IndexNow tanpa data pribadi, WhatsApp) — konsisten dengan Kebijakan Privasi v2.1 & banner consent v1.49.0.
+- Jalur "Minta DPA Tertandatangani" (WA → e-signature langkah 14); footer +1 link "DPA (Perjanjian Data)".
+
+### ✨ Added (langkah 76 — Lighthouse CI)
+- **`.github/workflows/lighthouse.yml`** (workflow_dispatch + mingguan Senin 03:00 UTC — sengaja bukan per-push agar CI utama ramping) + `lighthouserc.json`: audit 4 halaman kunci (`/`, `/kbli`, `/kepatuhan-pro`, `/kalkulator-kebutuhan`) dengan **assertion ERROR bila performance/accessibility/best-practices/seo < 90**; report ke temporary-public-storage.
+
+### ✨ Added (langkah 88 — voice search)
+- Tombol mic di dialog pencarian: **Web Speech API id-ID** — bicara → transcript mengisi query → hasil muncul otomatis; tombol tersembunyi bila browser tidak mendukung; `trackEvent("voice_search")`; 100% client-side tanpa biaya.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS · smoke 28/28 (12 halaman 200, sw.js & offline.html dilayani, trial/enterprise/solusi/newsroom/dpa markers, footer, jalur leads trial).
+
+---
+<a id="v1-55-0"></a>
+
+## 🪶 [1.55.0] — 2026-12-15 — 🏭 "Solusi Industri & Newsroom Regulasi" (Task 86)
+
+Rilis SEO & kredibilitas: 6 halaman baru yang menjawab pencarian long-tail per industri dan menunjukkan kepemilikan regulasi. ROADMAP-99 langkah 20 + 36 selesai.
+
+### ✨ Added (langkah 20 — landing vertikal industri)
+- **Hub `/solusi` + 5 halaman SSG `/solusi/{konstruksi,fnb,klinik,logistik,digital}`** — tiap industri: intro siapa untuk siapa, **3 pain point khas** (kualifikasi tender, halal/BPOM paralel, SIP tak sinkron, sertifikat armada kedaluwarsa, PSE saat onboarding partner), dan **rekomendasi layanan yang DI-RESOLVE dari katalog resmi via kode** (24 kode terverifikasi ada di KATALOG_V2/V3 — harga, slug, estimasi waktu server-truth, bukan hardcode).
+- Estimasi total paket inti per industri + seksi "Izin terbit — lalu apa?" (hubung ke KepatuhanPRO trial) + FAQ 3 per industri dengan JSON-LD (`Service` AggregateOffer + `FAQPage`) + navigasi antar industri; footer "Solusi per Industri".
+
+### ✨ Added (langkah 36 — newsroom regulasi)
+- **`/newsroom`** — 8 regulasi yang paling mengenai klien, semuanya SUDAH dikutip di halaman legal situs (UU PDP 27/2022, PP 80/2019 PMSE, UU 8/1999, UU 25/2009, Permeninvest/BKPM 5/2025 OSS-RBA, Peraturan BPS 7/2025 KBLI 2025, Permendag 19/2026, UU 6/2023 Cipta Kerja): ringkasan + **dampak praktis bahasa awam** + tautan ke **pencarian JDIH/BPK resmi** (selalu valid — bukan deep-link dokumen yang bisa mati) + halaman internal tempat kami menerapkannya.
+- Form langganan alert regulasi via `/api/subscribe` (jalur subscriber resmi); footer "Newsroom Regulasi".
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · build SUCCESS · smoke: 8 halaman baru 200 + marker konten (PBG Pabrik/Halal/PSE Terdaftar/JDIH) terverifikasi.
+
+---
+<a id="v1-54-0"></a>
+
+## 🪶 [1.54.0] — 2026-12-15 — 🎁 "Gratis untuk Mencoba — Trial 7 Hari & Enterprise Plan" (Task 85)
+
+Rilis monetisasi: entry-point KepatuhanPRO tanpa friksi (trial tanpa kartu) + tier atas untuk grup usaha. ROADMAP-99 langkah 17 + 21 selesai.
+
+### ✨ Added (langkah 17 — trial 7 hari KepatuhanPRO)
+- **`TrialKepatuhan` di `/kepatuhan-pro`** (CTA hero "Coba 7 Hari Gratis" → #trial-pro): pilih paket trial (Starter/Growth) → registrasi via **jalur leads resmi `/api/leads`** (source `trial-kepatuhanpro` — server-truth, masuk pipeline CRM) → status trial di perangkat (`pp-trial-v1`): "hari X dari 7" + tanggal berakhir + ekspektasi hari ke-7.
+- **Transparan**: kartu TIDAK diminta di depan; hari ke-7 tim mengirim tautan pembayaran bulan pertama (VA/QRIS) — tanpa konfirmasi, trial berhenti otomatis tanpa tagihan. Auto-charge penuh menyusul bersama gateway owner (langkah 1/2).
+
+### ✨ Added (langkah 21 — Enterprise plan)
+- **Paket baru `kepatuhan-enterprise`** di `pricing.ts` (Rp 12,5jt/bln, kontrak tahunan): SLA terukur dalam kontrak (respons ≤15 menit jam kerja + eskalasi berjenjang), invoicing termin 2×/bulan per PO, dedicated account manager senior + jalur WA prioritas, multi-entitas ≤5 badan usaha, laporan siap-audit/due diligence.
+- Section khusus di `/kepatuhan-pro` (4 value props + CTA `/checkout?paket=kepatuhan-enterprise`); otomatis mengalir ke `/paket`, checkout, search index, JSON-LD Offer.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · build SUCCESS · smoke: enterprise muncul di search index `paket:kepatuhan-enterprise`; jalur leads trial `success:true`; CTA & harga tampil.
+
+---
+<a id="v1-53-0"></a>
+
+## 🪶 [1.53.0] — 2026-12-15 — ⚡ "Checkout Sekali Jalan — Profil Tersimpan" (Task 84)
+
+Rilis P1 flagship: repeat order kini sekali klik. ROADMAP-99 langkah 9 selesai.
+
+### ✨ Added (langkah 9 — profil tersimpan)
+- **`src/lib/profil.ts`** (client): profil pemesan di localStorage `pp-profil-v1` (name, phone, email, notes, **namaUsaha**, savedAt) — load/save/clear; data TIDAK pernah jadi entitas server (UU PDP friendly).
+- **Integrasi `checkout-client.tsx`**: autofill bidang kosong saat mount; banner "Data diisi otomatis dari profil tersimpan di perangkat ini" (+ tanggal) dengan tombol **"Lupakan data saya"** (hapus instan); field baru **"Nama badan usaha (opsional)"** (`autoComplete="organization"`, ikut ke catatan pesanan sebagai "Badan usaha: X" — API tak berubah); opt-in **"Simpan data pemesan di perangkat ini"** (default ON) menyimpan profil di jalur sukses **SEBELUM redirect gateway**; autoComplete HTML standar (name/tel/email); `trackEvent` profil_autofill/profil_saved/profil_cleared.
+- Checkout memang sudah satu halaman sejak Task 40-an — langkah 9 kini tuntas sepenuhnya dengan sisi profilnya.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build SUCCESS.
+- **E2E browser**: isi form → pesan (mode demo `INV-…`) → profil tersimpan (nama/telepon/email/badan usaha/savedAt) → kembali ke `/checkout` → banner muncul + seluruh bidang terisi otomatis.
 
 ---
 
@@ -1497,11 +1575,15 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 76 Rilis
+## 🪜 Tabel Lengkap 80 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 76 | **[1.52.0](#v1-52-0)** | 2026-12-15 | minor | Perangkat Konversi — Kalkulator Kebutuhan, Template Dokumen & Media Kit | Task 83 | **🟢 AKTIF — versi berjalan** |
+| 80 | **[1.56.0](#v1-56-0)** | 2026-12-15 | minor | Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search | Task 87 | **🟢 AKTIF — versi berjalan** |
+| 79 | **[1.55.0](#v1-55-0)** | 2026-12-15 | minor | Solusi Industri & Newsroom Regulasi | Task 86 | ✅ Rilis |
+| 78 | **[1.54.0](#v1-54-0)** | 2026-12-15 | minor | Gratis untuk Mencoba — Trial 7 Hari & Enterprise Plan | Task 85 | ✅ Rilis |
+| 77 | **[1.53.0](#v1-53-0)** | 2026-12-15 | minor | Checkout Sekali Jalan — Profil Tersimpan | Task 84 | ✅ Rilis |
+| 76 | **[1.52.0](#v1-52-0)** | 2026-12-15 | minor | Perangkat Konversi — Kalkulator Kebutuhan, Template Dokumen & Media Kit | Task 83 | ✅ Rilis |
 | 75 | **[1.51.0](#v1-51-0)** | 2026-12-15 | minor | Navigasi Mobile & Percobaan — Bottom Nav & A/B Testing | Task 82 | ✅ Rilis |
 | 74 | **[1.50.0](#v1-50-0)** | 2026-12-15 | minor | Temukan & Pahami — Search Universal & Rekomendasi KBLI | Task 81 | ✅ Rilis |
 | 73 | **[1.49.0](#v1-49-0)** | 2026-12-15 | minor | Transparansi Patuh PDP — Status Publik & Cookie Consent | Task 80 | ✅ Rilis |

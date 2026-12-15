@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.52.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.56.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.52.0 ("Perangkat Konversi — Cari, Kalkulator & Template": search universal cmdk di header dengan typo tolerance + index memori 3.090 konten; rekomendasi KBLI cerdas deterministik dari deskripsi bebas; bottom navigation mobile + framework A/B testing dengan eksperimen hero live; kalkulator kebutuhan usaha 4 jawaban → 3 izin + estimasi biaya; template dokumen gratis auto-fill (checklist/surat/kuitansi, proses 100% di perangkat); media kit halaman pers; lihat [CHANGELOG](./CHANGELOG.md); rilis sebelumnya: v1.51.0 "Navigasi Mobile & Percobaan" — bottom nav + A/B framework; v1.50.0 "Temukan & Pahami" — search universal + rekomendasi KBLI), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.56.0 ("Checkout Sekali Jalan — Profil, Trial, Industri & DPA": profil tersimpan repeat order di checkout (localStorage, UU PDP friendly, E2E terverifikasi) + trial 7 hari KepatuhanPRO tanpa kartu + paket Enterprise (SLA/invoicing termin/multi-entitas) + 5 landing vertikal industri dengan harga server-truth dari katalog + newsroom regulasi ber-tautan JDIH + PWA offline shell (service worker production-only) + halaman DPA 7 pasal UU PDP + Lighthouse CI (gagal jika <90) + voice search id-ID; lihat [CHANGELOG](./CHANGELOG.md); rilis sebelumnya: v1.55.0 "Solusi Industri & Newsroom Regulasi"; v1.54.0 "Gratis untuk Mencoba" — trial + Enterprise; v1.53.0 "Checkout Sekali Jalan" — profil tersimpan), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.

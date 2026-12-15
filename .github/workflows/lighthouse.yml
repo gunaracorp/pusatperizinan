@@ -1,0 +1,52 @@
+# ============================================================
+# PUSATPERIZINAN.COM — LIGHTHOUSE CI (ROADMAP-99 langkah 76)
+# Audit Core Web Vitals + 4 kategori Lighthouse pada 4 halaman
+# kunci; GAGAL (exit non-zero) bila ada kategori < 90.
+#
+# Trigger: manual (workflow_dispatch) & mingguan (Senin 03:00 UTC).
+# Sengaja TIDAK dijalankan pada setiap push — audit penuh
+# (build + 4 halaman × Lighthouse) berat & flaky untuk CI
+# per-commit; hash-gate + build + smoke tetap di jalur utama.
+# Hasil: report URL temporary-public-storage di log Actions.
+# ============================================================
+
+name: Lighthouse CI (Skor ≥ 90)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies and emit Prisma 8 contract
+        run: |
+          npm ci --no-audit --no-fund
+          npx prisma contract emit
+
+      - name: Run production build
+        run: npm run build
+
+      - name: Run Lighthouse CI (gagal jika skor < 90)
+        run: |
+          npx --yes @lhci/cli@0.14.x autorun --config=./lighthouserc.json
+
+      - name: Ringkasan hasil
+        if: always()
+        run: |
+          echo "Lighthouse CI selesai — lihat report URL di log langkah sebelumnya."
+          echo "Ambang: performance/accessibility/best-practices/seo ≥ 90."

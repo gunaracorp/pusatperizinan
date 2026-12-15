@@ -4,6 +4,7 @@ import { ArrowRight, BellRing, CheckCircle2, FileCheck2, Landmark, ReceiptText, 
 import { Header } from "@/components/landing/header";
 import { Footer } from "@/components/landing/footer";
 import { KepatuhanProClient } from "./kepatuhan-client";
+import { TrialKepatuhan } from "@/components/payment/trial-kepatuhan";
 import { KEPATUHAN_META, KEPATUHAN_TIERS } from "@/lib/kepatuhan-pro";
 import { SITE_NAME, SITE_URL, absUrl, TRUST_METRICS } from "@/lib/site";
 import { ogImageUrl } from "@/lib/og-template";
@@ -127,9 +128,14 @@ export default function KepatuhanProPage() {
               Mulai <strong className="text-foreground">Rp 648.700/bulan</strong>.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="#harga-pro">
+              <Link href="#trial-pro">
                 <span className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-600 px-7 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-700">
-                  Lihat Paket Langganan <ArrowRight className="h-4 w-4" />
+                  Coba 7 Hari Gratis <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+              <Link href="#harga-pro">
+                <span className="inline-flex min-h-11 items-center gap-2 rounded-xl border bg-card px-6 py-3 text-sm font-bold transition hover:bg-accent">
+                  Lihat Paket Langganan
                 </span>
               </Link>
               <Link href="/kalkulator">
@@ -172,6 +178,58 @@ export default function KepatuhanProPage() {
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden />
             Ditangani konsultan bersertifikat — bukan bot, bukan template.
           </p>
+        </section>
+
+        {/* ROADMAP-99 langkah 17 — trial 7 hari tanpa kartu */}
+        <section id="trial-pro" aria-labelledby="trial-heading" className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
+          <h2 id="trial-heading" className="sr-only">Trial gratis 7 hari KepatuhanPRO</h2>
+          <TrialKepatuhan />
+        </section>
+
+        {/* ROADMAP-99 langkah 21 — tier Enterprise (SLA, invoicing termin, account manager, multi-entitas) */}
+        <section aria-labelledby="enterprise-heading" className="mx-auto max-w-4xl px-4 pb-14 sm:px-6">
+          <div className="rounded-2xl border border-slate-200 bg-card p-6 md:p-8 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-900 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+                  Enterprise
+                </span>
+                <h2 id="enterprise-heading" className="mt-3 text-xl md:text-2xl font-extrabold tracking-tight">
+                  Untuk grup usaha multi-entitas
+                </h2>
+              </div>
+              <p className="text-right text-sm">
+                <span className="block text-2xl font-extrabold text-emerald-700">Rp 12,5jt</span>
+                <span className="text-[11px] text-muted-foreground">/bulan · kontrak tahunan</span>
+              </p>
+            </div>
+            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+              {[
+                ["SLA dalam kontrak", "Respons ≤ 15 menit jam kerja + eskalasi berjenjang — di penalti, bukan janji."],
+                ["Invoicing termin", "Penagihan 2×/bulan atau per PO — ramah arus kas korporat & proses AP."],
+                ["Account manager senior", "Satu jalur WhatsApp prioritas + review kontrak/tender tanpa kuota."],
+                ["Multi-entitas", "Hingga 5 badan usaha dalam satu langganan — inventaris izin terpusat."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border border-border/70 bg-background p-4">
+                  <p className="flex items-center gap-1.5 text-sm font-bold">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden /> {t}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                href="/checkout?paket=kepatuhan-enterprise"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-slate-800"
+              >
+                Berlangganan Enterprise <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+              <p className="text-xs text-muted-foreground">
+                Lebih dari 5 entitas / butuh draft SLA dulu? Diskusi 30 menit dengan account manager — gratis.
+              </p>
+            </div>
+          </div>
         </section>
 
         <KepatuhanProClient />

@@ -105,6 +105,30 @@ export const PACKAGES: PaketLayanan[] = [
       "Roadmap kepatuhan 12 bulan + eksekusi mulai bulan ke-1",
     ],
   },
+  {
+    // ROADMAP-99 langkah 21 (v1.54.0) — tier Enterprise: SLA, invoicing
+    // termin, account manager, multi-entitas.
+    id: "kepatuhan-enterprise",
+    name: "KepatuhanPRO Enterprise",
+    tagline: "Untuk grup usaha multi-entitas — SLA kontrak, invoicing termin, account manager senior, siap due diligence.",
+    price: 12_500_000,
+    strike: 14_000_000,
+    duration: "Langganan bulanan (kontrak tahunan)",
+    category: "kepatuhan",
+    features: [
+      "Semua fitur Scale untuk hingga 5 badan usaha dalam satu langganan",
+      "SLA terukur dalam kontrak: respons ≤ 15 menit jam kerja + eskalasi berjenjang",
+      "Invoicing termin (2×/bulan) & pembayaran per PO/termin — ramah arus kas korporat",
+      "Dedicated account manager senior + jalur WhatsApp prioritas",
+      "Laporan bulanan siap-audit + siap due diligence investor/bank",
+      "Review dokumen kontrak, tender & kemitraan tanpa batas kuota halaman",
+    ],
+    nextSteps: [
+      "Diskusi kebutuhan 30 menit dengan account manager (gratis)",
+      "Proposal + draft kontrak SLA maks. 3 hari kerja",
+      "Onboarding multi-entitas: inventaris seluruh izin grup & kalender kewajiban",
+    ],
+  },
   // ============ KEPATUHANPRO — PAKET TAHUNAN (2 bulan gratis) ============
   {
     id: "kepatuhan-starter-tahunan",

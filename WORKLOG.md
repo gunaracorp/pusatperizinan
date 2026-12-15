@@ -1082,3 +1082,64 @@ Work Log:
 
 Stage Summary:
 - v1.52.0 — pengunjung kini self-service: cari apa pun (typo pun ketemu), jawab 4 pertanyaan → 3 izin + estimasi biaya siap bayar, cetak checklist/surat/kuitansi sendiri, dan wartawan punya satu halaman fakta+logo+kontak; semua harga tetap server-truth dan semua data pribadi template diproses lokal di perangkat. ROADMAP-99 kini 40/99. URL terindeks tidak berubah (3 halaman baru di luar sitemap statis, noindex tidak diperlukan — mengikuti pola halaman tools: indexable, canonical terpasang).
+
+---
+
+Task ID: 84
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 9 (P1 🔥🔥🔴) — checkout 1 halaman + profil tersimpan untuk repeat order — rilis v1.53.0 "Checkout Sekali Jalan". Sandbox di-recycle antar sesi → repo di-clone ulang dari GitHub (0de1cc8), npm ci (2× — OOM di postinstall pertama), prisma contract emit, ensure-pg + db init/sign ulang, dev server naik.
+
+Work Log:
+- Diagnosa: checkout MEMANG sudah satu halaman sejak awal (checkout-client.tsx 938 baris: pilih paket + data + metode + kupon satu view) — yang belum ada dari langkah 9: PROFIL TERSIMPAN
+- src/lib/profil.ts (client-only): ProfilPemesan {name, phone, email, notes, namaUsaha, savedAt} di localStorage "pp-profil-v1" — loadProfil (null-safe bila korup/kosong), saveProfil (timestamp ISO), clearProfil; data TIDAK pernah jadi entitas server (UU PDP friendly)
+- checkout-client.tsx: state namaUsaha/saveOptIn(default true)/profilRestored/profilSavedAt + useEffect autofill (bidang kosong diisi dari profil; trackEvent profil_autofill); banner "Data diisi otomatis dari profil tersimpan di perangkat ini (+tanggal)" dengan tombol "Lupakan data saya" (clearProfil + reset state + trackEvent profil_cleared); field baru "Nama badan usaha (opsional)" autoComplete=organization (ikut catatan pesanan: prefix "Badan usaha: X" pada notes — body API TAK berubah); opt-in checkbox "Simpan data pemesan di perangkat ini" sebelum persetujuan refund; saveProfil di jalur sukses SEBELUM redirect gateway (agar repeat order berikutnya terisi meski redirect); autoComplete HTML name/tel/email
+- QA: tsc 0 · eslint 0 · build compile-mode SUCCESS (dev dimatikan dulu — build 2× OOM-kill saat dev hidup; NODE_OPTIONS max-old-space 1792) · smoke 28/28 · E2E browser: isi form → pesan demo INV-20261215-LF1XAM → profil tersimpan di localStorage lengkap → kembali ke /checkout → banner tampil + ck-name/ck-usaha terisi otomatis
+
+Stage Summary:
+- v1.53.0 — P1 flagship dilunasi: repeat order sekali klik (profilm sudah di perangkat, tinggal tekan Bayar); friksi checkout turun tanpa mengubah satu byte API pembayaran; UU PDP dijaga (data lokal perangkat, tombol hapus instan, tanpa entitas server).
+
+---
+
+Task ID: 85
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 17 (trial gratis 7 hari KepatuhanPRO) + langkah 21 (Enterprise plan) — rilis v1.54.0 "Gratis untuk Mencoba".
+
+Work Log:
+- Langkah 17 — src/components/payment/trial-kepatuhan.tsx (client): pilih paket trial (Starter/Growth) + nama/WhatsApp/email → POST /api/leads (source "trial-kepatuhanpro", package "Belum tahu", businessDesc berformat TRIAL — validasi BUSINESS_TYPES/SECTORS dilawati: field businessType DIKIRIM KOSONG karena whitelist; ditemukan saat membaca route) → sukses: trial state localStorage "pp-trial-v1" {paket, startedAt, expiresAt=+7 hari}; UI dua mode: form / panel sukses / chip "Trial aktif — hari X dari 7" (hariKe() clamp 1-7) + ekspektasi hari ke-7 (tim kirim tautan VA/QRIS; tanpa konfirmasi = berhenti otomatis TANPA TAGIHAN; kartu tidak diminta — auto-charge penuh menyusul bersama gateway owner langkah 1/2); trackEvent trial_started
+- Mount di /kepatuhan-pro section #trial-pro + CTA hero "Coba 7 Hari Gratis" → #trial-pro (CTA lama "Lihat Paket" bergeser ke urutan 2)
+- Langkah 21 — pricing.ts: paket baru kepatuhan-enterprise Rp 12.500.000 (strike 14jt, kontrak tahunan): SLA kontrak (respons ≤15 mnt + eskalasi), invoicing termin 2×/bulan per PO, account manager senior + WA prioritas, multi-entitas ≤5 badan usaha, laporan siap-audit/due diligence; section Enterprise di /kepatuhan-pro (4 value props grid + CTA /checkout?paket=kepatuhan-enterprise + catatan >5 entitas diskusi gratis); otomatis mengalir ke PACKAGES → /paket, checkout picker, search-index, JSON-LD Offer (ditemukan: button "KepatuhanPRO Enterprise Rp 12.500.000" tampil di checkout browser)
+- QA: tsc 0 · build SUCCESS · smoke: /kepatuhan-pro 200 + marker CTA/section/harga, search?q=enterprise → paket:kepatuhan-enterprise, POST /api/leads trial → success:true
+
+Stage Summary:
+- v1.54.0 — funnel KepatuhanPRO punya pintu masuk tanpa friksi (trial) dan pintu atas (Enterprise) — kedua jalur server-truth via jalur resmi yang sudah ada (leads/PACKAGES), tanpa satu pun skema baru di DB.
+
+---
+
+Task ID: 86
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 20 (landing vertikal industri) + langkah 36 (newsroom regulasi) — rilis v1.55.0 "Solusi Industri & Newsroom Regulasi".
+
+Work Log:
+- Langkah 20 — src/lib/solusi-industri.ts (server-only): 5 Industri {konstruksi, fnb, klinik, logistik, digital} × {intro, 3 pains, codes[], afterLaunch, faq 3}; resolveIndustriService() lookup kode → KATALOG_V2/V3 (harga/slug/estimasi server-truth); 24 kode dipilih dan DIVERIFIKASI ada di katalog via skrip node (semua OK — termasuk PP-KL-001 yang awalnya ragu); pain points disusun dari pola nyata per industri (kualifikasi tender konstruksi, halal/BPOM paralel F&B, SIP tak sinkron klinik, sertifikat armada kedaluwarsa logistik, PSE saat onboarding partner digital)
+- /solusi (hub, SSG): 5 kartu industri + kartu kalkulator-kebutuhan; /solusi/[industri] (SSG generateStaticParams 5): hero + pain grid + daftar layanan ter-resolve (kode mono, harga + coret, estimasi Timer, link /layanan/slug) + baris Estimasi total paket inti + seksi "Izin terbit — lalu apa?" → KepatuhanPRO trial + FAQ details/summary + JSON-LD (Service AggregateOffer lowPrice/highPrice/offerCount + FAQPage) + nav antar industri; footer "Solusi per Industri"
+- Langkah 36 — /newsroom: 8 regulasi yang SEMUA sudah dikutip di halaman legal situs (UU PDP 27/2022, PP 80/2019, UU 8/1999, UU 25/2009, Permeninvest/BKPM 5/2025, Peraturan BPS 7/2025 KBLI, Permendag 19/2026, UU 6/2023) dikelompokkan 5 kategori; tiap entri: ringkasan + "Dampak buatmu" bahasa awam + tautan PENCARIAN JDIH/BPK (peraturan.bpk.go.id/Search?keywords=… — selalu valid, keputusan desain: bukan deep-link ID dokumen yang bisa mati/karena ID tidak bisa diverifikasi offline) + halaman internal tempat diterapkan; newsroom-subscribe.tsx (client) → POST /api/subscribe {name,email,whatsapp?} (cek bentuk body route dulu); footer "Newsroom Regulasi"
+- QA: tsc 0 · build SUCCESS · smoke 8 halaman baru 200 + marker (PBG Pabrik Industri, Halal, PSE Terdaftar, JDIH, UU PDP, Sub-Prosesor) · footer 3 link baru
+
+Stage Summary:
+- v1.55.0 — long-tail SEO per industri + kepemilikan topik regulasi; harga di landing industri server-truth dari katalog (tidak akan basi saat harga katalog berubah); newsroom jujur: hanya regulasi yang bisa dipertanggungjawabkan sumbernya, dengan jalur verifikasi resmi JDIH.
+
+---
+
+Task ID: 87
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 57 (PWA offline) + langkah 74 (DPA) + langkah 76 (Lighthouse CI) + langkah 88 (voice search) — rilis v1.56.0 "Platform Tangguh".
+
+Work Log:
+- Langkah 57 — public/sw.js: CACHE_VERSION "pp-v1.53.0" + precache {/offline.html, logo-icon.png/webp, favicon.svg}; strategi: navigate → network-first fallback /offline.html (cache copy sukses), aset _next/static + logo + svg/webp → stale-while-revalidate, /api/* & non-GET → network-only (data harga/pesanan tak pernah basi); activate membersihkan cache versi lama; public/offline.html statis id-ID noindex; src/components/seo/sw-register.tsx (client): registrasi HANYA NODE_ENV=production setelah window load (HMR dev aman — keputusan desain karena SW dev menyimpan chunk lama) → mount di layout sitewide; manifest.json sudah ada sejak lama — kini punya SW nyata
+- Langkah 74 — /dpa: 7 pasal kerangka pengendali-prosesor UU PDP Art. 20-26 (ruang lingkup dual-role: situs=pengendali analytics, dokumen pesanan klien=prosesor sesuai instruksi; objek; keamanan; sub-prosesor; hak individu; akhir perjanjian; pengaktifan) + tabel 5 sub-prosesor (GA4/Clarity fail-closed, gateway tanpa simpan kartu, IndexNow tanpa data pribadi, WhatsApp) — konsisten Privasi v2.1 & consent v1.49.0; CTA "Minta DPA Tertandatangani" (WA → e-sign langkah 14); footer "DPA (Perjanjian Data)"
+- Langkah 76 — .github/workflows/lighthouse.yml: workflow_dispatch + cron mingguan Senin 03:00 UTC (SENGAJA bukan per-push: audit 4 halaman × Lighthouse berat/flaky utk per-commit; CI utama hash-gate+build+smoke tetap); steps: checkout → node 24 → npm ci + contract emit → build → lhci autorun --config lighthouserc.json; lighthouserc.json: 4 URL (/, /kbli, /kepatuhan-pro, /kalkulator-kebutuhan), preset desktop, assertion ERROR categories performance/accessibility/best-practices/seo minScore 0.9, upload temporary-public-storage
+- Langkah 88 — global-search.tsx: interface SpeechResultLike/RecognitionLike/RecognitionCtor (tanpa @types eksternal, tanpa any — narrowing via unknown cast); useEffect voiceSupported cek SpeechRecognition/webkitSpeechRecognition; startVoice(): recognition id-ID, interimResults false, onresult → setQuery(transcript) + trackEvent voice_search; tombol mic absolute right-11 top-2 di DialogContent (menghindari bentrok tombol close X), state listening berwarna destruktif + pulse; tombol TAK dirender bila browser tak mendukung (progressive enhancement)
+- QA: tsc 0 · eslint 0 · build SUCCESS (setelah dev dimatikan) · smoke 28/28 (sw.js & offline.html 200 + isi, 12 halaman 200, markers trial/enterprise/solusi/newsroom/dpa, footer, leads trial) · browser: checkout profil E2E (Task 84), paket Enterprise tampil di picker checkout
+
+Stage Summary:
+- v1.56.0 — platform naik kelas: offline shell (tanpa data basi — API tetap network-only), DPA siap-procurement publik, audit CWV berkala dengan ambang gagal 90, dan voice search id-ID gratis; semuanya progressive enhancement — kegagalan komponen baru tidak pernah mematikan jalur konversi. ROADMAP-99 kini 49/99.

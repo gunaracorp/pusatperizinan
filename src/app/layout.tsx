@@ -8,6 +8,7 @@ import { FloatingWhatsApp } from "@/components/landing/floating-whatsapp";
 import { ActivityFeed } from "@/components/landing/activity-feed";
 import { CookieConsent } from "@/components/landing/cookie-consent";
 import { BottomNav } from "@/components/landing/bottom-nav";
+import { SwRegister } from "@/components/seo/sw-register";
 import VitalsReporter from "@/components/seo/vitals-reporter";
 import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
@@ -264,6 +265,9 @@ export default function RootLayout({
           {/* ROADMAP-99 langkah 60: bottom navigation mobile (sembunyi
               sendiri di /checkout, /admin, /webmaster). */}
           <BottomNav />
+          {/* ROADMAP-99 langkah 57: PWA offline shell — SW hanya
+              terdaftar di production build. */}
+          <SwRegister />
         </LanguageProvider>
       </body>
     </html>
