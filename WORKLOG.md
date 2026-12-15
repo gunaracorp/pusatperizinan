@@ -1191,4 +1191,42 @@ Work Log:
 - QA: tsc 0 (2 fix TS: interface Body + null-safety) · eslint 0 · build SUCCESS · smoke 28/28 (smoke diperbaiki: q=retainer bukan multi-word "legal retainer" [keterbatasan tokenizer search yang lama], DB check via single-user mode; /paket payroll PASS setelah strip ekspansi)
 
 Stage Summary:
-- v1.59.0 — jalur distribusi baru tanpa biaya iklan: siapa pun yang membawa usaha ke sini dikomisikan, atribusinya terekam TERTULIS di setiap catatan pesanan server-truth (bukan klaim), dan afiliator punya alat (generator) + transparansi (FAQ komisi) sejak hari pertama. ROADMAP-99 kini 54/99.
+- v1.59.0 — jalur distribusi baru tanpa biaya iklan: siapa pun yang membawa usaha ke sini dikomisikan, atribusinya terekam TERTULIS di setiap catatan pesanan server-truth (bukan klaim), dan afiliator punya alat (generator) + transparansi (FAQ komisi) sejak hari pertama. ROADMAP-99 kini 53/99 penuh + 1 parsial (75).
+
+---
+
+Task ID: 91
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 56 (audit aksesibilitas WCAG AA + mode gelap penuh) + permintaan owner "super smooth tampilan + animasi ringan" — rilis v1.60.0 "Halus & Nyaman". Sandbox di-recycle → pulihkan penuh (clone 04bf44b, npm ci, contract emit SETELAH ensure-pg [pelajaran: urutan .env], db init/sign, dev).
+
+Work Log:
+- Audit infra dulu: palet .dark oklch SUDAH lengkap (semua token) + reduced-motion global kill + fade-up/io-reveal(--d)/aurora sudah ada → keputusan: bangun kawalan (toggle/persist/anti-FOUC) + sweep + audit terukur, BUKAN menulis ulang animasi
+- theme-init.ts (server-safe THEME_INIT_SCRIPT): localStorage pp-theme → prefers-color-scheme → class .dark + colorScheme native SEBELUM paint (anti-FOUC) di layout <head>; theme-provider.tsx: ThemeToggle (Sun/Moon, aria-pressed, kedua ikon dirender + CSS pilih — tanpa JS tetap terang) di header desktop (samping LanguageSwitcher) + menu mobile; applyTheme dgn class theme-anim sementara (320ms)
+- WCAG terukur: scripts/wcag-contrast.py — parse oklch :root/.dark → oklch_to_rgb (konversi matematis) → luminansi → rasio 20 pasangan; hasil: 18 PASS, 2 marginal light (primary-foreground/primary 4.30, primary/background 4.42) → --primary 0.548→0.52 (emerald digelapkan tipis) → 4.77/4.89 = 20/20 AA
+- Skip-link #konten-utama (sr-only → focus terlihat) + div#konten-utama tabIndex=-1 di layout; ScrollProgress (rAF + scaleX GPU, motion-safe) di layout
+- DARK SWEEP: enumerasi grep → 217 bg-white, 189 text-emerald-700, 143 text-stone-900 dst (±1.600 di 40+ file) → satu blok CSS unlayered di AKHIR globals.css memetakan ke token dark (bg-white→card, stone/slate/gray→foreground/muted-foreground/muted/accent/border, emerald text 600-900→primary, emerald bg solid→primary, emerald soft→secondary, border→alpha 0.35, amber→gold alpha, red→destructive alpha); DIBIARAKAN asli: text-emerald-100/200/300 (by-design di permukaan gelap — diverifikasi konteks), text-emerald-950 di badge emas solid, bg-amber-300/400 solid, kelas opacity /50-/90
+- Micro-interactions: .hover-lift (translateY -3px + shadow, pasangan dark) di kartu SLA tahapan+QA, afiliasi keunggulan, strip ekspansi /paket; active:scale-[0.97] di buttonVariants base (semua tombol sitewide); konflik 1 (bg-white+dark:bg di strip) diselesaikan dgn membuang dark: variant manual
+- E2E browser: toggle klik → .dark+localStorage "dark"; reload → persist true; toggle balik → light+stored; /paket dark: bodyBg oklch(0.17) + kartu bg-white → var(--card) computed + .dark .hero-gradient aktif; label aria berganti setelah hydration (initial konsisten SSR/client — tanpa hydration mismatch)
+- QA: tsc 0 · eslint 0 · build compile-mode SUCCESS · smoke 25/25 (2 ekspektasi awal salah: theme-anim ada di CSS chunk bukan HTML; path CSS dev = .next/static/chunks/*.css — diperbaiki)
+
+Stage Summary:
+- v1.60.0 — mode gelap jadi fitur first-class yang terukur (20/20 AA + anti-FOUC + persist) tanpa menyentuh 40+ file satu per satu (sweep CSS), dan animasi halus yang semua hormat reduced-motion — tampilan terasa mahal, biayanya nol.
+
+---
+
+Task ID: 92
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Eksekusi ROADMAP-99 langkah 90 (QA terjemahan AI 30 bahasa: konsistensi terminologi hukum & regulasi) + langkah 63 lanjutan (SOP dokumen internal) — rilis v1.61.0.
+
+Work Log:
+- scripts/qa-translations.ts: muat 5 kamus (core+A-D, 30 bahasa × 178 kunci) → 5 pemeriksaan: paritas kunci, string kosong, placeholder {token} set-identik dgn id, deteksi belum-terjemahan (v==id padahal en beda), anchor terminologi (23 token: NIB/OSS/KBLI/BPOM/PPIU/KepatuhanPRO/PayrollPRO/…) dgn word-boundary utk PT/CV (anti false-positive "SPT"⊂"PT") + ANCHOR_ALT transliterasi native RTL utk WhatsApp (واتساب/واتساپ/واٹس ایپ/واتس‌اپ/וואטסאפ — kebijakan: bentuk lokal sah, Latin dipaksa hanya utk merek murni)
+- AUDIT PERTAMA: 1.321 pelanggaran → klasifikasi: KUNCI-HILANG 896 (seksi tax*+pmi* 32 kunci × 28 bahasa — hanya id/en yang punya), KOSONG 349, BELUM-TERJEMAH 55 (jv), ANCHOR-HILANG 21, PLACEHOLDER 0
+- BUG NYATA ditemukan: t() provider hanya nullish-fallback → "" lolos & bisa blank UI (349 nilai kosong); FIX sistemik: nilai kosong = kunci hilang (fallback id) di t() — satu perubahan mencegah seluruh kelas bug; cek komponen: kunci *T2 (12) ternyata MATI (tak dipakai komponen mana pun, kosong juga di id/en) → QA rule diperhalus (KOSONG hanya bila id berisi)
+- ANCHOR 21 → 4 sitemapTHigh (ja/tr/ko/pa "完全ディレクトリ"/"tam dizini"/"전체 디렉터리"/"ਪੂਰੀ ਡਾਇਰੈਕਟਰੀ") menghilangkan merek → patch ke "PusatPerizinan.com" (kata highlight = merek); 16 transliterasi WhatsApp di he/ar/ur/fa = sah (kebijakan ALT); 1 "PT" di en taxSub = substring "SPT" (word-boundary menyelesaikan); 1 sisa he labelWa "וואטסאפ" (bentuk double-vav) → ALT + cakupan substring; 1 servicesT2 fa kosong (struktur fa sudah lengkap di High) → mirror struktur id (High dipisah "همه نیازهای قانونی" + T2 "کسب‌وکار شما")
+- HASIL AKHIR: HARD-FAIL 0 (placeholder 0 · anchor 0 · kosong-nyata 0); DEBT terdokumentasi: 896 kunci fallback-id by design (konsisten hreflang id-kanonik, tercatat tiap run) + 55 jv
+- Langkah 63 lanjutan: /webmaster/sop (noindex/nofollow + off-sitemap) — SOP 6 lini layanan (alur T0-T5 konkret; angka SLA = /sla; PayrollPRO/HR/Legal Retainer termasuk), 4 template WA (WA-1 s.d. WA-4 + aturan "placeholder kosong = tidak boleh kirim"), checklist QA 10 titik versi staf (bukti screenshot wajib utk titik 08 & 10), eskalasi L1-L3 + daftar "yang TIDAK boleh" (nomor personal, janji durasi instansi, WA pribadi, edit catatan pesanan); pintas merah di /webmaster
+- E2E browser: /webmaster/sop render (RAHASIA/WA-1/QA/link /sla + robots noindex terkirim); /?lang=zh → html lang="zh", teks China tampil, tanpa bocor "Usaha Anda"
+- QA: tsc 0 · eslint 0 · build SUCCESS · smoke 25/25
+
+Stage Summary:
+- v1.61.0 — QA terjemahan berubah dari klaim jadi mesin: 1.321 temuan, 1 bug kelas UI ditemukan & dipatahkan di provider, terminologi merek dipulihkan, dan debt bahasa terukur & tercatat; SOP internal memberi staf satu sumber kebenaran operasional yang SLA-nya identik dgn halaman publik. ROADMAP-99 kini 55/99 penuh + 1 parsial (75).

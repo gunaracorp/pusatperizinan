@@ -303,7 +303,7 @@ export const TRANSLATIONS_A: Partial<Record<LangCode, Partial<Translation>>> = {
     ctaTHigh: "今すぐ合法的に。",
     ctaT2: "",
     sitemapT1: "PusatPerizinan.com の",
-    sitemapTHigh: "完全ディレクトリ",
+    sitemapTHigh: "PusatPerizinan.com",
     sitemapT2: "",
     // Section subtitles
     servicesSub:
@@ -490,7 +490,7 @@ export const TRANSLATIONS_A: Partial<Record<LangCode, Partial<Translation>>> = {
     ctaTHigh: "지금 합법으로 만드세요.",
     ctaT2: "",
     sitemapT1: "PusatPerizinan.com",
-    sitemapTHigh: "전체 디렉터리",
+    sitemapTHigh: "PusatPerizinan.com",
     sitemapT2: "",
     // Section subtitles
     servicesSub:

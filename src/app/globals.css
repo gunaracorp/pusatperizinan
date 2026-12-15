@@ -54,7 +54,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.02 160);
   /* Emerald brand — kemakmuran & kepercayaan */
-  --primary: oklch(0.548 0.135 163);
+  --primary: oklch(0.52 0.14 163);
   --primary-foreground: oklch(0.985 0.01 140);
   --secondary: oklch(0.962 0.015 155);
   --secondary-foreground: oklch(0.32 0.06 165);
@@ -76,7 +76,7 @@
   --gold-foreground: oklch(0.32 0.08 75);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.19 0.02 160);
-  --sidebar-primary: oklch(0.548 0.135 163);
+  --sidebar-primary: oklch(0.52 0.14 163);
   --sidebar-primary-foreground: oklch(0.985 0.01 140);
   --sidebar-accent: oklch(0.962 0.015 155);
   --sidebar-accent-foreground: oklch(0.32 0.06 165);
@@ -130,6 +130,43 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* ============================================================
+   LANGKAH 56 (v1.60.0) — mode gelap halus + micro-interactions
+   ============================================================ */
+
+/* Transisi warna HANYA selagi saklar tema berpindah (class ditambah
+   320ms lalu dilepas — tanpa biaya permanen). prefers-reduced-motion
+   global sudah memaksa durasi 0.01ms. */
+html.theme-anim,
+html.theme-anim *,
+html.theme-anim *::before,
+html.theme-anim *::after {
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    fill 0.18s ease,
+    stroke 0.18s ease !important;
+}
+
+/* Kartu terangkat saat hover — transform+shadow saja (GPU, tanpa
+   reflow), pasangan .dark disediakan agar bayangan tak hilang. */
+.hover-lift {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -14px oklch(0.35 0.05 160 / 0.28);
+  border-color: oklch(0.596 0.145 163.225 / 0.4);
+}
+.dark .hover-lift:hover {
+  box-shadow: 0 14px 32px -14px oklch(0 0 0 / 0.55);
+  border-color: oklch(0.696 0.17 162.48 / 0.45);
 }
 
 /* ============================================================
@@ -561,3 +598,29 @@
     animation-play-state: paused !important;
   }
 }
+
+/* ============================================================
+   LANGKAH 56 (v1.60.0) — DARK SWEEP: kelas terang hardcode
+   (±1.600 pemakaian di 40+ file era light-first) dipetakan ke
+   token dark. Blok unlayered di AKHIR file → menang atas
+   utilities Tailwind; satu blok = mode gelap semua halaman.
+   Dibiarkan asli (by-design di permukaan gelap): text-emerald-
+   100/200/300, text-emerald-950 di badge emas solid, bg-amber-
+   300/400 solid, kelas dengan opacity /50-/90.
+   ============================================================ */
+.dark .bg-white { background-color: var(--card); }
+.dark .bg-stone-50, .dark .bg-slate-50, .dark .bg-gray-50 { background-color: var(--muted); }
+.dark .bg-stone-100, .dark .bg-slate-100, .dark .bg-gray-100, .dark .bg-stone-200 { background-color: var(--accent); }
+.dark .text-stone-900, .dark .text-stone-800, .dark .text-slate-800, .dark .text-slate-700, .dark .text-gray-900, .dark .text-gray-800 { color: var(--foreground); }
+.dark .text-stone-700, .dark .text-stone-600, .dark .text-stone-500, .dark .text-slate-600, .dark .text-slate-500, .dark .text-gray-700, .dark .text-gray-600, .dark .text-gray-500 { color: var(--muted-foreground); }
+.dark .border-stone-100, .dark .border-stone-200, .dark .border-stone-300, .dark .border-slate-200, .dark .border-slate-300 { border-color: var(--border); }
+.dark .text-emerald-900, .dark .text-emerald-800, .dark .text-emerald-700, .dark .text-emerald-600 { color: var(--primary); }
+.dark .bg-emerald-950, .dark .bg-emerald-900, .dark .bg-emerald-800, .dark .bg-emerald-700, .dark .bg-emerald-600 { background-color: var(--primary); }
+.dark .bg-emerald-100, .dark .bg-emerald-50 { background-color: var(--secondary); }
+.dark .border-emerald-300, .dark .border-emerald-200, .dark .border-emerald-100 { border-color: oklch(0.696 0.17 162.48 / 0.35); }
+.dark .text-amber-900, .dark .text-amber-800, .dark .text-amber-700, .dark .text-amber-600 { color: var(--gold); }
+.dark .bg-amber-50, .dark .bg-amber-100 { background-color: oklch(0.82 0.16 80 / 0.12); }
+.dark .border-amber-300, .dark .border-amber-200 { border-color: oklch(0.82 0.16 80 / 0.4); }
+.dark .text-red-900, .dark .text-red-800, .dark .text-red-700, .dark .text-red-600 { color: var(--destructive); }
+.dark .bg-red-50, .dark .bg-red-100 { background-color: oklch(0.704 0.191 22.216 / 0.12); }
+.dark .border-red-300, .dark .border-red-200 { border-color: oklch(0.704 0.191 22.216 / 0.4); }

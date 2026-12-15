@@ -123,8 +123,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: keyof Translation): string => {
-      const dict = TRANSLATIONS[lang] as Partial<Translation> | undefined;
-      return dict?.[key] ?? TRANSLATIONS.id[key] ?? String(key);
+      // LANGKAH 90 (v1.61.0): nilai string KOSONG ("") diperlakukan sama
+      // dengan kunci hilang — tanpa ini, 349 nilai kosong hasil audit
+      // menampilkan teks blank di UI. Fallback: nilai bahasa → id → nama kunci.
+      const v = (TRANSLATIONS[lang] as Partial<Translation> | undefined)?.[key];
+      const id = TRANSLATIONS.id[key];
+      return v && v.trim() !== "" ? v : id && id.trim() !== "" ? id : String(key);
     },
     // dictVersion disengaja di deps — t dibuat ulang saat paket bahasa
     // on-demand tiba sehingga komponen konsumen me-render teks baru.

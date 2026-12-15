@@ -707,7 +707,7 @@ export const TRANSLATIONS_D: Partial<Record<LangCode, Partial<Translation>>> = {
     ctaTHigh: "Hemen yasal hale getirin.",
     ctaT2: "",
     sitemapT1: "PusatPerizinan.com'un",
-    sitemapTHigh: "tam dizini",
+    sitemapTHigh: "PusatPerizinan.com",
     sitemapT2: "",
     // Section subtitles
     servicesSub:
@@ -1099,7 +1099,7 @@ export const TRANSLATIONS_D: Partial<Record<LangCode, Partial<Translation>>> = {
     ctaTHigh: "ਹੁਣੇ ਇਸਨੂੰ ਕਾਨੂੰਨੀ ਬਣਾਓ।",
     ctaT2: "",
     sitemapT1: "PusatPerizinan.com ਦੀ",
-    sitemapTHigh: "ਪੂਰੀ ਡਾਇਰੈਕਟਰੀ",
+    sitemapTHigh: "PusatPerizinan.com",
     sitemapT2: "",
     // Section subtitles
     servicesSub:

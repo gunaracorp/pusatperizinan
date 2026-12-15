@@ -10,6 +10,8 @@ import { CookieConsent } from "@/components/landing/cookie-consent";
 import { BottomNav } from "@/components/landing/bottom-nav";
 import { SwRegister } from "@/components/seo/sw-register";
 import { RefCapture } from "@/components/seo/ref-capture";
+import { THEME_INIT_SCRIPT } from "@/lib/theme-init";
+import { ScrollProgress } from "@/components/seo/scroll-progress";
 import VitalsReporter from "@/components/seo/vitals-reporter";
 import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
@@ -195,6 +197,14 @@ export default function RootLayout({
             __html: `document.documentElement.classList.add("js")`,
           }}
         />
+        {/* ROADMAP-99 langkah 56 (v1.60.0): mode gelap tanpa kilatan —
+            class .dark + colorScheme dipasang SEBELUM paint pertama,
+            dari localStorage pp-theme atau prefers-color-scheme. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: THEME_INIT_SCRIPT,
+          }}
+        />
         {/* RESOURCE HINTS — preconnect ke origin pihak ketiga kritis
             (analytics + WhatsApp CTA): hemat DNS+TLS ~100-300ms,
             menyehatkan Core Web Vitals → sinyal ranking. */}
@@ -248,7 +258,19 @@ export default function RootLayout({
             Data layer stub di <head> tetap: event trackEvent() yang
             lebih dulu antre & replay otomatis saat script aktif. */}
         <LanguageProvider>
-          {children}
+          {/* ROADMAP-99 langkah 56 (WCAG AA): skip-link keyboard-first —
+              target #konten-utama; terlihat saat focus, tak mengganggu visual. */}
+          <a
+            href="#konten-utama"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground focus:shadow-lg"
+          >
+            Langsung ke konten utama
+          </a>
+          {/* v1.60.0 — bar progres baca di puncak halaman (GPU, ringan). */}
+          <ScrollProgress />
+          <div id="konten-utama" tabIndex={-1}>
+            {children}
+          </div>
           <SeoJsonLd />
           <Analytics />
           <VitalsReporter />

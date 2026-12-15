@@ -72,7 +72,7 @@ export default function AfiliasiPage() {
         <h2 id="cara-heading" className="text-xl font-bold">Kenapa program ini adil</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {KOMISI.map((k) => (
-            <div key={k.t} className="rounded-xl border bg-card p-4">
+            <div key={k.t} className="hover-lift rounded-xl border bg-card p-4">
               <p className="flex items-center gap-1.5 text-sm font-bold">
                 <k.icon className="h-4 w-4 shrink-0 text-primary" aria-hidden /> {k.t}
               </p>

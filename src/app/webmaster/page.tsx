@@ -125,12 +125,23 @@ export default function WebmasterPage() {
   const key = process.env.INDEXNOW_KEY;
 
   return (
-    <WebmasterClient
-      verifications={verifications}
-      siteChecks={siteChecks}
-      sitemapUrls={sitemapUrls}
-      indexNowConfigured={Boolean(key)}
-      indexNowKeyUrl={key ? `${SITE_URL}/${key}.txt` : null}
-    />
+    <>
+      {/* ROADMAP-99 langkah 63 lanjutan (v1.61.0): pintas ke SOP internal */}
+      <div className="mx-auto max-w-5xl px-4 pt-6">
+        <a
+          href="/webmaster/sop"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-2 text-xs font-bold text-destructive hover:bg-destructive/15"
+        >
+          📘 SOP Internal — Playbook Operasional Staf (RAHASIA)
+        </a>
+      </div>
+      <WebmasterClient
+        verifications={verifications}
+        siteChecks={siteChecks}
+        sitemapUrls={sitemapUrls}
+        indexNowConfigured={Boolean(key)}
+        indexNowKeyUrl={key ? `${SITE_URL}/${key}.txt` : null}
+      />
+    </>
   );
 }

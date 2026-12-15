@@ -142,7 +142,7 @@ export default function SlaPage() {
         </h2>
         <ol className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {TAHAP.map((t, i) => (
-            <li key={t.t} className="rounded-xl border bg-card p-4">
+            <li key={t.t} className="hover-lift rounded-xl border bg-card p-4">
               <p className="text-xs font-bold text-primary">{t.t}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.d}</p>
               <span className="sr-only">Tahap {i + 1}</span>
@@ -162,7 +162,7 @@ export default function SlaPage() {
         <p className="mt-1 text-sm text-muted-foreground">Di jalankan tim untuk setiap pesanan; titik 8 & 10 WAJIB terbukti tertulis.</p>
         <ol className="mt-4 grid gap-2.5 sm:grid-cols-2">
           {QA_CHECKLIST.map((q, i) => (
-            <li key={q.t} className="flex items-start gap-2.5 rounded-xl border bg-card p-4">
+            <li key={q.t} className="hover-lift flex items-start gap-2.5 rounded-xl border bg-card p-4">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-primary/10 font-mono text-xs font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
               <span>
                 <span className="block text-sm font-bold">{q.t}</span>

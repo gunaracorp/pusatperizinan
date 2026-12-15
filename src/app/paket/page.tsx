@@ -170,7 +170,7 @@ export default function PaketPage() {
                 <Link
                   key={p.id}
                   href={`/checkout?paket=${p.id}`}
-                  className="group rounded-xl border border-emerald-200 bg-white p-3.5 transition hover:border-emerald-500 hover:shadow-md"
+                  className="hover-lift group rounded-xl border border-emerald-200 bg-white p-3.5 hover:border-emerald-500"
                 >
                   <p className="text-sm font-bold text-stone-900 leading-snug">{p.name}</p>
                   <p className="mt-1 text-base font-extrabold text-emerald-700">{fmtRupiah(p.price)}<span className="text-[11px] font-semibold text-stone-500">/bln</span></p>

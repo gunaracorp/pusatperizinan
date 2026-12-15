@@ -72,6 +72,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n/language-provider";
 import { LanguageSwitcher } from "@/components/landing/language-switcher";
+import { ThemeToggle } from "@/components/seo/theme-provider";
 
 const WA_LINK =
   "https://wa.me/6281269999910?text=Halo%20PusatPerizinan%2C%20saya%20ingin%20konsultasi%20gratis";
@@ -452,6 +453,8 @@ export function Header() {
           {/* CTA */}
           <div className="hidden lg:flex items-center gap-2.5">
             <LanguageSwitcher />
+            {/* ROADMAP-99 langkah 56 (v1.60.0): saklar mode gelap/terang */}
+            <ThemeToggle />
             <a
               href={WA_LINK}
               target="_blank"
@@ -502,7 +505,10 @@ export function Header() {
         >
             <nav className="px-4 py-4 flex flex-col gap-1" aria-label="Navigasi mobile">
               <div className="flex items-center justify-between gap-3 pb-3 mb-2 border-b">
-                <LanguageSwitcher />
+                <div className="flex items-center gap-1">
+                  <LanguageSwitcher />
+                  <ThemeToggle />
+                </div>
                 <a
                   href={WA_LINK}
                   target="_blank"

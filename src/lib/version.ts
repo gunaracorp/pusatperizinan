@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.59.0";
+export const APP_VERSION = "1.61.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Kepercayaan Terukur — SLA, Ekspansi & Afiliasi";
+export const RELEASE_NAME = "Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,32 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.61.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "QA 30 Bahasa & SOP Internal",
+      taskId: "92",
+      highlights: [
+        "ROADMAP-99 langkah 90: sistem QA terjemahan 30 bahasa — scripts/qa-translations.ts (paritas kunci, string kosong, placeholder, deteksi belum-terjemahan, anchor terminologi hukum/merek dgn word-boundary + kebijakan transliterasi RTL) menemukan 1.321 pelanggaran NYATA di audit pertama.",
+        "Diperbaiki: BUG UI — 349 nilai string kosong lolos fallback provider ('' ≠ nullish) sehingga bisa menampilkan teks blank; t() kini memperlakukan kosong = hilang (fallback id, satu perubahan mencegah seluruh kelas bug). 4 nilai sitemapTHigh (ja/tr/ko/pa) menghilangkan merek PusatPerizinan.com → dikembalikan. 1 nilai fa servicesT2 kosong → dilengkapi dgn mirror struktur id.",
+        "Debt terdokumentasi jujur: 896 kunci (seksi Pajak & PMI, 32 kunci × 28 bahasa) ber-fallback id by design (konsisten dgn hreflang id-kanonik) — tercatat di output QA; 55 jv identik dgn id. HARD-FAIL = 0 (placeholder 0 · anchor 0 · kosong 0).",
+        "Langkah 63 lanjutan: /webmaster/sop — dokumen SOP internal RAHASIA (noindex/nofollow, off-sitemap): alur kerja T0-T5 per 6 lini layanan (angka SLA disinkronkan dgn /sla), 4 template pesan WhatsApp klien (WA-1 s.d. WA-4 dgn aturan placeholder), checklist QA serah terima 10 titik versi staf, eskalasi internal + daftar 'yang TIDAK boleh'; pintas dari panel /webmaster.",
+      ],
+    },
+    {
+      version: "1.60.0",
+      date: "2026-12-15",
+      type: "minor",
+      name: "Halus & Nyaman — Mode Gelap, WCAG AA & Micro-interactions",
+      taskId: "91",
+      highlights: [
+        "ROADMAP-99 langkah 56: mode gelap penuh sitewide — palet .dark oklch lengkap (sudah ada) kini dikawal: skrip inline anti-FOUC di <head> (localStorage pp-theme → prefers-color-scheme → colorScheme native), ThemeToggle (desktop + menu mobile header, ikon Sun/Moon dgn aria-pressed), persistensi lintas halaman; DARK SWEEP CSS satu blok memetakan ±1.600 kelas hardcode terang (bg-white, text-stone-*, emerald/amber/red solid & soft) di 40+ file ke token dark — semua halaman ikut gelap tanpa edit massal; teks dekoratif di permukaan gelap by-design dibiarkan asli.",
+        "Audit WCAG AA terukur: scripts/wcag-contrast.py menghitung rasio kontras oklch→sRGB 20 pasangan token (light+dark) — 18 lulus langsung, 2 pasang marginal mode terang (primary 4.30/4.42) diperbaiki dgn emerald digelapkan tipis → 20/20 PASS AA (≥4.5). Skip-link keyboard '#konten-utama' + main landmark target + focus-visible sudah ada.",
+        "Micro-interactions ringan (semua transform/opacity — GPU, hormat prefers-reduced-motion global): html.theme-anim transisi warna 180ms HANYA saat saklar tema berpindah lalu dilepas (nol biaya permanen); .hover-lift (naik 3px + bayangan, pasangan dark) pada kartu SLA/afiliasi/ekspansi; active:scale-[0.97] seluruh Button sitewide; ScrollProgress bar baca 2px gradient (rAF + scaleX); infra lama (fade-up hero, io-reveal stagger --d, aurora, WA ping) diverifikasi tetap utuh.",
+        "E2E browser: klik toggle → .dark + localStorage tersimpan; reload → tetap gelap (persist); toggle balik → terang; /paket gelap (kartu bg-white termapping ke token card); body/hero/kartu terverifikasi computed style.",
+      ],
+    },
     {
       version: "1.59.0",
       date: "2026-12-15",

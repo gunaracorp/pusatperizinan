@@ -818,8 +818,8 @@ export const TRANSLATIONS_B: Partial<Record<LangCode, Partial<Translation>>> = {
     statHours: "ساعت",
     // Section titles
     servicesT1: "یک درِ واحد برای",
-    servicesTHigh: "همه نیازهای قانونی کسب‌وکار شما",
-    servicesT2: "",
+    servicesTHigh: "همه نیازهای قانونی",
+    servicesT2: "کسب‌وکار شما",
     checkerT1: "مجوزهایی که",
     checkerTHigh: "لازم دارید",
     checkerT2: "را در 30 ثانیه بشناسید",

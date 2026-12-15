@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.59.0_Kepercayaan_Terukur-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-59-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.61.0_Halus_Nyaman-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-61-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-83_(0.1.0_%E2%86%92_1.59.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-90_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.60.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-85_(0.1.0_%E2%86%92_1.61.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-92_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.62.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.59.0 — "Kepercayaan Terukur — SLA, Ekspansi & Afiliasi"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.61.0 — "Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,12 +37,61 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.60.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.62.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 83 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 85 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
+<a id="v1-61-0"></a>
+
+## 🪶 [1.61.0] — 2026-12-15 — 🌐 "QA 30 Bahasa & SOP Internal" (Task 92)
+
+Rilis kualitas: sistem QA terjemahan yang menemukan bug nyata + dokumen operasional staf. ROADMAP-99 langkah 90 + 63-lanjutan selesai.
+
+### ✨ Added (langkah 90 — QA terjemahan AI 30 bahasa)
+- **Sistem QA** `scripts/qa-translations.ts`: paritas kunci lintas 30 bahasa · string kosong · placeholder `{token}` · deteksi belum-terjemahan · **anchor terminologi hukum & merek** (NIB, BPOM, KBLI, KepatuhanPRO, …) dengan pencarian word-boundary + kebijakan transliterasi native RTL (واتساب/וואטסאפ sah untuk "WhatsApp").
+- **Audit pertama menemukan 1.321 pelanggaran nyata** — dan memunculkan BUG UI tersembunyi: 349 nilai string kosong lolos fallback provider (`"" ≠ nullish`) dan bisa menampilkan teks blank.
+
+### 🐛 Fixed
+- `t()` di provider kini memperlakukan nilai kosong = kunci hilang (fallback id) — satu perubahan mencegah seluruh kelas bug blank-UI, termasuk untuk data masa depan.
+- 4 nilai `sitemapTHigh` (ja/tr/ko/pa) menghilangkan merek **PusatPerizinan.com** → dikembalikan (kata yang di-highlight adalah merek).
+- 1 nilai `servicesT2` fa kosong → dilengkapi dengan mirror struktur id (High dipisah, akhiran jadi T2).
+
+### 📋 Debt terdokumentasi (jujur)
+- 896 kunci (seksi Pajak & PMI: 32 kunci × 28 bahasa) ber-fallback **id by design** — konsisten dengan hreflang id-kanonik; tercatat di output QA setiap dijalankan.
+- 55 nilai jv identik dengan id (karakteristik bahasa dekat).
+
+### ✨ Added (langkah 63 lanjutan — SOP dokumen internal)
+- **`/webmaster/sop`** — playbook operasional staf (noindex/nofollow, off-sitemap): alur kerja T0–T5 per 6 lini layanan (PayrollPRO, HR & Legal Retainer termasuk — angka SLA disinkronkan dengan `/sla`), **4 template pesan WhatsApp** (WA-1 onboarding, WA-2 update, WA-3 serah terima, WA-4 eskalasi — dengan aturan "placeholder tak boleh kosong"), checklist QA 10 titik versi staf, eskalasi internal + daftar "yang TIDAK boleh" (nomor personal, janji durasi instansi, edit catatan). Pintas merah dari panel `/webmaster`.
+
+### 🧪 QA
+- `tsc --noEmit` 0 · `eslint .` 0 · build SUCCESS · smoke 25/25 (termasuk QA-terjemahan exit 0 & WCAG-contrast 0 gagal) · E2E browser: `?lang=zh` → html lang="zh", teks China tampil, tanpa kebocoran teks id pada seksi terjemahan penuh.
+
+---
+<a id="v1-60-0"></a>
+
+## 🪶 [1.60.0] — 2026-12-15 — 🌓 "Halus & Nyaman — Mode Gelap, WCAG AA & Micro-interactions" (Task 91)
+
+Rilis kenyamanan visual: mode gelap penuh, aksesibilitas terukur, dan animasi ringan yang tidak membebani. ROADMAP-99 langkah 56 selesai.
+
+### ✨ Added (langkah 56 — mode gelap penuh)
+- Palet `.dark` oklch (semua token) yang sudah ada kini **dikawal penuh**: skrip inline **anti-FOUC** di `<head>` (localStorage `pp-theme` → `prefers-color-scheme` → `colorScheme` native untuk scrollbar/kontrol form), **ThemeToggle** di header desktop & menu mobile (ikon Sun/Moon, `aria-pressed`), persistensi lintas halaman.
+- **DARK SWEEP**: satu blok CSS memetakan ±1.600 kelas hardcode terang (`bg-white`, `text-stone-*`, emerald/amber/red solid & soft) di 40+ file era light-first ke token dark — semua halaman ikut gelap tanpa edit massal; teks dekoratif di permukaan gelap by-design dibiarkan asli.
+
+### ✨ Added (WCAG AA terukur)
+- `scripts/wcag-contrast.py`: rasio kontras **20 pasangan token** (light + dark) dihitung dari oklch→sRGB — 18 lulus langsung; 2 pasang marginal mode terang (4.30/4.42) diperbaiki → **20/20 PASS AA (≥4.5)**.
+- Skip-link keyboard `#konten-utama` (terlihat saat focus, tak mengganggu visual) + target landmark.
+
+### ✨ Added (micro-interactions ringan — semua transform/opacity, hormat prefers-reduced-motion global)
+- `html.theme-anim`: transisi warna 180 ms **hanya saat saklar tema berpindah** lalu class dilepas — nol biaya permanen.
+- `.hover-lift` (naik 3 px + bayangan, pasangan dark) di kartu SLA/afiliasi/ekspansi; `active:scale-[0.97]` pada seluruh Button sitewide; **ScrollProgress** bar baca 2 px gradient (rAF + `scaleX`).
+- Infra lama terverifikasi utuh: fade-up hero, io-reveal stagger `--d`, aurora ambient, WA ping — semua otomatis mati di bawah reduced-motion.
+
+### 🧪 QA
+- `tsc --noEmit` 0 · build SUCCESS · smoke 25/25 · E2E browser: toggle → `.dark` + localStorage; reload → persist; balik → terang; `/paket` gelap dengan kartu `bg-white` termapping ke token card (computed style diverifikasi).
+
+---
 <a id="v1-59-0"></a>
 
 ## 🪶 [1.59.0] — 2026-12-15 — 🤝 "Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari" (Task 90)
@@ -1630,11 +1679,13 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 83 Rilis
+## 🪜 Tabel Lengkap 85 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 83 | **[1.59.0](#v1-59-0)** | 2026-12-15 | minor | Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari | Task 90 | **🟢 AKTIF — versi berjalan** |
+| 85 | **[1.61.0](#v1-61-0)** | 2026-12-15 | minor | QA 30 Bahasa & SOP Internal | Task 92 | **🟢 AKTIF — versi berjalan** |
+| 84 | **[1.60.0](#v1-60-0)** | 2026-12-15 | minor | Halus & Nyaman — Mode Gelap, WCAG AA & Micro-interactions | Task 91 | ✅ Rilis |
+| 83 | **[1.59.0](#v1-59-0)** | 2026-12-15 | minor | Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari | Task 90 | ✅ Rilis |
 | 82 | **[1.58.0](#v1-58-0)** | 2026-12-15 | minor | Perasaan Cepat — Skeleton, Empty States & CWV | Task 89 | ✅ Rilis |
 | 81 | **[1.57.0](#v1-57-0)** | 2026-12-15 | minor | SLA Terukur & Lini Ekspansi — Payroll, HR, Legal Retainer | Task 88 | ✅ Rilis |
 | 80 | **[1.56.0](#v1-56-0)** | 2026-12-15 | minor | Platform Tangguh — PWA Offline, DPA, Lighthouse CI & Voice Search | Task 87 | ✅ Rilis |
