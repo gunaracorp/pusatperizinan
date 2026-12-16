@@ -1229,4 +1229,40 @@ Work Log:
 - QA: tsc 0 · eslint 0 · build SUCCESS · smoke 25/25
 
 Stage Summary:
-- v1.61.0 — QA terjemahan berubah dari klaim jadi mesin: 1.321 temuan, 1 bug kelas UI ditemukan & dipatahkan di provider, terminologi merek dipulihkan, dan debt bahasa terukur & tercatat; SOP internal memberi staf satu sumber kebenaran operasional yang SLA-nya identik dgn halaman publik. ROADMAP-99 kini 55/99 penuh + 1 parsial (75).
+- v1.61.0 — QA terjemahan berubah dari klaim jadi mesin: 1.321 temuan, 1 bug kelas UI ditemukan & dipatahkan di provider, terminologi merek dipulihkan, dan debt bahasa terukur & tercatat; SOP internal memberi staf satu sumber kebenaran operasional yang SLA-nya identik dgn halaman publik. ROADMAP-99 kini 56/99 penuh + 1 parsial (75).
+
+
+---
+
+Task ID: 93
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Lunasi debt langkah 90 (v1.61.0): terjemahkan 32 kunci seksi Pajak & PMI untuk 28 bahasa (896 string) — rilis v1.62.0 "Bahasa Utuh".
+
+Work Log:
+- Verifikasi TRUE-missing: 32 kunci (navTax, navWorkAbroad + 9 tax* + 21 pmi*) hilang identik di 28 bahasa (hanya id/en punya)
+- Keputusan arsitektur: file BARU src/lib/i18n/translations-missing.ts (typed MissingDict = Partial<Pick<Translation, 32 kunci>>, partisi A-D mengikuti kamus lama) + merge NON-DESTRUKTIF di ensureTranslations (spread missing dulu, dict partisi menang) — kamus lama tak tersentuh; skrip QA di-update dgn merge identik (satu sumber kebenaran)
+- 896 string ditulis per bahasa (zh, ja, ko, vi, th, tl, ms, hi, ta, bn, ar, fa, ur, he, es, fr, de, it, nl, pt, el, ru, pl, uk, tr, sw, pa, jv) — terminologi dijaga: NPWP/Coretax DJP 2025/BNSP/SISKOP2MI/PPTKIS/LPK/G2G/tiket BI tidak diterjemahkan; nomor regulasi gaya lokal (Law No. 18/2017, Закон 18/2017, قانون ۱۸/۲۰۱۷…); angka pajak utuh (0,5%, 2%/bulan, 16 digit)
+- Typo difix saat self-review: vi taxSub (sisa artefak), "Migrate"→"Migran", de "Prüfungs begleitung"→"Prüfungsbegleitung", nl "maand aangiften"→"maandelijkse aangiften"
+- QA akhir: HARD-FAIL 0 · KOSONG 0 · KUNCI-HILANG 0 · ANCHOR-HILANG 0 · PLACEHOLDER 0; pelanggaran 1.300 → 59, seluruhnya REVIEW-SERUMPUN (jv 44 + ms 15 — kognat wajar) + 5 whitelist terverifikasi (Gratis es/it/nl, Kalkulator pl/ms); kategori BELUM-TERJEMAH diganti REVIEW-SERUMPUN (jelas: perlu review manusia, bukan klaim buruk)
+- E2E browser ?lang=zh: seksi Pajak 税务 + Coretax + PMI 劳工 + navTax tampil bahasa China ✓
+
+Stage Summary:
+- v1.62.0 — 30 bahasa × 178 kunci UTUH; debt 896 dilunai dengan merge non-destruktif yang aman terhadap kamus partisi; QA exit 0 dengan sisa review-serumpun yang jujur dilaporkan.
+
+---
+
+Task ID: 94
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: ROADMAP-99 langkah 51 — akun klien "satu akun semua layanan" TANPA gateway (login phone+password) — rilis v1.63.0 "Portal Klien".
+
+Work Log:
+- Desain tanpa gateway: ClientUser (phone 62xxx unique + passwordHash scrypt) — pesanan dicocokkan dari Order.customerPhone (terindeks) → semua layanan otomatis tersambung ke satu akun
+- contract.prisma +model ClientUser; `prisma db init` advanced-ref c90528be… ✓ (tabel dibuat); delegasi db.clientUser didaftarkan di MODEL_NAMES (db.ts)
+- client-auth.ts: scrypt bawaan Node (salt 16 byte acak, timingSafeEqual) — TANPA dependency baru; token = HMAC(userId.expiry) pola admin-auth, expiry 30 hari, cookie httpOnly sameSite lax secure-prod; normalisasi phone (0812…/812…/+62… → 62812…, validasi 11-15 digit awalan 628)
+- 4 API: /api/portal/register (nama 2-80, password ≥8, duplikat → 409) · login (pesan generik anti user-enumeration) · logout (hapus cookie) · me (user + ≤100 order + OrderEvent timeline) — semua via enforceRateLimit (register/login tier write ketat, me tier read, didaftarkan di ROUTE_TIERS)
+- Halaman: /portal (server: sesi valid → redirect dashboard; form dua-tab Masuk/Daftar client component, noindex) + /portal/dashboard (server-truth: guard cookie → query db langsung; badge status LUNAS/MENUNGGU dgn pasangan dark, rupiah id-ID, timeline OrderEvent, tautan /payment/[orderNo], blok kosong ramah + CTA /paket); logout-button client; pintas footer "Portal Klien"
+- E2E: register → normalisasi 0812-7777-6666 → 6281277776666 ✓; insert order uji via db client → /me cocok (1 pesanan) ✓; browser: login via UI form → /portal/dashboard "Budi Test Portal" + INV-20261216-TEST01 + LUNAS + Rp 455.000 ✓; tanpa sesi → redirect /portal ✓; login salah → generik ✓; duplikat → 409 ✓; logout → cookie kosong ✓
+- Cleanup: order uji + user uji DIHAPUS (db.deleteMany) — deliverable tanpa sampel data; tsc 0 · eslint 0 · build SUCCESS · smoke baru 24/24 + regresi 25/25 & 28/28
+
+Stage Summary:
+- v1.63.0 — fitur akun klien pertama yang REAL bekerja hari ini (tanpa menunggu email/WA gateway): satu nomor WhatsApp = satu akun = semua layanan; scrypt+HMAC tanpa dependency, tier rate limit, anti-enumeration; siap disambungkan langkah 64 (upload dokumen) nanti.

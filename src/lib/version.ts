@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.61.0";
+export const APP_VERSION = "1.63.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa";
+export const RELEASE_NAME = "Bahasa Utuh & Portal Klien";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-15";
 /** Channel rilis: stable | beta | alpha. */
@@ -46,6 +46,35 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.63.0",
+      date: "2026-12-16",
+      type: "minor",
+      name: "Portal Klien — Satu Akun Semua Layanan",
+      taskId: "94",
+      highlights: [
+        "ROADMAP-99 langkah 51: akun klien tanpa gateway — login nomor WhatsApp + password, satu akun menampung SEMUA pesanan yang cocok dengan nomor itu (Order.customerPhone terindeks): NIB, Halal, PayrollPRO, semua layanan otomatis tersambung.",
+        "Model ClientUser baru di contract.prisma (phone unique, passwordHash scrypt) — migrasi prisma db init advanced-ref terverifikasi; delegasi db.clientUser didaftarkan di MODEL_NAMES.",
+        "client-auth.ts: password di-hash scrypt bawaan Node (salt acak 16 byte, timing-safe compare) — TANPA dependency baru; token sesi = HMAC-SHA256 terikat userId dgn expiry 30 hari, cookie httpOnly sameSite lax, pola teruji admin-auth.",
+        "4 API: /api/portal/register · login (pesan error generik anti user-enumeration) · logout · me (profil + riwayat 100 pesanan + OrderEvent timeline); semua di-balut tier rate-limit (auth = write ketat, me = read).",
+        "/portal (form masuk/daftar dua-tab, noindex) + /portal/dashboard (riwayat server-truth + status badge LUNAS/MENUNGGU + rupiah + timeline OrderEvent + tautan halaman bayar; guard cookie server-side redirect); pintas dari footer.",
+        "E2E browser: daftar → normalisasi 0812→62812 ✓; dashboard menampilkan pesanan uji INV-20261216-TEST01 LUNAS Rp 455.000 ✓; tanpa sesi → redirect ✓; login salah → pesan generik ✓; duplikat → 409 ✓. Data uji dihapus setelah QA.",
+      ],
+    },
+    {
+      version: "1.62.0",
+      date: "2026-12-16",
+      type: "minor",
+      name: "Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa",
+      taskId: "93",
+      highlights: [
+        "ROADMAP-99 langkah 90 PENUH: debt 896 kunci (seksi Jasa Perpajakan + Penempatan PMI, 32 kunci × 28 bahasa) DILENGKAPI — 30 bahasa × 178 kunci kini utuh, tidak ada lagi fallback id untuk seksi itu.",
+        "File baru src/lib/i18n/translations-missing.ts (typed per-partisi A-D mengikuti kamus lama) + merge NON-DESTRUKTIF di ensureTranslations (dict partisi selalu menang); skrip QA di-update dgn merge yang sama — satu sumber kebenaran.",
+        "Terminologi dijaga: nama sistem & lembaga tidak diterjemahkan (NPWP, Coretax DJP 2025, BNSP, SISKOP2MI, PPTKIS, LPK, G2G, tiket BI), nomor regulasi ditulis gaya lokal (UU No. 18/2017 → Law No. 18/2017 / Закон 18/2017 / و Gesetz…), angka pajak (0,5%/2%/bulan) utuh.",
+        "QA akhir: HARD-FAIL 0 · KOSONG 0 · KUNCI-HILANG 0 · ANCHOR-HILANG 0 · PLACEHOLDER 0; sisa 59 REVIEW-SERUMPUN (jv 44 + ms 15 — bahasa serumpun dgn kesamaan leksikal wajar) + 5 kognat di-whitelist terverifikasi (Gratis = es/it/nl, Kalkulator = pl/ms) — dilaporkan transparan utk review manusia, bukan disembunyikan.",
+        "E2E browser: ?lang=zh — seksi Pajak tampil berbahasa China (税务, Coretax) + seksi PMI (劳工) + navTax ✓.",
+      ],
+    },
     {
       version: "1.61.0",
       date: "2026-12-15",

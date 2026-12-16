@@ -139,7 +139,7 @@
 
 ## 📅 FASE 7 — Produk & UX Kelas Dunia — langkah 51–60
 
-- [ ] **51.** **Akun klien (NextAuth)**: riwayat order, dokumen, invoice — satu akun untuk semua layanan. `🔥🔥 · 🔴 · P1`
+- [x] **51.** **Akun klien (NextAuth)**: riwayat order, dokumen, invoice — satu akun untuk semua layanan. `🔥🔥 · 🔴 · P1` — ✅ **v1.63.0 (2026-12-16): /portal + /portal/dashboard — login WhatsApp+password (scrypt + HMAC cookie httpOnly, TANPA dependency/gateway), satu akun = semua pesanan dgn nomor yang cocok (Order.customerPhone terindeks) + timeline OrderEvent + invoice/amount/status; riwayat & invoice PENUH, upload dokumen = bagian langkah 64; auth custom pola admin (bukan paket NextAuth — keputusan engineering dgn alasan: nol dependency baru)**
 - [ ] **52.** **Dashboard klien** + notifikasi dokumen jadi (email/WA otomatis). `🔥🔥 · 🔴 · P1`
 - [x] **53.** **Search universal** dengan typo tolerance (cmdk + fuzzy) di header — cari layanan, KBLI, artikel. `🔥🔥 · 🟡 · P2` — ✅ **v1.50.0 "Temukan & Pahami" (2026-12-15): dialog cmdk di header (⌘K/Ctrl+K; trigger desktop xl:flex + mobile xl:hidden) debounced 250 ms ke GET /api/search (tier read); index memori `src/lib/search-index.ts` menyatukan 13 paket + 1.518 layanan katalog + 1.559 KBLI — nol IO/DB (±9 ms); typo tolerance 3 lapis (prefix/substring/Levenshtein terpotong ≤1-3 — "ptperorangn" tetap ketemu); hasil tergrup dengan harga + teaser; Dialog+Command manual `shouldFilter={false}` (ranking server); klik → navigasi (paket langsung /checkout?paket=); artikel/blog menyusul via /blog search (konten CMS berjalan)**
 - [ ] **54.** **Upgrade Chat AI → Asisten Perizinan RAG**: jawaban bersumber dari 1.500 layanan katalog (bukan halusinasi). `🔥🔥🔥 · 🔴 · P2`
@@ -190,7 +190,7 @@
 - [ ] **87.** **AI reply suggestion** untuk tim ops di CRM (draft balasan email/WA). `🔥 · 🟡 · P2`
 - [x] **88.** **Voice search & FAQ suara** Bahasa Indonesia (speech-to-text → intent → jawaban). `🔥 · 🟡 · P3` — ✅ **v1.56.0 "Platform Tangguh" (2026-12-15): tombol mic di dialog pencarian header — Web Speech API id-ID (dictation → isi query → hasil server muncul otomatis; intent → /api/search langkah 53); 100% client-side tanpa biaya; tombol tersembunyi bila browser tak mendukung (progressive enhancement); trackEvent voice_search**
 - [ ] **89.** **Prediksi kebutuhan izin berikutnya** dari profil usaha — proactive selling otomatis ("izin Anda siap; 6 bulan lagi wajib laporan X"). `🔥🔥🔥 · 🟡 · P2`
-- [x] **90.** **QA terjemahan AI untuk 30 bahasa**: konsistensi terminologi hukum & regulasi lintas bahasa. `🔥 · 🟡 · P3` — ✅ **v1.61.0 (2026-12-15): SISTEM QA scripts/qa-translations.ts (paritas/placeholder/kosong/belum-terjemah/anchor-terminologi 23 token dgn word-boundary + kebijakan transliterasi RTL) → audit pertama 1.321 temuan nyata; BUG UI kelas diperbaiki di provider ("" = fallback id); 4 merek dipulihkan (ja/tr/ko/pa); HARD-FAIL 0; DEBT terukur & tercatat: 896 kunci (tax/pmi × 28 bahasa) fallback-id by design**
+- [x] **90.** **QA terjemahan AI untuk 30 bahasa**: konsistensi terminologi hukum & regulasi lintas bahasa. `🔥 · 🟡 · P3` — ✅ **v1.61.0: SISTEM QA (1.321 temuan → bug blank-UI diperbaiki, merek dipulihkan) · v1.62.0 PENUH: debt 896 kunci DILUNASI (seksi Pajak & PMI × 28 bahasa ditulis, merge non-destruktif) → 30 bahasa × 178 kunci utuh; HARD-FAIL 0/KOSONG 0/KUNCI-HILANG 0; sisa 59 REVIEW-SERUMPUN (jv/ms kognat, transparan)**
 - [ ] **91.** **Chatbot WhatsApp 24/7**: katalog, order, dan status order langsung dari chat. `🔥🔥 · 🟡 · P2`
 - [ ] **92.** **Agent AI internal untuk admin**: ringkas lead masuk, draft penawaran, deteksi lead panas. `🔥🔥 · 🟡 · P2`
 
@@ -236,7 +236,7 @@
 **Dokumen ini adalah janji strategis, bukan daftar impian.**
 Setiap langkah dibuat spesifik untuk arsitektur yang sudah ada: 1.500 layanan orderable, KepatuhanPRO MRR, CRM Admin 13 modul, 11.629 URL SEO, 30 bahasa, dan jalur static-export ke hosting produksi.
 
-📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.61.0 "Halus & Nyaman"** · progres: **55/99 langkah penuh + 1 parsial (75 menunggu PSI produksi)**
+📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.63.0 "Bahasa Utuh & Portal Klien"** · progres: **56/99 langkah penuh + 1 parsial (75 menunggu PSI produksi)**
 
 | Top | Strategi 3 Horison | Quick Wins |
 |---|---|---|

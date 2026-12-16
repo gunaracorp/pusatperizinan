@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.61.0 ("Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa": mode gelap penuh dgn anti-FOUC + toggle + persist + DARK SWEEP CSS ±1.600 kelas hardcode; WCAG AA terukur 20/20 pasangan kontras + skip-link; micro-interactions ringan (hover-lift, active:scale, ScrollProgress — hormat reduced-motion); sistem QA terjemahan 30 bahasa (1.321 temuan → bug blank-UI diperbaiki di provider, merek dipulihkan, debt terukur) + SOP internal /webmaster/sop (noindex); lihat [CHANGELOG](./CHANGELOG.md); rilis sebelumnya: v1.59.0 "Program Afiliasi" — komisi 10-15% + atribusi 90 hari server-truth; v1.57.0 "SLA Terukur & Lini Ekspansi" — /sla + PayrollPRO/HR/Legal Retainer), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.63.0 ("Bahasa Utuh & Portal Klien": 30 bahasa × 178 kunci UTUH — debt 896 kunci seksi Pajak & PMI dilunasi dgn merge non-destruktif; portal akun klien tanpa gateway — login WhatsApp+password, satu akun semua layanan, riwayat server-truth + timeline; lihat [CHANGELOG](./CHANGELOG.md); rilis sebelumnya: v1.61.0 "Halus & Nyaman" — mode gelap + WCAG AA + QA sistem 30 bahasa; v1.59.0 "Program Afiliasi"), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.

@@ -33,6 +33,9 @@ const MODEL_NAMES = {
   orderEvent: "OrderEvent",
   signatureRequest: "SignatureRequest",
   refundTicket: "RefundTicket",
+  // v1.63.0 — portal akun klien (langkah 51): login phone+password,
+  // satu akun = semua pesanan dgn nomor telepon yang cocok.
+  clientUser: "ClientUser",
   // v1.38.0 — rekrutmen Tim WFH: jawaban Final Test tersimpan permanen
   finalTestSubmission: "FinalTestSubmission",
   // v1.43.0 — PP Content OS Tahap 1: fondasi konten database

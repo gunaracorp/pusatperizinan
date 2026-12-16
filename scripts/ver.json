@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.61.0",
-    "label": "v1.61.0 — Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa",
-    "releaseName": "Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa",
+    "current": "1.63.0",
+    "label": "v1.63.0 — Bahasa Utuh & Portal Klien",
+    "releaseName": "Bahasa Utuh & Portal Klien",
     "releasedAt": "2026-12-15",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,52 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 85,
+    "total": 87,
     "current": {
-      "version": "1.61.0",
-      "date": "2026-12-15",
+      "version": "1.63.0",
+      "date": "2026-12-16",
       "type": "minor",
-      "name": "QA 30 Bahasa & SOP Internal",
-      "taskId": "92",
+      "name": "Portal Klien — Satu Akun Semua Layanan",
+      "taskId": "94",
       "highlights": [
-        "ROADMAP-99 langkah 90: sistem QA terjemahan 30 bahasa — scripts/qa-translations.ts (paritas kunci, string kosong, placeholder, deteksi belum-terjemahan, anchor terminologi hukum/merek dgn word-boundary + kebijakan transliterasi RTL) menemukan 1.321 pelanggaran NYATA di audit pertama.",
-        "Diperbaiki: BUG UI — 349 nilai string kosong lolos fallback provider ('' ≠ nullish) sehingga bisa menampilkan teks blank; t() kini memperlakukan kosong = hilang (fallback id, satu perubahan mencegah seluruh kelas bug). 4 nilai sitemapTHigh (ja/tr/ko/pa) menghilangkan merek PusatPerizinan.com → dikembalikan. 1 nilai fa servicesT2 kosong → dilengkapi dgn mirror struktur id.",
-        "Debt terdokumentasi jujur: 896 kunci (seksi Pajak & PMI, 32 kunci × 28 bahasa) ber-fallback id by design (konsisten dgn hreflang id-kanonik) — tercatat di output QA; 55 jv identik dgn id. HARD-FAIL = 0 (placeholder 0 · anchor 0 · kosong 0).",
-        "Langkah 63 lanjutan: /webmaster/sop — dokumen SOP internal RAHASIA (noindex/nofollow, off-sitemap): alur kerja T0-T5 per 6 lini layanan (angka SLA disinkronkan dgn /sla), 4 template pesan WhatsApp klien (WA-1 s.d. WA-4 dgn aturan placeholder), checklist QA serah terima 10 titik versi staf, eskalasi internal + daftar 'yang TIDAK boleh'; pintas dari panel /webmaster."
+        "ROADMAP-99 langkah 51: akun klien tanpa gateway — login nomor WhatsApp + password, satu akun menampung SEMUA pesanan yang cocok dengan nomor itu (Order.customerPhone terindeks): NIB, Halal, PayrollPRO, semua layanan otomatis tersambung.",
+        "Model ClientUser baru di contract.prisma (phone unique, passwordHash scrypt) — migrasi prisma db init advanced-ref terverifikasi; delegasi db.clientUser didaftarkan di MODEL_NAMES.",
+        "client-auth.ts: password di-hash scrypt bawaan Node (salt acak 16 byte, timing-safe compare) — TANPA dependency baru; token sesi = HMAC-SHA256 terikat userId dgn expiry 30 hari, cookie httpOnly sameSite lax, pola teruji admin-auth.",
+        "4 API: /api/portal/register · login (pesan error generik anti user-enumeration) · logout · me (profil + riwayat 100 pesanan + OrderEvent timeline); semua di-balut tier rate-limit (auth = write ketat, me = read).",
+        "/portal (form masuk/daftar dua-tab, noindex) + /portal/dashboard (riwayat server-truth + status badge LUNAS/MENUNGGU + rupiah + timeline OrderEvent + tautan halaman bayar; guard cookie server-side redirect); pintas dari footer.",
+        "E2E browser: daftar → normalisasi 0812→62812 ✓; dashboard menampilkan pesanan uji INV-20261216-TEST01 LUNAS Rp 455.000 ✓; tanpa sesi → redirect ✓; login salah → pesan generik ✓; duplikat → 409 ✓. Data uji dihapus setelah QA."
       ]
     },
     "history": [
+      {
+        "version": "1.63.0",
+        "date": "2026-12-16",
+        "type": "minor",
+        "name": "Portal Klien — Satu Akun Semua Layanan",
+        "taskId": "94",
+        "highlights": [
+          "ROADMAP-99 langkah 51: akun klien tanpa gateway — login nomor WhatsApp + password, satu akun menampung SEMUA pesanan yang cocok dengan nomor itu (Order.customerPhone terindeks): NIB, Halal, PayrollPRO, semua layanan otomatis tersambung.",
+          "Model ClientUser baru di contract.prisma (phone unique, passwordHash scrypt) — migrasi prisma db init advanced-ref terverifikasi; delegasi db.clientUser didaftarkan di MODEL_NAMES.",
+          "client-auth.ts: password di-hash scrypt bawaan Node (salt acak 16 byte, timing-safe compare) — TANPA dependency baru; token sesi = HMAC-SHA256 terikat userId dgn expiry 30 hari, cookie httpOnly sameSite lax, pola teruji admin-auth.",
+          "4 API: /api/portal/register · login (pesan error generik anti user-enumeration) · logout · me (profil + riwayat 100 pesanan + OrderEvent timeline); semua di-balut tier rate-limit (auth = write ketat, me = read).",
+          "/portal (form masuk/daftar dua-tab, noindex) + /portal/dashboard (riwayat server-truth + status badge LUNAS/MENUNGGU + rupiah + timeline OrderEvent + tautan halaman bayar; guard cookie server-side redirect); pintas dari footer.",
+          "E2E browser: daftar → normalisasi 0812→62812 ✓; dashboard menampilkan pesanan uji INV-20261216-TEST01 LUNAS Rp 455.000 ✓; tanpa sesi → redirect ✓; login salah → pesan generik ✓; duplikat → 409 ✓. Data uji dihapus setelah QA."
+        ]
+      },
+      {
+        "version": "1.62.0",
+        "date": "2026-12-16",
+        "type": "minor",
+        "name": "Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa",
+        "taskId": "93",
+        "highlights": [
+          "ROADMAP-99 langkah 90 PENUH: debt 896 kunci (seksi Jasa Perpajakan + Penempatan PMI, 32 kunci × 28 bahasa) DILENGKAPI — 30 bahasa × 178 kunci kini utuh, tidak ada lagi fallback id untuk seksi itu.",
+          "File baru src/lib/i18n/translations-missing.ts (typed per-partisi A-D mengikuti kamus lama) + merge NON-DESTRUKTIF di ensureTranslations (dict partisi selalu menang); skrip QA di-update dgn merge yang sama — satu sumber kebenaran.",
+          "Terminologi dijaga: nama sistem & lembaga tidak diterjemahkan (NPWP, Coretax DJP 2025, BNSP, SISKOP2MI, PPTKIS, LPK, G2G, tiket BI), nomor regulasi ditulis gaya lokal (UU No. 18/2017 → Law No. 18/2017 / Закон 18/2017 / و Gesetz…), angka pajak (0,5%/2%/bulan) utuh.",
+          "QA akhir: HARD-FAIL 0 · KOSONG 0 · KUNCI-HILANG 0 · ANCHOR-HILANG 0 · PLACEHOLDER 0; sisa 59 REVIEW-SERUMPUN (jv 44 + ms 15 — bahasa serumpun dgn kesamaan leksikal wajar) + 5 kognat di-whitelist terverifikasi (Gratis = es/it/nl, Kalkulator = pl/ms) — dilaporkan transparan utk review manusia, bukan disembunyikan.",
+          "E2E browser: ?lang=zh — seksi Pajak tampil berbahasa China (税务, Coretax) + seksi PMI (劳工) + navTax ✓."
+        ]
+      },
       {
         "version": "1.61.0",
         "date": "2026-12-15",

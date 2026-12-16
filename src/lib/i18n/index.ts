@@ -22,6 +22,7 @@
 
 import type { LangCode, Translation } from "./types";
 import { TRANSLATIONS_CORE } from "./translations-core";
+import { TRANSLATIONS_MISSING } from "./translations-missing";
 
 /** Dict aktif — core (id+en) selalu ada; 28 bahasa lain menempel di runtime. */
 export const TRANSLATIONS: Record<LangCode, Partial<Translation>> = {
@@ -86,7 +87,13 @@ export async function ensureTranslations(lang: LangCode): Promise<void> {
   requestedLangs.add(lang);
   try {
     const dict = await loader();
-    if (dict) TRANSLATIONS[lang] = dict;
+    if (dict) {
+      // LANGKAH 90 penuh (v1.62.0): seksi Pajak & PMI (32 kunci) kini
+      // tersedia untuk 28 bahasa via translations-missing.ts. Dict partisi
+      // SELALU menang (spread terakhir) — file ini hanya mengisi yang
+      // belum ada, tanpa menyentuh kamus partisi.
+      TRANSLATIONS[lang] = { ...TRANSLATIONS_MISSING[lang], ...dict };
+    }
   } catch {
     // Chunk gagal dimuat (offline/dll) — fallback ke id tetap berfungsi
     requestedLangs.delete(lang); // boleh dicoba lagi nanti

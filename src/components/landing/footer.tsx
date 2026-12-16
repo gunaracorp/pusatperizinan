@@ -110,6 +110,7 @@ const TOOL_LINKS = [
   { label: "Kalkulator Pajak (PPh 21, UMKM, PPN)", href: "/kalkulator-pajak" },
   { label: "Kalkulator Biaya Layanan", href: "/kalkulator" },
   { label: "Lacak Progres Pesanan (Real-time)", href: "/lacak" },
+  { label: "Portal Klien — Riwayat Pesanan & Dokumen", href: "/portal" },
   { label: "Database KBLI 2025", href: "/kbli" },
   { label: "AI Cek Dokumen (Upload Foto)", href: "/cek-dokumen" },
   { label: "Cek Izin AI", href: "/cek-izin" },

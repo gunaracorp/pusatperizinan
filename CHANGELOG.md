@@ -5,14 +5,14 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.61.0_Halus_Nyaman-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-61-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.63.0_Bahasa_Utuh_Portal_Klien-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-63-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-85_(0.1.0_%E2%86%92_1.61.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-92_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.62.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-87_(0.1.0_%E2%86%92_1.63.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-94_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.64.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
@@ -37,12 +37,51 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.62.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.64.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 85 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 87 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
+<a id="v1-63-0"></a>
+
+## 🪶 [1.63.0] — 2026-12-16 — 🧑‍💼 "Portal Klien — Satu Akun Semua Layanan" (Task 94)
+
+Fitur akun pertama yang bekerja TANPA gateway eksternal: login nomor WhatsApp + password, riwayat pesanan lintas layanan otomatis tersambung. ROADMAP-99 langkah 51 selesai.
+
+### ✨ Added
+- **Model `ClientUser`** (contract.prisma): phone unique (format 62xxx — sama dengan `Order.customerPhone`), passwordHash scrypt, migrasi `db init` advanced-ref terverifikasi.
+- **`src/lib/client-auth.ts`**: scrypt bawaan Node (salt acak, perbandingan timing-safe) — **tanpa dependency baru**; token sesi HMAC-SHA256 terikat userId, expiry 30 hari, cookie httpOnly/sameSite-lax; secret produksi wajib `CLIENT_AUTH_SECRET`/`ADMIN_SECRET`.
+- **4 API** (semua ber-tier rate limit): `register` · `login` (pesan error generik anti user-enumeration) · `logout` · `me` (profil + ≤100 pesanan + timeline `OrderEvent`).
+- **`/portal`** — form masuk/daftar dua-tab (noindex, utilitas) · **`/portal/dashboard`** — riwayat server-truth: badge status LUNAS/MENUNGGU, rupiah, timeline per pesanan, tautan halaman bayar; guard cookie server-side. Pintas dari footer.
+- Normalisasi nomor otomatis (0812…/812…/+62… → 62xxx) sehingga pesanan yang pernah dibuat via checkout langsung muncul tanpa setup.
+
+### 🔒 Keamanan
+- Password tak pernah tersimpan mentah; token tak bisa dipalsukan tanpa secret; rate limit ketat (tier `write`) pada endpoint auth; pesan login sengaja identik untuk nomor salah/password salah.
+
+### 🧪 QA
+- `tsc` 0 · `eslint` 0 · build SUCCESS · smoke 24/24 (portal) + regresi 25/25 & 28/28 · E2E browser: daftar→dashboard→pesanan LUNAS tampil; tanpa sesi → redirect; login salah → generik; duplikat → 409. Data uji dihapus.
+
+---
+<a id="v1-62-0"></a>
+
+## 🪶 [1.62.0] — 2026-12-16 — 🌏 "Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa" (Task 93)
+
+Debt terjemahan dari v1.61.0 dilunasi: 30 bahasa kini utuh 178 kunci. ROADMAP-99 langkah 90 kini PENUH.
+
+### ✨ Added
+- **896 terjemahan baru** (32 kunci × 28 bahasa) untuk seksi "Jasa Perpajakan" (tax*) + "Penempatan Pekerja Migran Indonesia" (pmi*) + 2 nav — file baru `src/lib/i18n/translations-missing.ts`, typed per-partisi A–D mengikuti kamus lama.
+- **Merge non-destruktif** di `ensureTranslations`: dict partisi selalu menang; file ini hanya mengisi yang belum ada — kamus lama tak tersentuh satu byte.
+- Terminologi dijaga lintas bahasa: NPWP, Coretax DJP 2025, BNSP, SISKOP2MI, PPTKIS, LPK, G2G, tiket BI tidak diterjemahkan; nomor regulasi ditulis gaya lokal; angka pajak utuh.
+
+### 📊 QA akhir (scripts/qa-translations.ts)
+- HARD-FAIL **0** · KOSONG **0** · KUNCI-HILANG **0** · ANCHOR-HILANG **0** · PLACEHOLDER **0**.
+- Sisa **59 REVIEW-SERUMPUN** (jv 44 + ms 15): bahasa serumpun dengan kesamaan leksikal wajar — dilaporkan transparan untuk review manusia. 5 kognat di-whitelist terverifikasi ("Gratis" = es/it/nl; "Kalkulator" = pl/ms).
+
+### 🧪 QA
+- `tsc` 0 · build SUCCESS · smoke 24/24 · E2E browser: `?lang=zh` → seksi Pajak berbahasa China (税务, Coretax) + PMI (劳工) + navTax.
+
+---
 <a id="v1-61-0"></a>
 
 ## 🪶 [1.61.0] — 2026-12-15 — 🌐 "QA 30 Bahasa & SOP Internal" (Task 92)
@@ -1679,11 +1718,13 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 85 Rilis
+## 🪜 Tabel Lengkap 87 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 85 | **[1.61.0](#v1-61-0)** | 2026-12-15 | minor | QA 30 Bahasa & SOP Internal | Task 92 | **🟢 AKTIF — versi berjalan** |
+| 87 | **[1.63.0](#v1-63-0)** | 2026-12-16 | minor | Portal Klien — Satu Akun Semua Layanan | Task 94 | **🟢 AKTIF — versi berjalan** |
+| 86 | **[1.62.0](#v1-62-0)** | 2026-12-16 | minor | Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa | Task 93 | ✅ Rilis |
+| 85 | **[1.61.0](#v1-61-0)** | 2026-12-15 | minor | QA 30 Bahasa & SOP Internal | Task 92 | ✅ Rilis |
 | 84 | **[1.60.0](#v1-60-0)** | 2026-12-15 | minor | Halus & Nyaman — Mode Gelap, WCAG AA & Micro-interactions | Task 91 | ✅ Rilis |
 | 83 | **[1.59.0](#v1-59-0)** | 2026-12-15 | minor | Program Afiliasi — Komisi 10–15% & Atribusi 90 Hari | Task 90 | ✅ Rilis |
 | 82 | **[1.58.0](#v1-58-0)** | 2026-12-15 | minor | Perasaan Cepat — Skeleton, Empty States & CWV | Task 89 | ✅ Rilis |
