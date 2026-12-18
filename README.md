@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.59.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.65.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -88,7 +88,7 @@
 |---|---|
 | **Akuisisi pelanggan** | Landing page, formulir konsultasi, CTA WhatsApp, katalog layanan, halaman sektoral dan wilayah |
 | **Katalog & transaksi** | Tiga generasi katalog layanan, resolver harga server-side, checkout, status order, webhook pembayaran |
-| **Asisten digital** | Chat RIZKI, pemeriksaan izin berbantuan AI, pemeriksaan dokumen dengan model vision, roadmap usaha, kalkulator biaya/pajak |
+| **Asisten digital** | Chat RIZKI 3.0 (RAG — jawaban bersumber 2.791 dokumen situs dgn sitasi [Sx]/[Kx]/[Gx]), pemeriksaan izin berbantuan AI, pemeriksaan dokumen dengan model vision, roadmap usaha, kalkulator biaya/pajak |
 | **Konten** | Blog statis dan CMS, FAQ, glosarium, panduan, KBLI, testimoni, kalender kepatuhan |
 | **Karier & rekrutmen** | Halaman lowongan **khusus wanita** — 8 posisi aktif (host live streaming TikTok/Shopee/FB/IG, programmer full-stack, admin marketing, admin melayani pelanggan, staf perpajakan, staf perizinan NIB & OSS, admin customer service, admin media sosial), semuanya remote dengan gaji awal UMR + bonus target perusahaan dan jenjang karier jelas |
 | **Operasional** | Panel admin, leads, pipeline, konsultasi, pesanan, percakapan, pemeriksaan AI, notifikasi, editorial, follow-up |
@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.63.0 ("Bahasa Utuh & Portal Klien": 30 bahasa × 178 kunci UTUH — debt 896 kunci seksi Pajak & PMI dilunasi dgn merge non-destruktif; portal akun klien tanpa gateway — login WhatsApp+password, satu akun semua layanan, riwayat server-truth + timeline; lihat [CHANGELOG](./CHANGELOG.md); rilis sebelumnya: v1.61.0 "Halus & Nyaman" — mode gelap + WCAG AA + QA sistem 30 bahasa; v1.59.0 "Program Afiliasi"), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.65.0 ("Asisten Perizinan RAG": chat RIZKI 3.0 — jawaban bersumber korpus 2.791 dokumen situs (1.018 layanan orderable + 1.559 KBLI 2025 + 214 glosarium) dgn sitasi [Sx]/[Kx]/[Gx] + anti-halusinasi 4 lapis; rilis sebelumnya: v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" — 5 tier refund 45 hari kerja→24 bulan + 14 pasal + dewan pakar; v1.63.0 "Portal Klien" — akun klien tanpa gateway; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -144,7 +144,7 @@ Antarmuka katalog mendukung pencarian, filter, pengurutan, navigasi kategori, se
 
 | Fitur | Halaman / endpoint | Catatan |
 |---|---|---|
-| Chatbot RIZKI | Komponen chat, <code>POST /api/chat</code> | Pemrosesan pesan melalui backend |
+| Chatbot RIZKI 3.0 (RAG) | Komponen chat + engine <code>src/lib/rag.ts</code>, <code>POST /api/chat</code> | Retrieval 2.791 dokumen (layanan + KBLI + glosarium) + grounding + sanitizer 4 lapis |
 | Pemeriksaan izin AI | <code>/cek-izin</code>, <code>POST /api/license-checker</code> | Mengolah konteks usaha untuk membantu mengidentifikasi kebutuhan izin |
 | Pemeriksaan dokumen | <code>/cek-dokumen</code>, <code>POST /api/document-checker</code> | Endpoint server untuk analisis dokumen/gambar |
 | Roadmap usaha | <code>/roadmap</code>, <code>POST /api/roadmap</code> | Alur pengisian dan pembuatan roadmap |

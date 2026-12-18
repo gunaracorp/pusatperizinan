@@ -1266,3 +1266,38 @@ Work Log:
 
 Stage Summary:
 - v1.63.0 — fitur akun klien pertama yang REAL bekerja hari ini (tanpa menunggu email/WA gateway): satu nomor WhatsApp = satu akun = semua layanan; scrypt+HMAC tanpa dependency, tier rate limit, anti-enumeration; siap disambungkan langkah 64 (upload dokumen) nanti.
+
+---
+Task ID: 95
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: Stamp rilis v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" — fitur instruksi owner (Role Activation v2.1) yang tertanam penuh di repo namun tertahan tanpa nomor versi/worklog di seksi [Unreleased] CHANGELOG; diverifikasi QA menyeluruh lalu dibukukan.
+
+Work Log:
+- Clone ulang repo (origin a6881f7→3b6c072 main) + install: npm install 736 paket, embedded-postgres native/bin terverifikasi (npm 11 allowScripts), ensure-pg.sh → PostgreSQL 127.0.0.1:5432 siap, prisma db init + sign + contract emit (executionHash d952ecce…)
+- Audit QA nol-bug menyeluruh: tsc --noEmit 0 error · eslint . 0 temuan · next build --experimental-build-mode compile --webpack SUCCESS · 13 halaman publik 200 (/ /paket /katalog /kbli /status /portal /dpa /sla /afiliasi /solusi /media-kit /template-dokumen /kalkulator-kebutuhan) · API /api/health /api/kbli-index /api/katalog-merger-data /api/stats /api/search (typo "ptperorangn" ✓) /api/kbli-recommend /api/coupon/validate (TUTUPTAHUN → diskon 45.500 benar) /api/chat semuanya sehat
+- FIX QA suite stale: scripts/verify-order-cta.ts menuntut `strategy afterInteractive` yang sudah tidak ada sejak Task 80 (v1.49.0) — loader GA4/Clarity kini fail-closed di belakang persetujuan cookie dgn lazyOnload → checker disinkronkan (lazyOnload + consent gating), suite kembali PASS
+- Verifikasi 11 suite repo: smoke-prisma8 PASS · verify-kabkota (516 entri, 0 duplikat) · verify-glossary PASS (214 istilah) · verify-comparisons PASS (78 halaman) · verify-content-os 9/9 · verify-followup PASS · verify-recovery PASS · verify-rich-content PASS · verify-wilayah-schema PASS · verify-order-cta PASS (pasca-fix) · verify-order-coupon (dump DB, exit 0 — DB segar)
+- Fitur [Unreleased] diverifikasi runtime: /ketentuan-refund 200 (5 tier, 140 rujukan pasal, dasar hukum UU 8/1999, prosedur klaim, FAQ) · /dewan-pakar 200 (46 domain, protokol 6 langkah) · /garansi tautan silang + nol residu "maks. 7 hari kerja" · /syarat-ketentuan seksi refund · footer 2 tautan · /sitemap/static.xml memuat kedua rute
+- Versioning 5 titik: version.ts (APP_VERSION 1.64.0 + RELEASES #88 Task 95), package.json, CHANGELOG ([Unreleased] → seksi [1.64.0] ber-tanggal + badge/teks berjalan/ladder 88 + anchor v1-64-0 + fix teks "berjalan di v1.61.0" yang stale), WORKLOG (entri ini), STATE (seksi status baru)
+
+Stage Summary:
+- v1.64.0 — kebijakan refund berjenjang & halaman dewan pakar resmi dirilis sesuai konvensi 1 task = 1 versi; nol perubahan URL terindeks, nol regresi (11 suite PASS), QA suite order-cta tak akan false-fail lagi.
+
+---
+Task ID: 96
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: ROADMAP-99 langkah 54 — upgrade Chat AI RIZKI menjadi Asisten Perizinan RAG (Retrieval-Augmented Generation) bersumber korpus situs — rilis v1.65.0 "Asisten Perizinan RAG".
+
+Work Log:
+- Engine baru src/lib/rag.ts (server-only): korpus 2.791 dokumen — 1.018 layanan orderable (PACKAGES 18 + KATALOG_V2 500 + KATALOG_V3 500, harga > 0) + 1.559 kode KBLI 2025 (h1/desc/includes/keywords via KBLI_PAGES) + 214 istilah glosarium (term/abbr/en/short) — indeks in-memory lazy singleton, nol IO, nol biaya API
+- Retrieval deterministik: tokenizer (stopword domain) + sinonim kurasi 100+ entri + token pendek (pt/cv/nib/oss/pbg/slf/iso/sni) + Levenshtein ≤1 (token ≥5 huruf pada judul) + bonus frasa; skor: nameLike +3 (token) / +2 (sinonim), search +1 / +0,5, frasa +4; TOP 8 layanan + 6 KBLI + 4 glosarium; tie-break urutan korpus stabil
+- FIX bug scoring (ditemukan via instrumentasi): nameLike KBLI & glosarium TIDAK di-lowercase — titel kapital tak pernah dicocokkan token lowercase sehingga hasil retrieval generik; setelah fix, KBLI kosmetik/kafe-56304/glosarium-NIB terjangkau benar; sinonim diperluas (skincare→kosmetik/bpom, dsb) untuk menangani banjir token "rumah"/"penjualan"
+- Chat route RIZKI 3.0: buildCatalogBlock era 2.0 (CATALOG_INDEX/STOPWORDS/retrieveCatalog lokal) DIGANTI buildRagBlock dari rag.ts; blok "SUMBER PENGETAHUAN SERVER (RAG)" + 6 ATURAN GROUNDING (sitasi [Sx]/[Kx]/[Gx], larangan kode di luar blok); prompt MODE AGEN PENJUALAN diperluas — kontrak respons/rate limit/lead capture tak berubah
+- Anti-halusinasi 4 lapis: grounding rules · sanitizeSourceLinks (/checkout warisan + BARU /kbli & /glosarium tervalidasi slug-set) · sanitizeKbliCodes BARU (kode berkonteks wajib ada di 1.559 kode resmi — fiktif → "dari tim kami"; angka tanpa konteks aman) · blok sumber server-truth
+- QA suite baru scripts/verify-rag.ts: 34 asersi PASS — integritas korpus (KBLI unik 1559/1559, layanan 1018/1018, glosarium 214/214), kualitas 8 kueri (skincare→BPOM kosmetik ✓, kafe→56304 ✓, PT ✓, NIB→glosarium ✓, BPOM ✓, kueri sampah → tanpa intrusi ✓), kontrak blok, sanitizer 4 jalur, determinisme, latensi rata-rata 10,0 ms / max 14,2 ms
+- FIX QA suite stale: verify-order-cta.ts menuntut `afterInteractive` yang sudah tidak ada sejak Task 80 (v1.49.0 consent-gated lazyOnload) → checker disinkronkan, suite PASS lagi (tidak false-fail)
+- E2E dev-server: chat skincare → jawaban bersitasi [G1]/[K2]/[S1] dgn rekomendasi BPOM + KBLI nyata; chat harga PT → Rp 4.550.000 (server-truth) + sitasi [S1][S2]/[G2]; tsc 0 · eslint 0 · build compile-mode SUCCESS · regresi 11 suite hijau
+- Versioning 5 titik: version.ts (APP_VERSION 1.65.0 + RELEASES #89 Task 96 + komentar jumlah rilis 89 — koreksi komentar stale "70"), package.json, CHANGELOG (seksi [1.65.0] + badge 89/96 + ladder 89), WORKLOG (entri ini), STATE + ROADMAP-99 (langkah 54 dicentang) + README
+
+Stage Summary:
+- v1.65.0 — Asisten Perizinan RAG: jawaban chat kini bersumber 2.791 dokumen situs dgn sitasi & anti-halusinasi berlapis; nol URL terindeks berubah, nol dependency baru, kontrak API tak berubah.

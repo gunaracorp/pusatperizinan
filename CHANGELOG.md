@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.63.0_Bahasa_Utuh_Portal_Klien-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-63-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.65.0_Asisten_Perizinan_RAG-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-65-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-87_(0.1.0_%E2%86%92_1.63.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-94_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.64.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-89_(0.1.0_%E2%86%92_1.65.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-96_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.66.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.61.0 — "Halus & Nyaman — Mode Gelap, WCAG AA, QA 30 Bahasa"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.65.0 — "Asisten Perizinan RAG"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.64.0`** — diisi dari seksi `[Unreleased]` saat ROADMAP-99 lanjut dieksekusi |
+| Rilis berikutnya | **`v1.66.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 87 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 89 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -414,11 +414,36 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
-<a id="unreleased"></a>
+<a id="v1-65-0"></a>
 
+## 🪶 [1.65.0] — 2026-12-18 — 🧠 "Asisten Perizinan RAG" (Task 96)
 
+ROADMAP-99 langkah 54 PENUH. Chat AI RIZKI dinaikkan dari retrieval katalog sederhana (6 layanan keyword, era 2.0) menjadi **Asisten Perizinan RAG penuh**: setiap pesan pengguna di-retrieve terhadap korpus pengetahuan situs dan sumber terpilih disuntikkan ke prompt dengan sitasi — jawaban bersumber dari data server, bukan halusinasi.
 
-## [Unreleased] — Ketentuan Refund Berjenjang & Dewan Pakar (Role Activation v2.1)
+### 🛍️ Added
+- **`src/lib/rag.ts` — engine RAG server-only**: korpus 2.791 dokumen = 1.018 layanan orderable (PACKAGES 18 + KATALOG_V2 500 + KATALOG_V3 500, filter harga > 0) + 1.559 kode KBLI 2025 (judul/deskripsi/cakupan/keywords via KBLI_PAGES) + 214 istilah glosarium (term/abbr/en/definisi inti); indeks in-memory lazy singleton per proses — nol IO, nol biaya API, pemanasan ±ms.
+- **Retrieval deterministik**: tokenizer Indonesia (stopword domain) + kamus sinonim kurasi 100+ entri (skincare→kosmetik/BPOM, kafe→kedai minuman, haji→PPIU/PIHK, dll) + token pendek domain (pt/cv/nib/oss/pbg/slf/iso/sni) + toleransi typo Levenshtein ≤1 (token ≥5 huruf, judul) + bonus frasa; tie-break urutan korpus stabil → kueri sama = hasil identik. Latensi terukur: rata-rata 10,0 ms, terburuk 14,2 ms (20 kueri probe).
+- **Chat RIZKI 3.0** (`POST /api/chat`): blok `=== SUMBER PENGETAHUAN SERVER (RAG) ===` per giliran berisi 8 layanan + 6 KBLI + 4 glosarium paling relevan (kode, harga, durasi, slug, link order server-truth) + 6 ATURAN GROUNDING — WAJIB kutip sumber `[Sx]/[Kx]/[Gx]`, dilarang mengarang kode KBLI/harga/slug di luar blok; prompt era 2.0 "MODE AGEN PENJUALAN" diperluas (bukan diganti) — perilaku sales & penangkapan lead tetap.
+- **`scripts/verify-rag.ts`** — QA suite baru: 34 asersi PASS (integritas korpus, kode KBLI unik 1.559/1.559, kualitas retrieval 8 kueri populer perizinan, kontrak blok grounding, sanitizer 4 jalur, determinisme, latensi).
+
+### 🔧 Changed
+- `POST /api/chat`: `buildCatalogBlock()` era 2.0 diganti `buildRagBlock()` dari rag.ts; sanitisasi balasan diperluas `sanitizeSourceLinks()` (link /checkout + /kbli + /glosarium) + `sanitizeKbliCodes()` (kode berkonteks); header route & komentar di-update ke era RIZKI 3.0 — kontrak respons, rate limit, lead capture, dan penyimpanan ChatMessage TIDAK berubah.
+
+### 🔒 Security (anti-halusinasi 4 lapis)
+- (1) Grounding rules di system prompt; (2) link `/checkout?paket=` tervalidasi PACKAGES/katalog (warisan v1.45.0); (3) **BARU**: link `/kbli/{slug}` & `/glosarium/{slug}` tervalidasi slug-set resmi — slug fiktif dipangkas menjadi teks biasa (pengunjung tak pernah menerima rujukan 404); (4) **BARU**: kode KBLI berkonteks ("KBLI 99999" / "kode KBLI: 99999") wajib ada di 1.559 kode resmi — kode fiktif diganti "dari tim kami", angka tanpa konteks (harga, pajak) tak tersentuh.
+
+### 🧪 QA
+- `tsc --noEmit` 0 error · `eslint` 0 temuan pada file ubahan · build compile-mode SUCCESS · **verify-rag.ts PASS 34/34** · E2E dev-server: chat "jualan skincare online dari rumah" → jawaban bersitasi [G1]/[K2]/[S1] dgn rekomendasi BPOM + KBLI; chat "berapa harga pendirian PT" → harga server-truth Rp 4.550.000/650.000 + sitasi [S1][S2]/[G2]; sanitizer: kode fiktif 99999 dilucuti, link slug palsu dipangkas, link & kode nyata utuh.
+- FIX QA suite stale: `verify-order-cta.ts` menuntut `strategy afterInteractive` yang sudah tidak ada sejak Task 80 (v1.49.0 — loader GA4/Clarity kini fail-closed di belakang consent dgn `lazyOnload`) → checker disinkronkan (lazyOnload + gating persetujuan cookie) dan suite kembali PASS; regresi 11 suite repo hijau (smoke-prisma8, kabkota, glossary, comparisons, content-os, followup, recovery, rich-content, wilayah-schema, order-cta, order-coupon).
+
+### 📚 Docs
+- `STATE.md` seksi status baru (Task 95-96), ROADMAP-99 langkah 54 dicentang, README seksi fitur AI diperbarui ke era RAG.
+
+---
+
+<a id="v1-64-0"></a>
+
+## [1.64.0] — 2026-12-18 — ⚖️ "Ketentuan Refund Berjenjang & Dewan Pakar" (Task 95)
 
 Instruksi owner: lengkapi website dengan **Ketentuan Refund resmi** — paling cepat **45 Hari Kerja** (Tier 1) hingga paling lama **24 bulan kalender** (Tier 5, mandat lintas negara yang disepakati tertulis), dari hulu ke hilir dengan dasar hukum terverifikasi.
 
@@ -1718,11 +1743,13 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 87 Rilis
+## 🪜 Tabel Lengkap 89 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 87 | **[1.63.0](#v1-63-0)** | 2026-12-16 | minor | Portal Klien — Satu Akun Semua Layanan | Task 94 | **🟢 AKTIF — versi berjalan** |
+| 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | **🟢 AKTIF — versi berjalan** |
+| 88 | **[1.64.0](#v1-64-0)** | 2026-12-18 | minor | Ketentuan Refund Berjenjang & Dewan Pakar | Task 95 | ✅ Rilis |
+| 87 | **[1.63.0](#v1-63-0)** | 2026-12-16 | minor | Portal Klien — Satu Akun Semua Layanan | Task 94 | ✅ Rilis |
 | 86 | **[1.62.0](#v1-62-0)** | 2026-12-16 | minor | Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa | Task 93 | ✅ Rilis |
 | 85 | **[1.61.0](#v1-61-0)** | 2026-12-15 | minor | QA 30 Bahasa & SOP Internal | Task 92 | ✅ Rilis |
 | 84 | **[1.60.0](#v1-60-0)** | 2026-12-15 | minor | Halus & Nyaman — Mode Gelap, WCAG AA & Micro-interactions | Task 91 | ✅ Rilis |

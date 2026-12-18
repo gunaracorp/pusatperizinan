@@ -170,8 +170,16 @@ if (analytics.includes("NEXT_PUBLIC_CLARITY_ID")) ok("Clarity env-gated (NEXT_PU
 else fail("Clarity env hilang di analytics.tsx");
 if (analytics.includes("clarity.ms/tag/")) ok("snippet resmi clarity.ms terpasang");
 else fail("snippet clarity.ms tidak ditemukan");
-if (analytics.includes("afterInteractive")) ok("strategy afterInteractive (tidak geser LCP)");
-else fail("strategy afterInteractive hilang");
+// FIX v1.64.0 (Task 95): checker stale — dulu menuntut `afterInteractive`
+// yang sudah TIDAK ADA sejak Task 80 (v1.49.0 / langkah 72): loader GA4
+// dipindah dari layout ke komponen Analytics, fail-closed di belakang
+// persetujuan cookie UU PDP dengan strategy `lazyOnload` (lebih konservatif
+// dari afterInteractive untuk LCP/TBT — nol script pihak ketiga sebelum
+// consent). Suite kini memverifikasi realitas consent-gated itu.
+if (analytics.includes('strategy="lazyOnload"')) ok("strategy lazyOnload (consent-gated — tidak geser LCP)");
+else fail("strategy lazyOnload hilang");
+if (analytics.includes("hasAnalyticsConsent") || analytics.includes("CONSENT_EVENT")) ok("fail-closed di belakang persetujuan cookie (UU PDP langkah 72)");
+else fail("consent gating hilang");
 
 // ------------------------------------------------------------
 console.log("\n6) Dampak permukaan");

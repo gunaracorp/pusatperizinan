@@ -17,11 +17,11 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.63.0";
+export const APP_VERSION = "1.65.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Bahasa Utuh & Portal Klien";
+export const RELEASE_NAME = "Asisten Perizinan RAG";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-15";
+export const RELEASE_DATE = "2026-12-18";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -42,10 +42,38 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 70 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 89 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.65.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Asisten Perizinan RAG",
+      taskId: "96",
+      highlights: [
+        "ROADMAP-99 langkah 54 PENUH: engine RAG baru src/lib/rag.ts — korpus pengetahuan 2.791 dokumen (1.018 layanan orderable PACKAGES+KATALOG v2/v3 + 1.559 kode KBLI 2025 dgn deskripsi/cakupan/keywords + 214 istilah glosarium dgn definisi & dasar hukum), indeks in-memory lazy singleton, nol IO, nol biaya API.",
+        "Retrieval deterministik: tokenizer Indonesia + stopword domain + kamus sinonim kurasi 100+ entri (skincare→BPOM kosmetik, kafe→kedai minuman, dll) + toleransi typo Levenshtein + bonus frasa — latensi terukur rata-rata ±10 ms (max 14,2 ms), kueri sama → hasil identik (tie-break urutan korpus stabil).",
+        "Chat RIZKI 3.0 (POST /api/chat): blok 'SUMBER PENGETAHUAN SERVER (RAG)' menyuntikkan 8 layanan + 6 KBLI + 4 glosarium paling relevan ke system prompt tiap giliran, lengkap kode/harga/duration/link checkout server-truth + 6 ATURAN GROUNDING — model WAJIB mengutip sumber [Sx]/[Kx]/[Gx] dan dilarang mengarang kode di luar blok (E2E: jawaban memuat sitasi & harga persis).",
+        "Anti-halusinasi 4 lapis: (1) grounding rules di prompt, (2) link /checkout?paket= tervalidasi PACKAGES/katalog (warisan v1.45.0), (3) BARU: link /kbli/ & /glosarium/ tervalidasi slug-set resmi — slug fiktif dilucuti jadi teks, (4) BARU: kode KBLI berkonteks ('KBLI 99999') wajib ada di 1.559 kode resmi — kode fiktif diganti 'dari tim kami', angka tanpa konteks tak tersentuh.",
+        "verify-rag.ts baru: 34 asersi PASS — integritas korpus (kode KBLI unik 1.559/1.559), kualitas retrieval 8 kueri populer, kontrak blok grounding, sanitizer 4 jalur, determinisme & latensi; FIX checker stale verify-order-cta.ts (afterInteractive→lazyOnload+consent, sinkron Task 80) sehingga suite QA tak false-fail lagi.",
+      ],
+    },
+    {
+      version: "1.64.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Ketentuan Refund Berjenjang & Dewan Pakar",
+      taskId: "95",
+      highlights: [
+        "Instruksi owner (Role Activation v2.1) dirilis dari seksi [Unreleased]: /ketentuan-refund — kebijakan pengembalian dana resmi v2.1 FINAL dengan peta 5 tier (paling cepat 45 Hari Kerja Tier 1 → paling lama 24 bulan kalender Tier 5), naskah lengkap 14 pasal, prosedur klaim 5 langkah, FAQ 6 Q&A (JSON-LD FAQPage sinkron), dan dasar hukum terverifikasi via JDIH/BPK (UUPK 8/1999, KUHPerdata, PP 80/2019 Pasal 69-74, Permendag 19/2026, dll).",
+        "/dewan-pakar — halaman role activation: 46 domain kepakaran lintas bidang (hulu ke hilir), 46 kursi spesialisasi hukum, protokol kerja 6 langkah, transparansi kapasitas (kerangka analisis, bukan klaim jumlah advokat nyata).",
+        "/garansi & /syarat-ketentuan direvisi: klaim lama 'refund maks. 7 hari kerja' dihapus seluruhnya — pencairan mengikuti tier Ketentuan Refund (garansi disetujui = Tier 1); SLA 3-5 hari kerja eksplisit hanya pemeriksaan administratif/konfirmasi penerimaan klaim (BUKAN putusan refund, BUKAN pencairan dana).",
+        "Footer (COMPANY_LINKS + baris legal) + /sitemap/static.xml menambah kedua rute; QA terverifikasi ulang sesi ini: tsc 0 error, halaman 200, konten 5 tier + 140 rujukan pasal + prosedur klaim + FAQ, nol residu janji refund cepat.",
+        "Task 95 = stamping rilis: fitur tertanam lengkap di repo namun tertahan tanpa nomor versi/worklog — kini dibukukan sesuai konvensi 1 task = 1 versi.",
+      ],
+    },
     {
       version: "1.63.0",
       date: "2026-12-16",

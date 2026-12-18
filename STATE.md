@@ -43,7 +43,17 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 7. Token admin cookie = `pp_admin_token` — DI-SET oleh dashboard pusatperizinan.web.id (login di sana). Repo ini tidak lagi menyediakan `POST /api/admin/auth`; `src/lib/admin-auth.ts` dipertahankan hanya untuk `verifyToken` preview blog + endpoint cron internal.
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
-## 4. Status Saat Ini (2026-12-16 — Task 93-94, Bahasa Utuh · Portal Klien)
+## 4. Status Saat Ini (2026-12-18 — Task 95-96, Refund & Dewan Pakar · Asisten RAG)
+
+- ✅ **v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" (Task 95)** — stamping rilis fitur instruksi owner yang tertahan di [Unreleased]: /ketentuan-refund (5 tier 45 hari kerja→24 bulan, 14 pasal, dasar hukum JDIH/BPK) + /dewan-pakar (46 domain, protokol 6 langkah) + revisi /garansi & /syarat-ketentuan (nol janji refund cepat); QA runtime terverifikasi ulang, nol regresi.
+- ✅ **v1.65.0 "Asisten Perizinan RAG" (Task 96)** — langkah 54 PENUH: engine RAG `src/lib/rag.ts` (korpus 2.791 dokumen = 1.018 layanan orderable PACKAGES+V2+V3 + 1.559 KBLI 2025 + 214 glosarium, retrieval deterministik leksikal+sinonim+typo ±10 ms, nol IO); chat RIZKI 3.0 menyuntikkan blok "SUMBER PENGETAHUAN SERVER" dgn sitasi [Sx]/[Kx]/[Gx] + 6 aturan grounding; anti-halusinasi 4 lapis (grounding rules, link /checkout, link /kbli & /glosarium tervalidasi slug-set, kode KBLI berkonteks wajib ada di KBLI 2025); verify-rag.ts PASS 34 asersi; E2E: jawaban chat memuat sitasi sumber & harga server-truth.
+- ✅ FIX QA suite stale: verify-order-cta.ts kini menuntut lazyOnload + consent gating (sinkron Task 80) — tidak false-fail lagi.
+- ✅ QA nol-bug: tsc 0 · eslint 0 · build compile-mode SUCCESS · smoke & regresi hijau · /api/version mengikuti version.ts.
+- ✅ ROADMAP-99 kini **57/99 penuh + 1 parsial (75)** (dari 56+1): +54 (RAG).
+- ⏳ Sisa langkah besar: 1/2/4 (kredensial owner), 18/19 (email/WA gateway), 22/61/64/66/67 (dashboard web.id/tiket/dokumen), 30/38-45/50 (konten & bukti sosial owner), 52 (notifikasi otomatis — butuh gateway), 75 penuh (PSI produksi), 79/80/82-84, 86-92 (AI ops — perlu kredensial/keputusan produk), 93-99 (publikasi/ops).
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
+
+## 4a. Status Arsip (2026-12-16 — Task 93-94, Bahasa Utuh · Portal Klien)
 
 - ✅ **v1.62.0 "Bahasa Utuh" (Task 93)** — langkah 90 PENUH: debt 896 kunci dilunasi (32 kunci seksi Pajak & PMI × 28 bahasa ditulis di translations-missing.ts, typed + merge non-destruktif di ensureTranslations); 30 bahasa × 178 kunci utuh; QA akhir HARD-FAIL 0/KOSONG 0/KUNCI-HILANG 0/ANCHOR 0/PLACEHOLDER 0, sisa 59 REVIEW-SERUMPUN (jv/ms kognat) + 5 whitelist kognat — dilaporkan transparan; E2E ?lang=zh seksi Pajak+PMI bahasa China ✓.
 - ✅ **v1.63.0 "Portal Klien" (Task 94)** — langkah 51: ClientUser (scrypt, phone 62xxx unique) + client-auth HMAC 30 hari + 4 API ber-tier rate limit + /portal (noindex) + /portal/dashboard (server-truth riwayat + timeline OrderEvent); pesanan dicocokkan dari Order.customerPhone → semua layanan otomatis tersambung; TANPA gateway; E2E penuh (register/login/dashboard/order-matching/negatif) ✓, data uji dihapus.
