@@ -17,9 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.68.0";
+export const APP_VERSION = "1.69.0";
+
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Sinyal Kepatuhan";
+export const RELEASE_NAME = "Payroll Internal";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-18";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +43,24 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 92 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 93 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.69.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Payroll Internal",
+      taskId: "101",
+      highlights: [
+        "ROADMAP-99 langkah 101 PENUH — ERP Modul Payroll & Keuangan Internal (modul kedua FASE 13) hidup di dashboard pusatperizinan.web.id v1.5.0: penggajian bulanan + slip gaji, komisi afiliasi (langkah 77) & bonus tim, biaya operasional, arus kas keluar bulanan — TERPISAH TEGAS dari metrik revenue klien (langkah 67).",
+        "Kontrak skema dikelola repo ini: +3 model Payroll — PayrollPeriod (@@unique year+month, siklus forward-only DRAFT → APPROVED → PAID) · Payslip (@@unique period+employee, slipNo unique PS-<tahun>-<bulan>-NNN, baseAmount snapshot salaryBase, bonus/komisi/potongan, totalAmount dihitung server) · InternalExpense (8 kategori + tautan bukti) → 38 model, hash-gate sinkron pola Task 77.",
+        "Keamanan & disiplin arsip: RBAC hasRole OWNER/ADMIN/MANAGER + AuditLog tiap tulis; slip terkunci setelah periode APPROVED (edit 409) dan arsip PAID kekal (delete 409); total slip tak pernah dikirim dari client; QA dashboard smoke-payroll 47 PASS/0 FAIL + E2E browser bersih.",
+        "Audit bug atas permintaan owner atas basis kedua repo: tsc/eslint 0 kedua repo, verify-roadmap PASS, suite regresi hijau (reminders 82, onboarding 118, followup, smoke prisma8, smoke HRIS 28) — NOL bug pada basis berjalan.",
+        "Langkah 100 (ERP HRIS) dicentang PENUH bersama rilis ini: modulnya sudah hidup sejak dashboard v1.4.0 (kontrak + UI + smoke 28 PASS) — kotak roadmap kini beranotasi bukti.",
+      ],
+    },
     {
       version: "1.68.0",
       date: "2026-12-18",
@@ -1148,6 +1163,8 @@ export const PLATFORM_STATS = {
   // ClientUser (v1.63.0) tidak pernah dihitung (klaim 30, nyata 31), lalu
   // +4 model ERP HRIS langkah 100 (Employee, AttendanceRecord, LeaveRequest,
   // EmployeeDocument) → 35. Daftar model README disinkronkan.
+  // Task 101 (v1.69.0): +3 model Payroll langkah 101 (PayrollPeriod, Payslip,
+  // InternalExpense) → 38.
   indexedUrls: 11898,
   sitemapSections: 16,
   orderableServices: 1500,
@@ -1155,7 +1172,7 @@ export const PLATFORM_STATS = {
   languages: 30,
   aiTools: 5,
   provinces: 38,
-  prismaModels: 35,
+  prismaModels: 38,
 } as const;
 
 /** Ringkasan ringkas untuk tampilan footer/chip. */

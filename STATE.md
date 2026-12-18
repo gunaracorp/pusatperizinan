@@ -159,6 +159,14 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Backlog lanjutan (urut): T2 RBAC AdminUser switchover + rate-limit login · T3 revision UI + rollback + scheduled publishing · T4 Pricing Manager DB (checkout server-side tetap) · T5 SEO Manager + Redirect DB handler · T6 Media Library external storage · T7 Page Builder + FAQ global · T8 KBLI override · T9 migrasi konten sisa.
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
+## 4l. Status Arsip (2026-12-18 — Task 101, Payroll Internal)
+
+- ✅ **v1.69.0 "Payroll Internal" (Task 101)** — ROADMAP-99 langkah 101 PENUH + langkah 100 dicentang penuh: kontrak skema +3 model Payroll (PayrollPeriod @@unique year+month forward-only DRAFT→APPROVED→PAID · Payslip @@unique period+employee, slipNo unique PS-YYYY-MM-NNN, totalAmount dihitung server · InternalExpense 8 kategori + tautan bukti) 35→38 model byte-identik kedua repo (hash-gate Task 77, db init/sign/verify PASS 38 tabel); modul hidup bersama dashboard pusatperizinan.web.id v1.5.0 (tab ERP · Payroll, API /api/admin/payroll RBAC hasRole + AuditLog, smoke-payroll 47 PASS/0 FAIL, E2E browser bersih); TERPISAH TEGAS dari metrik revenue klien (langkah 67).
+- ✅ Audit bug atas permintaan owner ("fix semua bug yang ada"): NOL bug pada basis berjalan — tsc/eslint 0 kedua repo, verify-roadmap PASS, reminders 82 PASS, onboarding 118 PASS, followup PASS, smoke prisma8 PASS, smoke HRIS 28 PASS, kontrak sha256 identik; kegagalan tunggal terdiagnosa = stale dev server sandbox (restart pulih, bukan bug kode).
+- ✅ ROADMAP-99 kini 58/105 penuh + 1 parsial (75): langkah 100 anotasi bukti v1.69.0 (modul dashboard v1.4.0 + smoke 28) · langkah 101 anotasi v1.69.0 + web.id v1.5.0 — footer dihitung mesin verify-roadmap.mjs PASS.
+- ✅ Versioning 8 titik: version.ts (#93, prismaModels 38) · package.json · ver.json 93 rilis · CHANGELOG [1.69.0] + ladder · WORKLOG Task 101 · STATE 4l · README 38 model · ROADMAP-99.
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
+
 ## 4k. Status Arsip (2026-11-20 — Task 51, master pricing haji-umrah)
 
 - ✅ Clone ulang bersih dari GitHub (origin di `a6881f7` = v1.23.0 "Trilogi Travel Ibadah") + instalasi penuh: `npm install` + `prisma contract emit` (`.env` sandbox dibuat manual — tidak ikut repo).

@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.68.0_Sinyal_Kepatuhan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-68-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.69.0_Payroll_Internal-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-69-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-92_(0.1.0_%E2%86%92_1.68.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-100_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.69.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-93_(0.1.0_%E2%86%92_1.69.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-101_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.70.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.68.0 — "Sinyal Kepatuhan"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.69.0 — "Payroll Internal"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.69.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.70.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 92 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 93 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -414,6 +414,28 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-69-0"></a>
+
+## 💰 [1.69.0] — 2026-12-18 — 💵 "Payroll Internal — ERP Payroll & Keuangan Internal" (Task 101)
+
+ROADMAP-99 langkah 101 PENUH (FASE 13 "Company OS" — modul ERP kedua) + audit bug menyeluruh atas permintaan owner ("sempurnakan batch berikutnya … fix semua bug yang ada"). Kontrak skema dikelola repo ini; modul hidup bersama rilis dashboard **pusatperizinan.web.id v1.5.0**.
+
+### ✨ Added
+- **Kontrak skema langkah 101** (`contract.prisma` +3 model, **35 → 38 model**, hash-gate sinkron pola Task 77): `PayrollPeriod` (tahun+bulan `@@unique`, siklus **forward-only** DRAFT → APPROVED → PAID, approvedBy/approvedAt/paidAt) · `Payslip` (period+employee `@@unique`, `slipNo` unique `PS-<tahun>-<bulan>-NNN`, baseAmount *snapshot* `salaryBase` HRIS, bonusAmount bonus tim, commissionAmount komisi afiliasi langkah 77, deductionAmount potongan, totalAmount **dihitung server** = pokok+bonus+komisi−potongan) · `InternalExpense` (occurredOn, 8 kategori OPERASIONAL/SEWA/UTILITAS/PAJAK_INTERNAL/MARKETING/ALAT/GAJI/LAINNYA, amount, receiptUrl tautan bukti).
+- **Modul dashboard `ERP · Payroll`** (repo saudara v1.5.0): 5 kartu ringkasan · tabel 24 periode · generate slip **idempoten** dari karyawan AKTIF (skip yang sudah ber-slip; catatan otomatis bila gaji pokok belum di-set) · edit bonus/komisi/potongan hanya pada DRAFT (setelah APPROVED → 409 terkunci) · APPROVE wajib ≥1 slip · PAID menandai paidAt serentak periode + slip · biaya operasional catat/edit/hapus dgn tautan bukti · **arus kas keluar 12 bulan** (gaji PAID + biaya internal) · ekspor CSV slip.
+- **API `/api/admin/payroll`** (GET/POST/PATCH/DELETE) ber-RBAC `hasRole` OWNER/ADMIN/MANAGER server-side (pola Task 78) + `AuditLog` di tiap tulis — prasyarat langkah 105 Company OS.
+- **Bonus infra dashboard**: generator `scripts/ver.json` (`npm run ver:gen`, pola Task 76) — ver.json kini mirror 1:1 `version.ts`, kelas drift manual dihapus.
+
+### 🧪 QA
+- Audit bug menyeluruh kedua repo atas permintaan owner — **NOL bug pada basis berjalan**: `tsc --noEmit` 0 & `eslint .` 0 (kedua repo) · verify-roadmap PASS (105 langkah) · verify-reminders 82 PASS · verify-onboarding 118 PASS · verify-followup PASS · smoke-prisma8 PASS · smoke-hris 28 PASS · kontrak sha256 identik kedua repo (`2a0154f2…`).
+- QA baru dashboard: smoke E2E `scripts/smoke-payroll.mjs` **47 PASS / 0 FAIL** (RBAC 401, duplikat periode 409, bulan invalid 400, generate idempoten, no slip unik & berurut, total server, nilai negatif aman, kunci pasca-APPROVED, PAID forward-only, arsip tak terhapus, arus kas, biaya validasi, cascade cleanup, audit berjejak 23 entri) + E2E browser (login → tab Payroll → buat periode → detail → hapus DRAFT → console bersih).
+- `prisma contract emit` + `db init` + `db sign` + `db verify` PASS — 38 tabel nyata di PostgreSQL embedded.
+- FIX QA tercatat: TS typing `nextSlipNo` (cursor facade `AnyRecord[]`) & tipe respons callApi; dev server sandbox restart demi memuat delegasi baru (bukan bug kode); artefak QA lintas-run dibersihkan penuh + smoke kini membersihkan periode QA otomatis.
+
+### 📌 Roadmap
+- **Langkah 100 (ERP HRIS) dicentang PENUH** bersama rilis ini — modul hidup sejak dashboard v1.4.0 (kontrak 4 model + UI + smoke 28 PASS + E2E browser); anotasi bukti ditulis di ROADMAP-99.md.
+- Progres roadmap: **58/105** penuh + 1 parsial (75) — footer dihitung mesin `verify-roadmap.mjs`.
+
 <a id="v1-68-0"></a>
 
 ## 🪶 [1.68.0] — 2026-12-18 — 🗓️ "Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp" (Task 100)
@@ -1820,11 +1842,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 92 Rilis
+## 🪜 Tabel Lengkap 93 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | **🟢 AKTIF — versi berjalan** |
+| 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | **🟢 AKTIF — versi berjalan** |
+| 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | ✅ Rilis |
 | 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | ✅ Rilis |
 | 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | ✅ Rilis |
 | 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | ✅ Rilis |
