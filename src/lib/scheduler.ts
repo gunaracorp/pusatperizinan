@@ -20,6 +20,7 @@
 import { sweepFollowUps } from "./followup";
 import { sweepAbandonedCheckouts } from "./recovery";
 import { sweepOnboarding } from "./onboarding";
+import { sweepMonthlyReminders } from "./obligations";
 
 /** Guard proses panjang: interval hanya pernah dipasang sekali. */
 let started = false;
@@ -99,6 +100,20 @@ export function startFollowUpScheduler(): void {
     } catch (e) {
       console.error("[detak-jantung] sweep onboarding gagal (denyut berikutnya lanjut):", e);
     }
+
+    // ---- Sweep reminder kewajiban bulanan via WA (langkah 19, Task 100) —
+    //      denyut sama; sendiri hanya berjalan tgl 1-10, satu pesan per
+    //      bulan per nomor; tanpa gateway WA = menunggu (fail-closed). ----
+    try {
+      const r = await sweepMonthlyReminders();
+      if (r.sent > 0 || r.failed > 0 || r.skippedNoChannel > 0) {
+        console.log(
+          `[detak-jantung] sweep reminder-bulanan: scan=${r.scanned} sent=${r.sent} gagal=${r.failed} no-channel=${r.skippedNoChannel}${r.skippedConcurrent ? " (denyut lain sedang jalan)" : ""}`
+        );
+      }
+    } catch (e) {
+      console.error("[detak-jantung] sweep reminder-bulanan gagal (denyut berikutnya lanjut):", e);
+    }
   };
 
   // Denyut pertama 25 detik pasca-boot — beri waktu Prisma/DB siap.
@@ -106,6 +121,6 @@ export function startFollowUpScheduler(): void {
   setInterval(() => void tick(), Math.round(minutes * 60_000));
 
   console.log(
-    `[detak-jantung] ON — sweep follow-up + pemulihan checkout + onboarding email otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
+    `[detak-jantung] ON — sweep follow-up + pemulihan checkout + onboarding email + reminder kewajiban bulanan otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
   );
 }

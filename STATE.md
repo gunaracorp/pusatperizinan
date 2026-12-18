@@ -12,10 +12,10 @@
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
 | Lokasi sandbox | `/home/z/my-project/pusatperizinan` (working tree bersih, origin terpasang — koreksi path Task 98; dulu tercatat `/home/z/my-project/repos/pusatperizinan` era Task 51) |
-| Versi aplikasi | v1.67.0 "Company OS — ERP & CRM Seluruh Karyawan di Roadmap" (`src/lib/version.ts`, `package.json`) |
+| Versi aplikasi | v1.68.0 "Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WA" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
-| Model data | **30 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 (register Master Operations, dikonsumsi dashboard pusatperizinan.web.id) — semua additive |
+| Model data | **35 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 + `ClientUser` v1.63.0 + 4 ERP HRIS v1.68.0 (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument) — semua additive |
 | Dashboard terpisah | **pusatperizinan.web.id** — repo `gunaracorp/pusatperizinan.web.id` v1.0.0 (Task 75): admin UI/API dipindah ke sana; repo ini TIDAK lagi memuat `/api/admin/*` & komponen admin; `/admin` → redirect; webhook `/api/internal/revalidate` (Bearer `REVALIDATE_SECRET`) dipakai dashboard untuk memicu revalidatePath di sini |
 | Kanonik skema | `src/prisma/contract.prisma` → artefak `generated/prisma8/` (jangan edit manual) |
 
@@ -43,7 +43,22 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 7. Token admin cookie = `pp_admin_token` — DI-SET oleh dashboard pusatperizinan.web.id (login di sana). Repo ini tidak lagi menyediakan `POST /api/admin/auth`; `src/lib/admin-auth.ts` dipertahankan hanya untuk `verifyToken` preview blog + endpoint cron internal.
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
-## 4. Status Saat Ini (2026-12-18 — Task 98, Company OS · ERP & CRM Masuk Peta)
+## 4. Status Saat Ini (2026-12-18 — Task 100, Sinyal Kepatuhan · Reminder Bulanan + Kontrak ERP HRIS)
+
+- ✅ **v1.68.0 "Sinyal Kepatuhan" (Task 100)** — langkah 19 PENUH: mesin reminder kewajiban bulanan via WA `src/lib/obligations.ts` — KALENDER KEPATUHAN bulan berjalan (LKPM tgl 10 PP 5/2021 · LKPM kuartalan mikro/kecil 10 Jan/Apr/Jul/Okt · setor PPh 21/23/4(2) ±10 hari kerja Mon-Fri nyata · SPT Masa PPh ±20 HK · SPT Masa PPN akhir bulan UU PPN 16B · PPh Final UMKM 0,5% tgl 15 UU HPP 15C · BPJS Kesehatan tgl 15 Peraturan 1/2014 · SPT Tahunan OP 31 Mar/badan 30 Apr) → pool retensi MRR (Lead trial-kepatuhanpro ≠ CLOSED_LOST + Subscriber ber-WA, dedupe per nomor, MRR diprioritaskan).
+- ✅ Anti-spam 3 lapis: jendela kirim tgl 1-10 · satu pesan/bulan/nomor (state `.data/reminder-bulanan-state.json` atomik, TANPA model Prisma baru) · kap 25 per denyut; stoplist "BERHENTI"; aproksimasi hari-kerja dinyatakan jujur di pesan (tanpa kalender libur nasional).
+- ✅ Fail-closed total: gateway WA (Fonnte/Wablas via Mission Control → Notifikasi) belum terpasang → rencana dihitung, skippedNoChannel dilaporkan, NOL attempt; audit NotificationLog source "reminder-bulanan"; denyut menyatu detak jantung + cron `/api/cron/reminders` (Bearer CRON_SECRET, pola P-01/P-02) + tier cron ROUTE_TIERS + .env.example (jadwal harian 07:00 WIB disarankan).
+- ✅ Kontrak skema langkah 100 (sisi repo ini): +4 model ERP HRIS — Employee · AttendanceRecord · LeaveRequest · EmployeeDocument (patuh UU 13/2003 + UU PDP; NIK/NPWP ditandai sensitif; contractEnd & expiresOn jadi pengingat panel) → **35 model**; contract emit + db init + db sign + db verify PASS (35 tabel nyata).
+- ✅ Suite QA baru `scripts/verify-reminders.ts` (npm run test:reminders) **82 PASS / 0 FAIL**: kalender & fakta tenggat, render, plan 11 skenario, state IO/korup/versi, stoplist, wiring, integrasi DB fail-closed.
+- ✅ QA standar: kontrak emit OK · `tsc --noEmit` 0 error · `eslint .` 0 temuan · `npm run ver:gen` OK (v1.68.0, 92 rilis, models 35) · `node scripts/verify-roadmap.mjs` PASS (footer 56/105 diperbarui mesin).
+- ✅ FIX drift: PLATFORM_STATS.prismaModels 30 → 35 (dua drift dilunasi: ClientUser v1.63.0 tidak pernah dihitung — klaim 30 nyatanya 31; +4 HRIS → 35); daftar model README dilengkapi.
+- ✅ Versioning 8 titik: version.ts (#92 Task 100), package.json 1.68.0 (+ test:reminders), ver.json regen, CHANGELOG [1.68.0] + ladder 92, WORKLOG Task 100, STATE, README, ROADMAP-99 (langkah 19 ✅, footer 56/105).
+- ⏳ Modul ERP HRIS hidup di dashboard **pusatperizinan.web.id v1.4.0** (commit terpisah repo saudara — kontrak tersinkron hash-gate pola Task 77).
+- ⏳ Sisa langkah besar: 1/2/4 (kredensial owner), 22/61/64/66/67 (dashboard cohort/tiket/dokumen), 28-45/50 (konten & bukti sosial owner), 52 (notifikasi otomatis), 75 penuh (PSI produksi), 79/80/82-84, 86-92 (AI ops), 93-99 (publikasi/ops), 101-105 (ERP payroll/operasi/SOP/CRM korporat/Company OS).
+- 📌 Reminder WA bulanan aktif otomatis begitu owner mengisi token gateway WA di Mission Control → Notifikasi (dokumen .env.example) — tanpa kunci, mesin fail-closed dan menunggu.
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
+
+## 4a. Status Arsip (2026-12-18 — Task 98, Company OS · ERP & CRM Masuk Peta)
 
 - ✅ **v1.67.0 "Company OS" (Task 98)** — ROADMAP-99 diperluas **99 → 105 langkah**: FASE 13 baru "ERP & CRM Seluruh Karyawan" (langkah 100–105: ERP HRIS & Organisasi 100 · ERP Payroll & Keuangan Internal 101 · ERP Operasi & Dispatch 102 · ERP Pengetahuan & SOP 103 · CRM Akun Korporat 104 · Company OS satu atap 105) — menjawab arahan owner: sistem manajemen seluruh karyawan = **ERP** (belum pernah ada di peta); **CRM** sudah lama di FASE 8 (61/65/66/87) kini diperluas ke akun korporat; modul hidup di dashboard pusatperizinan.web.id (arsitektur Task 75), repo ini tetap pemilik kontrak skema ber-hash-gate.
 - ✅ FIX QA: drift hitungan progres dilunasi — footer roadmap mengklaim "57/99" lalu "58/99" padahal kotak nyata **55 ✅ + 1 ⏳**; 5 langkah ✅ tanpa anotasi rilis (#23/24/26/27 = v1.5.0 Task 21 · #62 = v1.15.0) kini beranotasi; footer stale "v1.65.0" → v1.67.0; 9 heading arsip STATE duplikat "4a" kini berurutan 4a–4j.
@@ -55,7 +70,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - 📌 Kanal email kursus: aktif otomatis begitu owner mengisi `RESEND_API_KEY` di env (dokumen .env.example) — tanpa kunci, mesin fail-closed dan menunggu.
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
 
-## 4a. Status Arsip (2026-12-18 — Task 97, Sambutan Otomatis · Onboarding Email)
+## 4b. Status Arsip (2026-12-18 — Task 97, Sambutan Otomatis · Onboarding Email)
 
 - ✅ **v1.66.0 "Sambutan Otomatis" (Task 97)** — langkah 18 PENUH: mesin onboarding email `src/lib/onboarding.ts` melunasi janji UI EmailCourse yang belum pernah dikirim — kurikulum 5 email mengirim seluruh Hari 1-7 + bonus (delay 0/1/3/5/7, CTA audit kepatuhan gratis wa.me per email); Resend env-gated fail-closed + state `.data/onboarding-state.json` atomik (TANPA model Prisma baru) + audit NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam / backoff gagal 6 jam / kap 25 per denyut); berhenti 1 klik `GET /api/unsubscribe` → `/berhenti-kursus` (anti user-enumeration) + re-pendaftaran = konsen baru; cron `/api/cron/onboarding` fail-closed (P-01/P-02) + sweep menyatu detak jantung; **bonus PDF nyata** `public/checklist-47-izin.pdf` (47 izin per sektor dari katalog nyata, generator `scripts/gen-checklist-47.py`).
 - ✅ QA: verify-onboarding.ts **118 PASS/0 FAIL** (kurikulum paritas UI, render, planSweep deterministik 9 skenario, state IO, wiring, PDF, integrasi DB ringan + cleanup) · tsc 0 · eslint 0 · build compile-mode SUCCESS · E2E penuh (subscribe→state→attempt→unsub 307→cron 401/200→PDF→backoff→cleanup) · regresi 12 suite hijau.
@@ -64,7 +79,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - 📌 Kanal email kursus: aktif otomatis begitu owner mengisi `RESEND_API_KEY` di env (dokumen .env.example) — tanpa kunci, mesin fail-closed dan menunggu.
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
 
-## 4b. Status Arsip (2026-12-18 — Task 95-96, Refund & Dewan Pakar · Asisten RAG)
+## 4c. Status Arsip (2026-12-18 — Task 95-96, Refund & Dewan Pakar · Asisten RAG)
 
 - ✅ **v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" (Task 95)** — stamping rilis fitur instruksi owner yang tertahan di [Unreleased]: /ketentuan-refund (5 tier 45 hari kerja→24 bulan, 14 pasal, dasar hukum JDIH/BPK) + /dewan-pakar (46 domain, protokol 6 langkah) + revisi /garansi & /syarat-ketentuan (nol janji refund cepat); QA runtime terverifikasi ulang, nol regresi.
 - ✅ **v1.65.0 "Asisten Perizinan RAG" (Task 96)** — langkah 54 PENUH: engine RAG `src/lib/rag.ts` (korpus 2.791 dokumen = 1.018 layanan orderable PACKAGES+V2+V3 + 1.559 KBLI 2025 + 214 glosarium, retrieval deterministik leksikal+sinonim+typo ±10 ms, nol IO); chat RIZKI 3.0 menyuntikkan blok "SUMBER PENGETAHUAN SERVER" dgn sitasi [Sx]/[Kx]/[Gx] + 6 aturan grounding; anti-halusinasi 4 lapis (grounding rules, link /checkout, link /kbli & /glosarium tervalidasi slug-set, kode KBLI berkonteks wajib ada di KBLI 2025); verify-rag.ts PASS 34 asersi; E2E: jawaban chat memuat sitasi sumber & harga server-truth.
@@ -74,7 +89,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner), 18/19 (email/WA gateway), 22/61/64/66/67 (dashboard web.id/tiket/dokumen), 30/38-45/50 (konten & bukti sosial owner), 52 (notifikasi otomatis — butuh gateway), 75 penuh (PSI produksi), 79/80/82-84, 86-92 (AI ops — perlu kredensial/keputusan produk), 93-99 (publikasi/ops).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
 
-## 4c. Status Arsip (2026-12-16 — Task 93-94, Bahasa Utuh · Portal Klien)
+## 4d. Status Arsip (2026-12-16 — Task 93-94, Bahasa Utuh · Portal Klien)
 
 - ✅ **v1.62.0 "Bahasa Utuh" (Task 93)** — langkah 90 PENUH: debt 896 kunci dilunasi (32 kunci seksi Pajak & PMI × 28 bahasa ditulis di translations-missing.ts, typed + merge non-destruktif di ensureTranslations); 30 bahasa × 178 kunci utuh; QA akhir HARD-FAIL 0/KOSONG 0/KUNCI-HILANG 0/ANCHOR 0/PLACEHOLDER 0, sisa 59 REVIEW-SERUMPUN (jv/ms kognat) + 5 whitelist kognat — dilaporkan transparan; E2E ?lang=zh seksi Pajak+PMI bahasa China ✓.
 - ✅ **v1.63.0 "Portal Klien" (Task 94)** — langkah 51: ClientUser (scrypt, phone 62xxx unique) + client-auth HMAC 30 hari + 4 API ber-tier rate limit + /portal (noindex) + /portal/dashboard (server-truth riwayat + timeline OrderEvent); pesanan dicocokkan dari Order.customerPhone → semua layanan otomatis tersambung; TANPA gateway; E2E penuh (register/login/dashboard/order-matching/negatif) ✓, data uji dihapus.
@@ -83,7 +98,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner), 18/19 (email/WA gateway), 22/61/64/66/67 (dashboard web.id/tiket/dokumen), 30/38-45/50 (konten & bukti sosial owner), 52 (notifikasi otomatis — butuh gateway), 54 (RAG), 75 penuh (PSI produksi), 79/80/82-84, 86-92 (AI ops — perlu kredensial/keputusan produk), 93-99 (publikasi/ops).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
 
-## 4d. Status Arsip (2026-12-15 — Task 88-90, SLA Terukur · Ekspansi · Skeleton/CWV · Afiliasi)
+## 4e. Status Arsip (2026-12-15 — Task 88-90, SLA Terukur · Ekspansi · Skeleton/CWV · Afiliasi)
 
 - ✅ **v1.57.0 "SLA Terukur & Lini Ekspansi" (Task 88)** — langkah 63+81: halaman /sla (tabel SLA 7 lini dengan angka konsisten lintas halaman, tahapan T0-T5, checklist QA 10 titik serah terima, eskalasi L1-L3 + penalti) + kategori `ekspansi` (PayrollPRO Bulanan Rp 1,25jt / HR Retainer Rp 2,15jt / Legal Retainer Rp 4,75jt) + strip "Baru — Ekspansi" di /paket; mengalir otomatis ke checkout/search/JSON-LD.
 - ✅ **v1.58.0 "Perasaan Cepat" (Task 89)** — langkah 59+75(parsial): skeleton layout-matched di KBLI recommender (+ empty state 0 hasil), halaman status pesanan (mengganti spinner), checkout metode pembayaran; width/height di 28 img logo (CLS nol); preconnect terverifikasi; PSI penuh butuh URL produksi (jujur di tick).
@@ -93,7 +108,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner: Midtrans/Tripay, GSC, GA4), 18/19 (email/WA gateway), 22/61/64/66/67 (dashboard web.id), 30/38/39/43/44/45/50 (video/testimoni/press owner), 51-52 (portal akun klien), 54 (RAG), 56 (WCAG AA + dark mode), 75 penuh (PSI produksi), 79/80/82 (komunitas/marketplace/korporasi), 84 (franchise), 89-92 (prediktif/QA terjemahan/playbook).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4e. Status Arsip (2026-12-15 — Task 84-87, Checkout Sekali Jalan · Trial & Enterprise · Industri · Platform)
+## 4f. Status Arsip (2026-12-15 — Task 84-87, Checkout Sekali Jalan · Trial & Enterprise · Industri · Platform)
 
 - ✅ **v1.53.0 "Checkout Sekali Jalan" (Task 84)** — langkah 9 (P1): profil tersimpan repeat order — `src/lib/profil.ts` (localStorage `pp-profil-v1`, UU PDP friendly: tak pernah entitas server) + checkout-client autofill + banner "Lupakan data saya" + field badan usaha (ikut catatan pesanan, API tak berubah) + opt-in simpan SEBELUM redirect gateway; E2E browser terverifikasi (order demo → profil tersimpan → kembali → banner + autofill).
 - ✅ **v1.54.0 "Gratis untuk Mencoba" (Task 85)** — langkah 17+21: trial 7 hari KepatuhanPRO tanpa kartu (`TrialKepatuhan` → jalur leads resmi source `trial-kepatuhanpro`; status "hari X/7" localStorage; hari ke-7 tim kirim tautan bayar — tanpa konfirmasi berhenti otomatis; auto-charge menyusul gateway owner) + paket `kepatuhan-enterprise` Rp 12,5jt/bln (SLA kontrak, invoicing termin, account manager, multi-entitas ≤5) + section Enterprise di /kepatuhan-pro.
@@ -104,7 +119,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner: Midtrans/Tripay, GSC, GA4 ID), 18/19 (email/WA gateway), 22/61/64/66/67 (sisi dashboard web.id), 30/38/39/43/44/45/50 (materi video/testimoni/press owner), 51-52 (portal akun klien), 54 (RAG), 56 (WCAG AA + dark mode), 59 (skeleton menyeluruh), 63 (SOP/SLA publik), 75 (CWV tuning), 77 (afiliasi), 79/80/81/82 (marketplace/API publik/komunitas), 84 (franchise), 89-92 (prediktif/QA terjemahan/playbook).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4f. Status Arsip (2026-12-15 — Task 81-83, Temukan & Pahami · Navigasi Mobile · Perangkat Konversi)
+## 4g. Status Arsip (2026-12-15 — Task 81-83, Temukan & Pahami · Navigasi Mobile · Perangkat Konversi)
 
 - ✅ **v1.50.0 "Temukan & Pahami" (Task 81)** — langkah 53+55: search universal di header (cmdk ⌘K, dua trigger, debounced ke `GET /api/search`; index memori `src/lib/search-index.ts` = 13 paket + 1.518 katalog + 1.559 KBLI tanpa IO; typo tolerance prefix/substring/Levenshtein ≤1-3) + dialog manual `shouldFilter={false}` (filter cmdk lokal menyembunyikan hasil server — pelajaran smoke); rekomendasi KBLI cerdas (`POST /api/kbli-recommend` — tokenizer + sinonim 60+ entri + overlap 1.559 kode, deterministik nol biaya AI; widget `KbliRecommender` di /kbli).
 - ✅ **v1.51.0 "Navigasi Mobile & Percobaan" (Task 82)** — langkah 60+16: bottom nav mobile (`src/components/landing/bottom-nav.tsx` — 5 slot Beranda/Katalog/Paket/Konsultasi/WA, safe-area iOS, spacer, sembunyi /checkout & /admin & /webmaster; FloatingWhatsApp bottom-[4.75rem] mobile) + framework A/B ringan `src/lib/ab.ts` (varian FNV-1a atas UID localStorage stabil; useAbVariant SSR-safe; ab_view/ab_convert) dengan eksperimen pertama `hero-cta-label` di hero form.
@@ -114,7 +129,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner: Midtrans/Tripay, GSC, GA4/Clarity ID), 9 (checkout 1 halaman), 17-19 (KepatuhanPRO trial/onboarding/reminder), 36/38/39/40/43/44/45/50 (konten butuh materi owner), 51-52 (akun klien), 54 (RAG), 56-57 (WCAG/PWA), 61/64/66/67 (sisi dashboard web.id), 74-77 (DPA/CWV/Lighthouse/afiliasi).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4g. Status Arsip (2026-12-15 — Task 78-80, Mesin Promo · Perisai API · Patuh PDP)
+## 4h. Status Arsip (2026-12-15 — Task 78-80, Mesin Promo · Perisai API · Patuh PDP)
 
 - ✅ **v1.47.0 "Mesin Promo" (Task 78)** — ROADMAP-99 langkah 11+13: kupon & flash sale engine server-only (`src/lib/coupons.ts` — jendela waktu + kuota `.data/coupon-usage.json` atomik + scope kategori/paket/katalog; kupon invalid = 400 di /api/payment/create; pratinjau via POST /api/coupon/validate; UI checkout input kode + countdown + revalidasi senyap; 3 kupon starter: TUTUPTAHUN/UMKM150/BADANUSAHA15) + upsell deterministik FNV-1a (`src/lib/upsell.ts`, 2 kartu di checkout). Skema DB TIDAK tersentuh.
 - ✅ **v1.48.0 "Perisai API Total" (Task 79)** — langkah 70: rate limiting SEMUA /api/* — tabel tier terpusat `API_TIER_LIMITS` di api-rate-limit.ts (ai/restricted/indexnow 10 · write 12 · read 60 · cron/internal/webhook 120 · beacon 300 per mnt/IP) + guard `enforceRateLimit()` di 25 handler dinamis; 5 endpoint guard-lama (Task 76) kini baca limit dari tabel; force-static tidak diguard (dieksekusi saat build); rekrutmen/final-test mempertahankan limiter lokal.
@@ -124,7 +139,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Sisa langkah besar: 1/2/4 (kredensial owner: Midtrans/Tripay, GSC, GA4/Clarity ID), 9 (checkout 1 halaman), 51-52 (akun klien), 53 (search universal), 61/64/66/67 (sisi dashboard pusatperizinan.web.id).
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4h. Status Arsip (2026-12-14 — Task 77, Eksekusi Rencana Arsitektur P0-P2)
+## 4i. Status Arsip (2026-12-14 — Task 77, Eksekusi Rencana Arsitektur P0-P2)
 
 - ✅ RENCANA ARSITEKTUR hasil audit read-only DISETUJUI owner ("SETUJUI RENCANA ARSITEKTUR") dan dieksekusi di branch `fix/public-build-optimization` (repo internal: `fix/internal-vercel-hardening`).
 - ✅ **P2 selective prerender**: `generateStaticParams` /layanan kini `getCoreSlugs()` + hub + katalog v2/v3 (±1.300 path; dulu ±9.900) + `revalidate = 300` (ISR) — matriks wilayah/kota/VO/negara (±6.900 path, ±20 GB) on-demand; TERUKUR CI 2026-12-14: 4.633 halaman diprerender (dulu ±13.700, −66%) & .next 14,7 GB (dulu 25-29 GB) — build-report otomatis; URL & sitemap TIDAK berubah.
@@ -135,7 +150,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Tersisa (butuh owner/produksi): P4 retensi hbuilds via hPanel (2 salinan), rotasi 6 password lama dashboard (P5 lanjutan), deploy branch → main lalu pantau build-report Hostinger + GSC 2 minggu.
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4i. Status Arsip (2026-12-13 — Task 74, PP Content OS Tahap 1)
+## 4j. Status Arsip (2026-12-13 — Task 74, PP Content OS Tahap 1)
 
 - ✅ Mandat "PP Content Operating System" dieksekusi sesuai FIRST EXECUTION: audit terstruktur 9 output di `docs/PP-CONTENT-OS-AUDIT.md` (inventaris modul, 20→29 model, matriks CMS, peta statis-vs-DB, prerender, disk/build, security, backlog 9 tahap, proposal file-by-file), lalu Tahap 1 implementasi penuh.
 - ✅ **Layanan CMS end-to-end tanpa rebuild**: 9 model additive (total 29) + facade + `content-cms.ts` + API admin (services/[id]/categories dengan snapshot revision + audit log + riwayat harga + revalidatePath + ping IndexNow) + tab admin "Layanan (CMS)" + resolver DB di `/layanan/[...slug]` (statis SELALU menang, CMS resolver terakhir) + hub seksi CMS + ISR `revalidate=300` + sitemap seksi `layanan-cms` (16 seksi).
@@ -144,7 +159,7 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 - ⏳ Backlog lanjutan (urut): T2 RBAC AdminUser switchover + rate-limit login · T3 revision UI + rollback + scheduled publishing · T4 Pricing Manager DB (checkout server-side tetap) · T5 SEO Manager + Redirect DB handler · T6 Media Library external storage · T7 Page Builder + FAQ global · T8 KBLI override · T9 migrasi konten sisa.
 - 📌 Token GitHub owner WAJIB di-revoke setelah sesi (dipakai transient via URL sekali-pakai).
 
-## 4j. Status Arsip (2026-11-20 — Task 51, master pricing haji-umrah)
+## 4k. Status Arsip (2026-11-20 — Task 51, master pricing haji-umrah)
 
 - ✅ Clone ulang bersih dari GitHub (origin di `a6881f7` = v1.23.0 "Trilogi Travel Ibadah") + instalasi penuh: `npm install` + `prisma contract emit` (`.env` sandbox dibuat manual — tidak ikut repo).
 - ✅ **Repricing bundle (Task 51, rilis v1.23.1)** atas komplain pasar harga terlalu murah: Paket PT+PPIU normal **Rp200jt → promo 50% Rp100jt**; Upgrade PIHK normal **Rp230jt → promo 50% Rp115jt**; GO HAJI PLUS Rp215jt promo (gabungan; normal Rp430jt); GO UMRAH Rp100jt; disinkron 4 file: CertEntry katalog (halaman + provinsi + JSON-LD otomatis), BUNDLES /paket, kartu /paket-usaha, knowledge base AI chat (jasa flagship PPIU mulai Rp20jt & PIHK mulai Rp25jt).

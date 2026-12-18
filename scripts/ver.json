@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.67.0",
-    "label": "v1.67.0 — Company OS",
-    "releaseName": "Company OS",
+    "current": "1.68.0",
+    "label": "v1.68.0 — Sinyal Kepatuhan",
+    "releaseName": "Sinyal Kepatuhan",
     "releasedAt": "2026-12-18",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -24,7 +24,7 @@
     "languages": 30,
     "aiTools": 5,
     "provinces": 38,
-    "prismaModels": 30
+    "prismaModels": 35
   },
   "docs": {
     "changelog": "/CHANGELOG.md",
@@ -35,21 +35,36 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 91,
+    "total": 92,
     "current": {
-      "version": "1.67.0",
+      "version": "1.68.0",
       "date": "2026-12-18",
       "type": "minor",
-      "name": "Company OS",
-      "taskId": "98",
+      "name": "Sinyal Kepatuhan",
+      "taskId": "100",
       "highlights": [
-        "ROADMAP-99 diperluas 99 → 105 langkah: FASE 13 baru 'ERP & CRM Seluruh Karyawan (Company OS)' langkah 100–105 — ERP HRIS & Organisasi (100), ERP Payroll & Keuangan Internal (101), ERP Operasi & Dispatch Order (102), ERP Pengetahuan & SOP Karyawan (103), CRM Akun Korporat (104), Company OS satu atap RBAC + audit trail (105); modul hidup di dashboard pusatperizinan.web.id (arsitektur Task 75), repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).",
-        "Menjawab arahan owner: manajemen untuk seluruh karyawan = ERP (belum pernah ada di peta — kini 4 langkah); CRM sudah lama masuk FASE 8 'Ops, CRM & Automasi Internal' (langkah 61, 65, 66, 87) dan kini diperluas ke akun korporat multi-entitas (langkah 104).",
-        "FIX QA: drift hitungan progres roadmap dilunasi — footer mengklaim '57/99' lalu '58/99' padahal kotak nyata 55 ✅ + 1 ⏳; 5 langkah ✅ tanpa anotasi rilis (#23/24/26/27 = v1.5.0 Task 21, #62 = v1.15.0) kini beranotasi; suite penjaga baru scripts/verify-roadmap.mjs (nol dependency) PASS: kontinuitas 1..105, badge/rentang fase/footer = kotak nyata, nol langkah yatim.",
-        "Sinkronisasi penuh: badge header Total Langkah 105 · Fase 13 · Strategi 3 Horison H3 + Tabel B Q4 memuat FASE 13 · footer roadmap kini v1.67.0 + progres 55/105 terverifikasi mesin · ver.json regen dari single source of truth."
+        "ROADMAP-99 langkah 19 PENUH — mesin reminder kewajiban bulanan via WhatsApp src/lib/obligations.ts: tiap tanggal 1-10, KALENDER KEPATUHAN bulan berjalan (LKPM tgl 10 PP 5/2021, setor PPh 10 hari kerja, SPT Masa PPh 20 hari kerja, SPT Masa PPN akhir bulan, PPh Final UMKM 0,5% tgl 15 UU HPP 15C, BPJS Kesehatan tgl 15 Peraturan 1/2014, LKPM kuartalan Apr/Jul/Okt/Jan, SPT Tahunan OP 31 Mar/badan 30 Apr) dikirim WA ke pool retensi MRR: Lead source trial-kepatuhanpro (bukan CLOSED_LOST) + Subscriber ber-WA — dedupe per nomor ternormalisasi, satu pesan per bulan per nomor.",
+        "Jadwal deterministik hari-kerja Mon-Fri dinyatakan jujur tanpa kalender libur nasional (pesan menyebut cek kalender DJP); anti-spam 3 lapis (jendela tgl 1-10, satu/bulan/nomor, kap 25 per denyut); stoplist 'BERHENTI' dicatat tim; CTA audit kepatuhan gratis wa.me ter-prefill (pola onboarding).",
+        "Pengirim gateway WA (Fonnte/Wablas via Mission Control → Notifikasi) env-gated fail-closed — tanpa gateway: rencana dihitung, skippedNoChannel dilaporkan, NOL attempt; tiap attempt tercatat NotificationLog (source reminder-bulanan); denyut menyatu detak jantung + cron /api/cron/reminders (Bearer CRON_SECRET, pola P-01/P-02) + tier cron di ROUTE_TIERS + dokumentasi .env.example.",
+        "QA suite baru scripts/verify-reminders.ts 82 asersi PASS / 0 FAIL (kalender deterministik & fakta tenggat, render, plan 11 skenario, state IO/korup/versi, stoplist, wiring, integrasi DB fail-closed) + kontrak skema FASE 13 langkah 100 masuk repo ini: +4 model ERP HRIS (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument — patuh UU 13/2003 + UU PDP, data pribadi karyawan akses terbatas) → 35 model, dijalankan bersama rilis dashboard pusatperizinan.web.id v1.4.0 (hash-gate sinkron pola Task 77).",
+        "FIX drift: PLATFORM_STATS.prismaModels 30 → 35 (dua drift terdeteksi: ClientUser v1.63.0 tidak pernah dihitung — klaim '30 model' nyatanya 31; kini 35 dgn 4 model HRIS) + daftar model README dilengkapi."
       ]
     },
     "history": [
+      {
+        "version": "1.68.0",
+        "date": "2026-12-18",
+        "type": "minor",
+        "name": "Sinyal Kepatuhan",
+        "taskId": "100",
+        "highlights": [
+          "ROADMAP-99 langkah 19 PENUH — mesin reminder kewajiban bulanan via WhatsApp src/lib/obligations.ts: tiap tanggal 1-10, KALENDER KEPATUHAN bulan berjalan (LKPM tgl 10 PP 5/2021, setor PPh 10 hari kerja, SPT Masa PPh 20 hari kerja, SPT Masa PPN akhir bulan, PPh Final UMKM 0,5% tgl 15 UU HPP 15C, BPJS Kesehatan tgl 15 Peraturan 1/2014, LKPM kuartalan Apr/Jul/Okt/Jan, SPT Tahunan OP 31 Mar/badan 30 Apr) dikirim WA ke pool retensi MRR: Lead source trial-kepatuhanpro (bukan CLOSED_LOST) + Subscriber ber-WA — dedupe per nomor ternormalisasi, satu pesan per bulan per nomor.",
+          "Jadwal deterministik hari-kerja Mon-Fri dinyatakan jujur tanpa kalender libur nasional (pesan menyebut cek kalender DJP); anti-spam 3 lapis (jendela tgl 1-10, satu/bulan/nomor, kap 25 per denyut); stoplist 'BERHENTI' dicatat tim; CTA audit kepatuhan gratis wa.me ter-prefill (pola onboarding).",
+          "Pengirim gateway WA (Fonnte/Wablas via Mission Control → Notifikasi) env-gated fail-closed — tanpa gateway: rencana dihitung, skippedNoChannel dilaporkan, NOL attempt; tiap attempt tercatat NotificationLog (source reminder-bulanan); denyut menyatu detak jantung + cron /api/cron/reminders (Bearer CRON_SECRET, pola P-01/P-02) + tier cron di ROUTE_TIERS + dokumentasi .env.example.",
+          "QA suite baru scripts/verify-reminders.ts 82 asersi PASS / 0 FAIL (kalender deterministik & fakta tenggat, render, plan 11 skenario, state IO/korup/versi, stoplist, wiring, integrasi DB fail-closed) + kontrak skema FASE 13 langkah 100 masuk repo ini: +4 model ERP HRIS (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument — patuh UU 13/2003 + UU PDP, data pribadi karyawan akses terbatas) → 35 model, dijalankan bersama rilis dashboard pusatperizinan.web.id v1.4.0 (hash-gate sinkron pola Task 77).",
+          "FIX drift: PLATFORM_STATS.prismaModels 30 → 35 (dua drift terdeteksi: ClientUser v1.63.0 tidak pernah dihitung — klaim '30 model' nyatanya 31; kini 35 dgn 4 model HRIS) + daftar model README dilengkapi."
+        ]
+      },
       {
         "version": "1.67.0",
         "date": "2026-12-18",

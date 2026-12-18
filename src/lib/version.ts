@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.67.0";
+export const APP_VERSION = "1.68.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Company OS";
+export const RELEASE_NAME = "Sinyal Kepatuhan";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-18";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +42,24 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 91 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 92 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.68.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Sinyal Kepatuhan",
+      taskId: "100",
+      highlights: [
+        "ROADMAP-99 langkah 19 PENUH — mesin reminder kewajiban bulanan via WhatsApp src/lib/obligations.ts: tiap tanggal 1-10, KALENDER KEPATUHAN bulan berjalan (LKPM tgl 10 PP 5/2021, setor PPh 10 hari kerja, SPT Masa PPh 20 hari kerja, SPT Masa PPN akhir bulan, PPh Final UMKM 0,5% tgl 15 UU HPP 15C, BPJS Kesehatan tgl 15 Peraturan 1/2014, LKPM kuartalan Apr/Jul/Okt/Jan, SPT Tahunan OP 31 Mar/badan 30 Apr) dikirim WA ke pool retensi MRR: Lead source trial-kepatuhanpro (bukan CLOSED_LOST) + Subscriber ber-WA — dedupe per nomor ternormalisasi, satu pesan per bulan per nomor.",
+        "Jadwal deterministik hari-kerja Mon-Fri dinyatakan jujur tanpa kalender libur nasional (pesan menyebut cek kalender DJP); anti-spam 3 lapis (jendela tgl 1-10, satu/bulan/nomor, kap 25 per denyut); stoplist 'BERHENTI' dicatat tim; CTA audit kepatuhan gratis wa.me ter-prefill (pola onboarding).",
+        "Pengirim gateway WA (Fonnte/Wablas via Mission Control → Notifikasi) env-gated fail-closed — tanpa gateway: rencana dihitung, skippedNoChannel dilaporkan, NOL attempt; tiap attempt tercatat NotificationLog (source reminder-bulanan); denyut menyatu detak jantung + cron /api/cron/reminders (Bearer CRON_SECRET, pola P-01/P-02) + tier cron di ROUTE_TIERS + dokumentasi .env.example.",
+        "QA suite baru scripts/verify-reminders.ts 82 asersi PASS / 0 FAIL (kalender deterministik & fakta tenggat, render, plan 11 skenario, state IO/korup/versi, stoplist, wiring, integrasi DB fail-closed) + kontrak skema FASE 13 langkah 100 masuk repo ini: +4 model ERP HRIS (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument — patuh UU 13/2003 + UU PDP, data pribadi karyawan akses terbatas) → 35 model, dijalankan bersama rilis dashboard pusatperizinan.web.id v1.4.0 (hash-gate sinkron pola Task 77).",
+        "FIX drift: PLATFORM_STATS.prismaModels 30 → 35 (dua drift terdeteksi: ClientUser v1.63.0 tidak pernah dihitung — klaim '30 model' nyatanya 31; kini 35 dgn 4 model HRIS) + daftar model README dilengkapi.",
+      ],
+    },
     {
       version: "1.67.0",
       date: "2026-12-18",
@@ -1130,6 +1144,10 @@ export const PLATFORM_STATS = {
   // FIX Task 76 (v1.45.0): tiga angka stale dikoreksi — prismaModels 15 → 30
   // (MoEntry masuk sejak Task 75), sitemapSections 15 → 16 (seksi layanan-cms
   // sejak Task 74), indexedUrls 11.897 → 11.898 (mengikuti ver.json Task 75).
+  // FIX Task 100 (v1.68.0): prismaModels 30 → 35 — dua drift dilunasi:
+  // ClientUser (v1.63.0) tidak pernah dihitung (klaim 30, nyata 31), lalu
+  // +4 model ERP HRIS langkah 100 (Employee, AttendanceRecord, LeaveRequest,
+  // EmployeeDocument) → 35. Daftar model README disinkronkan.
   indexedUrls: 11898,
   sitemapSections: 16,
   orderableServices: 1500,
@@ -1137,7 +1155,7 @@ export const PLATFORM_STATS = {
   languages: 30,
   aiTools: 5,
   provinces: 38,
-  prismaModels: 30,
+  prismaModels: 35,
 } as const;
 
 /** Ringkasan ringkas untuk tampilan footer/chip. */

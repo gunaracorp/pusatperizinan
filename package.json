@@ -1,6 +1,6 @@
 {
   "name": "pusatperizinan",
-  "version": "1.67.0",
+  "version": "1.68.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
@@ -28,6 +28,7 @@
     "db:restore": "node scripts/restore-postgres-backup.mjs",
     "test:followup": "tsx scripts/verify-followup.ts",
     "test:onboarding": "tsx scripts/verify-onboarding.ts",
+    "test:reminders": "tsx scripts/verify-reminders.ts",
     "seo:ping": "node scripts/seo/auto-ping.mjs --daily",
     "seo:gsc": "node scripts/seo/auto-ping.mjs --rotation-only",
     "seo:google": "node scripts/seo/google-indexing.mjs --jobs",

@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.67.0_Company_OS-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-67-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.68.0_Sinyal_Kepatuhan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-68-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-91_(0.1.0_%E2%86%92_1.67.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-98_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.68.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-92_(0.1.0_%E2%86%92_1.68.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-100_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.69.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.67.0 — "Company OS"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.68.0 — "Sinyal Kepatuhan"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.68.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.69.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 91 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 92 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -414,7 +414,31 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-68-0"></a>
+
+## 🪶 [1.68.0] — 2026-12-18 — 🗓️ "Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp" (Task 100)
+
+ROADMAP-99 langkah 19 PENUH: "Reminder kewajiban bulanan via WhatsApp — nilai nyata tiap bulan → retensi MRR naik". Setiap tanggal 1–10, pendaftar trial KepatuhanPRO dan subscriber menerima KALENDER KEPATUHAN bulan berjalan — bukan jualan, tapi nilai yang diharapkan tiap bulan.
+
+### ✨ Added
+- **Engine `src/lib/obligations.ts`** (server-only): kalender kewajiban deterministik `buildMonthlyCalendar(tahun, bulan)` — LKPM bulanan s.d. tgl 10 (PP 5/2021 Pasal 39 + SE BKPM 6/2021) · LKPM kuartalan mikro/kecil (10 Jan/Apr/Jul/Okt) · setor PPh 21/23/4(2) ±10 hari kerja · SPT Masa PPh ±20 hari kerja · SPT Masa PPN s.d. akhir bulan (UU PPN 16B) · PPh Final UMKM 0,5% tgl 15 (UU HPP 15C + PP 55/2022) · BPJS Kesehatan tgl 15 (Peraturan BPJS Kesehatan 1/2014) · SPT Tahunan OP 31 Maret & badan 30 April — tanggal konkret dihitung per bulan; hitungan hari kerja Mon–Fri dinyatakan jujur tanpa kalender libur nasional (pesan menyuruh cek kalender DJP).
+- **Pool penerima retensi MRR**: Lead `source="trial-kepatuhanpro"` (≠ CLOSED_LOST — pipeline v1.54.0) + Subscriber ber-WA; dedupe per nomor ternormalisasi (pola `normalizeWaDigits`), lead-MRR diprioritaskan.
+- **Anti-spam 3 lapis**: jendela kirim tgl 1–10 · satu pesan per bulan per nomor (state `.data/reminder-bulanan-state.json` atomik tmp+rename — TANPA model Prisma baru) · kap 25 per denyut; stoplist `stopReminder()` untuk balasan "BERHENTI".
+- **Pengirim gateway WA** (Fonnte/Wablas via Mission Control → Notifikasi) env-gated fail-closed — tanpa gateway: rencana dihitung, `skippedNoChannel` dilaporkan, NOL attempt; tiap attempt → `NotificationLog` (source `reminder-bulanan`).
+- **Wiring**: denyut menyatu detak jantung (scheduler) · `GET/POST /api/cron/reminders` (Bearer `CRON_SECRET`, pola P-01/P-02) · tier cron di `ROUTE_TIERS` · dokumentasi `.env.example` + jadwal cron harian yang disarankan.
+- **Kontrak skema FASE 13 langkah 100 masuk repo ini**: +4 model ERP HRIS — `Employee` (profil/kontrak/jabatan/struktur tim; NIK & NPWP ditandai data pribadi sensitif UU PDP), `AttendanceRecord` (absensi, @@unique employee+date), `LeaveRequest` (cuti UU 13/2003, siklus PENDING→APPROVED/REJECTED), `EmployeeDocument` (arsip dokumen + kedaluwarsa) → **35 model**; dijalankan bersama rilis dashboard `pusatperizinan.web.id` v1.4.0 (hash-gate sinkron pola Task 77).
+
+### 🐛 Fixed
+- **Drift PLATFORM_STATS.prismaModels**: klaim "30 model" padahal nyata 31 sejak `ClientUser` v1.63.0 tidak pernah dihitung — kini 35 (31 + 4 HRIS); daftar model di README dilengkapi.
+
+### 🧪 QA
+- Suite baru `scripts/verify-reminders.ts` (`npm run test:reminders`): **82 PASS / 0 FAIL** — kalender deterministik (Des/Jan/Mar/Apr 2026-2027, fakta tenggat & kuartalan), hari-kerja Mon–Fri + kabisat Februari, render (item, dasar hukum, CTA wa.me, keluar BERHENTI, tanpa undefined/NaN), plan 11 skenario (jendela, dedupe, stoplist, kap 25, prioritas MRR), state IO (roundtrip, korup, versi asing, stoplist), wiring 6 file, integrasi DB fail-closed (di luar jendela → nol attempt).
+- Kontrak: `prisma contract emit` OK (35 model) · `db init` + `db sign` + `db verify` PASS (35 tabel nyata, termasuk 4 HRIS).
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `ver.json` regen (`v1.68.0, 92 rilis, models 35`).
+
+---
 <a id="v1-67-0"></a>
+
 
 ## 🪶 [1.67.0] — 2026-12-18 — 🏢 "Company OS — ERP & CRM Seluruh Karyawan" (Task 98)
 
@@ -1796,11 +1820,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 91 Rilis
+## 🪜 Tabel Lengkap 92 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | **🟢 AKTIF — versi berjalan** |
+| 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | **🟢 AKTIF — versi berjalan** |
+| 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | ✅ Rilis |
 | 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | ✅ Rilis |
 | 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | ✅ Rilis |
 | 88 | **[1.64.0](#v1-64-0)** | 2026-12-18 | minor | Ketentuan Refund Berjenjang & Dewan Pakar | Task 95 | ✅ Rilis |
