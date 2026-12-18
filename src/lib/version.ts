@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.65.0";
+export const APP_VERSION = "1.66.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Asisten Perizinan RAG";
+export const RELEASE_NAME = "Sambutan Otomatis";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-18";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +42,24 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 89 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 90 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.66.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Sambutan Otomatis",
+      taskId: "97",
+      highlights: [
+        "ROADMAP-99 langkah 18 PENUH: mesin onboarding email otomatis (src/lib/onboarding.ts) melunasi janji UI landing yang belum pernah dikirim — subscriber Kursus Perizinan 7 Hari kini benar-benar menerima materi: kurikulum 5 email yang mengirim seluruh Hari 1-7 janji UI + bonus (jadwal 0/1/3/5/7 hari, audit kepatuhan gratis sebagai hook CTA tiap email).",
+        "Pengirim Resend env-gated fail-closed (pola notify.ts) + state .data/onboarding-state.json atomik (pola coupons.ts, TANPA model Prisma baru — kontrak ter-hash-gate) + audit trail NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam antar email, retry backoff 6 jam, kap 25 email/denyut) sehingga backlog lama menetes aman.",
+        "Berhenti 1 klik sesuai janji UI: GET /api/unsubscribe (anti user-enumeration) → halaman /berhenti-kursus noindex; re-pendaftaran eksplisit = konsen baru (kursus mulai ulang); cron GET/POST /api/cron/onboarding fail-closed Bearer CRON_SECRET (pola P-01/P-02) + sweep onboarding menyatu detak jantung (try/catch terpisah).",
+        "Bonus PDF nyata: public/checklist-47-izin.pdf — Checklist 47 Izin per Sektor (8 sektor) dari item katalog NYATA situs, generator reproducible scripts/gen-checklist-47.py — janji UI 'Bonus Hari ke-8: Template Checklist 47 Izin per Sektor (PDF)' TERPENUHI.",
+        "QA: scripts/verify-onboarding.ts 118 PASS / 0 FAIL (kurikulum paritas UI, render, jadwal deterministik, state IO, wiring, PDF, integrasi DB ringan + cleanup); tsc 0, eslint 0, build SUCCESS, E2E penuh (subscribe→state→attempt→unsub→cron 401/200→PDF), regresi 12 suite hijau.",
+      ],
+    },
     {
       version: "1.65.0",
       date: "2026-12-18",

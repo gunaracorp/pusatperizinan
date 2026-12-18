@@ -12,7 +12,7 @@
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
 | Lokasi sandbox | `/home/z/my-project/repos/pusatperizinan` (clone ulang penuh Task 51 — `.git` utuh, origin terpasang) |
-| Versi aplikasi | v1.46.0 "Hemat & Ramping — Selective Prerender, ISR & Webhook Penuh" (`src/lib/version.ts`, `package.json`) |
+| Versi aplikasi | v1.66.0 "Sambutan Otomatis — Onboarding Email 5 Langkah" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
 | Model data | **30 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 (register Master Operations, dikonsumsi dashboard pusatperizinan.web.id) — semua additive |
@@ -43,7 +43,16 @@ bun run dev          # atau: npm run dev (dev.sh sistem memakai npm)
 7. Token admin cookie = `pp_admin_token` — DI-SET oleh dashboard pusatperizinan.web.id (login di sana). Repo ini tidak lagi menyediakan `POST /api/admin/auth`; `src/lib/admin-auth.ts` dipertahankan hanya untuk `verifyToken` preview blog + endpoint cron internal.
 8. **npm ≥11 memblokir postinstall paket DEPENDENSI secara default** (fitur `install-scripts`) meski `trustedDependencies` sudah ada di package.json — gejala: embedded-postgres tanpa `native/bin`, sharp/esbuild/swc bermasalah. Penangkal: `npm install-scripts approve <pkg>` untuk 7 paket (`@embedded-postgres/linux-x64`, `@parcel/watcher`, `@swc/core`, `es5-ext`, `esbuild`, `sharp`, `workerd`) lalu `npm rebuild` — atau jalankan ulang sesi Task 47 di log instalasi.
 
-## 4. Status Saat Ini (2026-12-18 — Task 95-96, Refund & Dewan Pakar · Asisten RAG)
+## 4. Status Saat Ini (2026-12-18 — Task 97, Sambutan Otomatis · Onboarding Email)
+
+- ✅ **v1.66.0 "Sambutan Otomatis" (Task 97)** — langkah 18 PENUH: mesin onboarding email `src/lib/onboarding.ts` melunasi janji UI EmailCourse yang belum pernah dikirim — kurikulum 5 email mengirim seluruh Hari 1-7 + bonus (delay 0/1/3/5/7, CTA audit kepatuhan gratis wa.me per email); Resend env-gated fail-closed + state `.data/onboarding-state.json` atomik (TANPA model Prisma baru) + audit NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam / backoff gagal 6 jam / kap 25 per denyut); berhenti 1 klik `GET /api/unsubscribe` → `/berhenti-kursus` (anti user-enumeration) + re-pendaftaran = konsen baru; cron `/api/cron/onboarding` fail-closed (P-01/P-02) + sweep menyatu detak jantung; **bonus PDF nyata** `public/checklist-47-izin.pdf` (47 izin per sektor dari katalog nyata, generator `scripts/gen-checklist-47.py`).
+- ✅ QA: verify-onboarding.ts **118 PASS/0 FAIL** (kurikulum paritas UI, render, planSweep deterministik 9 skenario, state IO, wiring, PDF, integrasi DB ringan + cleanup) · tsc 0 · eslint 0 · build compile-mode SUCCESS · E2E penuh (subscribe→state→attempt→unsub 307→cron 401/200→PDF→backoff→cleanup) · regresi 12 suite hijau.
+- ✅ ROADMAP-99 kini **58/99 penuh + 1 parsial (75)** (dari 57+1): +18 (onboarding email).
+- ⏳ Sisa langkah besar: 1/2/4 (kredensial owner), **19** (reminder WA bulanan — langkah P1 berikutnya yang bisa dieksekusi), 22/61/64/66/67 (dashboard web.id/tiket/dokumen), 30/38-45/50 (konten & bukti sosial owner), 52 (notifikasi otomatis — butuh gateway), 75 penuh (PSI produksi), 79/80/82-84, 86-92 (AI ops — perlu kredensial/keputusan produk), 93-99 (publikasi/ops).
+- 📌 Kanal email kursus: aktif otomatis begitu owner mengisi `RESEND_API_KEY` di env (dokumen .env.example) — tanpa kunci, mesin fail-closed dan menunggu.
+- 📌 Token GitHub owner WAJIB di-revoke setelah sesi.
+
+## 4a. Status Arsip (2026-12-18 — Task 95-96, Refund & Dewan Pakar · Asisten RAG)
 
 - ✅ **v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" (Task 95)** — stamping rilis fitur instruksi owner yang tertahan di [Unreleased]: /ketentuan-refund (5 tier 45 hari kerja→24 bulan, 14 pasal, dasar hukum JDIH/BPK) + /dewan-pakar (46 domain, protokol 6 langkah) + revisi /garansi & /syarat-ketentuan (nol janji refund cepat); QA runtime terverifikasi ulang, nol regresi.
 - ✅ **v1.65.0 "Asisten Perizinan RAG" (Task 96)** — langkah 54 PENUH: engine RAG `src/lib/rag.ts` (korpus 2.791 dokumen = 1.018 layanan orderable PACKAGES+V2+V3 + 1.559 KBLI 2025 + 214 glosarium, retrieval deterministik leksikal+sinonim+typo ±10 ms, nol IO); chat RIZKI 3.0 menyuntikkan blok "SUMBER PENGETAHUAN SERVER" dgn sitasi [Sx]/[Kx]/[Gx] + 6 aturan grounding; anti-halusinasi 4 lapis (grounding rules, link /checkout, link /kbli & /glosarium tervalidasi slug-set, kode KBLI berkonteks wajib ada di KBLI 2025); verify-rag.ts PASS 34 asersi; E2E: jawaban chat memuat sitasi sumber & harga server-truth.

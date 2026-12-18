@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.65.0_Asisten_Perizinan_RAG-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-65-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.66.0_Sambutan_Otomatis-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-66-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-89_(0.1.0_%E2%86%92_1.65.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-96_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.66.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-90_(0.1.0_%E2%86%92_1.66.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-97_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.67.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.65.0 — "Asisten Perizinan RAG"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.66.0 — "Sambutan Otomatis"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.66.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.67.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 89 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 90 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -414,6 +414,38 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-66-0"></a>
+
+## 🪶 [1.66.0] — 2026-12-18 — 📬 "Sambutan Otomatis — Onboarding Email 5 Langkah" (Task 97)
+
+ROADMAP-99 langkah 18 PENUH. Melunasi janji yang sudah lama tampil di landing (EmailCourse: "Materi Hari 1 sedang meluncur ke email Anda") namun sebelumnya TIDAK PERNAH dikirim — kini mesin onboarding email otomatis benar-benar mengirim seluruh kurikulum 7 hari + bonus, dengan audit kepatuhan gratis sebagai hook CTA tiap email.
+
+### ✨ Added
+- **`src/lib/onboarding.ts` — mesin onboarding server-only**: kurikulum **5 email** (roadmap) yang mengirim SELURUH 7 hari materi janji UI EmailCourse + bonus Hari 8 (superset — janji UI tetap 100% benar); jadwal `delayDays` 0/1/3/5/7; render text+HTML inline-styled; anti-spam `MIN_GAP` 20 jam antar email; retry backoff 6 jam; kap `MAX_PER_SWEEP` 25 email/denyut; satu email per subscriber per denyut (backlog menetes aman).
+- **Pengirim Resend env-gated** (pola `notify.ts`): tanpa `RESEND_API_KEY` mesin tetap menyusun rencana & mencatat (fail-closed) — TIDAK mengirim, TIDAK pernah melempar error ke jalur pendaftaran (`startOnboarding` fire-and-forget dari `POST /api/subscribe`).
+- **State `.data/onboarding-state.json`** atomik tmp+rename (pola `coupons.ts`) — TANPA model Prisma baru (kontrak `contract.prisma` ter-hash-gate lintas repo); audit trail tiap attempt ke `NotificationLog` (source `email-course`).
+- **`GET /api/unsubscribe?e=`** — berhenti 1 klik (janji UI), redirect 307 ke halaman konfirmasi; **anti user-enumeration** (respons identik untuk email tak dikenal); sweep menghormati unsub seketika.
+- **`/berhenti-kursus`** — halaman konfirmasi noindex/nofollow + janji "daftar lagi kapan saja"; re-pendaftaran eksplisit via form = konsen baru (kursus mulai ulang).
+- **`GET/POST /api/cron/onboarding`** — pemicu sweep eksternal (pola P-01/P-02: Bearer `CRON_SECRET`, fail-closed 401; kompatibilitas admin cookie); terdaftar tier `cron` di tabel terpusat.
+- **Detak jantung diperluas** (`scheduler.ts`): sweep onboarding denyut sama dgn follow-up & recovery — try/catch terpisah, kegagalan tidak pernah mengganggu denyut berikutnya.
+- **Bonus PDF nyata** `public/checklist-47-izin.pdf` — Template Checklist 47 Izin per Sektor (8 sektor) dari item katalog NYATA situs (NIB, Halal BPJPH, PIRT, BPOM MD/ML, PKRT, SBU+SIUJK, PBG, SLF, SPPL/UKL-UPL/AMDAL, PPIU/PIHK/BPW/TDUP, RPTKA/KITAS, PSE, ISO, HAKI, dst.); generator reproducible `scripts/gen-checklist-47.py` (ReportLab, 4 halaman A4) — janji UI "Bonus Hari ke-8: Template Checklist 47 Izin per Sektor (PDF)" kini TERPENUHI.
+
+### 🔧 Changed
+- `POST /api/subscribe` memicu `startOnboarding()` (fire-and-forget) setelah upsert — kontrak respons API tidak berubah.
+- `scheduler.ts` + komentar header diperluas menyebut sweep onboarding.
+- `src/lib/api-rate-limit.ts`: rute baru di-tier-kan (`/api/cron/onboarding` cron, `/api/unsubscribe` read).
+
+### 🧪 QA
+- **`scripts/verify-onboarding.ts`** QA suite baru: **118 PASS · 0 FAIL** — kurikulum (paritas judul dgn komponen UI, coversDays 1-7 utuh), render (token, tautan valid origin/wa.me, unsubscribe link, anti undefined/NaN), jadwal planSweep deterministik (delay, MIN_GAP, backoff, backlog, kap, urutan stabil, entry rusak), state IO (roundtrip, korup, versi asing, unsub), wiring file, aset PDF, + integrasi DB ringan (startOnboarding nyata → NotificationLog failed dgn alasan → reset re-subscribe → cleanup).
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · build compile-mode SUCCESS (rute `/berhenti-kursus` terdaftar).
+- E2E dev-server: POST subscribe → state dibuat + WA ternormalisasi 0812→62 + attempt Hari 1 dicatat failed `RESEND_API_KEY` (fail-closed) → unsubscribe 307 → state unsub → cron tanpa auth 401 / Bearer salah 401 / Bearer benar 200 `skippedNoKey` & `channelReady:false` → backoff 6 jam menghormati (anti spam) → `/checklist-47-izin.pdf` 200 `%PDF-` → semua data uji dihapus (subscriber, NotificationLog, state).
+- Regresi 12 suite repo hijau: smoke-prisma8 · verify-followup · verify-recovery · verify-kabkota (516 entri) · verify-glossary (214) · verify-comparisons (78) · verify-order-cta · verify-rich-content · verify-wilayah-schema · verify-content-os 9/9 · verify-rag 34/34 · verify-order-coupon · verify-prisma-contract.
+
+### 📚 Docs
+- ROADMAP-99 langkah 18 dicentang (58/99 penuh + 1 parsial); WORKLOG Task 97; STATE.md; README seksi onboarding; `.env.example` komentar kanal email kursus.
+
+---
+
 <a id="v1-65-0"></a>
 
 ## 🪶 [1.65.0] — 2026-12-18 — 🧠 "Asisten Perizinan RAG" (Task 96)
@@ -1743,11 +1775,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 89 Rilis
+## 🪜 Tabel Lengkap 90 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | **🟢 AKTIF — versi berjalan** |
+| 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | **🟢 AKTIF — versi berjalan** |
+| 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | ✅ Rilis |
 | 88 | **[1.64.0](#v1-64-0)** | 2026-12-18 | minor | Ketentuan Refund Berjenjang & Dewan Pakar | Task 95 | ✅ Rilis |
 | 87 | **[1.63.0](#v1-63-0)** | 2026-12-16 | minor | Portal Klien — Satu Akun Semua Layanan | Task 94 | ✅ Rilis |
 | 86 | **[1.62.0](#v1-62-0)** | 2026-12-16 | minor | Bahasa Utuh — Seksi Pajak & PMI untuk 28 Bahasa | Task 93 | ✅ Rilis |

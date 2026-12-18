@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.65.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.66.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.65.0 ("Asisten Perizinan RAG": chat RIZKI 3.0 — jawaban bersumber korpus 2.791 dokumen situs (1.018 layanan orderable + 1.559 KBLI 2025 + 214 glosarium) dgn sitasi [Sx]/[Kx]/[Gx] + anti-halusinasi 4 lapis; rilis sebelumnya: v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar" — 5 tier refund 45 hari kerja→24 bulan + 14 pasal + dewan pakar; v1.63.0 "Portal Klien" — akun klien tanpa gateway; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.66.0 ("Sambutan Otomatis": mesin onboarding email otomatis — kurikulum 5 email mengirim seluruh materi Kursus Perizinan 7 Hari + bonus checklist PDF, jadwal 0/1/3/5/7 hari dgn anti-spam & berhenti 1 klik, Resend env-gated fail-closed; rilis sebelumnya: v1.65.0 "Asisten Perizinan RAG" — chat RIZKI 3.0 bersumber korpus 2.791 dokumen situs dgn sitasi & anti-halusinasi 4 lapis; v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar"; v1.63.0 "Portal Klien"; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -119,7 +119,7 @@
 | Galeri kantor dan tim | <code>office-gallery.tsx</code>, <code>team.tsx</code> |
 | Perbandingan layanan dan testimoni | <code>comparison.tsx</code>, <code>testimonials.tsx</code>, <code>src/app/testimoni/</code> |
 | Kalkulator biaya | <code>cost-calculator.tsx</code>, <code>src/app/kalkulator/</code> |
-| Kursus email | <code>email-course.tsx</code>, API subscribe |
+| Kursus email (onboarding otomatis) | <code>email-course.tsx</code> + mesin <code>src/lib/onboarding.ts</code> (kurikulum 5 email, jadwal 0/1/3/5/7 hari, anti-spam, berhenti 1 klik <code>/api/unsubscribe</code> → <code>/berhenti-kursus</code>, bonus <code>public/checklist-47-izin.pdf</code>) — aktif otomatis begitu <code>RESEND_API_KEY</code> terisi |
 | Hub wilayah | <code>src/app/wilayah/</code>, <code>src/lib/kabkota-data.ts</code>, generator katalog |
 | Ekosistem akreditasi IATA (14 URL) | Pillar <code>/layanan/iata-accreditation</code>, produk <code>iata-golite/gostandard/goglobal</code>, konversi <code>/konsultasi-iata</code> + <code>/cek-kelayakan-iata</code>, 8 panduan <code>/panduan/iata-*</code> — satu sumber harga <code>src/lib/iata.ts</code>, OG image programatik, motion CSS-first |
 | Trilogi sertifikasi travel (4 URL) | <code>/layanan/sertifikasi-ppiu</code> (umrah, Rp20 jt) · <code>/layanan/sertifikasi-pihk</code> (haji khusus, Rp25 jt) · <code>/layanan/sertifikasi-bpw</code> (TDA, Rp15 jt) · <code>/konsultasi-sertifikasi-travel</code> — satu sumber <code>src/lib/sertifikasi-travel.ts</code>, renderer <code>components/sertifikasi/</code>, JSON-LD Service/Offer/FAQPage, GA4 <code>CertTrackLink</code>, integrasi katalog sertifikasi (46 layanan × 38 provinsi) |
@@ -282,6 +282,8 @@ Berikut rute utama yang terlihat pada App Router. Halaman dinamis menggunakan pa
 | <code>/admin</code> | Login dan dashboard admin |
 | <code>/api/admin/*</code> | Endpoint operasional admin |
 | <code>/api/cron/followup</code> | Pemicu sweep follow-up yang dilindungi secret |
+| <code>/api/cron/onboarding</code> | Pemicu sweep onboarding email (Bearer <code>CRON_SECRET</code>, fail-closed) |
+| <code>/api/unsubscribe</code> | Berhenti kursus email 1 klik → redirect <code>/berhenti-kursus</code> (anti user-enumeration) |
 
 ---
 
@@ -640,7 +642,7 @@ Endpoint API berada di <code>src/app/api/</code>. Daftar di bawah adalah indeks 
 | <code>POST</code> | <code>/api/license-checker</code> | Pemeriksaan izin |
 | <code>POST</code> | <code>/api/document-checker</code> | Pemeriksaan dokumen |
 | <code>POST</code> | <code>/api/roadmap</code> | Permintaan roadmap |
-| <code>POST</code> | <code>/api/subscribe</code> | Pendaftaran subscriber/kursus email |
+| <code>POST</code> | <code>/api/subscribe</code> | Pendaftaran subscriber/kursus email + pemicu materi Hari 1 (fire-and-forget) |
 
 ### Pembayaran
 
@@ -682,6 +684,8 @@ Endpoint API berada di <code>src/app/api/</code>. Daftar di bawah adalah indeks 
 | <code>/api/sitemap-index</code> | Sitemap index sumber |
 | <code>/api/indexnow</code> | Integrasi IndexNow |
 | <code>/api/cron/followup</code> | Trigger follow-up yang dilindungi secret |
+| <code>/api/cron/onboarding</code> | Trigger onboarding email sweep yang dilindungi secret |
+| <code>/api/unsubscribe</code> | Unsubscribe kursus email (redirect ke halaman konfirmasi) |
 
 Untuk mengubah kontrak request/response, periksa route handler terkait sebelum memperbarui dokumentasi atau client. Jangan menyimpulkan metode HTTP atau bentuk payload hanya dari nama endpoint.
 
@@ -782,6 +786,7 @@ Lihat hasil aktual di tab **Actions** repository. Status hijau pada sebuah commi
 | <code>npm run db:verify</code> | Verifikasi kontrak database |
 | <code>npm run db:smoke</code> | Smoke test akses Prisma |
 | <code>npm run test:followup</code> | Verifikasi alur follow-up |
+| <code>npm run test:onboarding</code> | Verifikasi mesin onboarding email (kurikulum, jadwal, state, wiring, PDF) |
 | <code>npx tsx scripts/verify-kabkota.ts</code> | Pemeriksaan data kabupaten/kota |
 | <code>npx tsx scripts/smoke-city-hubs.ts</code> | Pemeriksaan hub kota |
 | <code>npx tsx scripts/verify-editorial.ts</code> | Pemeriksaan editorial |

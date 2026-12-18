@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { enforceRateLimit } from "@/lib/api-rate-limit";
 import { db } from "@/lib/db";
+import { startOnboarding } from "@/lib/onboarding";
 
 // ============================================================
 // PUSATPERIZINAN.COM — API Kursus Email 7 Hari (lead nurturing)
 // POST: daftar subscriber baru (anti-duplikat via email upsert)
+//       + mesin onboarding otomatis mengirim Materi Hari 1 segera
+//       (langkah 18 ROADMAP-99 — fire-and-forget, tak pernah
+//       menunda/gagal-kan pendaftaran)
 // GET : jumlah subscriber (social proof)
 // ============================================================
 
@@ -59,6 +63,16 @@ export async function POST(req: NextRequest) {
       where: { email },
       update: { name, ...(whatsapp ? { whatsapp } : {}) },
       create: { name, email, whatsapp, source: "email-course" },
+    });
+
+    // Langkah 18 ROADMAP-99 — janji UI "Materi Hari 1 sedang meluncur"
+    // kini BENAR-BENAR dikirim. Fire-and-forget: kegagalan email tidak
+    // boleh menggagalkan pendaftaran (dijamin try/catch di dalam).
+    void startOnboarding({
+      id: subscriber.id,
+      name,
+      email,
+      whatsapp,
     });
 
     return NextResponse.json({

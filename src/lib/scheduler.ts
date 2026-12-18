@@ -19,6 +19,7 @@
 
 import { sweepFollowUps } from "./followup";
 import { sweepAbandonedCheckouts } from "./recovery";
+import { sweepOnboarding } from "./onboarding";
 
 /** Guard proses panjang: interval hanya pernah dipasang sekali. */
 let started = false;
@@ -84,6 +85,20 @@ export function startFollowUpScheduler(): void {
     } catch (e) {
       console.error("[detak-jantung] sweep recovery gagal (denyut berikutnya lanjut):", e);
     }
+
+    // ---- Sweep onboarding email (langkah 18, Task 97) — denyut sama,
+    //      kegagalan tidak pernah mengganggu sweep lain / denyut berikutnya.
+    //      Tanpa RESEND_API_KEY = menunggu (fail-closed, nol attempt). ----
+    try {
+      const r = await sweepOnboarding();
+      if (r.sent > 0 || r.failed > 0 || r.skippedNoKey > 0) {
+        console.log(
+          `[detak-jantung] sweep onboarding: scan=${r.scanned} sent=${r.sent} gagal=${r.failed} no-key=${r.skippedNoKey}${r.skippedConcurrent ? " (denyut lain sedang jalan)" : ""}`
+        );
+      }
+    } catch (e) {
+      console.error("[detak-jantung] sweep onboarding gagal (denyut berikutnya lanjut):", e);
+    }
   };
 
   // Denyut pertama 25 detik pasca-boot — beri waktu Prisma/DB siap.
@@ -91,6 +106,6 @@ export function startFollowUpScheduler(): void {
   setInterval(() => void tick(), Math.round(minutes * 60_000));
 
   console.log(
-    `[detak-jantung] ON — sweep follow-up + pemulihan checkout otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
+    `[detak-jantung] ON — sweep follow-up + pemulihan checkout + onboarding email otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
   );
 }

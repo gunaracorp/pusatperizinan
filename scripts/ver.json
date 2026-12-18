@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.65.0",
-    "label": "v1.65.0 — Asisten Perizinan RAG",
-    "releaseName": "Asisten Perizinan RAG",
+    "current": "1.66.0",
+    "label": "v1.66.0 — Sambutan Otomatis",
+    "releaseName": "Sambutan Otomatis",
     "releasedAt": "2026-12-18",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,22 +35,36 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 89,
+    "total": 90,
     "current": {
-      "version": "1.65.0",
+      "version": "1.66.0",
       "date": "2026-12-18",
       "type": "minor",
-      "name": "Asisten Perizinan RAG",
-      "taskId": "96",
+      "name": "Sambutan Otomatis",
+      "taskId": "97",
       "highlights": [
-        "ROADMAP-99 langkah 54 PENUH: engine RAG baru src/lib/rag.ts — korpus pengetahuan 2.791 dokumen (1.018 layanan orderable PACKAGES+KATALOG v2/v3 + 1.559 kode KBLI 2025 dgn deskripsi/cakupan/keywords + 214 istilah glosarium dgn definisi & dasar hukum), indeks in-memory lazy singleton, nol IO, nol biaya API.",
-        "Retrieval deterministik: tokenizer Indonesia + stopword domain + kamus sinonim kurasi 100+ entri (skincare→BPOM kosmetik, kafe→kedai minuman, dll) + toleransi typo Levenshtein + bonus frasa — latensi terukur rata-rata ±10 ms (max 14,2 ms), kueri sama → hasil identik (tie-break urutan korpus stabil).",
-        "Chat RIZKI 3.0 (POST /api/chat): blok 'SUMBER PENGETAHUAN SERVER (RAG)' menyuntikkan 8 layanan + 6 KBLI + 4 glosarium paling relevan ke system prompt tiap giliran, lengkap kode/harga/duration/link checkout server-truth + 6 ATURAN GROUNDING — model WAJIB mengutip sumber [Sx]/[Kx]/[Gx] dan dilarang mengarang kode di luar blok (E2E: jawaban memuat sitasi & harga persis).",
-        "Anti-halusinasi 4 lapis: (1) grounding rules di prompt, (2) link /checkout?paket= tervalidasi PACKAGES/katalog (warisan v1.45.0), (3) BARU: link /kbli/ & /glosarium/ tervalidasi slug-set resmi — slug fiktif dilucuti jadi teks, (4) BARU: kode KBLI berkonteks ('KBLI 99999') wajib ada di 1.559 kode resmi — kode fiktif diganti 'dari tim kami', angka tanpa konteks tak tersentuh.",
-        "verify-rag.ts baru: 34 asersi PASS — integritas korpus (kode KBLI unik 1.559/1.559), kualitas retrieval 8 kueri populer, kontrak blok grounding, sanitizer 4 jalur, determinisme & latensi; FIX checker stale verify-order-cta.ts (afterInteractive→lazyOnload+consent, sinkron Task 80) sehingga suite QA tak false-fail lagi."
+        "ROADMAP-99 langkah 18 PENUH: mesin onboarding email otomatis (src/lib/onboarding.ts) melunasi janji UI landing yang belum pernah dikirim — subscriber Kursus Perizinan 7 Hari kini benar-benar menerima materi: kurikulum 5 email yang mengirim seluruh Hari 1-7 janji UI + bonus (jadwal 0/1/3/5/7 hari, audit kepatuhan gratis sebagai hook CTA tiap email).",
+        "Pengirim Resend env-gated fail-closed (pola notify.ts) + state .data/onboarding-state.json atomik (pola coupons.ts, TANPA model Prisma baru — kontrak ter-hash-gate) + audit trail NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam antar email, retry backoff 6 jam, kap 25 email/denyut) sehingga backlog lama menetes aman.",
+        "Berhenti 1 klik sesuai janji UI: GET /api/unsubscribe (anti user-enumeration) → halaman /berhenti-kursus noindex; re-pendaftaran eksplisit = konsen baru (kursus mulai ulang); cron GET/POST /api/cron/onboarding fail-closed Bearer CRON_SECRET (pola P-01/P-02) + sweep onboarding menyatu detak jantung (try/catch terpisah).",
+        "Bonus PDF nyata: public/checklist-47-izin.pdf — Checklist 47 Izin per Sektor (8 sektor) dari item katalog NYATA situs, generator reproducible scripts/gen-checklist-47.py — janji UI 'Bonus Hari ke-8: Template Checklist 47 Izin per Sektor (PDF)' TERPENUHI.",
+        "QA: scripts/verify-onboarding.ts 118 PASS / 0 FAIL (kurikulum paritas UI, render, jadwal deterministik, state IO, wiring, PDF, integrasi DB ringan + cleanup); tsc 0, eslint 0, build SUCCESS, E2E penuh (subscribe→state→attempt→unsub→cron 401/200→PDF), regresi 12 suite hijau."
       ]
     },
     "history": [
+      {
+        "version": "1.66.0",
+        "date": "2026-12-18",
+        "type": "minor",
+        "name": "Sambutan Otomatis",
+        "taskId": "97",
+        "highlights": [
+          "ROADMAP-99 langkah 18 PENUH: mesin onboarding email otomatis (src/lib/onboarding.ts) melunasi janji UI landing yang belum pernah dikirim — subscriber Kursus Perizinan 7 Hari kini benar-benar menerima materi: kurikulum 5 email yang mengirim seluruh Hari 1-7 janji UI + bonus (jadwal 0/1/3/5/7 hari, audit kepatuhan gratis sebagai hook CTA tiap email).",
+          "Pengirim Resend env-gated fail-closed (pola notify.ts) + state .data/onboarding-state.json atomik (pola coupons.ts, TANPA model Prisma baru — kontrak ter-hash-gate) + audit trail NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam antar email, retry backoff 6 jam, kap 25 email/denyut) sehingga backlog lama menetes aman.",
+          "Berhenti 1 klik sesuai janji UI: GET /api/unsubscribe (anti user-enumeration) → halaman /berhenti-kursus noindex; re-pendaftaran eksplisit = konsen baru (kursus mulai ulang); cron GET/POST /api/cron/onboarding fail-closed Bearer CRON_SECRET (pola P-01/P-02) + sweep onboarding menyatu detak jantung (try/catch terpisah).",
+          "Bonus PDF nyata: public/checklist-47-izin.pdf — Checklist 47 Izin per Sektor (8 sektor) dari item katalog NYATA situs, generator reproducible scripts/gen-checklist-47.py — janji UI 'Bonus Hari ke-8: Template Checklist 47 Izin per Sektor (PDF)' TERPENUHI.",
+          "QA: scripts/verify-onboarding.ts 118 PASS / 0 FAIL (kurikulum paritas UI, render, jadwal deterministik, state IO, wiring, PDF, integrasi DB ringan + cleanup); tsc 0, eslint 0, build SUCCESS, E2E penuh (subscribe→state→attempt→unsub→cron 401/200→PDF), regresi 12 suite hijau."
+        ]
+      },
       {
         "version": "1.65.0",
         "date": "2026-12-18",
