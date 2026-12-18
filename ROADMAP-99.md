@@ -6,8 +6,8 @@
 ### 🏆 ROADMAP 99 PERFECT — Penyempurnaan Menuju Nomor #1 Dunia
 
 <img src="https://img.shields.io/badge/Status_%F0%9F%93%8B_TERSIMPAN%E2%80%94JANGAN_DIJALANKAN_OTOMATIS-f59e0b?style=for-the-badge" alt="Status: Tersimpan"/>
-<img src="https://img.shields.io/badge/Total_Langkah-99-059669?style=for-the-badge" alt="99 langkah"/>
-<img src="https://img.shields.io/badge/Fase-12-10b981?style=for-the-badge" alt="12 fase"/>
+<img src="https://img.shields.io/badge/Total_Langkah-105-059669?style=for-the-badge" alt="105 langkah"/>
+<img src="https://img.shields.io/badge/Fase-13-10b981?style=for-the-badge" alt="13 fase"/>
 <img src="https://img.shields.io/badge/Target-%231_Dunia-000000?style=for-the-badge" alt="Target #1 dunia"/>
 
 *Dibuat oleh Z.ai Code sebagai **Master Polymath · Sage Universal · The Ultimate Problem Solver***
@@ -23,6 +23,7 @@
 > 2. **Cara membuka:** kapan pun ingin mulai, buka file ini → pilih item `P0` teratas yang belum dicentang → kerjakan **satu item per satu sesi** → centang kotaknya `- [x]` → catat ke `WORKLOG.md` (format `Task ID / Agent / Task / Work Log / Stage Summary` + tag `🏷️ Rilis vX.Y.Z`).
 > 3. **Definisi selesai** tiap item: lint 0 error + terverifikasi di browser (agent-browser) + dicatat di `WORKLOG.md` + dirilis sebagai **versi baru** (checklist: `CHANGELOG.md § Aturan Versioning`). Tanpa empat itu, kotak tidak boleh dicentang.
 > 4. Urutan boleh digeser, tapi **Quick Wins Top-10 (Tabel A) adalah awal yang terbaik** karena dampak revenue paling langsung.
+> 5. **Ekspansi peta (Task 98, 2026-12-18):** atas arahan owner, peta diperluas **99 → 105 langkah** dengan **FASE 13 — ERP & CRM Seluruh Karyawan (langkah 100–105)**. CRM sudah lama masuk peta (FASE 8 "Ops, CRM & Automasi Internal" — langkah 61, 65, 66, 87); **ERP** (sistem manajemen internal seluruh karyawan: HR, payroll, operasi, keuangan internal) belum punya satu pun langkah — kini dilengkapi. Merek & nama file "ROADMAP-99" dipertahankan sebagai identitas; seluruh hitungan kini berbasis **105** dan dijaga mesin `scripts/verify-roadmap.mjs`.
 
 ---
 
@@ -65,7 +66,7 @@
 |---|---|---|---|
 | **H1 — Uang Masuk** | Bulan 1–3 | Monetisasi + konversi + data analitik | 1, 2, 3 |
 | **H2 — Dominasi** | Bulan 3–9 | SEO nasional, konten authority, trust, produk | 4, 5, 6, 7 |
-| **H3 — Imperium** | Bulan 9–18 | Ops, ekspansi, AI advantage, world-class finishing | 8, 9, 10, 11, 12 |
+| **H3 — Imperium** | Bulan 9–18 | Ops, ERP & Company OS, ekspansi, AI advantage, world-class finishing | 8, 9, 10, 11, 12, 13 |
 
 ---
 
@@ -102,11 +103,11 @@
 
 ## 📅 FASE 4 — SEO Dominasi Nasional — langkah 23–34
 
-- [x] **23.** Schema **FAQPage + HowTo** di 1.500 halaman detail (banyak yang belum punya). `🔥🔥 · 🟡 · P1`
-- [x] **24.** **Internal linking engine otomatis**: related services, breadcrumb, tautan kategori — dilakukan programatik dari katalog. `🔥🔥 · 🟡 · P1`
+- [x] **23.** Schema **FAQPage + HowTo** di 1.500 halaman detail (banyak yang belum punya). `🔥🔥 · 🟡 · P1` — ✅ **v1.5.0 "SEO Titan" (2026-10-24, Task 21): modul src/lib/catalog/detail-seo.ts — 5 FAQ + 5 langkah proses deterministik FNV-1a per layanan, schema digabung ke @graph di 1.000 halaman v2/v3 + halaman v1**
+- [x] **24.** **Internal linking engine otomatis**: related services, breadcrumb, tautan kategori — dilakukan programatik dari katalog. `🔥🔥 · 🟡 · P1` — ✅ **v1.5.0 "SEO Titan" (2026-10-24, Task 21): engine "Urus X dari Mana Saja" — 6 hub provinsi /layanan/wilayah/<prov> per kode layanan + link induk /wilayah (diperluas v1.6.0: 38 provinsi + 516 kab/kota)**
 - [x] **25.** **Halaman level kota** (±500 kota/kab) di bawah `/wilayah/[provinsi]/[kota]` — gandakan permukaan SEO lokal. `🔥🔥🔥 · 🔴 · P2` — ✅ **v1.6.0 "Peta Nusantara" (2026-10-25): 514 kab/kota resmi + 2 alias = 516 hub live (+422 URL), data terverifikasi BPS/Wikipedia, /wilayah jadi engine internal-linking, sitemap hubs 137→559**
-- [x] **26.** **EEAT penuh**: halaman redaksi, profil penulis, `author` schema, kebijakan editorial. `🔥 · 🟢 · P1`
-- [x] **27.** **Optimasi featured snippet**: jawaban inti 40–60 kata tepat di atas konten setiap halaman. `🔥🔥 · 🟡 · P2`
+- [x] **26.** **EEAT penuh**: halaman redaksi, profil penulis, `author` schema, kebijakan editorial. `🔥 · 🟢 · P1` — ✅ **v1.5.0 "SEO Titan" (2026-10-24, Task 21): author Person diperkaya (url → /#tim, knowsAbout per kategori, speakable, isPartOf) — halaman tim & kebijakan redaksi penuh menyusul v1.40.0 (langkah 47)**
+- [x] **27.** **Optimasi featured snippet**: jawaban inti 40–60 kata tepat di atas konten setiap halaman. `🔥🔥 · 🟡 · P2` — ✅ **v1.5.0 "SEO Titan" (2026-10-24, Task 21): blok "Ringkasan Cepat" 55 kata + dl biaya/estimasi/penerbit di 1.000 halaman detail**
 - [ ] **28.** **Indexing API** (Google Indexing Connector) — halaman baru terindeks < 24 jam. `🔥 · 🟡 · P2`
 - [ ] **29.** **Audit cannibalization keyword** via GSC API + konsolidasi halaman yang saling makan. `🔥🔥 · 🟡 · P2`
 - [ ] **30.** **A/B meta title CTR-driven** — revisi title/description dari data Search Console per template. `🔥 · 🟡 · P2`
@@ -153,7 +154,7 @@
 ## 📅 FASE 8 — Ops, CRM & Automasi Internal — langkah 61–68
 
 - [ ] **61.** **CRM pipeline kanban** + auto-assignment lead ke tim (perluas modul admin yang ada). `🔥🔥 · 🟡 · P1`
-- [x] **62.** **Notifikasi ops real-time** ke grup WhatsApp/Slack internal (order baru, pembayaran masuk). `🔥🔥 · 🟢 · P1` — ✅ **Terverifikasi penuh di v1.15.0 (2026-10-28): notifyOrder("PENDING") dari /api/payment/create + notifyOrder("PAID") dari applyOrderStatus (pintu tunggal webhooks Midtrans/Tripay/status-polling/demo-pay) — Telegram (grup-capable via chat_id) + WA gateway (Fonnte/Wablas), NotificationLog + retry + panel uji kirim di Mission Control → Notifikasi; env fallback TELEGRAM_BOT_TOKEN/CHAT_ID, FONNTE_TOKEN/WHATSAPP_TARGET**
+- [x] **62.** **Notifikasi ops real-time** ke grup WhatsApp/Slack internal (order baru, pembayaran masuk). `🔥🔥 · 🟢 · P1` — ✅ **v1.15.0 "Mesin Kepercayaan" (2026-10-28): terverifikasi penuh — notifyOrder("PENDING") dari /api/payment/create + notifyOrder("PAID") dari applyOrderStatus (pintu tunggal webhooks Midtrans/Tripay/status-polling/demo-pay) — Telegram (grup-capable via chat_id) + WA gateway (Fonnte/Wablas), NotificationLog + retry + panel uji kirim di Mission Control → Notifikasi; env fallback TELEGRAM_BOT_TOKEN/CHAT_ID, FONNTE_TOKEN/WHATSAPP_TARGET**
 - [x] **63.** **SOP & SLA terukur per layanan** + checklist QA sebelum serah terima ke klien. `🔥 · 🟡 · P1` — ✅ **v1.57.0 "SLA Terukur & Lini Ekspansi" (2026-12-15): halaman /sla — tabel SLA 7 lini layanan (angka SAMA dengan janji di checkout/kepatuhan/Enterprise — tidak ada janji baru berbeda) + tahapan T0-T5 konsisten skema refund + checklist QA 10 titik serah terima (verifikasi keaslian portal instansi, kalender kewajiban, briefing, arsip 90 hari, konfirmasi tertulis) + eskalasi L1→L2→L3 dengan penalti; footer link**
 - [ ] **64.** **Upload dokumen klien yang aman** + OCR (ekstrak nama badan usaha, NIK, NPWP otomatis). `🔥🔥 · 🔴 · P2`
 - [ ] **65.** **Scheduler follow-up otomatis** berbasis perilaku lead (buka email, klik harga, WhatsApp reply). `🔥 · 🟡 · P2`
@@ -204,6 +205,17 @@
 - [ ] **98.** **Komunitas**: grup WhatsApp/LinkedIn per industri + meetup offline triwulanan. `🔥🔥 · 🟡 · P2`
 - [ ] **99.** **"Unicorn Perception" polish**: brand refresh menyeluruh, jingle audio branding, kolaborasi micro-influencer per industri. `🔥 · 🟡 · P3`
 
+## 📅 FASE 13 — ERP & CRM Seluruh Karyawan (Company OS) — langkah 100–105
+
+> 🆕 **Fase baru hasil arahan owner (Task 98, 2026-12-18)** — menjawab "kalau buat sistem manajemen untuk seluruh karyawan, namanya ERP atau CRM?": **ERP** = manajemen internal seluruh karyawan (HR, payroll, operasi, keuangan internal); **CRM** = manajemen lead & pelanggan — sudah ada di FASE 8 (langkah 61 kanban, 65 scheduler, 66 tiket, 87 AI reply) dan kini diperluas ke akun korporat (langkah 104). Sebagian besar modul hidup di dashboard **pusatperizinan.web.id** (arsitektur Task 75); repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).
+
+- [ ] **100.** **ERP — Modul HRIS & Organisasi**: master data seluruh karyawan (profil, kontrak, jabatan, struktur tim), absensi & cuti, arsip dokumen kepegawaian — patuh UU 13/2003 + UU PDP (data karyawan diperlakukan sebagai data pribadi dgn retensi & akses jelas). Hidup di dashboard pusatperizinan.web.id. `🔥🔥 · 🔴 · P2`
+- [ ] **101.** **ERP — Modul Payroll & Keuangan Internal**: penggajian + slip gaji, komisi afiliasi (langkah 77) & bonus tim, pencatatan biaya operasional, laporan arus kas bulanan sederhana — terpisah tegas dari metrik revenue klien (langkah 67) agar margin operasional terlihat jujur. `🔥🔥 · 🔴 · P2`
+- [ ] **102.** **ERP — Modul Operasi & Dispatch Order**: papan tugas per pesanan (assign ke karyawan/pakar KBLI), SLA per tugas menyambung /sla (langkah 63), KPI karyawan, arsip pekerjaan per order — dari "lead masuk" sampai "serah terima" semua ada pemiliknya. `🔥🔥 · 🟡 · P2`
+- [ ] **103.** **ERP — Modul Pengetahuan & SOP Karyawan**: onboarding karyawan baru (pola langkah 18 — versi internal), pusat SOP internal (langkah 63) & training tracker — target "karyawan baru produktif < 7 hari". `🔥 · 🟡 · P3`
+- [ ] **104.** **CRM — Modul Akun Korporat**: multi-kontak per badan usaha, riwayat interaksi lintas layanan & lintas entitas (≤5 badan usaha — lanjutan langkah 21), credit term & invoice termin, health-score klien; pelengkap kanban lead langkah 61 (pipeline lead ⇄ akun klien korporat). `🔥🔥 · 🟡 · P2`
+- [ ] **105.** **Company OS — satu atap**: HRIS + Payroll + Operasi + CRM tampil dalam satu Mission Control dgn role-based access (owner/manager/staff), audit trail seluruh tindakan karyawan, sinkron data lintas repo via kontrak skema ber-hash-gate (pola Task 77). `🔥🔥🔥 · 🔴 · P2`
+
 ---
 
 <a id="milestone-kuartalan"></a>
@@ -215,7 +227,7 @@
 | **Q1** | Uang masuk & data nyata | 1–8, 9–12, 17–19, 44–45, 47–48, 51–52, 61–62, 67–68, 71 | Pembayaran produksi aktif · GSC terverifikasi · 100 order online · MRR > Rp 10 jt |
 | **Q2** | Dominasi SEO & konten | 20–34, 35–43, 50, 53–55, 63–66, 69–76 | 500 halaman kota live · 30 artikel · backlink 50 domain · CWV hijau |
 | **Q3** | Ekspansi & otomasi | 13–16, 22, 46, 56–60, 64–66, 77–82, 85–92 | Program afiliasi jalan · 1.500 halaman diperkaya · AI Asisten RAG live |
-| **Q4** | World-class & imperium | 74, 80, 83–84, 88, 93–99 | Laporan transparansi rilis · DR drill lulus · 10 kota · brand refresh |
+| **Q4** | World-class & imperium | 74, 80, 83–84, 88, 93–105 | Laporan transparansi rilis · DR drill lulus · 10 kota · brand refresh · ERP & CRM seluruh karyawan (Company OS) |
 
 ---
 
@@ -234,9 +246,9 @@
 <div align="center">
 
 **Dokumen ini adalah janji strategis, bukan daftar impian.**
-Setiap langkah dibuat spesifik untuk arsitektur yang sudah ada: 1.500 layanan orderable, KepatuhanPRO MRR, CRM Admin 13 modul, 11.629 URL SEO, 30 bahasa, dan jalur static-export ke hosting produksi.
+Setiap langkah dibuat spesifik untuk arsitektur yang sudah ada: 1.500 layanan orderable, KepatuhanPRO MRR, CRM Admin 13 modul + ERP & CRM seluruh karyawan (FASE 13 — Company OS, dashboard pusatperizinan.web.id), 11.629 URL SEO, 30 bahasa, dan jalur static-export ke hosting produksi.
 
-📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.65.0 "Asisten Perizinan RAG"** · progres: **57/99 langkah penuh + 1 parsial (75 menunggu PSI produksi)**
+📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.67.0 "Company OS"** · progres: **55/105 langkah penuh + 1 parsial (75 menunggu PSI produksi)** — hitungan dijaga mesin `scripts/verify-roadmap.mjs` (Task 98: hitungan manual lama "58/99" ternyata over-count; dikoreksi dari kotak centang nyata: 55 ✅ + 1 ⏳)
 
 | Top | Strategi 3 Horison | Quick Wins |
 |---|---|---|

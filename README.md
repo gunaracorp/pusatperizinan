@@ -21,8 +21,8 @@
 
 ### ⚡ Urus Legalitas dan Kepatuhan Usaha dengan Lebih Terarah ⚡
 
-<a href="https://readme-typing-svg.demolab.com?font=Fira+Code:wght@500;700&size=20&duration=2800&pause=850&color=059669&center=true&vCenter=true&multiline=true&repeat=true&width=940&height=125&lines=30+bahasa+%C2%B7+3+katalog+layanan+%C2%B7+alat+bantu+AI;Next.js+16+%2B+React+19+%2B+TypeScript;ROADMAP+99+PERFECT+%C2%B7+12+FASE+%C2%B7+99+LANGKAH;Satu+codebase+%E2%86%92+Standalone+Node.js+%2B+Static+Export">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code:wght@500;700&size=20&duration=2800&pause=850&color=059669&center=true&vCenter=true&multiline=true&repeat=true&width=940&height=125&lines=30+bahasa+%C2%B7+3+katalog+layanan+%C2%B7+alat+bantu+AI;Next.js+16+%2B+React+19+%2B+TypeScript;ROADMAP+99+PERFECT+%C2%B7+12+FASE+%C2%B7+99+LANGKAH;Satu+codebase+%E2%86%92+Standalone+Node.js+%2B+Static+Export" alt="Animasi mengetik fitur PusatPerizinan.com"/>
+<a href="https://readme-typing-svg.demolab.com?font=Fira+Code:wght@500;700&size=20&duration=2800&pause=850&color=059669&center=true&vCenter=true&multiline=true&repeat=true&width=940&height=125&lines=30+bahasa+%C2%B7+3+katalog+layanan+%C2%B7+alat+bantu+AI;Next.js+16+%2B+React+19+%2B+TypeScript;ROADMAP+99+PERFECT+%C2%B7+13+FASE+%C2%B7+105+LANGKAH;Satu+codebase+%E2%86%92+Standalone+Node.js+%2B+Static+Export">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code:wght@500;700&size=20&duration=2800&pause=850&color=059669&center=true&vCenter=true&multiline=true&repeat=true&width=940&height=125&lines=30+bahasa+%C2%B7+3+katalog+layanan+%C2%B7+alat+bantu+AI;Next.js+16+%2B+React+19+%2B+TypeScript;ROADMAP+99+PERFECT+%C2%B7+13+FASE+%C2%B7+105+LANGKAH;Satu+codebase+%E2%86%92+Standalone+Node.js+%2B+Static+Export" alt="Animasi mengetik fitur PusatPerizinan.com"/>
 </a>
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.x-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
@@ -34,12 +34,12 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.66.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.67.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
-![Roadmap](https://img.shields.io/badge/Roadmap-12_Fase_%C2%B7_99_Langkah-7C3AED?style=flat-square)
+![Roadmap](https://img.shields.io/badge/Roadmap-13_Fase_%C2%B7_105_Langkah-7C3AED?style=flat-square)
 ![Animasi](https://img.shields.io/badge/Motion-Reduced_Motion_Siap-059669?style=flat-square)
 
 <br/>
@@ -71,7 +71,7 @@
 | [15. Keamanan](#15-keamanan-dan-data-produksi) | Rahasia, pembayaran, data klien |
 | [16. Dokumentasi](#16-dokumen-pendukung) | Panduan dan kontribusi |
 | [🎬 Sistem Desain & Animasi](#design-motion) | Banner animasi, motion UI, aksesibilitas, dan identitas visual |
-| [🏆 ROADMAP 99 PERFECT](#roadmap-99) | 99 langkah, 12 fase, Quick Wins, dan milestone |
+| [🏆 ROADMAP 99 PERFECT](#roadmap-99) | 105 langkah, 13 fase (diperluas: ERP & CRM), Quick Wins, dan milestone |
 | [FAQ Developer](#faq-developer) | Jawaban singkat untuk pengembangan |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:059669,50:10b981,100:f59e0b&height=4&section=footer&animation=twinkling" width="100%" alt="Pemisah animasi"/>
@@ -98,7 +98,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.66.0 ("Sambutan Otomatis": mesin onboarding email otomatis — kurikulum 5 email mengirim seluruh materi Kursus Perizinan 7 Hari + bonus checklist PDF, jadwal 0/1/3/5/7 hari dgn anti-spam & berhenti 1 klik, Resend env-gated fail-closed; rilis sebelumnya: v1.65.0 "Asisten Perizinan RAG" — chat RIZKI 3.0 bersumber korpus 2.791 dokumen situs dgn sitasi & anti-halusinasi 4 lapis; v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar"; v1.63.0 "Portal Klien"; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.67.0 ("Company OS": ROADMAP-99 diperluas **99 → 105 langkah** — FASE 13 baru "ERP & CRM Seluruh Karyawan" langkah 100–105 (ERP HRIS/Payroll/Operasi/SOP + CRM akun korporat + Company OS satu atap) + penjaga integritas peta `scripts/verify-roadmap.mjs`; rilis sebelumnya: v1.66.0 "Sambutan Otomatis" — mesin onboarding email otomatis (kurikulum 5 email mengirim seluruh materi Kursus Perizinan 7 Hari + bonus checklist PDF, jadwal 0/1/3/5/7 hari dgn anti-spam & berhenti 1 klik, Resend env-gated fail-closed); v1.65.0 "Asisten Perizinan RAG" — chat RIZKI 3.0 bersumber korpus 2.791 dokumen situs dgn sitasi & anti-halusinasi 4 lapis; v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar"; v1.63.0 "Portal Klien"; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -845,12 +845,12 @@ Saat melaporkan masalah, sertakan:
 
 <a id="roadmap-99"></a>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,30:059669,65:10b981,100:7c3aed&height=155&section=header&text=ROADMAP%2099%20PERFECT&fontSize=40&fontColor=ffffff&fontAlignY=35&desc=12%20Fase%20%7C%2099%20Langkah%20%7C%20Eksekusi%20Terukur&descSize=16&descAlignY=60&animation=twinkling" width="100%" alt="Roadmap 99 Perfect — banner animasi 12 fase dan 99 langkah"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,30:059669,65:10b981,100:7c3aed&height=155&section=header&text=ROADMAP%2099%20PERFECT&fontSize=40&fontColor=ffffff&fontAlignY=35&desc=13%20Fase%20%7C%20105%20Langkah%20%7C%20Eksekusi%20Terukur&descSize=16&descAlignY=60&animation=twinkling" width="100%" alt="Roadmap 99 Perfect — banner animasi 13 fase dan 105 langkah"/>
 
 <div align="center">
 
-[![99 Langkah](https://img.shields.io/badge/TOTAL-99_LANGKAH-059669?style=for-the-badge)](./ROADMAP-99.md)
-[![12 Fase](https://img.shields.io/badge/STRATEGI-12_FASE-7C3AED?style=for-the-badge)](./ROADMAP-99.md)
+[![99 Langkah](https://img.shields.io/badge/TOTAL-105_LANGKAH-059669?style=for-the-badge)](./ROADMAP-99.md)
+[![12 Fase](https://img.shields.io/badge/STRATEGI-13_FASE-7C3AED?style=for-the-badge)](./ROADMAP-99.md)
 [![Quick Wins](https://img.shields.io/badge/PRIORITAS-QUICK_WINS-f59e0b?style=for-the-badge)](./ROADMAP-99.md)
 [![Sumber Resmi](https://img.shields.io/badge/SUMBER_UTAMA-ROADMAP--99.md-0f172a?style=for-the-badge)](./ROADMAP-99.md)
 
@@ -862,7 +862,7 @@ Saat melaporkan masalah, sertakan:
 
 > **Aturan eksekusi:** roadmap merupakan peta rencana, bukan instruksi untuk menjalankan seluruh pekerjaan sekaligus. Pilih satu item prioritas, implementasikan, jalankan pengujian yang relevan, lalu sinkronkan <code>WORKLOG.md</code>, <code>CHANGELOG.md</code>, <code>package.json</code>, dan <code>src/lib/version.ts</code> sesuai standar proyek.
 
-### 12 fase — seluruh 99 langkah
+### 13 fase — seluruh 105 langkah
 
 | Fase | Fokus strategis | Cakupan langkah | Hasil yang dikejar |
 |---|---|---:|---|
@@ -878,6 +878,7 @@ Saat melaporkan masalah, sertakan:
 | **10** | Growth & Ekspansi Pasar | **77–84** | Kemitraan, referral, pasar baru, dan ekspansi layanan |
 | **11** | AI Advantage | **85–92** | Alat bantu AI untuk dokumen, regulasi, layanan, dan operasi internal |
 | **12** | World-Class Finishing | **93–99** | Transparansi, kesiapan enterprise, disaster recovery, komunitas, dan brand |
+| **13** | ERP & CRM Seluruh Karyawan (Company OS) | **100–105** | Manajemen internal seluruh karyawan — HRIS, payroll, operasi, SOP — plus akun korporat CRM dan satu atap Company OS |
 
 ### Quick Wins dan navigasi roadmap
 

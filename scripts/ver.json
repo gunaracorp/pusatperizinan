@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.66.0",
-    "label": "v1.66.0 — Sambutan Otomatis",
-    "releaseName": "Sambutan Otomatis",
+    "current": "1.67.0",
+    "label": "v1.67.0 — Company OS",
+    "releaseName": "Company OS",
     "releasedAt": "2026-12-18",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,22 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 90,
+    "total": 91,
     "current": {
-      "version": "1.66.0",
+      "version": "1.67.0",
       "date": "2026-12-18",
       "type": "minor",
-      "name": "Sambutan Otomatis",
-      "taskId": "97",
+      "name": "Company OS",
+      "taskId": "98",
       "highlights": [
-        "ROADMAP-99 langkah 18 PENUH: mesin onboarding email otomatis (src/lib/onboarding.ts) melunasi janji UI landing yang belum pernah dikirim — subscriber Kursus Perizinan 7 Hari kini benar-benar menerima materi: kurikulum 5 email yang mengirim seluruh Hari 1-7 janji UI + bonus (jadwal 0/1/3/5/7 hari, audit kepatuhan gratis sebagai hook CTA tiap email).",
-        "Pengirim Resend env-gated fail-closed (pola notify.ts) + state .data/onboarding-state.json atomik (pola coupons.ts, TANPA model Prisma baru — kontrak ter-hash-gate) + audit trail NotificationLog; anti-spam 3 lapis (MIN_GAP 20 jam antar email, retry backoff 6 jam, kap 25 email/denyut) sehingga backlog lama menetes aman.",
-        "Berhenti 1 klik sesuai janji UI: GET /api/unsubscribe (anti user-enumeration) → halaman /berhenti-kursus noindex; re-pendaftaran eksplisit = konsen baru (kursus mulai ulang); cron GET/POST /api/cron/onboarding fail-closed Bearer CRON_SECRET (pola P-01/P-02) + sweep onboarding menyatu detak jantung (try/catch terpisah).",
-        "Bonus PDF nyata: public/checklist-47-izin.pdf — Checklist 47 Izin per Sektor (8 sektor) dari item katalog NYATA situs, generator reproducible scripts/gen-checklist-47.py — janji UI 'Bonus Hari ke-8: Template Checklist 47 Izin per Sektor (PDF)' TERPENUHI.",
-        "QA: scripts/verify-onboarding.ts 118 PASS / 0 FAIL (kurikulum paritas UI, render, jadwal deterministik, state IO, wiring, PDF, integrasi DB ringan + cleanup); tsc 0, eslint 0, build SUCCESS, E2E penuh (subscribe→state→attempt→unsub→cron 401/200→PDF), regresi 12 suite hijau."
+        "ROADMAP-99 diperluas 99 → 105 langkah: FASE 13 baru 'ERP & CRM Seluruh Karyawan (Company OS)' langkah 100–105 — ERP HRIS & Organisasi (100), ERP Payroll & Keuangan Internal (101), ERP Operasi & Dispatch Order (102), ERP Pengetahuan & SOP Karyawan (103), CRM Akun Korporat (104), Company OS satu atap RBAC + audit trail (105); modul hidup di dashboard pusatperizinan.web.id (arsitektur Task 75), repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).",
+        "Menjawab arahan owner: manajemen untuk seluruh karyawan = ERP (belum pernah ada di peta — kini 4 langkah); CRM sudah lama masuk FASE 8 'Ops, CRM & Automasi Internal' (langkah 61, 65, 66, 87) dan kini diperluas ke akun korporat multi-entitas (langkah 104).",
+        "FIX QA: drift hitungan progres roadmap dilunasi — footer mengklaim '57/99' lalu '58/99' padahal kotak nyata 55 ✅ + 1 ⏳; 5 langkah ✅ tanpa anotasi rilis (#23/24/26/27 = v1.5.0 Task 21, #62 = v1.15.0) kini beranotasi; suite penjaga baru scripts/verify-roadmap.mjs (nol dependency) PASS: kontinuitas 1..105, badge/rentang fase/footer = kotak nyata, nol langkah yatim.",
+        "Sinkronisasi penuh: badge header Total Langkah 105 · Fase 13 · Strategi 3 Horison H3 + Tabel B Q4 memuat FASE 13 · footer roadmap kini v1.67.0 + progres 55/105 terverifikasi mesin · ver.json regen dari single source of truth."
       ]
     },
     "history": [
+      {
+        "version": "1.67.0",
+        "date": "2026-12-18",
+        "type": "minor",
+        "name": "Company OS",
+        "taskId": "98",
+        "highlights": [
+          "ROADMAP-99 diperluas 99 → 105 langkah: FASE 13 baru 'ERP & CRM Seluruh Karyawan (Company OS)' langkah 100–105 — ERP HRIS & Organisasi (100), ERP Payroll & Keuangan Internal (101), ERP Operasi & Dispatch Order (102), ERP Pengetahuan & SOP Karyawan (103), CRM Akun Korporat (104), Company OS satu atap RBAC + audit trail (105); modul hidup di dashboard pusatperizinan.web.id (arsitektur Task 75), repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).",
+          "Menjawab arahan owner: manajemen untuk seluruh karyawan = ERP (belum pernah ada di peta — kini 4 langkah); CRM sudah lama masuk FASE 8 'Ops, CRM & Automasi Internal' (langkah 61, 65, 66, 87) dan kini diperluas ke akun korporat multi-entitas (langkah 104).",
+          "FIX QA: drift hitungan progres roadmap dilunasi — footer mengklaim '57/99' lalu '58/99' padahal kotak nyata 55 ✅ + 1 ⏳; 5 langkah ✅ tanpa anotasi rilis (#23/24/26/27 = v1.5.0 Task 21, #62 = v1.15.0) kini beranotasi; suite penjaga baru scripts/verify-roadmap.mjs (nol dependency) PASS: kontinuitas 1..105, badge/rentang fase/footer = kotak nyata, nol langkah yatim.",
+          "Sinkronisasi penuh: badge header Total Langkah 105 · Fase 13 · Strategi 3 Horison H3 + Tabel B Q4 memuat FASE 13 · footer roadmap kini v1.67.0 + progres 55/105 terverifikasi mesin · ver.json regen dari single source of truth."
+        ]
+      },
       {
         "version": "1.66.0",
         "date": "2026-12-18",

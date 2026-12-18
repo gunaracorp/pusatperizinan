@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.66.0_Sambutan_Otomatis-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-66-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.67.0_Company_OS-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-67-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-90_(0.1.0_%E2%86%92_1.66.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-97_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.67.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-91_(0.1.0_%E2%86%92_1.67.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-98_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.68.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.66.0 — "Sambutan Otomatis"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.67.0 — "Company OS"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.67.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.68.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 90 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 91 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,27 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-67-0"></a>
+
+## 🪶 [1.67.0] — 2026-12-18 — 🏢 "Company OS — ERP & CRM Seluruh Karyawan" (Task 98)
+
+Peta jalan diperluas **99 → 105 langkah**: FASE 13 baru "ERP & CRM Seluruh Karyawan (Company OS)" — langkah 100–105. Menjawab pertanyaan owner: sistem manajemen untuk **seluruh karyawan = ERP**; manajemen lead & pelanggan = **CRM** — yang sudah lama masuk peta lewat FASE 8 "Ops, CRM & Automasi Internal" (langkah 61, 65, 66, 87). ERP belum punya satu pun langkah — kini dilengkapi.
+
+### ✨ Added
+- **FASE 13 — ERP & CRM Seluruh Karyawan** di `ROADMAP-99.md` (langkah 100–105): ERP HRIS & Organisasi (100) · ERP Payroll & Keuangan Internal (101) · ERP Operasi & Dispatch Order (102) · ERP Pengetahuan & SOP Karyawan (103) · CRM Akun Korporat (104) · Company OS satu atap dgn RBAC + audit trail (105) — modul hidup di dashboard `pusatperizinan.web.id` (arsitektur Task 75); repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).
+- Sinkronisasi peta: badge header **Total Langkah 105 · Fase 13** · Strategi 3 Horison H3 memuat fase 13 + fokus "ERP & Company OS" · Tabel B Q4 memuat langkah 93–105 + indikator "ERP & CRM seluruh karyawan" · catatan ekspansi di seksi "BACA INI DULU" butir 5.
+- **Suite QA baru `scripts/verify-roadmap.mjs`** (nol dependency) — penjaga integritas ROADMAP-99.md: kontinuitas nomor, badge/rentang fase/footer = kotak nyata, anotasi rilis wajib.
+
+### 🐛 Fixed
+- **Drift hitungan progres roadmap** (tertangkap penjaga baru): footer mengklaim "57/99" lalu "58/99 penuh" padahal kotak centang nyata **55 ✅ + 1 ⏳ parsial** — dikoreksi; kini footer dihitung dan dijaga mesin, bukan manual.
+- **5 langkah ✅ tanpa anotasi rilis** (#23, #24, #26, #27, #62) dilengkapi anotasi historis terverifikasi dari WORKLOG/CHANGELOG (v1.5.0 "SEO Titan" Task 21 · v1.15.0 "Mesin Kepercayaan") — sesuai aturan "Dokumen hidup: centang + bukti di samping item".
+- Footer roadmap masih menulis "v1.65.0" padahal aplikasi berjalan v1.66.0 — ikut tersinkron.
+
+### 🧪 QA
+- `node scripts/verify-roadmap.mjs` **PASS**: 105 langkah · 13 fase · kontinuitas 1..105 tanpa bolong/duplikat · badge = hitungan nyata · 13 rentang FASE cocok isinya · nol langkah yatim · footer 55/105 + 1 parsial = kotak nyata · 55 ✅ + 1 ⏳ beranotasi.
+- `tsc --noEmit` 0 error · `eslint .` 0 temuan · `ver.json` regen dari single source of truth (`npm run ver:gen`).
 
 ---
 <a id="v1-66-0"></a>
@@ -1775,11 +1796,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 90 Rilis
+## 🪜 Tabel Lengkap 91 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | **🟢 AKTIF — versi berjalan** |
+| 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | **🟢 AKTIF — versi berjalan** |
+| 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | ✅ Rilis |
 | 89 | **[1.65.0](#v1-65-0)** | 2026-12-18 | minor | Asisten Perizinan RAG | Task 96 | ✅ Rilis |
 | 88 | **[1.64.0](#v1-64-0)** | 2026-12-18 | minor | Ketentuan Refund Berjenjang & Dewan Pakar | Task 95 | ✅ Rilis |
 | 87 | **[1.63.0](#v1-63-0)** | 2026-12-16 | minor | Portal Klien — Satu Akun Semua Layanan | Task 94 | ✅ Rilis |

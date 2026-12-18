@@ -17,9 +17,9 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.66.0";
+export const APP_VERSION = "1.67.0";
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Sambutan Otomatis";
+export const RELEASE_NAME = "Company OS";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-18";
 /** Channel rilis: stable | beta | alpha. */
@@ -42,10 +42,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 90 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 91 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.67.0",
+      date: "2026-12-18",
+      type: "minor",
+      name: "Company OS",
+      taskId: "98",
+      highlights: [
+        "ROADMAP-99 diperluas 99 → 105 langkah: FASE 13 baru 'ERP & CRM Seluruh Karyawan (Company OS)' langkah 100–105 — ERP HRIS & Organisasi (100), ERP Payroll & Keuangan Internal (101), ERP Operasi & Dispatch Order (102), ERP Pengetahuan & SOP Karyawan (103), CRM Akun Korporat (104), Company OS satu atap RBAC + audit trail (105); modul hidup di dashboard pusatperizinan.web.id (arsitektur Task 75), repo ini tetap pemilik kontrak skema ber-hash-gate (pola Task 77).",
+        "Menjawab arahan owner: manajemen untuk seluruh karyawan = ERP (belum pernah ada di peta — kini 4 langkah); CRM sudah lama masuk FASE 8 'Ops, CRM & Automasi Internal' (langkah 61, 65, 66, 87) dan kini diperluas ke akun korporat multi-entitas (langkah 104).",
+        "FIX QA: drift hitungan progres roadmap dilunasi — footer mengklaim '57/99' lalu '58/99' padahal kotak nyata 55 ✅ + 1 ⏳; 5 langkah ✅ tanpa anotasi rilis (#23/24/26/27 = v1.5.0 Task 21, #62 = v1.15.0) kini beranotasi; suite penjaga baru scripts/verify-roadmap.mjs (nol dependency) PASS: kontinuitas 1..105, badge/rentang fase/footer = kotak nyata, nol langkah yatim.",
+        "Sinkronisasi penuh: badge header Total Langkah 105 · Fase 13 · Strategi 3 Horison H3 + Tabel B Q4 memuat FASE 13 · footer roadmap kini v1.67.0 + progres 55/105 terverifikasi mesin · ver.json regen dari single source of truth.",
+      ],
+    },
     {
       version: "1.66.0",
       date: "2026-12-18",
