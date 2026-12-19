@@ -93,6 +93,13 @@ const SECURITY_HEADERS: Array<{ key: string; value: string }> = [
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/orm-postgres"],
   output: "standalone",
+  // KATALOG v5 (kode PP-XXXX): konten penuh per halaman dibaca via fs
+  // (src/content/katalog-v5/<folder>/<slug>.json) saat prerender/ISR —
+  // daftarkan ke tracing agar file ikut ke artefak output standalone
+  // (tanpa ini, revalidasi ISR di server produksi gagal baca konten).
+  outputFileTracingIncludes: {
+    "/layanan/[...slug]": ["./src/content/katalog-v5/**/*.json"],
+  },
   // Hardening: jangan bocorkan stack/framework di header respons.
   poweredByHeader: false,
   // PERF-10: format gambar modern — AVIF lebih kecil ~20-30% dari WebP

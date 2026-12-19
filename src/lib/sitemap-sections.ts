@@ -13,6 +13,7 @@ import { CATEGORIES } from "@/lib/katalog-lengkap";
 import { ALL_LAYANAN_SLUGS } from "@/lib/layanan-500";
 import { KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
 import { KATALOG_V3_SLUGS } from "@/lib/katalog-v3";
+import { KATALOG_V5_INDEX } from "@/lib/katalog-v5";
 import { ALL_SEO_PAGES } from "@/lib/seo-pages";
 import { SITE_URL } from "@/lib/site";
 import { classifyPage } from "@/lib/seo-policy";
@@ -55,6 +56,7 @@ export const SITEMAP_SECTION_IDS = [
   "layanan500",
   "layanan-pp",
   "layanan-pp3",
+  "layanan-v5",
   "layanan-cms",
   "seo-expansion",
 ] as const;
@@ -123,6 +125,13 @@ export function buildSection(id: SitemapSectionId): Promise<SitemapEntry[]> | Si
     case "layanan-pp3":
       // KATALOG PRO v3 — 500 halaman detail PP3-XXX di /layanan/{slug}-pp3-*
       return KATALOG_V3_SLUGS.map((slug) => entry(`/layanan/${slug}`, "monthly", 0.85));
+    case "layanan-v5":
+      // KATALOG v5 (kode PP-XXXX) — 2.306 halaman layanan dari Excel
+      // (eks-arsip halaman-layanan/) yang kini dirender Next.js dengan
+      // design system situs. Konten penuh ≥1.600 kata per halaman.
+      return KATALOG_V5_INDEX.map((e) =>
+        entry(`/layanan/${e.slug}`, e.provinsi ? "weekly" : "monthly", 0.85),
+      );
     case "layanan-cms":
       // PP CONTENT OS Tahap 1 (v1.43.0) — layanan yang dikelola Mission Control.
       // Safe DB read (fallback kosong bila DB tak tersedia — build tak pernah crash).

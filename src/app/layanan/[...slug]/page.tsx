@@ -51,6 +51,9 @@ import { geoMetaForSlug } from "@/lib/geo";
 import { resolveKatalogV2, KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
 import { KatalogV2Detail } from "@/components/catalog/katalog-v2-detail";
 import { resolveKatalogV3, KATALOG_V3_SLUGS } from "@/lib/katalog-v3";
+import { loadKatalogV5Page, resolveKatalogV5, KATALOG_V5_SLUGS } from "@/lib/katalog-v5";
+import { KatalogV5Detail } from "@/components/catalog/katalog-v5-detail";
+import { SITE_NAME } from "@/lib/site";
 import { safeGetCmsServiceBySlug } from "@/lib/content-cms";
 import { CmsServiceDetail } from "@/components/catalog/cms-service-detail";
 // OG image dinamis via /api/og — file-convention opengraph-image di
@@ -87,7 +90,15 @@ export function generateStaticParams(): { slug: string[] }[] {
   //   · 500 Katalog Premium v2 (PP-XXX) + 500 Katalog Pro v3 (PP3-XXX)
   // Matriks wilayah/kota/VO/negara (~6.900 path, dulu ±20 GB artefak)
   // kini on-demand + ISR 300 s — URL, metadata & sitemap tidak berubah.
-  const paths = [...getCoreSlugs(), ...getHubSlugs(), ...KATALOG_V2_SLUGS, ...KATALOG_V3_SLUGS];
+  const paths = [
+    ...getCoreSlugs(),
+    ...getHubSlugs(),
+    ...KATALOG_V2_SLUGS,
+    ...KATALOG_V3_SLUGS,
+    // KATALOG v5 (kode PP-XXXX) — 2.306 layanan Excel, konten penuh
+    // dimuat on-demand dari src/content/katalog-v5/ saat prerender.
+    ...KATALOG_V5_SLUGS,
+  ];
   return paths.map((path) => ({ slug: path.split("/") }));
 }
 
@@ -137,6 +148,68 @@ export async function generateMetadata({
         images: [{ url: ogImageUrl({ title: `${v3.name} (${v3.code})`, subtitle: `Diterbitkan ${v3.authority} — pendampingan penuh hingga terbit.`, category: "Layanan Perizinan" }), width: 1200, height: 630, alt: v3.name }],
       },
       twitter: { card: "summary_large_image", title, description, images: [ogImageUrl({ title: `${v3.name} (${v3.code})`, category: "Layanan Perizinan" })] },
+    };
+  }
+
+  // KATALOG v5 (kode PP-XXXX, 2.306 layanan dari Excel — eks arsip
+  // halaman-layanan/): dataset statis, resolve SETELAH v2/v3 dan
+  // SEBELUM CMS agar URL statis selalu menang (konvensi repo).
+  // Metadata penuh: judul kurasi (absolute — sudah memuat situs),
+  // deskripsi 140-165 char, keywords intent (biaya/syarat/jasa +
+  // provinsi), canonical+hreflang, OG/Twitter, index.
+  const v5idx = page || v2 || v3 ? undefined : resolveKatalogV5(slug.join("/"));
+  if (v5idx) {
+    const fmt = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
+    const name = v5idx.name;
+    const nm = name.toLowerCase();
+    const title = v5idx.title || `${name} — Harga ${fmt.format(v5idx.price)} | ${SITE_NAME}`;
+    const description = v5idx.desc || `Pengurusan ${nm} mulai ${fmt.format(v5idx.price)} — syarat lengkap, alur jelas, pendampingan hingga terbit oleh ${SITE_NAME}.`;
+    const ogSubtitle = "Harga transparan, syarat lengkap, garansi 100% bila gagal karena kesalahan kami.";
+    return {
+      title: { absolute: title },
+      description,
+      keywords: [
+        nm,
+        `jasa ${nm}`,
+        `biaya ${nm} 2026`,
+        `syarat ${nm}`,
+        ...(v5idx.provinsi
+          ? [`${nm} ${v5idx.provinsi.toLowerCase()}`, `${nm} di ${v5idx.provinsi}`]
+          : []),
+        ...(v5idx.kode ? [v5idx.kode] : []),
+      ],
+      alternates: langAlternates(`/layanan/${v5idx.slug}`),
+      openGraph: {
+        title,
+        description,
+        url: `/layanan/${v5idx.slug}`,
+        type: "article",
+        siteName: SITE_NAME,
+        locale: "id_ID",
+        images: [
+          {
+            url: ogImageUrl({
+              title: `${name}${v5idx.kode ? ` (${v5idx.kode})` : ""}`,
+              subtitle: ogSubtitle,
+              category: v5idx.kategori ?? "Layanan Perizinan",
+            }),
+            width: 1200,
+            height: 630,
+            alt: name,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [
+          ogImageUrl({
+            title: `${name}${v5idx.kode ? ` (${v5idx.kode})` : ""}`,
+            category: v5idx.kategori ?? "Layanan Perizinan",
+          }),
+        ],
+      },
     };
   }
 
@@ -589,8 +662,11 @@ export default async function ServiceDetailPage({
   // Katalog Pro v3 (PP3-XXX) — komponen detail bersama (v2/v3)
   const v3 = page ? undefined : resolveKatalogV3(slug.join("/"));
   if (v3) return <KatalogV2Detail service={v3} />;
+  // Katalog v5 (PP-XXXX) — 2.306 layanan Excel dengan design system situs
+  const v5 = !page && !v2 && !v3 ? await loadKatalogV5Page(slug.join("/")) : undefined;
+  if (v5) return <KatalogV5Detail p={v5} />;
   // PP CONTENT OS Tahap 1: layanan CMS (resolver terakhir — statis menang)
-  const cms = page || v2 || v3 ? undefined : await safeGetCmsServiceBySlug(slug.join("/"));
+  const cms = page || v2 || v3 || v5 ? undefined : await safeGetCmsServiceBySlug(slug.join("/"));
   if (cms) {
     if (cms.status !== "PUBLISHED") notFound();
     return <CmsServiceDetail service={cms} />;
