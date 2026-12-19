@@ -248,7 +248,7 @@
 **Dokumen ini adalah janji strategis, bukan daftar impian.**
 Setiap langkah dibuat spesifik untuk arsitektur yang sudah ada: 1.500 layanan orderable, KepatuhanPRO MRR, CRM Admin 13 modul + ERP & CRM seluruh karyawan (FASE 13 — Company OS, dashboard pusatperizinan.web.id), 11.629 URL SEO, 30 bahasa, dan jalur static-export ke hosting produksi.
 
-📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.69.0 "Payroll Internal"** · progres: **58/105 langkah penuh + 1 parsial (75 menunggu PSI produksi)** — hitungan dijaga mesin `scripts/verify-roadmap.mjs` (Task 98: hitungan manual lama "58/99" ternyata over-count; dikoreksi dari kotak centang nyata: 55 ✅ + 1 ⏳)
+📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.70.0 "Menyatu Sempurna"** · progres: **58/105 langkah penuh + 1 parsial (75 menunggu PSI produksi)** — hitungan dijaga mesin `scripts/verify-roadmap.mjs` (Task 98: hitungan manual lama "58/99" ternyata over-count; dikoreksi dari kotak centang nyata: 55 ✅ + 1 ⏳)
 
 | Top | Strategi 3 Horison | Quick Wins |
 |---|---|---|

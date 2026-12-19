@@ -92,7 +92,10 @@ const SECURITY_HEADERS: Array<{ key: string; value: string }> = [
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/orm-postgres"],
-  output: "standalone",
+  // output standalone = salinan node_modules ter-trace ke .next/standalone
+  // (±2-3 GB). Untuk smoke build CI berdisk kecil (PP_SMOKE_BUILD=1)
+  // standalone dimatikan — `next start` biasa tetap bisa diuji.
+  output: process.env.PP_SMOKE_BUILD === "1" ? undefined : "standalone",
   // KATALOG v5 (kode PP-XXXX): konten penuh per halaman dibaca via fs
   // (src/content/katalog-v5/<folder>/<slug>.json) saat prerender/ISR —
   // daftarkan ke tracing agar file ikut ke artefak output standalone

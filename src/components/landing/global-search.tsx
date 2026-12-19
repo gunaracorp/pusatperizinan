@@ -55,7 +55,7 @@ const POPULAR: { title: string; url: string; type: SearchItem["type"] }[] = [
   { title: "PT Perorangan", url: "/layanan/pt-perorangan", type: "katalog" },
   { title: "KBLI 2025 — database 1.559 kode", url: "/kbli", type: "kbli" },
   { title: "KepatuhanPRO (langganan bulanan)", url: "/kepatuhan-pro", type: "paket" },
-  { title: "Sertifikasi Halal", url: "/layanan/sertifikasi-halal", type: "katalog" },
+  { title: "Sertifikasi Halal", url: "/layanan/halal", type: "katalog" },
 ];
 
 export function GlobalSearch() {

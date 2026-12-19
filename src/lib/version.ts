@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.69.0";
+export const APP_VERSION = "1.70.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Payroll Internal";
+export const RELEASE_NAME = "Menyatu Sempurna";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-18";
+export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -43,10 +43,25 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 93 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 94 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.70.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Menyatu Sempurna",
+      taskId: "102",
+      highlights: [
+        "Perburuan bug full-scope atas permintaan owner ('fix semua bug … poles dengan animasi … readme dan worklog super sempurna'): 4.541 cacat data katalog v5 dilunasi — 412 judul SEO terpotong ('X di | pusatperizinan.com', nama wilayah hilang), 1.986 meta description terpotong keras di 160 char ('…dan seluruh.' / '…Konsultasi' / '…Harga mulai.'), 4.039 tautan 'Se-kategori' ke 26 slug hantu tanpa halaman (404) — seluruhnya diperbaiki deterministik via scripts/fix-katalog-v5-data.mjs + hasil lulus audit ulang 0/0/0.",
+        "Meta description v5 dibangun ulang dgn tangga template ≤160 char (kalimat utuh, keyword di depan, tahun 2026, harga 'mulai RpX', brand, provinsi 1.824/1.824 halaman wilayah); 320 deskripsi sehat dipertahankan; manifest halaman-layanan/hasil-produksi.csv diregenerasi sinkron.",
+        "Tiga tautan mati lintas-situs terlunasi (crawler 858 URL internal: awalnya 4 target 404): pencarian populer 'Sertifikasi Halal' → /layanan/halal, DPA + newsroom '/privasi' → /kebijakan-privasi (2 file, 3 titik).",
+        "Bahasa gerak disatukan ke seluruh halaman layanan: Reveal (IO + CSS compositor-only ~1KB, hormati prefers-reduced-motion) kini hidup di halaman katalog v1 (hero/fitur/syarat/timeline/sidebar) & HubPage (breadcrumb/hero/kartu anggota stagger/FAQ) menyatu dgn katalog v5 — html smooth-scroll motion-safe + micro-interaksi active:scale CTA (dinetralisir utk reduced-motion); verifikasi agent-browser 5 tipe halaman: nol error konsol, reveal menyala saat scroll (beranda 133 elemen, hub 41, detail lama 24, v5 73).",
+        "CI guard disk-kecil: knob build PP_PRERENDER_LIMIT (potong daftar prerender per-route utk smoke build; slug sisanya tetap on-demand ISR 300 s) + PP_SMOKE_BUILD=1 (skip output standalone ±2-3 GB + validasi postbuild) — build rilis penuh TIDAK berubah byte-nya.",
+        "QA bukti: tsc 0 · eslint 0 · build produksi SUKSES (smoke 1.553 halaman) · crawler 144 URL (nol 500, nol undefined/NaN, nol title kosong di HTML) · audit 858 tautan internal nol mati · verify-roadmap PASS · verify-reminders 82 · verify-onboarding 115 · verify-followup PASS · verify-glossary PASS · prisma contract+db verify PASS (38 tabel) · /sitemap/layanan-v5.xml 2.306 entri · /api/og PNG 1200×630 · /api/health ok.",
+      ],
+    },
     {
       version: "1.69.0",
       date: "2026-12-18",

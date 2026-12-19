@@ -103,7 +103,7 @@ export default function DpaPage() {
           </h1>
           <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">
             Kerangka komitmen pengendali–prosesor untuk seluruh layanan {LEGAL_ENTITY} — disusun mengacu UU No. 27/2022 (UU PDP) dan konsisten dengan {" "}
-            <Link href="/privasi" className="font-semibold text-primary hover:underline">Kebijakan Privasi</Link> yang berlaku di situs ini.
+            <Link href="/kebijakan-privasi" className="font-semibold text-primary hover:underline">Kebijakan Privasi</Link> yang berlaku di situs ini.
           </p>
         </div>
       </section>
@@ -169,7 +169,7 @@ export default function DpaPage() {
             >
               <FileSignature className="h-4 w-4" aria-hidden /> Minta DPA Tertandatangani
             </a>
-            <Link href="/privasi" className="inline-flex items-center gap-1.5 rounded-xl border border-primary/40 bg-card px-5 py-2.5 text-sm font-bold text-primary hover:bg-primary/10">
+            <Link href="/kebijakan-privasi" className="inline-flex items-center gap-1.5 rounded-xl border border-primary/40 bg-card px-5 py-2.5 text-sm font-bold text-primary hover:bg-primary/10">
               Baca Kebijakan Privasi
             </Link>
           </div>

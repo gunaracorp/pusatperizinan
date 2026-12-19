@@ -70,8 +70,14 @@ function copyDirectory(source, destination, label) {
 }
 
 // Vercel's builder manages its own deployment packaging.
-if (process.env.VERCEL === "1") {
-  console.log("↩️  VERCEL detected — custom standalone packaging skipped.");
+// PP_SMOKE_BUILD=1 (CI disk-kecil) juga melewati validasi standalone —
+// build smoke memakai `next start` biasa, bukan artefak rilis.
+if (process.env.VERCEL === "1" || process.env.PP_SMOKE_BUILD === "1") {
+  console.log(
+    process.env.VERCEL === "1"
+      ? "↩️  VERCEL detected — custom standalone packaging skipped."
+      : "↩️  PP_SMOKE_BUILD=1 — validasi standalone dilewati (smoke build CI).",
+  );
 } else {
   console.log("🔎 Validating Next.js standalone and Prisma artifacts...");
 

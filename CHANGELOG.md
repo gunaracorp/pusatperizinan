@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.69.0_Payroll_Internal-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-69-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.70.0_Menyatu_Sempurna-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-70-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-93_(0.1.0_%E2%86%92_1.69.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-101_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.70.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-94_(0.1.0_%E2%86%92_1.70.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-102_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.71.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.69.0 — "Payroll Internal"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.70.0 — "Menyatu Sempurna"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -414,6 +414,41 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-70-0"></a>
+
+## ✨ [1.70.0] — 2026-12-20 — 🧹 "Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI" (Task 102)
+
+Perburuan bug full-scope atas permintaan owner ("**fix semua bug yang ada, fix semua dan sempurnakan juga poles dengan animasi agar indah websiteku sayang please readme dan worklog super sempurnakan dengan sangat details god mode tier max**"). Nol perubahan URL — seluruh 11.898 URL terindeks aman; katalog v5 (2.306 halaman PP-XXXX) menjadi fokus penyucihan data.
+
+### 🐛 Fixed
+- **412 judul SEO terpotong** di katalog v5 — pola `"X di | pusatperizinan.com"` (nama wilayah hilang di `<title>`, warisan generator HTML lama; contoh: `Pendirian Perseroan Perorangan di | pusatperizinan.com` kini `Pendirian Perseroan Perorangan di Kepulauan Bangka Belitung | pusatperizinan.com`). Dibangun ulang utuh dari `name` resmi → index.json + file konten sinkron.
+- **1.986 meta description terpotong keras** di batas 160 char — ekor menggantung `"…dan seluruh."`, `"…Konsultasi"`, `"…Harga mulai."`, `"…kabupaten di."`, `"…com, mencakup."` (warisan generator lama). Deskripsi dibangun ulang **deterministik via tangga template 6 tingkat** (selalu ≤160 char, kalimat utuh, kata kunci di depan, tahun 2026, harga `mulai RpX`, brand, provinsi) — 1.824/1.824 halaman wilayah kini menyebut provinsi; 320 deskripsi sehat dipertahankan apa adanya.
+- **4.039 tautan terkait "Se-kategori" menunjuk 26 slug hantu** (target tak punya halaman di seluruh situs — 404: `pendirian-pt`, `pendirian-pt-pma`, `pendirian-pt-umum`, `pendirian-cv`, `halal-reguler`, `halal-self-declare`, `halal-logistik`, `pengukuhan-pkp`, `pelaporan-lkpm-berkala`, `pbg-rumah-sederhana`, `slf-rumah-usaha`, `hgu-pemberian-perpanjangan`, `perizinan-angkutan-online-kupaj`, `apostille-legalisasi-dokumen`, `kite-kawasan-berikat`, `laporan-keberlanjutan-esg`, `ulog-uji-laik-operasional-game`, `perizinan-spklu`, `legal-due-diligence`, `perjanjian-kerjasama-bisnis`, `akta-jual-beli-saham`, `merek-dagang-1-kelas`, `merek-jasa-1-kelas`, `merek-umkm`, `merek-internasional-madrid`, `paket-legalitas-kreator-konten`). Diganti slug v5 se-folder nyata (deterministik FNV-1a, tanpa self/duplikat) — audit ulang **0 tautan mati**.
+- **Tiga tautan mati lintas-situs**: pencarian populer "Sertifikasi Halal" → `/layanan/sertifikasi-halal` (404) kini `/layanan/halal`; `src/app/dpa/page.tsx` (2 titik) & `src/app/newsroom/page.tsx` `/privasi` (404) kini `/kebijakan-privasi` — hasil audit crawler 858 tautan internal unik: **nol mati**.
+- **Manifest `halaman-layanan/hasil-produksi.csv` diregenerasi** sinkron dgn data baru (judul & jumlah kata per slug).
+
+### ✨ Added
+- **CI guard disk-kecil `PP_PRERENDER_LIMIT=<N>`** (src/lib/build-limits.ts, diwire ke 2 route monster: catch-all `/layanan/*` ~3.5rb path & `/kbli/*` 1.580 path): smoke build di runner disk kecil memotong daftar prerender per-route; slug di luar potongan tetap hidup on-demand (`dynamicParams = true` + ISR 300 s) — URL/metadata/sitemap tak berubah. **Tanpa knob → build rilis penuh byte-identik**.
+- **Mode smoke `PP_SMOKE_BUILD=1`**: skip `output: standalone` (salinan node_modules ±2-3 GB) + validasi standalone postbuild — `next start` biasa tetap bisa diuji; untuk rilis Hostinger standalone tetap default.
+- **Bahasa gerak menyatu ke seluruh halaman layanan** (perintah owner "poles dengan animasi"): `Reveal` (IO + CSS compositor-only ~1 KB, once, hormati `prefers-reduced-motion`) kini membungkus hero/fitur/syarat/timeline/FAQ/sidebar **halaman katalog v1** (`layanan/[...slug]/page.tsx`) & **HubPage** (breadcrumb, hero stagger, kartu anggota `hover:-translate-y-1`, FAQ, chip kota) — menyatu dengan katalog v5 & landing (satu bahasa: durasi 0,6 s, ease `cubic-bezier(0.22,1,0.36,1)`, stagger 0,08 s, rise 24 px).
+- **Micro-interaksi CTA**: `active:scale-[0.98]` pada semua tombol WhatsApp/Form Konsultasi (compositor-only) + aturan reduced-motion menetralisirnya (WCAG 2.3.3) + `html { scroll-behavior: smooth }` motion-safe utk anchor `#harga`/`#faq`.
+- **Validasi HTML `<ul>/<ol>`**: anak Reveal dalam list kini `as="li"` (li anak langsung — menghapus div ilegal dalam ul/ol); timeline dalam div tetap tanpa `as`.
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint .` **0 temuan** · build produksi `next build --webpack` **SUKSES** (smoke mode, 1.553 halaman prerender, .next 3,1 GB).
+- **Audit data 5 lapis** (skrip scripts/audit-*.mjs): slug duplikat 0 · index↔file 2.306↔2.306 sinkron · field wajib lengkap (h1/name/price/sections/termasuk) · hemat% vs harga konsisten · dangling-scan semua field teks — bersih.
+- **Crawler runtime 144 URL lintas segmen** (beranda, statis, v5 40+26 folder, katalog lama, v2/v3, kbli, glosarium, hub, biaya/syarat/bandingkan, sitemap/robots/feed/llms): nol 500 · nol `undefined`/`NaN` bocor · nol title kosong di HTML · 404 test 3/3 benar.
+- **Audit tautan internal 858 URL unik** dari 24 halaman kunci: **nol mati** (sebelumnya 4 target 404).
+- **Agent-browser 5 tipe halaman** (beranda, detail v1, hub, v5, kbli): nol error konsol · nol error halaman · reveal menyala saat scroll (beranda 133 elemen di bawah lipatan terungkap bertahap; hub 41/3; detail v1 24/4; v5 73/5) · `scroll-behavior: smooth` aktif.
+- Suite regresi hijau: verify-roadmap **PASS** (105 langkah, 13 fase) · verify-reminders **82 PASS/0 FAIL** · verify-onboarding **115 PASS/0 FAIL** · verify-followup **PASS** · verify-glossary **PASS (214 istilah)** · verify-prisma-contract **PASS** · `prisma db verify` **PASS (38 tabel)**.
+- Sitemap: `/sitemap/layanan-v5.xml` **2.306 entri** · `/api/og` PNG 1200×630 · `/api/health` ok (DB terkoneksi) · robots.txt & llms-full.txt utuh.
+
+### 📚 Docs
+- **README.md disempurnakan** (super detail): arsitektur katalog v5, dua knob CI baru, panduan audit data & perbaikan, bahasa gerak menyatu, tabel QA.
+- WORKLOG **Task 102** (super detail, bukti per langkah) · STATE.md seksi 4 · ROADMAP-99 footer versi · ver.json regen (94 rilis).
+
+---
+
 <a id="v1-69-0"></a>
 
 ## 💰 [1.69.0] — 2026-12-18 — 💵 "Payroll Internal — ERP Payroll & Keuangan Internal" (Task 101)
@@ -1842,11 +1877,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 93 Rilis
+## 🪜 Tabel Lengkap 94 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | **🟢 AKTIF — versi berjalan** |
+| 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | **🟢 AKTIF — versi berjalan** |
+| 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | ✅ Rilis |
 | 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | ✅ Rilis |
 | 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | ✅ Rilis |
 | 90 | **[1.66.0](#v1-66-0)** | 2026-12-18 | minor | Sambutan Otomatis — Onboarding Email 5 Langkah | Task 97 | ✅ Rilis |

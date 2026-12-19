@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight, MapPin, PhoneCall } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/motion/reveal";
 import type { ServicePage } from "@/lib/catalog";
 import {
   getAnyPage,
@@ -228,7 +229,8 @@ export function HubPage({ page }: { page: NonNullable<ReturnType<typeof getAnyPa
       </div>
 
       <article className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
+        <Reveal>
+          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-1.5">
             {page.breadcrumbs.map((b, i) => {
               const isLast = i === page.breadcrumbs.length - 1;
@@ -249,19 +251,26 @@ export function HubPage({ page }: { page: NonNullable<ReturnType<typeof getAnyPa
             })}
           </ol>
         </nav>
+        </Reveal>
 
-        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-balance">
-          {page.h1}
-        </h1>
+        <Reveal delay={0.08}>
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-balance">
+            {page.h1}
+          </h1>
+        </Reveal>
         {(isCityHub || isCertHub) && (
-          <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-            <MapPin className="h-4 w-4 text-primary" aria-hidden />
-            {isCityHub ? `${page.region}, ${page.province} · Indonesia` : `${page.region} · Indonesia`}
-          </p>
+          <Reveal delay={0.16}>
+            <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <MapPin className="h-4 w-4 text-primary" aria-hidden />
+              {isCityHub ? `${page.region}, ${page.province} · Indonesia` : `${page.region} · Indonesia`}
+            </p>
+          </Reveal>
         )}
-        <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
-          {page.intro}
-        </p>
+        <Reveal delay={0.24}>
+          <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-3xl leading-relaxed">
+            {page.intro}
+          </p>
+        </Reveal>
 
         {page.longDesc.length > 0 && (
           <div className="mt-6 space-y-3.5 max-w-3xl text-[15px] leading-relaxed text-foreground/90">
@@ -279,23 +288,24 @@ export function HubPage({ page }: { page: NonNullable<ReturnType<typeof getAnyPa
               : "Semua Layanan"}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {members.map((r) => (
-            <Link
-              key={r.slug}
-              href={`/layanan/${r.slug}`}
-              className="group rounded-xl border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-md"
-            >
-              <Badge variant="secondary" className="mb-2 text-[10px] uppercase tracking-wide">
-                {CATEGORY_META[r.category].label.split(" & ")[0]}
-              </Badge>
-              <h3 className="font-semibold leading-snug group-hover:text-primary transition-colors">
-                {r.h1}
-              </h3>
-              <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">{r.metaDesc}</p>
-              <p className="mt-2 text-xs font-semibold text-primary">
-                Mulai {r.price} · {r.duration}
-              </p>
-            </Link>
+          {members.map((r, i) => (
+            <Reveal key={r.slug} delay={Math.min((i % 9) * 0.08, 0.4)} className="h-full">
+              <Link
+                href={`/layanan/${r.slug}`}
+                className="group flex h-full flex-col rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+              >
+                <Badge variant="secondary" className="mb-2 w-fit text-[10px] uppercase tracking-wide">
+                  {CATEGORY_META[r.category].label.split(" & ")[0]}
+                </Badge>
+                <h3 className="font-semibold leading-snug group-hover:text-primary transition-colors">
+                  {r.h1}
+                </h3>
+                <p className="mt-1.5 text-xs text-muted-foreground line-clamp-2">{r.metaDesc}</p>
+                <p className="mt-2 text-xs font-semibold text-primary">
+                  Mulai {r.price} · {r.duration}
+                </p>
+              </Link>
+            </Reveal>
           ))}
         </div>
 
@@ -330,10 +340,12 @@ export function HubPage({ page }: { page: NonNullable<ReturnType<typeof getAnyPa
             <h2 className="text-xl font-bold mb-4">Pertanyaan Umum</h2>
             <div className="space-y-3">
               {page.faq.map((f, i) => (
-                <div key={i} className="rounded-xl border bg-card p-4">
-                  <h3 className="font-semibold text-sm">{f.q}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
-                </div>
+                <Reveal key={i} delay={Math.min(i * 0.06, 0.3)}>
+                  <div className="rounded-xl border bg-card p-4">
+                    <h3 className="font-semibold text-sm">{f.q}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>

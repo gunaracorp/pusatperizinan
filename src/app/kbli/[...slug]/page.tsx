@@ -34,6 +34,7 @@ import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { SITE_URL } from "@/lib/site";
 import { langAlternates, stableLastmod, formatLastmodId } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og-template";
+import { applyPrerenderLimit } from "@/lib/build-limits";
 
 export const dynamicParams = true;
 
@@ -42,10 +43,12 @@ export function generateStaticParams(): { slug: string[] }[] {
   // slug asing); prod → pre-build penuh 1.559 kode + 21 seksi (inti SEO —
   // DIPERTAHANKAN penuh di rencana optimasi Task 77/P2, tidak dipangkas).
   if (process.env.NODE_ENV !== "production") return [];
-  return [
+  // PP_PRERENDER_LIMIT (CI guard): smoke build di disk kecil memotong
+  // daftar prerender; kode sisanya tetap hidup on-demand + ISR 300 s.
+  return applyPrerenderLimit([
     ...getAllKbliSlugs().map((s) => ({ slug: [s] })),
     ...KBLI_CATEGORY_PAGES.map((c) => ({ slug: c.slug.split("/") })),
-  ];
+  ]);
 }
 
 export async function generateMetadata({

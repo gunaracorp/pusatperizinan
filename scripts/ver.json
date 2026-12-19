@@ -7,10 +7,10 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.69.0",
-    "label": "v1.69.0 — Payroll Internal",
-    "releaseName": "Payroll Internal",
-    "releasedAt": "2026-12-18",
+    "current": "1.70.0",
+    "label": "v1.70.0 — Menyatu Sempurna",
+    "releaseName": "Menyatu Sempurna",
+    "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
@@ -35,22 +35,38 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 93,
+    "total": 94,
     "current": {
-      "version": "1.69.0",
-      "date": "2026-12-18",
+      "version": "1.70.0",
+      "date": "2026-12-20",
       "type": "minor",
-      "name": "Payroll Internal",
-      "taskId": "101",
+      "name": "Menyatu Sempurna",
+      "taskId": "102",
       "highlights": [
-        "ROADMAP-99 langkah 101 PENUH — ERP Modul Payroll & Keuangan Internal (modul kedua FASE 13) hidup di dashboard pusatperizinan.web.id v1.5.0: penggajian bulanan + slip gaji, komisi afiliasi (langkah 77) & bonus tim, biaya operasional, arus kas keluar bulanan — TERPISAH TEGAS dari metrik revenue klien (langkah 67).",
-        "Kontrak skema dikelola repo ini: +3 model Payroll — PayrollPeriod (@@unique year+month, siklus forward-only DRAFT → APPROVED → PAID) · Payslip (@@unique period+employee, slipNo unique PS-<tahun>-<bulan>-NNN, baseAmount snapshot salaryBase, bonus/komisi/potongan, totalAmount dihitung server) · InternalExpense (8 kategori + tautan bukti) → 38 model, hash-gate sinkron pola Task 77.",
-        "Keamanan & disiplin arsip: RBAC hasRole OWNER/ADMIN/MANAGER + AuditLog tiap tulis; slip terkunci setelah periode APPROVED (edit 409) dan arsip PAID kekal (delete 409); total slip tak pernah dikirim dari client; QA dashboard smoke-payroll 47 PASS/0 FAIL + E2E browser bersih.",
-        "Audit bug atas permintaan owner atas basis kedua repo: tsc/eslint 0 kedua repo, verify-roadmap PASS, suite regresi hijau (reminders 82, onboarding 118, followup, smoke prisma8, smoke HRIS 28) — NOL bug pada basis berjalan.",
-        "Langkah 100 (ERP HRIS) dicentang PENUH bersama rilis ini: modulnya sudah hidup sejak dashboard v1.4.0 (kontrak + UI + smoke 28 PASS) — kotak roadmap kini beranotasi bukti."
+        "Perburuan bug full-scope atas permintaan owner ('fix semua bug … poles dengan animasi … readme dan worklog super sempurna'): 4.541 cacat data katalog v5 dilunasi — 412 judul SEO terpotong ('X di | pusatperizinan.com', nama wilayah hilang), 1.986 meta description terpotong keras di 160 char ('…dan seluruh.' / '…Konsultasi' / '…Harga mulai.'), 4.039 tautan 'Se-kategori' ke 26 slug hantu tanpa halaman (404) — seluruhnya diperbaiki deterministik via scripts/fix-katalog-v5-data.mjs + hasil lulus audit ulang 0/0/0.",
+        "Meta description v5 dibangun ulang dgn tangga template ≤160 char (kalimat utuh, keyword di depan, tahun 2026, harga 'mulai RpX', brand, provinsi 1.824/1.824 halaman wilayah); 320 deskripsi sehat dipertahankan; manifest halaman-layanan/hasil-produksi.csv diregenerasi sinkron.",
+        "Tiga tautan mati lintas-situs terlunasi (crawler 858 URL internal: awalnya 4 target 404): pencarian populer 'Sertifikasi Halal' → /layanan/halal, DPA + newsroom '/privasi' → /kebijakan-privasi (2 file, 3 titik).",
+        "Bahasa gerak disatukan ke seluruh halaman layanan: Reveal (IO + CSS compositor-only ~1KB, hormati prefers-reduced-motion) kini hidup di halaman katalog v1 (hero/fitur/syarat/timeline/sidebar) & HubPage (breadcrumb/hero/kartu anggota stagger/FAQ) menyatu dgn katalog v5 — html smooth-scroll motion-safe + micro-interaksi active:scale CTA (dinetralisir utk reduced-motion); verifikasi agent-browser 5 tipe halaman: nol error konsol, reveal menyala saat scroll (beranda 133 elemen, hub 41, detail lama 24, v5 73).",
+        "CI guard disk-kecil: knob build PP_PRERENDER_LIMIT (potong daftar prerender per-route utk smoke build; slug sisanya tetap on-demand ISR 300 s) + PP_SMOKE_BUILD=1 (skip output standalone ±2-3 GB + validasi postbuild) — build rilis penuh TIDAK berubah byte-nya.",
+        "QA bukti: tsc 0 · eslint 0 · build produksi SUKSES (smoke 1.553 halaman) · crawler 144 URL (nol 500, nol undefined/NaN, nol title kosong di HTML) · audit 858 tautan internal nol mati · verify-roadmap PASS · verify-reminders 82 · verify-onboarding 115 · verify-followup PASS · verify-glossary PASS · prisma contract+db verify PASS (38 tabel) · /sitemap/layanan-v5.xml 2.306 entri · /api/og PNG 1200×630 · /api/health ok."
       ]
     },
     "history": [
+      {
+        "version": "1.70.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Menyatu Sempurna",
+        "taskId": "102",
+        "highlights": [
+          "Perburuan bug full-scope atas permintaan owner ('fix semua bug … poles dengan animasi … readme dan worklog super sempurna'): 4.541 cacat data katalog v5 dilunasi — 412 judul SEO terpotong ('X di | pusatperizinan.com', nama wilayah hilang), 1.986 meta description terpotong keras di 160 char ('…dan seluruh.' / '…Konsultasi' / '…Harga mulai.'), 4.039 tautan 'Se-kategori' ke 26 slug hantu tanpa halaman (404) — seluruhnya diperbaiki deterministik via scripts/fix-katalog-v5-data.mjs + hasil lulus audit ulang 0/0/0.",
+          "Meta description v5 dibangun ulang dgn tangga template ≤160 char (kalimat utuh, keyword di depan, tahun 2026, harga 'mulai RpX', brand, provinsi 1.824/1.824 halaman wilayah); 320 deskripsi sehat dipertahankan; manifest halaman-layanan/hasil-produksi.csv diregenerasi sinkron.",
+          "Tiga tautan mati lintas-situs terlunasi (crawler 858 URL internal: awalnya 4 target 404): pencarian populer 'Sertifikasi Halal' → /layanan/halal, DPA + newsroom '/privasi' → /kebijakan-privasi (2 file, 3 titik).",
+          "Bahasa gerak disatukan ke seluruh halaman layanan: Reveal (IO + CSS compositor-only ~1KB, hormati prefers-reduced-motion) kini hidup di halaman katalog v1 (hero/fitur/syarat/timeline/sidebar) & HubPage (breadcrumb/hero/kartu anggota stagger/FAQ) menyatu dgn katalog v5 — html smooth-scroll motion-safe + micro-interaksi active:scale CTA (dinetralisir utk reduced-motion); verifikasi agent-browser 5 tipe halaman: nol error konsol, reveal menyala saat scroll (beranda 133 elemen, hub 41, detail lama 24, v5 73).",
+          "CI guard disk-kecil: knob build PP_PRERENDER_LIMIT (potong daftar prerender per-route utk smoke build; slug sisanya tetap on-demand ISR 300 s) + PP_SMOKE_BUILD=1 (skip output standalone ±2-3 GB + validasi postbuild) — build rilis penuh TIDAK berubah byte-nya.",
+          "QA bukti: tsc 0 · eslint 0 · build produksi SUKSES (smoke 1.553 halaman) · crawler 144 URL (nol 500, nol undefined/NaN, nol title kosong di HTML) · audit 858 tautan internal nol mati · verify-roadmap PASS · verify-reminders 82 · verify-onboarding 115 · verify-followup PASS · verify-glossary PASS · prisma contract+db verify PASS (38 tabel) · /sitemap/layanan-v5.xml 2.306 entri · /api/og PNG 1200×630 · /api/health ok."
+        ]
+      },
       {
         "version": "1.69.0",
         "date": "2026-12-18",

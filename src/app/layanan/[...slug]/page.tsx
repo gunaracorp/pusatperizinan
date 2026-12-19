@@ -41,6 +41,7 @@ import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { pickTestimonialsForCatalogCategory, getAverageRating, getTestimonialsByCategory } from "@/lib/testimonials-data";
 import { CERT_MAP } from "@/lib/catalog/certifications";
 import { TestimonialGrid } from "@/components/testimonials/testimonial-card";
+import { Reveal } from "@/components/motion/reveal";
 import { HubPage } from "../hub-page";
 import { InternalLinkSections } from "@/components/seo/internal-link-sections";
 import { buildServicePageLinkGroups } from "@/lib/internal-links";
@@ -60,6 +61,7 @@ import { CmsServiceDetail } from "@/components/catalog/cms-service-detail";
 // dalam catch-all ini memicu panic Turbopack 16 (boot mati total),
 // sehingga gambar per-halaman kini disuntik lewat generateMetadata.
 import { ogImageUrl } from "@/lib/og-template";
+import { applyPrerenderLimit } from "@/lib/build-limits";
 
 // ============================================================
 // STATIC EXPORT READY — catch-all [...slug]
@@ -99,7 +101,9 @@ export function generateStaticParams(): { slug: string[] }[] {
     // dimuat on-demand dari src/content/katalog-v5/ saat prerender.
     ...KATALOG_V5_SLUGS,
   ];
-  return paths.map((path) => ({ slug: path.split("/") }));
+  // PP_PRERENDER_LIMIT (CI guard): smoke build di disk kecil memotong
+  // daftar prerender; slug sisanya tetap hidup on-demand + ISR 300 s.
+  return applyPrerenderLimit(paths).map((path) => ({ slug: path.split("/") }));
 }
 
 export async function generateMetadata({
@@ -457,14 +461,14 @@ function LeadForm({ page }: { page: NonNullable<ReturnType<typeof getServicePage
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 font-semibold text-white shadow-md transition-all hover:shadow-lg hover:brightness-105 min-h-[44px]"
+          className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3.5 font-semibold text-white shadow-md transition-all hover:shadow-lg hover:brightness-105 active:scale-[0.98] min-h-[44px]"
         >
           <PhoneCall className="h-5 w-5" aria-hidden />
           Chat WhatsApp Sekarang
         </a>
         <a
           href="/konsultasi"
-          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-semibold text-primary-foreground shadow-md transition-all hover:shadow-lg hover:brightness-110 min-h-[44px]"
+          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-semibold text-primary-foreground shadow-md transition-all hover:shadow-lg hover:brightness-110 active:scale-[0.98] min-h-[44px]"
         >
           <FileText className="h-5 w-5" aria-hidden />
           Form Konsultasi Lengkap
@@ -708,47 +712,55 @@ export default async function ServiceDetailPage({
 
         {/* Hero */}
         <header className="mb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-3">
-            <Badge className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">
-              {CATEGORY_META[page.category].label}
-            </Badge>
-            {page.region && (
-              <Badge variant="outline" className="gap-1">
-                <MapPin className="h-3 w-3" aria-hidden /> {page.region}
+          <Reveal>
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <Badge className="bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">
+                {CATEGORY_META[page.category].label}
               </Badge>
-            )}
-            {page.country && (
-              <Badge variant="outline" className="gap-1">
-                <Globe2 className="h-3 w-3" aria-hidden /> {page.country}
-              </Badge>
-            )}
-          </div>
-          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-balance">
-            {page.h1}
-          </h1>
-          <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-            {page.intro}
-          </p>
+              {page.region && (
+                <Badge variant="outline" className="gap-1">
+                  <MapPin className="h-3 w-3" aria-hidden /> {page.region}
+                </Badge>
+              )}
+              {page.country && (
+                <Badge variant="outline" className="gap-1">
+                  <Globe2 className="h-3 w-3" aria-hidden /> {page.country}
+                </Badge>
+              )}
+            </div>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-balance">
+              {page.h1}
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
+              {page.intro}
+            </p>
+          </Reveal>
 
           {/* Quick info bar */}
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="rounded-xl border bg-card p-3.5">
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Mulai dari</p>
-              <p className="mt-0.5 text-lg font-bold text-primary">{page.price}</p>
+          <Reveal delay={0.24}>
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="rounded-xl border bg-card p-3.5">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Mulai dari</p>
+                <p className="mt-0.5 text-lg font-bold text-primary">{page.price}</p>
+              </div>
+              <div className="rounded-xl border bg-card p-3.5">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Durasi</p>
+                <p className="mt-0.5 text-sm font-semibold leading-snug">{page.duration}</p>
+              </div>
+              <div className="rounded-xl border bg-card p-3.5">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Untuk</p>
+                <p className="mt-0.5 text-sm font-semibold leading-snug">{page.audience.slice(0, 2).join(" & ")}</p>
+              </div>
+              <div className="rounded-xl border bg-card p-3.5">
+                <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Garansi</p>
+                <p className="mt-0.5 text-sm font-semibold leading-snug text-primary">100% uang kembali bila gagal karena kesalahan kami</p>
+              </div>
             </div>
-            <div className="rounded-xl border bg-card p-3.5">
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Durasi</p>
-              <p className="mt-0.5 text-sm font-semibold leading-snug">{page.duration}</p>
-            </div>
-            <div className="rounded-xl border bg-card p-3.5">
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Untuk</p>
-              <p className="mt-0.5 text-sm font-semibold leading-snug">{page.audience.slice(0, 2).join(" & ")}</p>
-            </div>
-            <div className="rounded-xl border bg-card p-3.5">
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-semibold">Garansi</p>
-              <p className="mt-0.5 text-sm font-semibold leading-snug text-primary">100% uang kembali bila gagal karena kesalahan kami</p>
-            </div>
-          </div>
+          </Reveal>
         </header>
 
         {/* Konten utama + sidebar CTA */}
@@ -756,15 +768,17 @@ export default async function ServiceDetailPage({
           <div className="space-y-8 min-w-0">
             {/* Deskripsi panjang */}
             <section aria-labelledby="tentang">
-              <h2 id="tentang" className="flex items-center gap-2 text-xl font-bold mb-4">
-                <FileText className="h-5 w-5 text-primary" aria-hidden />
-                {isHub ? "Kenapa PusatPerizinan.com" : `Tentang ${page.kind === "base" ? "Layanan Ini" : "Layanan di Wilayah Ini"}`}
-              </h2>
-              <div className="space-y-3.5 text-[15px] leading-relaxed text-foreground/90">
+              <Reveal>
+                <h2 id="tentang" className="flex items-center gap-2 text-xl font-bold mb-4">
+                  <FileText className="h-5 w-5 text-primary" aria-hidden />
+                  {isHub ? "Kenapa PusatPerizinan.com" : `Tentang ${page.kind === "base" ? "Layanan Ini" : "Layanan di Wilayah Ini"}`}
+                </h2>
+              </Reveal>
+              <Reveal className="space-y-3.5 text-[15px] leading-relaxed text-foreground/90">
                 {page.longDesc.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
-              </div>
+              </Reveal>
               {page.legalBasis && (
                 <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-muted/60 p-4 text-sm">
                   <ShieldCheck className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden />
@@ -783,16 +797,20 @@ export default async function ServiceDetailPage({
             {/* Fitur */}
             {page.features.length > 0 && (
               <section aria-labelledby="fitur">
-                <h2 id="fitur" className="flex items-center gap-2 text-xl font-bold mb-4">
-                  <ListChecks className="h-5 w-5 text-primary" aria-hidden />
-                  Yang Anda Dapatkan
-                </h2>
+                <Reveal>
+                  <h2 id="fitur" className="flex items-center gap-2 text-xl font-bold mb-4">
+                    <ListChecks className="h-5 w-5 text-primary" aria-hidden />
+                    Yang Anda Dapatkan
+                  </h2>
+                </Reveal>
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                   {page.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2.5 rounded-xl border bg-card p-3.5 text-sm">
-                      <CheckCircle2 className="h-4.5 w-4.5 shrink-0 mt-0.5 text-primary" aria-hidden />
-                      <span className="leading-snug">{f}</span>
-                    </li>
+                    <Reveal key={i} as="li" delay={Math.min((i % 6) * 0.08, 0.4)} className="h-full">
+                      <div className="flex h-full items-start gap-2.5 rounded-xl border bg-card p-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                        <CheckCircle2 className="h-4.5 w-4.5 shrink-0 mt-0.5 text-primary" aria-hidden />
+                        <span className="leading-snug">{f}</span>
+                      </div>
+                    </Reveal>
                   ))}
                 </ul>
               </section>
@@ -801,18 +819,22 @@ export default async function ServiceDetailPage({
             {/* Persyaratan */}
             {page.requirements.length > 0 && (
               <section aria-labelledby="syarat">
-                <h2 id="syarat" className="flex items-center gap-2 text-xl font-bold mb-4">
-                  <FileText className="h-5 w-5 text-primary" aria-hidden />
-                  Persyaratan Dokumen
-                </h2>
+                <Reveal>
+                  <h2 id="syarat" className="flex items-center gap-2 text-xl font-bold mb-4">
+                    <FileText className="h-5 w-5 text-primary" aria-hidden />
+                    Persyaratan Dokumen
+                  </h2>
+                </Reveal>
                 <ol className="space-y-2">
                   {page.requirements.map((r, i) => (
-                    <li key={i} className="flex items-start gap-3 rounded-xl border bg-card p-3.5 text-sm">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                        {i + 1}
-                      </span>
-                      <span className="leading-snug">{r}</span>
-                    </li>
+                    <Reveal key={i} as="li" delay={Math.min(i * 0.06, 0.35)} className="h-full">
+                      <div className="flex h-full items-start gap-3 rounded-xl border bg-card p-3.5 text-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
+                          {i + 1}
+                        </span>
+                        <span className="leading-snug">{r}</span>
+                      </div>
+                    </Reveal>
                   ))}
                 </ol>
               </section>
@@ -821,22 +843,26 @@ export default async function ServiceDetailPage({
             {/* Proses */}
             {page.steps.length > 0 && (
               <section aria-labelledby="proses">
-                <h2 id="proses" className="flex items-center gap-2 text-xl font-bold mb-4">
-                  <Clock className="h-5 w-5 text-primary" aria-hidden />
-                  Proses Pengurusan
-                </h2>
+                <Reveal>
+                  <h2 id="proses" className="flex items-center gap-2 text-xl font-bold mb-4">
+                    <Clock className="h-5 w-5 text-primary" aria-hidden />
+                    Proses Pengurusan
+                  </h2>
+                </Reveal>
                 <div className="relative space-y-0 pl-1">
                   {page.steps.map((s, i) => (
-                    <div key={i} className="relative flex gap-4 pb-5 last:pb-0">
-                      {/* Timeline line */}
-                      {i < page.steps.length - 1 && (
-                        <div className="absolute left-[15px] top-8 h-full w-0.5 bg-primary/15" aria-hidden />
-                      )}
-                      <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                        {i + 1}
-                      </span>
-                      <p className="pt-1.5 text-sm leading-relaxed">{s}</p>
-                    </div>
+                    <Reveal key={i} delay={Math.min(i * 0.06, 0.35)}>
+                      <div className="relative flex gap-4 pb-5 last:pb-0">
+                        {/* Timeline line */}
+                        {i < page.steps.length - 1 && (
+                          <div className="absolute left-[15px] top-8 h-full w-0.5 bg-primary/15" aria-hidden />
+                        )}
+                        <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                          {i + 1}
+                        </span>
+                        <p className="pt-1.5 text-sm leading-relaxed">{s}</p>
+                      </div>
+                    </Reveal>
                   ))}
                 </div>
               </section>
@@ -872,7 +898,9 @@ export default async function ServiceDetailPage({
 
           {/* Sidebar sticky */}
           <aside className="lg:sticky lg:top-24 lg:self-start space-y-4">
-            <LeadForm page={page} />
+            <Reveal>
+              <LeadForm page={page} />
+            </Reveal>
 
             <div className="rounded-2xl border bg-card p-5">
               <h3 className="text-sm font-bold mb-3 flex items-center gap-1.5">

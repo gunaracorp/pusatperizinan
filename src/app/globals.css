@@ -434,6 +434,23 @@ html.theme-anim *::after {
   animation-delay: var(--d, 0s);
 }
 
+/* Smooth scroll antar anchor (#harga, #faq, dsb.) — hanya bagi pengguna
+   yang tidak meminta reduced-motion (WCAG 2.3.3), compositor-friendly. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Tactile feedback CTA — Tailwind 4 menghasilkan `active:scale-[0.98]`
+   tanpa guard reduced-motion; rule ini menetralisirnya bagi pengguna
+   yang meminta lingkungan gerak minimal (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  .active\:scale-\[0\.98\]:active {
+    transform: none;
+  }
+}
+
 /* Marquee dua arah (Kanal Resmi Pemerintah) — pengganti motion.x loop.
    Durasi & arah diatur via kelas; konten diduplikasi 2× oleh JSX. */
 @keyframes marquee-x {

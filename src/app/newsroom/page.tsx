@@ -33,7 +33,7 @@ const REGULASI: Regulasi[] = [
     nama: "UU No. 27 Tahun 2022 — Pelindungan Data Pribadi (UU PDP)",
     ringkas: "Dasar hukum pemrosesan data pribadi oleh sistem elektronik, termasuk kewajiban penjaga data & pelaporan insiden.",
     dampak: "Situs & aplikasimu yang mengumpulkan data pengguna wajib punya dasar pemrosesan yang jelas — mulai dari kebijakan privasi yang benar (kami pakai v2.1 sejak analytics fail-closed).",
-    sumberInternal: "/privasi",
+    sumberInternal: "/kebijakan-privasi",
     search: JDIH("UU 27 2022 Pelindungan Data Pribadi"),
     kategori: "Perlindungan Data",
   },

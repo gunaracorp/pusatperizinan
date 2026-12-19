@@ -34,9 +34,9 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.69.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.70.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
-[![Model Data](https://img.shields.io/badge/Model_Data-30-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
+[![Model Data](https://img.shields.io/badge/Model_Data-38-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2563EB?style=flat-square&logo=githubactions&logoColor=white)](./.github/workflows/prisma8-migration.yml)
 ![Roadmap](https://img.shields.io/badge/Roadmap-13_Fase_%C2%B7_105_Langkah-7C3AED?style=flat-square)
@@ -70,6 +70,7 @@
 | [14. Troubleshooting](#14-pemecahan-masalah) | Gejala umum dan tindakan |
 | [15. Keamanan](#15-keamanan-dan-data-produksi) | Rahasia, pembayaran, data klien |
 | [16. Dokumentasi](#16-dokumen-pendukung) | Panduan dan kontribusi |
+| [17. Katalog v5](#17-katalog-v5-pp-xxxx--arsitektur-data-audit-kualitas--penyucihan) | Arsitektur data 2.306 halaman, audit kualitas, penyucihan, knob CI |
 | [🎬 Sistem Desain & Animasi](#design-motion) | Banner animasi, motion UI, aksesibilitas, dan identitas visual |
 | [🏆 ROADMAP 99 PERFECT](#roadmap-99) | 105 langkah, 13 fase (diperluas: ERP & CRM), Quick Wins, dan milestone |
 | [FAQ Developer](#faq-developer) | Jawaban singkat untuk pengembangan |
@@ -98,7 +99,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.69.0 ("Payroll Internal": **langkah 101 penuh** — ERP Payroll & Keuangan Internal hidup di dashboard pusatperizinan.web.id v1.5.0: penggajian bulanan + slip gaji (siklus forward-only DRAFT→APPROVED→PAID, slip terkunci pasca-approval, total dihitung server), komisi afiliasi langkah 77 & bonus tim, biaya operasional 8 kategori + tautan bukti, arus kas keluar bulanan — terpisah tegas dari metrik revenue klien langkah 67; kontrak repo ini +3 model → 38 model; QA smoke-payroll 47 PASS; + audit bug menyeluruh kedua repo atas permintaan owner: NOL bug pada basis berjalan; + **langkah 100 dicentang penuh**: ERP HRIS v1.68.0–v1.4.0 dashboard; rilis sebelumnya: v1.68.0 "Sinyal Kepatuhan": **langkah 19 penuh** — mesin reminder kewajiban bulanan via WhatsApp `src/lib/obligations.ts`: kalender kepatuhan deterministik tiap tanggal 1–10 (LKPM, PPh, PPN, BPJS, SPT Tahunan) ke pool retensi MRR — pendaftar trial KepatuhanPRO + subscriber; anti-spam 3 lapis, stoplist BERHENTI, gateway WA env-gated fail-closed, QA 82 asersi PASS; + kontrak skema ERP HRIS langkah 100 masuk repo ini: +4 model (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument — UU 13/2003 & UU PDP) → 35 model; rilis sebelumnya: v1.67.0 "Company OS": ROADMAP-99 diperluas **99 → 105 langkah** — FASE 13 baru "ERP & CRM Seluruh Karyawan" langkah 100–105 (ERP HRIS/Payroll/Operasi/SOP + CRM akun korporat + Company OS satu atap) + penjaga integritas peta `scripts/verify-roadmap.mjs`; rilis sebelumnya: v1.66.0 "Sambutan Otomatis" — mesin onboarding email otomatis (kurikulum 5 email mengirim seluruh materi Kursus Perizinan 7 Hari + bonus checklist PDF, jadwal 0/1/3/5/7 hari dgn anti-spam & berhenti 1 klik, Resend env-gated fail-closed); v1.65.0 "Asisten Perizinan RAG" — chat RIZKI 3.0 bersumber korpus 2.791 dokumen situs dgn sitasi & anti-halusinasi 4 lapis; v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar"; v1.63.0 "Portal Klien"; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
+- **Versi aplikasi:** 1.70.0 ("Menyatu Sempurna": **sapu bersih bug katalog v5** — 4.541 cacat data dilunasi deterministik: 412 judul SEO terpotong dgn nama wilayah hilang dibangun ulang utuh dari `name`, 1.986 meta description terpotong keras di 160 char diregenerasi lewat tangga template (provinsi kini 1.824/1.824 halaman wilayah, harga & tahun 2026 tercantum, kalimat selalu utuh), 4.039 tautan terkait "Se-kategori" ke **26 slug hantu** tanpa halaman diganti slug nyata se-folder (FNV-1a deterministik); + 4 tautan mati lintas-situs terlunasi (audit crawler 858 tautan internal → nol mati); + **bahasa gerak menyatu**: Reveal kini hidup di seluruh halaman layanan (katalog v1 + hub + v5) — IO + CSS compositor-only ~1 KB, hormati `prefers-reduced-motion`, smooth-scroll motion-safe, `active:scale` CTA dgn netralisasi reduced-motion (WCAG 2.3.3); + **penguat CI disk-kecil**: `PP_PRERENDER_LIMIT` + `PP_SMOKE_BUILD` (build rilis penuh byte-identik); QA: tsc 0 · eslint 0 · build sukses · crawler 144 URL nol masalah · 6 suite verify hijau; rilis sebelumnya: 1.69.0 ("Payroll Internal": **langkah 101 penuh** — ERP Payroll & Keuangan Internal hidup di dashboard pusatperizinan.web.id v1.5.0: penggajian bulanan + slip gaji (siklus forward-only DRAFT→APPROVED→PAID, slip terkunci pasca-approval, total dihitung server), komisi afiliasi langkah 77 & bonus tim, biaya operasional 8 kategori + tautan bukti, arus kas keluar bulanan — terpisah tegas dari metrik revenue klien langkah 67; kontrak repo ini +3 model → 38 model; QA smoke-payroll 47 PASS; + audit bug menyeluruh kedua repo atas permintaan owner: NOL bug pada basis berjalan; + **langkah 100 dicentang penuh**: ERP HRIS v1.68.0–v1.4.0 dashboard; rilis sebelumnya: v1.68.0 "Sinyal Kepatuhan": **langkah 19 penuh** — mesin reminder kewajiban bulanan via WhatsApp `src/lib/obligations.ts`: kalender kepatuhan deterministik tiap tanggal 1–10 (LKPM, PPh, PPN, BPJS, SPT Tahunan) ke pool retensi MRR — pendaftar trial KepatuhanPRO + subscriber; anti-spam 3 lapis, stoplist BERHENTI, gateway WA env-gated fail-closed, QA 82 asersi PASS; + kontrak skema ERP HRIS langkah 100 masuk repo ini: +4 model (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument — UU 13/2003 & UU PDP) → 35 model; rilis sebelumnya: v1.67.0 "Company OS": ROADMAP-99 diperluas **99 → 105 langkah** — FASE 13 baru "ERP & CRM Seluruh Karyawan" langkah 100–105 (ERP HRIS/Payroll/Operasi/SOP + CRM akun korporat + Company OS satu atap) + penjaga integritas peta `scripts/verify-roadmap.mjs`; rilis sebelumnya: v1.66.0 "Sambutan Otomatis" — mesin onboarding email otomatis (kurikulum 5 email mengirim seluruh materi Kursus Perizinan 7 Hari + bonus checklist PDF, jadwal 0/1/3/5/7 hari dgn anti-spam & berhenti 1 klik, Resend env-gated fail-closed); v1.65.0 "Asisten Perizinan RAG" — chat RIZKI 3.0 bersumber korpus 2.791 dokumen situs dgn sitasi & anti-halusinasi 4 lapis; v1.64.0 "Ketentuan Refund Berjenjang & Dewan Pakar"; v1.63.0 "Portal Klien"; lihat [CHANGELOG](./CHANGELOG.md)), didefinisikan di <code>src/lib/version.ts</code> dan <code>package.json</code>.
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -377,6 +378,8 @@ Identitas visual README dan antarmuka aplikasi dibuat lebih hidup tanpa menjadik
 | Bahasa gerak | Durasi 0,6 detik; easing <code>[0.22, 1, 0.36, 1]</code>; stagger 0,08 detik | Ritme animasi konsisten |
 | CSS ambient | <code>src/app/globals.css</code> | Efek float, marquee, pulse-ring, shimmer, fade-up, aurora drift, dan shine sweep |
 | Beranda | <code>src/app/page.tsx</code> serta <code>src/components/landing/</code> | Hero, statistik, katalog, kalkulator, galeri, pricing, testimonial, dan CTA |
+| Seluruh halaman layanan (v1.70.0) | <code>src/app/layanan/[...slug]/page.tsx</code> · <code>src/app/layanan/hub-page.tsx</code> · <code>src/components/catalog/katalog-v5-detail.tsx</code> | Reveal kini menyatu di katalog v1 (hero stagger, kartu fitur/syarat <code>as="li"</code> valid HTML, timeline, sidebar), HubPage (kartu anggota + hover-lift + FAQ), dan katalog v5 (sebelumnya) — satu bahasa gerak untuk 12.000+ halaman tanpa client JS tambahan |
+| Scroll & sentuh | <code>html{scroll-behavior:smooth}</code> motion-safe + <code>active:scale-[0.98]</code> CTA | Anchor <code>#harga</code>/<code>#faq</code> meluncur halus; tekanan tombol terasa; keduanya dinetralkan utk <code>prefers-reduced-motion</code> (WCAG 2.3.3) |
 
 ### Prinsip desain dan aksesibilitas
 
@@ -505,6 +508,21 @@ npm run db:verify</code></pre>
 npm run start</code></pre>
 
 Server standalone memakai <code>node .next/standalone/server.js</code>. Secara default, situs tersedia di <code>http://localhost:3000</code> bila port tidak diubah oleh environment.
+
+#### Mode smoke build untuk disk kecil (v1.70.0)
+
+Build produksi penuh memprerender ±4.000–13.700 halaman dan butuh ±29 GB ruang disk (guard <code>scripts/prebuild-clean.mjs</code> gagal-cepat bila ruang bebas < 10 GB — biarkan begitu di disk sempit, itu proteksi yang benar). Untuk **verifikasi build di runner disk kecil** (CI sandbox, laptop 128 GB) tersedia dua knob env yang TIDAK mengubah perilaku build rilis:
+
+<pre><code>PP_SMOKE_BUILD=1 PP_SKIP_DISK_GUARD=1 PP_PRERENDER_LIMIT=100 npm run build
+npx next start -p 3100   # server biasa (bukan standalone)</code></pre>
+
+| Knob | Efek | Tanpa di-set |
+|---|---|---|
+| <code>PP_PRERENDER_LIMIT=&lt;N&gt;</code> | Memotong daftar <code>generateStaticParams</code> per-route (diwire ke catch-all <code>/layanan/*</code> ±3,5 rb path & <code>/kbli/*</code> 1.580 path) menjadi N entri pertama | Build penuh, byte-identik dengan sebelumnya |
+| <code>PP_SMOKE_BUILD=1</code> | Skip <code>output: "standalone"</code> (salinan node_modules ter-trace ±2-3 GB) + validasi standalone di <code>scripts/postbuild.mjs</code> | Standalone default (rilis Hostinger) |
+| <code>PP_SKIP_DISK_GUARD=1</code> | Lewati gagal-cepat kuota disk (sudah ada sejak Task 70) | Guard aktif |
+
+Slug di luar potongan tetap hidup on-demand (<code>dynamicParams = true</code> + ISR 300 s) — URL, metadata, dan sitemap tidak berubah, sehingga smoke build tetap mewakili perilaku runtime produksi.
 
 Untuk pengembangan dengan hot reload:
 
@@ -787,6 +805,12 @@ Lihat hasil aktual di tab **Actions** repository. Status hijau pada sebuah commi
 | <code>npm run db:smoke</code> | Smoke test akses Prisma |
 | <code>npm run test:followup</code> | Verifikasi alur follow-up |
 | <code>npm run test:onboarding</code> | Verifikasi mesin onboarding email (kurikulum, jadwal, state, wiring, PDF) |
+| <code>npm run test:reminders</code> | Verifikasi mesin reminder kepatuhan bulanan (82 asersi) |
+| <code>node scripts/verify-roadmap.mjs</code> | Penjaga integritas ROADMAP-99 (kontinuitas, badge, footer = kotak nyata) |
+| <code>node scripts/verify-prisma-contract.mjs</code> | Preflight kontrak Prisma 8 (artefak emisi valid) |
+| <code>node scripts/audit-katalog-v5.mjs</code> | Audit data katalog v5 (index↔file, slug duplikat, field wajib, hemat%) |
+| <code>node scripts/audit-dangling.mjs</code> | Pindai field teks katalog v5 untuk kalimat terpotong |
+| <code>node scripts/fix-katalog-v5-data.mjs</code> | Penyucihan deterministik data v5 (judul/desc/related + regen CSV manifest) — idempoten |
 | <code>npx tsx scripts/verify-kabkota.ts</code> | Pemeriksaan data kabupaten/kota |
 | <code>npx tsx scripts/smoke-city-hubs.ts</code> | Pemeriksaan hub kota |
 | <code>npx tsx scripts/verify-editorial.ts</code> | Pemeriksaan editorial |
@@ -984,6 +1008,47 @@ README ini menggunakan Bahasa Indonesia sebagai bahasa utama agar onboarding dan
 
 ---
 
+## 17. Katalog v5 (PP-XXXX) — Arsitektur Data, Audit Kualitas & Penyucihan
+
+Katalog v5 adalah 2.306 halaman layanan (kode `PP-XXXX`) hasil migrasi dari arsip HTML statis `halaman-layanan/` ke Next.js TypeScript (v1.69.0). Rilis v1.70.0 menyucih datanya dari 4.541 cacat warisan generator HTML lama. Bagian ini mendokumentasikan arsitekturnya secara lengkap agar pemeliharaan berikutnya tidak perlu menggali ulang.
+
+### Arsitektur data
+
+| Komponen | Peran |
+|---|---|
+| <code>src/content/katalog-v5/index.json</code> | Indeks slim satu sumber kebenaran: slug, file, kode, name, kategori, folder, price, provinsi, title, desc, words — dikonsumsi resolver, `generateStaticParams`, dan sitemap |
+| <code>src/content/katalog-v5/&lt;folder&gt;/&lt;slug&gt;.json</code> | Konten penuh per halaman (±20 KB): h1, badges, stats, sections B01–B18, termasuk/terpisah, disclaimers, FAQ, related, regionNote |
+| <code>src/lib/katalog-v5.ts</code> | API tunggal: `resolveKatalogV5` (indeks, tanpa fs), `loadKatalogV5Page` (fs on-demand), `relatedV5` (FNV-1a deterministik) — dilarang baca fs manual |
+| <code>src/components/catalog/katalog-v5-detail.tsx</code> | Renderer 18 blok dengan design system situs (emerald/gold oklch + shadcn + Reveal) + JSON-LD `@graph` (Organization + BreadcrumbList + Service + FAQPage + HowTo) |
+| <code>src/app/layanan/[...slug]/page.tsx</code> | Catch-all resolver berlapis: dataset lama → v2 → v3 → **v5** → CMS; metadata penuh via `generateMetadata` (judul kurasi, desc 140–165, keywords intent + provinsi, OG/Twitter + OG image dinamis, canonical + hreflang) |
+| <code>src/lib/sitemap-sections.ts</code> | Seksi `layanan-v5` sitemap: 2.306 entri (`weekly` utk halaman provinsi, `monthly` nasional) |
+
+### Kualitas data yang dijamin (Task 102)
+
+| Pemeriksaan | Hasil v1.70.0 |
+|---|---|
+| Judul SEO lengkap | 2.306/2.306 — pola terpotong `"X di \| pusatperizinan.com"` (412 kasus, nama wilayah hilang) dihapus; judul dibangun ulang utuh dari `name` |
+| Meta description utuh | 2.306/2.306 — 1.986 desc terpotong keras di 160 char (`…dan seluruh.` / `…Konsultasi` / `…Harga mulai.`) diregenerasi tangga template 6 tingkat; 320 desc sehat dipertahankan; seluruh desc ≤160 char, kalimat utuh, menyebut harga & tahun |
+| Provinsi di deskripsi | 1.824/1.824 halaman wilayah |
+| Tautan terkait hidup | 4.039 tautan ke 26 slug hantu diganti slug v5 se-folder nyata (FNV-1a deterministik, tanpa self/duplikat); audit ulang 0 mati |
+| Sinkron index ↔ file ↔ CSV | `index.json` ↔ file konten ↔ `halaman-layanan/hasil-produksi.csv` 2.306/2.306 cocok (judul + jumlah kata) |
+| Kata per halaman | ≥1.600 (rata-rata ±2.800) — standar konten master prompt terjaga |
+
+### Alur pemeliharaan data
+
+1. **Audit rutin** (idempoten, nol dependency): <code>node scripts/audit-katalog-v5.mjs</code> (struktur: index↔file, duplikat, field wajib, CSV) + <code>node scripts/audit-dangling.mjs</code> (kalimat terpotong di seluruh field teks) + <code>node scripts/audit-related2.mjs</code> (validitas related vs 12.333 slug resolvable — cache <code>scripts/resolvable-slugs.json</code>, regenerasi via <code>node scripts/dump-resolvable-slugs.mts</code>).
+2. **Penyucihan** bila audit menemukan cacat: <code>node scripts/fix-katalog-v5-data.mjs</code> — deterministik & reproducible (judul dari `name`, desc dari tangga template, related dari hash); terbukti idempoten (run kedua = 0 perubahan). Jalankan lagi audit untuk konfirmasi nol cacat.
+3. **Regenerasi dari arsip HTML** (bila sumber Excel berubah): <code>scripts/parse-katalog-v5.py</code> — CATATAN: arsip HTML sendiri membawa judul/desc terpotong; SELALU jalankan fixer pasca-parse (pola v1.70.0).
+4. **Prinsip**: `index.json` dan file konten WAJIB tetap sinkron (fixer menyentuh keduanya sekaligus); manifest CSV mengikuti.
+
+### Kontrak runtime terkait
+
+- Konten penuh dibaca via fs on-demand saat prerender/ISR — tracing file didaftarkan di <code>next.config.ts</code> (<code>outputFileTracingIncludes</code>) agar revalidasi ISR di server produksi tidak gagal baca.
+- <code>PP_PRERENDER_LIMIT</code> juga memotong daftar v5 dalam smoke build (lihat seksi 07) — halaman v5 di luar potongan tetap on-demand.
+- Arsip <code>halaman-layanan/*.html</code> adalah LEGACY tidak dilayani (tidak dirujuk kode); jangan memperbaiki meta di arsip — perbaiki JSON kanonik lalu regenerasi bila perlu.
+
+---
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:064e3b,35:059669,70:10b981,100:f59e0b&height=145&section=footer&text=PUSATPERIZINAN.COM&fontSize=30&fontColor=ffffff&fontAlignY=66&animation=twinkling" width="100%" alt="Footer gelombang animasi PusatPerizinan.com"/>
@@ -992,7 +1057,7 @@ README ini menggunakan Bahasa Indonesia sebagai bahasa utama agar onboarding dan
 
 **PusatPerizinan.com** · [Situs](https://pusatperizinan.com) · [Repository](https://github.com/gunaracorp/pusatperizinan) · [🏆 ROADMAP 99](./ROADMAP-99.md) · [Kembali ke atas ↑](#top)
 
-[![Versi](https://img.shields.io/badge/Versi-1.25.0-059669?style=flat-square)](./CHANGELOG.md)
+[![Versi](https://img.shields.io/badge/Versi-1.70.0-059669?style=flat-square)](./CHANGELOG.md)
 [![ROADMAP](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=flat-square)](./ROADMAP-99.md)
 
 </div>
