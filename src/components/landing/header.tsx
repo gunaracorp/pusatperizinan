@@ -184,7 +184,9 @@ export function Header() {
           title: L("Perizinan & Legalitas", "Permits & Legal"),
           items: [
             { icon: ShieldCheck, label: L("KepatuhanPRO — Langganan", "CompliancePRO — Subscription"), href: "/kepatuhan-pro", desc: L("LKPM & pajak dijaga tiap bulan, mulai Rp 499rb", "Monthly LKPM & tax care, from Rp 499k") },
-            { icon: LayoutGrid, label: L("Semua Layanan", "All Services"), href: "/layanan", desc: L("1.500+ halaman layanan hulu-hilir", "1,500+ end-to-end service pages") },
+            { icon: LayoutGrid, label: L("Semua Layanan", "All Services"), href: "/layanan", desc: L("Jelajah 12.300+ halaman layanan hulu-hilir", "Browse 12,300+ end-to-end service pages") },
+            { icon: Database, label: L("Katalog Baru — 2.306 Layanan", "New Catalog — 2,306 Services"), href: "/layanan/katalog-pp", desc: L("Kode PP-XXXX · pilih kategori & provinsi", "PP-XXXX codes · pick category & province") },
+            { icon: MapPin, label: L("Cari Layanan per Provinsi", "Find Services by Province"), href: "/layanan/katalog-pp#lokasi", desc: L("38 provinsi + layanan nasional", "38 provinces + national services") },
             { icon: FileText, label: L("Katalog Layanan", "Service Catalog"), href: "/katalog", desc: L("1.500 layanan · 3 edisi katalog", "1,500 services · 3 catalog editions") },
             { icon: Compass, label: L("Layanan per Industri", "Services by Industry"), href: "/industri", desc: L("Regulasi khusus sektor usaha", "Sector-specific regulations") },
             { icon: Stamp, label: L("Pendaftaran Merek", "Trademark Registration"), href: "/layanan/merek", desc: "DJKI Kemenkumham" },

@@ -566,7 +566,7 @@ export function Footer() {
                 href="/layanan"
                 className="text-sm font-semibold text-emerald-300 hover:text-white transition-colors"
               >
-                → Semua 1.000+ Halaman Layanan
+                → Semua 12.300+ Halaman Layanan
               </a>
             </li>
           </FooterLinkColumn>

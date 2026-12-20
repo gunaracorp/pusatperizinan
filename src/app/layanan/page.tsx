@@ -17,6 +17,17 @@ import { PROVINCES } from "@/lib/coverage-data";
 import { PMI_COUNTRIES } from "@/lib/pmi-services";
 import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { CatalogBrowser } from "./catalog-browser";
+import { KatalogV5Browser } from "./katalog-v5-browser";
+import {
+  V5_INITIAL_PICKS,
+  V5_KATEGORI_HUBS,
+  V5_LOKASI_HUBS,
+  V5_TOTAL,
+  v5ToSlim,
+} from "@/lib/katalog-v5-hubs";
+import { Reveal } from "@/components/motion/reveal";
+import { KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
+import { KATALOG_V3_SLUGS } from "@/lib/katalog-v3";
 import { langAlternates } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og-template";
 import { safeGetPublishedServices } from "@/lib/content-cms"; // PP Content OS Tahap 1
@@ -35,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Katalog Layanan Lengkap — Perizinan, Pajak & Kerja Luar Negeri",
     description:
-      "Direktori lengkap jasa konsultan PusatPerizinan.com: perizinan usaha (NIB, PT, halal, BPOM), pajak pribadi & perusahaan, kerja luar negeri ke 17 negara. 38 provinsi, harga transparan, garansi 100% bila gagal karena kesalahan proses kami.",
+      "Direktori lengkap jasa konsultan PusatPerizinan.com: 2.306 layanan baru (kode PP-XXXX) yang bisa dicari per kategori & 38 provinsi, perizinan usaha (NIB, PT, halal, BPOM), pajak, kerja luar negeri ke 17 negara. Harga transparan, garansi 100% bila gagal karena kesalahan proses kami.",
     keywords: [
       "katalog layanan konsultan",
       "jasa perizinan lengkap",
@@ -50,7 +61,7 @@ export async function generateMetadata(): Promise<Metadata> {
   
       title: "Katalog Layanan PusatPerizinan.com",
       description:
-        "1.000+ halaman layanan: perizinan × 38 provinsi, pajak × 15 kota, PMI × 17 negara. Konsultasi gratis.",
+        "12.300+ halaman layanan: perizinan × 38 provinsi, pajak × 15 kota, PMI × 17 negara + katalog baru 2.306 layanan dgn filter kategori & provinsi. Konsultasi gratis.",
       url: "/layanan",
     },
   };
@@ -77,9 +88,17 @@ export default async function LayananCatalogPage() {
 
   const totalBase = basePages.length;
   const totalAll = ALL_SERVICE_PAGES.length;
+  // Task 103 (v1.71.0): jumlah halaman layanan seluruh dataset — katalog lama
+  // (v1 + matriks wilayah/kota), Katalog Premium v2 (PP-XXX, 500), Katalog Pro
+  // v3 (PP3-XXX, 500), dan Katalog v5 (PP-XXXX, 2.306).
+  const totalSemua =
+    totalAll + KATALOG_V2_SLUGS.length + KATALOG_V3_SLUGS.length + V5_TOTAL;
+  // 24 layanan unggulan nasional — props awal browser sebelum data slim
+  // diambil on-demand dari /api/katalog-v5 (LCP & SEO tetap aman).
+  const v5InitialSlim = V5_INITIAL_PICKS.map(v5ToSlim);
   const stats = [
     { label: "Layanan utama", value: `${totalBase}`, icon: Landmark },
-    { label: "Total halaman layanan", value: `${totalAll}+`, icon: Building2 },
+    { label: "Total halaman layanan", value: `${totalSemua.toLocaleString("id-ID")}+`, icon: Building2 },
     { label: "Provinsi jangkauan", value: "38", icon: MapPin },
     { label: "Negara tujuan PMI", value: `${PMI_COUNTRIES.length}`, icon: Globe2 },
   ];
@@ -125,7 +144,7 @@ export default async function LayananCatalogPage() {
             Katalog {totalBase}+ Layanan Konsultan — dari Hulu ke Hilir
           </h1>
           <p className="mt-4 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            Perizinan usaha, pajak pribadi & perusahaan, kerja luar negeri — semua dikombinasikan dengan 38 provinsi, 15+ kota, dan 17 negara tujuan PMI. Pilih layanan Anda:
+            Perizinan usaha, pajak pribadi & perusahaan, kerja luar negeri — semua dikombinasikan dengan 38 provinsi, 15+ kota, dan 17 negara tujuan PMI. Pilih layanan Anda: cari berdasarkan nama, atau pilih kategori & provinsi di Katalog Terbaru di bawah.
           </p>
         </div>
       </section>
@@ -147,8 +166,74 @@ export default async function LayananCatalogPage() {
         </div>
       </section>
 
-      {/* Browser interaktif (client component) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      {/* ===== KATALOG TERBARU — 2.306 LAYANAN (PP-XXXX), Task 103 =====
+          Menu layanan yang diminta owner: pengunjung bisa MEMILIH
+          KATEGORI & PROVINSI untuk menemukan halaman layanan baru.
+          Browser interaktif (lazy data) + chip statis no-JS ke 64 hub. */}
+      <section
+        id="katalog-pp"
+        aria-labelledby="katalog-pp-heading"
+        className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 scroll-mt-24"
+      >
+        <Reveal>
+          <h2 id="katalog-pp-heading" className="text-xl md:text-2xl font-bold mb-2">
+            Katalog Terbaru — {V5_TOTAL.toLocaleString("id-ID")} Layanan (Kode PP-XXXX)
+          </h2>
+          <p className="text-sm md:text-base text-muted-foreground mb-6 max-w-3xl">
+            Layanan yang baru saja kami terbitkan: {V5_TOTAL.toLocaleString("id-ID")} halaman lengkap dengan harga,
+            syarat & alur proses. Pilih kategori bidang usaha dan provinsi lokasi Anda — hasil terfilter seketika;
+            atau buka daftar lengkapnya di{" "}
+            <Link href="/layanan/katalog-pp" className="font-semibold text-primary hover:underline">
+              Katalog PP
+            </Link>
+            .
+          </p>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <KatalogV5Browser
+            initial={v5InitialSlim}
+            kategori={V5_KATEGORI_HUBS}
+            lokasi={V5_LOKASI_HUBS}
+            total={V5_TOTAL}
+          />
+        </Reveal>
+        <Reveal delay={0.16}>
+          <div className="mt-8">
+            <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground mb-3">
+              Jelajah per kategori ({V5_KATEGORI_HUBS.length})
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {V5_KATEGORI_HUBS.map((k) => (
+                <Link
+                  key={k.folder}
+                  href={k.href}
+                  className="rounded-full border bg-card px-3.5 py-1.5 text-sm font-medium transition-all hover:border-primary hover:bg-primary/5 hover:text-primary"
+                >
+                  {k.name} ({k.count})
+                </Link>
+              ))}
+            </div>
+            <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-muted-foreground mb-3 mt-6">
+              Jelajah per provinsi ({V5_LOKASI_HUBS.length})
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {V5_LOKASI_HUBS.map((l) => (
+                <Link
+                  key={l.slug}
+                  href={l.href}
+                  className="rounded-full border bg-card px-3.5 py-1.5 text-sm font-medium transition-all hover:border-primary hover:bg-primary/5 hover:text-primary"
+                >
+                  {l.name} ({l.count})
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Browser interaktif katalog inti (client component) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 border-t">
+        <h2 className="sr-only">Layanan inti pilihan</h2>
         <CatalogBrowser
           categories={{
             perizinan: byCategory.perizinan.map((p) => ({

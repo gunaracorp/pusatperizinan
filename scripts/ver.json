@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.70.0",
-    "label": "v1.70.0 — Menyatu Sempurna",
-    "releaseName": "Menyatu Sempurna",
+    "current": "1.71.0",
+    "label": "v1.71.0 — Jelajah Layanan",
+    "releaseName": "Jelajah Layanan",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -18,7 +18,7 @@
   },
   "stats": {
     "indexedUrls": 11898,
-    "sitemapSections": 16,
+    "sitemapSections": 18,
     "orderableServices": 1500,
     "subscriptionSkus": 6,
     "languages": 30,
@@ -35,23 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 94,
+    "total": 95,
     "current": {
-      "version": "1.70.0",
+      "version": "1.71.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Menyatu Sempurna",
-      "taskId": "102",
+      "name": "Jelajah Layanan",
+      "taskId": "103",
       "highlights": [
-        "Perburuan bug full-scope atas permintaan owner ('fix semua bug … poles dengan animasi … readme dan worklog super sempurna'): 4.541 cacat data katalog v5 dilunasi — 412 judul SEO terpotong ('X di | pusatperizinan.com', nama wilayah hilang), 1.986 meta description terpotong keras di 160 char ('…dan seluruh.' / '…Konsultasi' / '…Harga mulai.'), 4.039 tautan 'Se-kategori' ke 26 slug hantu tanpa halaman (404) — seluruhnya diperbaiki deterministik via scripts/fix-katalog-v5-data.mjs + hasil lulus audit ulang 0/0/0.",
-        "Meta description v5 dibangun ulang dgn tangga template ≤160 char (kalimat utuh, keyword di depan, tahun 2026, harga 'mulai RpX', brand, provinsi 1.824/1.824 halaman wilayah); 320 deskripsi sehat dipertahankan; manifest halaman-layanan/hasil-produksi.csv diregenerasi sinkron.",
-        "Tiga tautan mati lintas-situs terlunasi (crawler 858 URL internal: awalnya 4 target 404): pencarian populer 'Sertifikasi Halal' → /layanan/halal, DPA + newsroom '/privasi' → /kebijakan-privasi (2 file, 3 titik).",
-        "Bahasa gerak disatukan ke seluruh halaman layanan: Reveal (IO + CSS compositor-only ~1KB, hormati prefers-reduced-motion) kini hidup di halaman katalog v1 (hero/fitur/syarat/timeline/sidebar) & HubPage (breadcrumb/hero/kartu anggota stagger/FAQ) menyatu dgn katalog v5 — html smooth-scroll motion-safe + micro-interaksi active:scale CTA (dinetralisir utk reduced-motion); verifikasi agent-browser 5 tipe halaman: nol error konsol, reveal menyala saat scroll (beranda 133 elemen, hub 41, detail lama 24, v5 73).",
-        "CI guard disk-kecil: knob build PP_PRERENDER_LIMIT (potong daftar prerender per-route utk smoke build; slug sisanya tetap on-demand ISR 300 s) + PP_SMOKE_BUILD=1 (skip output standalone ±2-3 GB + validasi postbuild) — build rilis penuh TIDAK berubah byte-nya.",
-        "QA bukti: tsc 0 · eslint 0 · build produksi SUKSES (smoke 1.553 halaman) · crawler 144 URL (nol 500, nol undefined/NaN, nol title kosong di HTML) · audit 858 tautan internal nol mati · verify-roadmap PASS · verify-reminders 82 · verify-onboarding 115 · verify-followup PASS · verify-glossary PASS · prisma contract+db verify PASS (38 tabel) · /sitemap/layanan-v5.xml 2.306 entri · /api/og PNG 1200×630 · /api/health ok."
+        "Menu layanan tersinkron dengan 2.306 halaman baru (permintaan owner: 'updates menu layanan harusnya kan kita bisa pilih dimana mencari layanan yang baru kamu buat itu, tolong syncronkan menu'): browser interaktif Katalog PP di /layanan#katalog-pp — pilih kategori (25) & provinsi (38 + Nasional) + pencarian debounced + sort harga/nama + batch 24 'Muat lagi'; data slim ±400 KB dilayani on-demand /api/katalog-v5 (force-static, immutable 1 hari) — muatan awal halaman hanya 24 item unggulan RSC, LCP/TBT tak tersentuh.",
+        "65 hub statis SEO baru: /layanan/katalog-pp (indeks master 25 kategori + 39 lokasi + JSON-LD CollectionPage/ItemList) · /layanan/kategori-pp/<folder> ×25 (semua item kategori + rentang harga + provinsi yang dicakup) · /layanan/lokasi/<slug> ×39 (Service JSON-LD areaServed State + GeoCoordinates ISO 3166-2:ID + OfferCatalog 40 offer IDR) — partisi terverifikasi mesin: 25+39 hub menjangkau 2.306 layanan, nol bocor, nol tautan mati (404 guard untuk param tak dikenal).",
+        "Sinkronisasi permukaan menu: header mega-menu Layanan +2 entri ('Katalog Baru — 2.306 Layanan' & 'Cari Layanan per Provinsi', desktop & mobile ikut GROUPS) + label 'Semua Layanan' diperbarui 1.500+→12.300+ (angka lama stale sejak katalog v5); footer 'Semua 1.000+' → 'Semua 12.300+'; sitemap seksi baru 'layanan-v5-hubs' (65 URL); stat 'Total halaman layanan' kini grand-total 12.335+ (katalog lama + v2 + v3 + v5) sebelumnya hanya menghitung dataset lama.",
+        "QA bukti: tsc 0 · eslint 0 · verify-v5-menu.ts PASS (38+ asersi: partisi 25 kategori & 39 lokasi = 2.306, slug/href/geo konsisten, slim valid) · build smoke SUKSES 1.543 halaman · runtime 200 OK utk /layanan#katalog-pp, /layanan/katalog-pp, kategori-pp ×2, lokasi ×3, /api/katalog-v5 (2.306 item) + 404 benar utk param hantu · browser E2E: filter kategori 469, muat-lagi 24→48, pencarian 'halal' 154, state kosong + reset, mega-menu & menu mobile berisi 2 entri baru, navigasi klik menu → halaman master, nol error konsol · regresi halaman lama 200 (v1 & v5)."
       ]
     },
     "history": [
+      {
+        "version": "1.71.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Jelajah Layanan",
+        "taskId": "103",
+        "highlights": [
+          "Menu layanan tersinkron dengan 2.306 halaman baru (permintaan owner: 'updates menu layanan harusnya kan kita bisa pilih dimana mencari layanan yang baru kamu buat itu, tolong syncronkan menu'): browser interaktif Katalog PP di /layanan#katalog-pp — pilih kategori (25) & provinsi (38 + Nasional) + pencarian debounced + sort harga/nama + batch 24 'Muat lagi'; data slim ±400 KB dilayani on-demand /api/katalog-v5 (force-static, immutable 1 hari) — muatan awal halaman hanya 24 item unggulan RSC, LCP/TBT tak tersentuh.",
+          "65 hub statis SEO baru: /layanan/katalog-pp (indeks master 25 kategori + 39 lokasi + JSON-LD CollectionPage/ItemList) · /layanan/kategori-pp/<folder> ×25 (semua item kategori + rentang harga + provinsi yang dicakup) · /layanan/lokasi/<slug> ×39 (Service JSON-LD areaServed State + GeoCoordinates ISO 3166-2:ID + OfferCatalog 40 offer IDR) — partisi terverifikasi mesin: 25+39 hub menjangkau 2.306 layanan, nol bocor, nol tautan mati (404 guard untuk param tak dikenal).",
+          "Sinkronisasi permukaan menu: header mega-menu Layanan +2 entri ('Katalog Baru — 2.306 Layanan' & 'Cari Layanan per Provinsi', desktop & mobile ikut GROUPS) + label 'Semua Layanan' diperbarui 1.500+→12.300+ (angka lama stale sejak katalog v5); footer 'Semua 1.000+' → 'Semua 12.300+'; sitemap seksi baru 'layanan-v5-hubs' (65 URL); stat 'Total halaman layanan' kini grand-total 12.335+ (katalog lama + v2 + v3 + v5) sebelumnya hanya menghitung dataset lama.",
+          "QA bukti: tsc 0 · eslint 0 · verify-v5-menu.ts PASS (38+ asersi: partisi 25 kategori & 39 lokasi = 2.306, slug/href/geo konsisten, slim valid) · build smoke SUKSES 1.543 halaman · runtime 200 OK utk /layanan#katalog-pp, /layanan/katalog-pp, kategori-pp ×2, lokasi ×3, /api/katalog-v5 (2.306 item) + 404 benar utk param hantu · browser E2E: filter kategori 469, muat-lagi 24→48, pencarian 'halal' 154, state kosong + reset, mega-menu & menu mobile berisi 2 entri baru, navigasi klik menu → halaman master, nol error konsol · regresi halaman lama 200 (v1 & v5)."
+        ]
+      },
       {
         "version": "1.70.0",
         "date": "2026-12-20",

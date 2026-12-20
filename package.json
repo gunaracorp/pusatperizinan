@@ -1,6 +1,6 @@
 {
   "name": "pusatperizinan",
-  "version": "1.70.0",
+  "version": "1.71.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
@@ -29,6 +29,7 @@
     "test:followup": "tsx scripts/verify-followup.ts",
     "test:onboarding": "tsx scripts/verify-onboarding.ts",
     "test:reminders": "tsx scripts/verify-reminders.ts",
+    "test:v5menu": "tsx scripts/verify-v5-menu.ts",
     "seo:ping": "node scripts/seo/auto-ping.mjs --daily",
     "seo:gsc": "node scripts/seo/auto-ping.mjs --rotation-only",
     "seo:google": "node scripts/seo/google-indexing.mjs --jobs",

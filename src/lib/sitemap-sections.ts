@@ -14,6 +14,10 @@ import { ALL_LAYANAN_SLUGS } from "@/lib/layanan-500";
 import { KATALOG_V2_SLUGS } from "@/lib/katalog-v2";
 import { KATALOG_V3_SLUGS } from "@/lib/katalog-v3";
 import { KATALOG_V5_INDEX } from "@/lib/katalog-v5";
+import {
+  V5_KATEGORI_HUBS,
+  V5_LOKASI_HUBS,
+} from "@/lib/katalog-v5-hubs"; // Task 103 — hub jelajah menu layanan
 import { ALL_SEO_PAGES } from "@/lib/seo-pages";
 import { SITE_URL } from "@/lib/site";
 import { classifyPage } from "@/lib/seo-policy";
@@ -57,6 +61,7 @@ export const SITEMAP_SECTION_IDS = [
   "layanan-pp",
   "layanan-pp3",
   "layanan-v5",
+  "layanan-v5-hubs", // Task 103 — 65 hub kategori/lokasi katalog PP-XXXX
   "layanan-cms",
   "seo-expansion",
 ] as const;
@@ -132,6 +137,15 @@ export function buildSection(id: SitemapSectionId): Promise<SitemapEntry[]> | Si
       return KATALOG_V5_INDEX.map((e) =>
         entry(`/layanan/${e.slug}`, e.provinsi ? "weekly" : "monthly", 0.85),
       );
+    case "layanan-v5-hubs":
+      // Task 103 (v1.71.0) — hub jelajah menu layanan katalog v5:
+      // 1 indeks master /layanan/katalog-pp + 25 hub kategori
+      // /layanan/kategori-pp/<folder> + 39 hub lokasi /layanan/lokasi/<slug>.
+      return [
+        entry("/layanan/katalog-pp", "weekly", 0.9),
+        ...V5_KATEGORI_HUBS.map((k) => entry(k.href, "monthly", 0.8)),
+        ...V5_LOKASI_HUBS.map((l) => entry(l.href, "monthly", 0.8)),
+      ];
     case "layanan-cms":
       // PP CONTENT OS Tahap 1 (v1.43.0) — layanan yang dikelola Mission Control.
       // Safe DB read (fallback kosong bila DB tak tersedia — build tak pernah crash).

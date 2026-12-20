@@ -107,6 +107,8 @@ Sitemap: https://pusatperizinan.com/sitemap/katalog.xml
 Sitemap: https://pusatperizinan.com/sitemap/layanan500.xml
 Sitemap: https://pusatperizinan.com/sitemap/layanan-pp.xml
 Sitemap: https://pusatperizinan.com/sitemap/layanan-pp3.xml
+Sitemap: https://pusatperizinan.com/sitemap/layanan-v5.xml
+Sitemap: https://pusatperizinan.com/sitemap/layanan-v5-hubs.xml
 Sitemap: https://pusatperizinan.com/sitemap/layanan-cms.xml
 Sitemap: https://pusatperizinan.com/sitemap/seo-expansion.xml
 

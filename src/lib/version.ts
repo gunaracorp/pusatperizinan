@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.70.0";
+export const APP_VERSION = "1.71.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Menyatu Sempurna";
+export const RELEASE_NAME = "Jelajah Layanan";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 94 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 95 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.71.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Jelajah Layanan",
+      taskId: "103",
+      highlights: [
+        "Menu layanan tersinkron dengan 2.306 halaman baru (permintaan owner: 'updates menu layanan harusnya kan kita bisa pilih dimana mencari layanan yang baru kamu buat itu, tolong syncronkan menu'): browser interaktif Katalog PP di /layanan#katalog-pp — pilih kategori (25) & provinsi (38 + Nasional) + pencarian debounced + sort harga/nama + batch 24 'Muat lagi'; data slim ±400 KB dilayani on-demand /api/katalog-v5 (force-static, immutable 1 hari) — muatan awal halaman hanya 24 item unggulan RSC, LCP/TBT tak tersentuh.",
+        "65 hub statis SEO baru: /layanan/katalog-pp (indeks master 25 kategori + 39 lokasi + JSON-LD CollectionPage/ItemList) · /layanan/kategori-pp/<folder> ×25 (semua item kategori + rentang harga + provinsi yang dicakup) · /layanan/lokasi/<slug> ×39 (Service JSON-LD areaServed State + GeoCoordinates ISO 3166-2:ID + OfferCatalog 40 offer IDR) — partisi terverifikasi mesin: 25+39 hub menjangkau 2.306 layanan, nol bocor, nol tautan mati (404 guard untuk param tak dikenal).",
+        "Sinkronisasi permukaan menu: header mega-menu Layanan +2 entri ('Katalog Baru — 2.306 Layanan' & 'Cari Layanan per Provinsi', desktop & mobile ikut GROUPS) + label 'Semua Layanan' diperbarui 1.500+→12.300+ (angka lama stale sejak katalog v5); footer 'Semua 1.000+' → 'Semua 12.300+'; sitemap seksi baru 'layanan-v5-hubs' (65 URL); stat 'Total halaman layanan' kini grand-total 12.335+ (katalog lama + v2 + v3 + v5) sebelumnya hanya menghitung dataset lama.",
+        "QA bukti: tsc 0 · eslint 0 · verify-v5-menu.ts PASS (38+ asersi: partisi 25 kategori & 39 lokasi = 2.306, slug/href/geo konsisten, slim valid) · build smoke SUKSES 1.543 halaman · runtime 200 OK utk /layanan#katalog-pp, /layanan/katalog-pp, kategori-pp ×2, lokasi ×3, /api/katalog-v5 (2.306 item) + 404 benar utk param hantu · browser E2E: filter kategori 469, muat-lagi 24→48, pencarian 'halal' 154, state kosong + reset, mega-menu & menu mobile berisi 2 entri baru, navigasi klik menu → halaman master, nol error konsol · regresi halaman lama 200 (v1 & v5).",
+      ],
+    },
     {
       version: "1.70.0",
       date: "2026-12-20",
@@ -1180,8 +1193,14 @@ export const PLATFORM_STATS = {
   // EmployeeDocument) → 35. Daftar model README disinkronkan.
   // Task 101 (v1.69.0): +3 model Payroll langkah 101 (PayrollPeriod, Payslip,
   // InternalExpense) → 38.
+  // Task 103 (v1.71.0): sitemapSections 16 → 18 — dua drift dilunasi:
+  // seksi layanan-v5 (2.306 URL) ternyata TIDAK PERNAH terdaftar di robots.txt
+  // sejak katalog v5 dirilis v1.69.0 (lupa sinkron robots), dan seksi baru
+  // layanan-v5-hubs (65 hub jelajah Task 103) masuk. robots.txt kini memuat
+  // 1 index + 18 seksi. indexedUrls tetap 11.898 (angka GSC terukur, bukan
+  // turunan dataset — akan naik setelah Google meng-crawl URL baru).
   indexedUrls: 11898,
-  sitemapSections: 16,
+  sitemapSections: 18,
   orderableServices: 1500,
   subscriptionSkus: 6,
   languages: 30,

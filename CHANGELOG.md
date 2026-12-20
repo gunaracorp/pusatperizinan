@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.70.0_Menyatu_Sempurna-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-70-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.71.0_Jelajah_Layanan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-71-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-94_(0.1.0_%E2%86%92_1.70.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-102_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.71.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-95_(0.1.0_%E2%86%92_1.71.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-103_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.72.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.70.0 — "Menyatu Sempurna"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.71.0 — "Jelajah Layanan"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.70.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.72.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 93 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 95 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,37 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-71-0"></a>
+
+## ✨ [1.71.0] — 2026-12-20 — 🧭 "Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX" (Task 103)
+
+Permintaan owner ("**updates menu layanan harusnya kan kita bisa pilih dimana mencari layanan yang baru kamu buat itu, tolong syncronkan menu sayang god mode tier max**"). 2.306 halaman katalog v5 (PP-XXXX) kini TERJANGKAU dari menu layanan — pengunjung memilih kategori & provinsi; nol URL lama berubah, +66 URL baru.
+
+### ✨ Added
+- **Browser interaktif "Katalog Terbaru — 2.306 Layanan (Kode PP-XXXX)"** di `/layanan#katalog-pp` (`src/app/layanan/katalog-v5-browser.tsx`): pencarian debounced 250 ms (nama + kode item), filter kategori (25), filter provinsi (38 + Nasional), sort (populer/harga ↑↓/nama A–Z), hasil batch 24 + tombol "Muat lagi", state kosong dgn reset, state error dgn coba-lagi — animasi hover compositor-only, hormat prefers-reduced-motion, target sentuh 44px, `aria-live` status.
+- **Endpoint data slim `GET /api/katalog-v5`** (force-static, cache `max-age=86400 + stale-while-revalidate=604800`, pola katalog-merger-data v1.46.0): 2.306 item bentuk slim ±400 KB raw / ±90 KB gzip diambil ON-DEMAND saat interaksi pertama — muatan awal /layanan tetap 24 item unggulan nasional (props RSC deterministik, nol hydration mismatch, LCP/TBT tak tersentuh).
+- **65 hub statis SEO baru** (satu sumber kebenaran `src/lib/katalog-v5-hubs.ts` — semua angka turunan index.json, nol duplikasi data):
+  - `/layanan/katalog-pp` — indeks MASTER: 25 kartu kategori (dgn harga terendah per kategori) + 39 lokasi + 3 langkah "Cara Menemukan Layanan" + JSON-LD CollectionPage + BreadcrumbList + ItemList 25 kategori.
+  - `/layanan/kategori-pp/<folder>` ×25 — daftar lengkap item kategori (nama, kode PP-XXXX, provinsi, harga), rentang harga, provinsi yang dicakup + tautan silang 39 lokasi & 25 kategori + JSON-LD CollectionPage/ItemList(100).
+  - `/layanan/lokasi/<slug>` ×39 — 38 provinsi + "Nasional (Se-Indonesia)" (482 layanan): JSON-LD **Service + areaServed** (State + GeoCoordinates ISO 3166-2:ID dari PROVINCE_GEO; nasional = Country Indonesia) + **OfferCatalog 40 offer IDR** (pola HubPage wilayah v1.13.0) + tautan silang kategori/lokasi.
+- **Sitemap seksi baru `layanan-v5-hubs`** (65 URL: 1 master + 25 kategori + 39 lokasi, priority 0.8-0.9) + **SITEMAP_SECTION_IDS 17→18**; sitemap index otomatis.
+- **Menu tersinkron di semua permukaan**: header mega-menu desktop & mobile +2 entri ("Katalog Baru — 2.306 Layanan" → /layanan/katalog-pp · "Cari Layanan per Provinsi" → /layanan/katalog-pp#lokasi); chip statis no-JS 25 kategori + 39 provinsi di /layanan; footer.
+
+### 🐛 Fixed
+- **Bug laten SEO: seksi sitemap `layanan-v5` TIDAK PERNAH terdaftar di robots.txt** sejak katalog v5 dirilis v1.69.0 (16 seksi terdaftar, 17 nyata) — 2.306 URL tak terindikasi di robots. Kini robots.txt memuat 1 index + **18 seksi** (termasuk `layanan-v5.xml` + `layanan-v5-hubs.xml` baru); PLATFORM_STATS.sitemapSections 16→18.
+- **Label jumlah halaman stale**: header "Semua Layanan — 1.500+" & footer "Semua 1.000+" (angka era katalog lama) → **12.300+**; stat /layanan "Total halaman layanan" kini grand-total **12.335+** (katalog v1 9.029 + v2 500 + v3 500 + v5 2.306) — sebelumnya hanya menghitung dataset lama.
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 temuan** (10 file tersentuh).
+- **`scripts/verify-v5-menu.ts` PASS** (npm run test:v5menu): partisi kategori 25 & lokasi 39 = 2.306 (nol bocor), slug/href konsisten `v5Slug`/`v5LokasiSlug`, PROVINCE_GEO lengkap utk 38 provinsi, 24 unggulan valid & unik & nasional, slim 2.306 valid ±407 KB, filter client = count data, anti-tabrakan route (slug rata; katalog-pp tak tertelan resolver).
+- **Build smoke SUKSES** (PP_SMOKE_BUILD=1 + PP_PRERENDER_LIMIT=60): 1.543 halaman, `.next` 3,1 GB; artefak baru ter-emit: katalog-pp.html, route kategori-pp/lokasi, api/katalog-v5, sitemap/layanan-v5-hubs.xml **65 URL**.
+- **Runtime produksi** (`next start`): 200 OK ×8 (/, /layanan, /layanan/katalog-pp, kategori-pp ×2, lokasi ×3, /api/katalog-v5 = 2.306 item JSON) + **404 benar** utk `/layanan/kategori-pp/tidak-ada` & `/layanan/lokasi/tidak-ada` + regresi `/layanan/nib` & `/layanan/pt-perorangan-aceh` 200; nol `NaN`; `"undefined"` di HTML hanya marker internal RSC `$undefined` (bukan konten).
+- **Browser E2E (agent-browser)**: initial grid 24 unggulan → pilih kategori "Badan Usaha & Pendirian" → "Menampilkan 24 dari 469" → Muat lagi 24→48 → pencarian "halal" 154 hasil; state kosong (kombinasi filter + "merek") pesan reset muncul; mega-menu berisi 2 entri baru (total 20 item), klik navigasi → /layanan/katalog-pp (title benar); menu mobile accordion +2 entri; **nol error konsol** di semua halaman uji.
+
+### 📚 Docs
+- WORKLOG Task 103 · STATE §4o · README (menu layanan & arsitektur hub jelajah) · ROADMAP-99 footer versi.
 
 ---
 <a id="v1-70-0"></a>
@@ -1877,11 +1908,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 94 Rilis
+## 🪜 Tabel Lengkap 95 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | **🟢 AKTIF — versi berjalan** |
+| 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | **🟢 AKTIF — versi berjalan** |
+| 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | ✅ Rilis |
 | 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | ✅ Rilis |
 | 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | ✅ Rilis |
 | 91 | **[1.67.0](#v1-67-0)** | 2026-12-18 | minor | Company OS — ERP & CRM Seluruh Karyawan | Task 98 | ✅ Rilis |
