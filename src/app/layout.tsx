@@ -13,6 +13,7 @@ import { RefCapture } from "@/components/seo/ref-capture";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init";
 import { ScrollProgress } from "@/components/seo/scroll-progress";
 import VitalsReporter from "@/components/seo/vitals-reporter";
+import { WebMcpTools } from "@/components/webmcp/webmcp-tools";
 import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
 
@@ -21,9 +22,15 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+// PERF-13 (Task 109): Geist Mono hanya dipakai 5 halaman internal
+// (tanda-tangan order, pelacakan, tools afiliasi, wizard, chart admin) —
+// preload:false menghapus <link rel=preload> font mono dari HEAD SEMUA
+// halaman publik (homepage tidak pernah memakainya). Font tetap terload
+// on-demand di halaman yang benar-benar pakai (CSS var tetap terdefinisi).
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 // ============================================================
@@ -299,6 +306,10 @@ export default function RootLayout({
           {/* ROADMAP-99 langkah 77: tangkap ?ref=KODE afiliator —
               atribusi 90 hari di perangkat, tak merender apa pun. */}
           <RefCapture />
+          {/* Task 109 (v1.76.0 "Kilat"): WebMCP — daftarkan tool baca-saja
+              HANYA bila browser mendukung navigator.modelContext; browser
+              lain no-op total (progressive enhancement, tanpa console error). */}
+          <WebMcpTools />
         </LanguageProvider>
       </body>
     </html>

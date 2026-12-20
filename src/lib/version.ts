@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.75.1";
+export const APP_VERSION = "1.76.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Cermin";
+export const RELEASE_NAME = "Kilat";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.76.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Kilat",
+      taskId: "109",
+      highlights: [
+        "AGENT-READINESS PENUH (permintaan owner 'god mode tier max' — latar: skor PageSpeed mobile 44 + temuan agent-readiness): WebMCP 6 tool baca-saja via navigator.modelContext.registerTool (feature-detect + guard idempoten anti re-register saat hydration/route transition/hot reload; input divalidasi manual tanpa dependensi baru; data statis PERSIS dari site.ts/landing-data.ts yang dirender halaman — nol tool karangan, nol eksekusi kode, nol secret): get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions; + anotasi toolname/tooldescription di form hero & final CTA; browser tanpa WebMCP = no-op total tanpa console error.",
+        "MCP SERVER CARD /.well-known/mcp/server-card.json (HTTP 200 application/json, file statis public/.well-known): JUJUR sesuai SEP-1649 — capabilities.webMcp.available=true (in-browser navigator.modelContext), remoteMcp.available=false dengan endpoint null + catatan eksplisit 'server MCP remote perlu disediakan terpisah' (TIDAK mengklaim endpoint yang belum ada); agent-readiness beranda: content negotiation Accept: text/markdown → representasi Markdown murni (src/proxy.ts Next 16 rewrite → /api/home-markdown force-static: nama bisnis, ringkasan, layanan+harga, 4 langkah proses, FAQ, kontak, tautan halaman penting, canonical) + header Vary: Accept di SEMUA respons '/' (anti tukar cache HTML/Markdown) + Link header RFC 8288 ke alternat nyata (</llms.txt> text/plain, </api/home-markdown> text/markdown); robots.txt +Content-Signal: search=yes, ai-train=yes, ai-input=yes (konsisten kebijakan open-to-AI eksplisit sejak v1.25.0); llms.txt refresh ke v1.76.0; sw.js CACHE_VERSION pp-v1.53.0 → pp-v1.76.0.",
+        "JSON-LD 6 BLOK TERPISAH → SATU @GRAPH (Org/ProfessionalService + WebSite+SearchAction + WEBPAGE BERANDA BARU [@id /, isPartOf #website, about #organization] + ItemList×2 + Blog + BreadcrumbList[+@id #breadcrumb, kini dirujuk WebPage.breadcrumb]) — nol duplikasi @context, referensi silang @id valid dalam satu graf; sameAs kini KONDISIONAL dari SITE_SOCIAL_PROFILES (site.ts): kosong = field TIDAK dirender sama sekali — dilarang menebak URL profil sosial; konfigurasi siap diisi & diverifikasi OWNER; PERF-13: Geist_Mono preload:false (font mono hanya dipakai 5 halaman internal — preload dihapus dari HEAD semua halaman publik, CSS var tetap hidup on-demand di halaman pemakai).",
+      ],
+    },
     {
       version: "1.75.1",
       date: "2026-12-20",

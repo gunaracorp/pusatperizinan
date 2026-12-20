@@ -10,14 +10,18 @@
 //   • FAQPage homepage dipindah ke src/app/page.tsx (server) agar
 //     hanya dirender di URL yang memang menampilkan section FAQ.
 //
-// Hasil akhir (6 blok JSON-LD, semua di-serialize aman-escape):
+// Hasil akhir (Task 109, v1.76.0): SATU blok JSON-LD dengan @graph
+// (menggabungkan node yang saling merujuk via @id — pola resmi
+// schema.org untuk multi-node, menghindari duplikasi deklarasi
+// @context dan memudahkan validasi):
 //   1. Organization/ProfessionalService (+hasOfferCatalog, satu
 //      aggregateRating tunggal)
 //   2. WebSite + SearchAction
-//   3. ItemList panduan perizinan
-//   4. ItemList sektor usaha
-//   5. Blog + BlogPosting
-//   6. BreadcrumbList
+//   3. WebPage beranda (baru — isPartOf website, about organization)
+//   4. ItemList panduan perizinan
+//   5. ItemList sektor usaha
+//   6. Blog + BlogPosting
+//   7. BreadcrumbList
 // ============================================================
 
 import { SERVICES } from "@/lib/landing-data";
@@ -27,7 +31,14 @@ import { FOUNDER, TEAM } from "@/lib/team-data";
 import { PERMIT_GUIDES, SECTOR_GUIDES } from "@/lib/seo-content";
 import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { LANGUAGES } from "@/lib/i18n/languages";
-import { SITE_URL, CONTACT, TRUST_METRICS, LEGAL_ENTITY, priceToIdr } from "@/lib/site";
+import {
+  SITE_URL,
+  CONTACT,
+  TRUST_METRICS,
+  LEGAL_ENTITY,
+  priceToIdr,
+  SITE_SOCIAL_PROFILES,
+} from "@/lib/site";
 
 /** Escape "<" agar JSON-LD tidak bisa membuka tag/script baru di HTML. */
 function safeJson(data: object): string {
@@ -45,8 +56,9 @@ function JsonLd({ data }: { data: object }) {
 
 export function SeoJsonLd() {
   // 1. Organization + ProfessionalService (local SEO)
+  //    (Task 109: @context dipindah ke pembungkus @graph; sameAs hanya
+  //    dirender bila SITE_SOCIAL_PROFILES terisi & terverifikasi pemilik)
   const orgSchema = {
-    "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "@id": `${SITE_URL}/#organization`,
     name: "PusatPerizinan.com",
@@ -129,7 +141,12 @@ export function SeoJsonLd() {
       name: l.english,
       alternateName: l.code,
     })),
-    sameAs: [],
+    // sameAs (Task 109): kosong → field TIDAK disertakan sama sekali
+    // (schema.org melarang nilai kosong/placeholder). Isi hanya URL
+    // profil resmi yang sudah diverifikasi pemilik di src/lib/site.ts.
+    ...(SITE_SOCIAL_PROFILES.length > 0
+      ? { sameAs: [...SITE_SOCIAL_PROFILES] }
+      : {}),
     // Satu-satunya aggregateRating sitewide — review detail hanya di /testimoni/*
     aggregateRating: {
       "@type": "AggregateRating",
@@ -186,7 +203,6 @@ export function SeoJsonLd() {
 
   // 2. WebSite + SearchAction
   const websiteSchema = {
-    "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
@@ -205,7 +221,6 @@ export function SeoJsonLd() {
 
   // 3. ItemList panduan izin (knowledge hub)
   const guideSchema = {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${SITE_URL}/#guides`,
     name: "Panduan Lengkap Perizinan Usaha Indonesia",
@@ -227,7 +242,6 @@ export function SeoJsonLd() {
 
   // 4. ItemList sektor
   const sectorSchema = {
-    "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${SITE_URL}/#sectors`,
     name: "Perizinan per Bidang Usaha",
@@ -244,7 +258,6 @@ export function SeoJsonLd() {
 
   // 5. Blog + BlogPosting (content hub — 13 artikel panduan)
   const blogSchema = {
-    "@context": "https://schema.org",
     "@type": "Blog",
     "@id": `${SITE_URL}/#blog`,
     name: "Blog PusatPerizinan.com — Wawasan Perizinan Usaha",
@@ -269,8 +282,8 @@ export function SeoJsonLd() {
 
   // 6. BreadcrumbList
   const breadcrumbSchema = {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${SITE_URL}/#breadcrumb`,
     // CATATAN AUDIT: URL hash (#section) diganti halaman nyata —
     // BreadcrumbList harus menunjuk URL yang benar-benar bisa di-crawl.
     itemListElement: [
@@ -284,14 +297,35 @@ export function SeoJsonLd() {
     ],
   };
 
-  return (
-    <>
-      <JsonLd data={orgSchema} />
-      <JsonLd data={websiteSchema} />
-      <JsonLd data={guideSchema} />
-      <JsonLd data={sectorSchema} />
-      <JsonLd data={blogSchema} />
-      <JsonLd data={breadcrumbSchema} />
-    </>
-  );
+  // 7. WebPage beranda (baru, Task 109) — node halaman eksplisit
+  const webpageSchema = {
+    "@type": "WebPage",
+    "@id": `${SITE_URL}/`,
+    url: `${SITE_URL}/`,
+    name: "PusatPerizinan.com — Jasa Pengurusan Perizinan Usaha #1 Indonesia",
+    inLanguage: "id-ID",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    breadcrumb: { "@id": `${SITE_URL}/#breadcrumb` },
+    primaryImageOfPage: `${SITE_URL}/og-pusatperizinan.png`,
+    description:
+      "Konsultan perizinan #1 Indonesia dari kantor SCBD: NIB 1 hari, PT 3 hari, Halal, BPOM, PBG/SLF, AMDAL, PMA, PPIU/PPIH, IATA, MISA, RKAB — garansi 100% uang kembali bila gagal karena kesalahan kami.",
+  };
+
+  // Pembungkus @graph — satu blok JSON-LD, nol duplikasi @context,
+  // seluruh referensi silang {@id} tetap valid di dalam graf yang sama.
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      orgSchema,
+      websiteSchema,
+      webpageSchema,
+      guideSchema,
+      sectorSchema,
+      blogSchema,
+      breadcrumbSchema,
+    ],
+  };
+
+  return <JsonLd data={graph} />;
 }

@@ -278,7 +278,14 @@ export function Hero() {
                     </div>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                  {/* Task 109: anotasi WebMCP utk agent pengisi form —
+                      deskripsi jujur sesuai fungsi form (bukan tool palsu). */}
+                  <form
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-4"
+                    toolname="request_perizinan_consultation"
+                    tooldescription="Form konsultasi gratis: kirim nama, nomor WhatsApp, jenis usaha & deskripsi kebutuhan izin — tim konsultan menghubungi balik maksimal 24 jam."
+                  >
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <Label htmlFor="hero-name">{t("labelName")}</Label>

@@ -161,7 +161,13 @@ export function FinalCta() {
                       {t("ctaFormSub")}
                     </p>
 
-                    <form onSubmit={submit} className="mt-6 space-y-4">
+                    {/* Task 109: anotasi WebMCP utk agent pengisi form. */}
+                    <form
+                      onSubmit={submit}
+                      className="mt-6 space-y-4"
+                      toolname="request_perizinan_consultation"
+                      tooldescription="Form konsultasi/lead akhir halaman: kirim nama, WhatsApp & kebutuhan izin — dijadwalkan maksimal 24 jam."
+                    >
                       <div className="space-y-1.5">
                         <Label htmlFor="cta-name">{t("labelName")}</Label>
                         <Input

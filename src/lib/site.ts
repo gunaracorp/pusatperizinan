@@ -33,6 +33,22 @@ export const LEGAL_ENTITY = "PT Top Konsultan Internasional";
 export const SUPPORT_SYSTEM = "PT Top Konsultan Internasional";
 export const SUPPORT_SYSTEM_URL = "https://digiman.id";
 
+// ------------------------------------------------------------
+// SAMEAS — profil publik resmi (schema.org sameAs, Task 109)
+// ------------------------------------------------------------
+// HANYA isi URL profil yang BENAR-BENAR milik bisnis & bisa
+// diverifikasi pemilik (LinkedIn perusahaan, direktori resmi,
+// media sosial terverifikasi). JANGAN menebak URL dari nama brand;
+// JANGAN memasukkan homepage sendiri (dilarang konvensi schema).
+// Kosong = schema mengabaikan field ini (sudah ditangani di
+// seo-jsonld.tsx). Isi + verifikasi adalah KEPUTUSAN PEMILIK:
+//   export const SITE_SOCIAL_PROFILES = [
+//     "https://www.linkedin.com/company/<slug-terverifikasi>",
+//     "https://www.instagram.com/<akun-resmi>",
+//   ] as const;
+// ------------------------------------------------------------
+export const SITE_SOCIAL_PROFILES: readonly string[] = [];
+
 export const CONTACT = {
   phoneIntl: "+62-812-6999-9910",
   phoneDisplay: "0812-6999-9910",

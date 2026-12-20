@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.75.1",
-    "label": "v1.75.1 — Cermin",
-    "releaseName": "Cermin",
+    "current": "1.76.0",
+    "label": "v1.76.0 — Kilat",
+    "releaseName": "Kilat",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,20 +35,32 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 100,
+    "total": 101,
     "current": {
-      "version": "1.75.1",
+      "version": "1.76.0",
       "date": "2026-12-20",
-      "type": "patch",
-      "name": "Cermin",
-      "taskId": "108",
+      "type": "minor",
+      "name": "Kilat",
+      "taskId": "109",
       "highlights": [
-        "SINKRONISASI MENYELURUH README DGN WEBSITE TERBARU — atas masukan owner ('kenapa readme ini belum di-updates sesuai dengan website terbaru kita'): audit berbasis kode (101 page.tsx + 31 folder api) menemukan ±25 rute publik yang belum terdaftar di Peta Halaman README — kini lengkap: Portal Klien /portal + /portal/dashboard (Task 94), 65 hub katalog-pp Task 103, /afiliasi, /dewan-pakar, /garansi, /sla, /ketentuan-refund, /dpa, /lacak, /status, /tanda-tangan/[id], /template-dokumen, /tim, /newsroom, /media-kit, /masa-depan, /logo, /kalkulator-kebutuhan, /katalog-merger, /kbli/benchmark-harga, /solusi(+[industri]), 2 jasa company profile, landing KBLI 85520, /webmaster/sop.",
-        "SEKSI 10 API DILURUSKAN PASCA-TASK 75 — 13 endpoint /api/admin/* yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0 — berbahaya: pembaca bisa mengira API admin masih hidup di sini) dan diganti 3 tabel hasil inventarisasi nyata src/app/api/ (31 folder): Portal Klien & layanan mandiri (portal ×4 · order/track · refund · signature · rekrutmen/final-test · wizard-kebutuhan) · Data katalog & pencarian (katalog-v5 · katalog-merger-data · kbli-index/recommend · search · coupon/validate · activity) · Internal & infrastruktur (internal/revalidate Bearer REVALIDATE_SECRET · cron/seo-ping · health · og · catatan penghapusan admin); Area privat ikut diluruskan (/admin kini redirect saja) + diagram arsitektur 'Panel Admin' → 'Dashboard terpisah pusatperizinan.web.id'.",
-        "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task karena badge tidak masuk checklist versioning; AKAR MASALAH ditutup: poin 9 baru di CHANGELOG § Aturan Versioning ('badge README ikut di-update setiap rilis') agar tidak pernah drift lagi; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada) — nol perubahan kode runtime & nol perubahan URL."
+        "AGENT-READINESS PENUH (permintaan owner 'god mode tier max' — latar: skor PageSpeed mobile 44 + temuan agent-readiness): WebMCP 6 tool baca-saja via navigator.modelContext.registerTool (feature-detect + guard idempoten anti re-register saat hydration/route transition/hot reload; input divalidasi manual tanpa dependensi baru; data statis PERSIS dari site.ts/landing-data.ts yang dirender halaman — nol tool karangan, nol eksekusi kode, nol secret): get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions; + anotasi toolname/tooldescription di form hero & final CTA; browser tanpa WebMCP = no-op total tanpa console error.",
+        "MCP SERVER CARD /.well-known/mcp/server-card.json (HTTP 200 application/json, file statis public/.well-known): JUJUR sesuai SEP-1649 — capabilities.webMcp.available=true (in-browser navigator.modelContext), remoteMcp.available=false dengan endpoint null + catatan eksplisit 'server MCP remote perlu disediakan terpisah' (TIDAK mengklaim endpoint yang belum ada); agent-readiness beranda: content negotiation Accept: text/markdown → representasi Markdown murni (src/proxy.ts Next 16 rewrite → /api/home-markdown force-static: nama bisnis, ringkasan, layanan+harga, 4 langkah proses, FAQ, kontak, tautan halaman penting, canonical) + header Vary: Accept di SEMUA respons '/' (anti tukar cache HTML/Markdown) + Link header RFC 8288 ke alternat nyata (</llms.txt> text/plain, </api/home-markdown> text/markdown); robots.txt +Content-Signal: search=yes, ai-train=yes, ai-input=yes (konsisten kebijakan open-to-AI eksplisit sejak v1.25.0); llms.txt refresh ke v1.76.0; sw.js CACHE_VERSION pp-v1.53.0 → pp-v1.76.0.",
+        "JSON-LD 6 BLOK TERPISAH → SATU @GRAPH (Org/ProfessionalService + WebSite+SearchAction + WEBPAGE BERANDA BARU [@id /, isPartOf #website, about #organization] + ItemList×2 + Blog + BreadcrumbList[+@id #breadcrumb, kini dirujuk WebPage.breadcrumb]) — nol duplikasi @context, referensi silang @id valid dalam satu graf; sameAs kini KONDISIONAL dari SITE_SOCIAL_PROFILES (site.ts): kosong = field TIDAK dirender sama sekali — dilarang menebak URL profil sosial; konfigurasi siap diisi & diverifikasi OWNER; PERF-13: Geist_Mono preload:false (font mono hanya dipakai 5 halaman internal — preload dihapus dari HEAD semua halaman publik, CSS var tetap hidup on-demand di halaman pemakai)."
       ]
     },
     "history": [
+      {
+        "version": "1.76.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Kilat",
+        "taskId": "109",
+        "highlights": [
+          "AGENT-READINESS PENUH (permintaan owner 'god mode tier max' — latar: skor PageSpeed mobile 44 + temuan agent-readiness): WebMCP 6 tool baca-saja via navigator.modelContext.registerTool (feature-detect + guard idempoten anti re-register saat hydration/route transition/hot reload; input divalidasi manual tanpa dependensi baru; data statis PERSIS dari site.ts/landing-data.ts yang dirender halaman — nol tool karangan, nol eksekusi kode, nol secret): get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions; + anotasi toolname/tooldescription di form hero & final CTA; browser tanpa WebMCP = no-op total tanpa console error.",
+          "MCP SERVER CARD /.well-known/mcp/server-card.json (HTTP 200 application/json, file statis public/.well-known): JUJUR sesuai SEP-1649 — capabilities.webMcp.available=true (in-browser navigator.modelContext), remoteMcp.available=false dengan endpoint null + catatan eksplisit 'server MCP remote perlu disediakan terpisah' (TIDAK mengklaim endpoint yang belum ada); agent-readiness beranda: content negotiation Accept: text/markdown → representasi Markdown murni (src/proxy.ts Next 16 rewrite → /api/home-markdown force-static: nama bisnis, ringkasan, layanan+harga, 4 langkah proses, FAQ, kontak, tautan halaman penting, canonical) + header Vary: Accept di SEMUA respons '/' (anti tukar cache HTML/Markdown) + Link header RFC 8288 ke alternat nyata (</llms.txt> text/plain, </api/home-markdown> text/markdown); robots.txt +Content-Signal: search=yes, ai-train=yes, ai-input=yes (konsisten kebijakan open-to-AI eksplisit sejak v1.25.0); llms.txt refresh ke v1.76.0; sw.js CACHE_VERSION pp-v1.53.0 → pp-v1.76.0.",
+          "JSON-LD 6 BLOK TERPISAH → SATU @GRAPH (Org/ProfessionalService + WebSite+SearchAction + WEBPAGE BERANDA BARU [@id /, isPartOf #website, about #organization] + ItemList×2 + Blog + BreadcrumbList[+@id #breadcrumb, kini dirujuk WebPage.breadcrumb]) — nol duplikasi @context, referensi silang @id valid dalam satu graf; sameAs kini KONDISIONAL dari SITE_SOCIAL_PROFILES (site.ts): kosong = field TIDAK dirender sama sekali — dilarang menebak URL profil sosial; konfigurasi siap diisi & diverifikasi OWNER; PERF-13: Geist_Mono preload:false (font mono hanya dipakai 5 halaman internal — preload dihapus dari HEAD semua halaman publik, CSS var tetap hidup on-demand di halaman pemakai)."
+        ]
+      },
       {
         "version": "1.75.1",
         "date": "2026-12-20",
@@ -58,7 +70,7 @@
         "highlights": [
           "SINKRONISASI MENYELURUH README DGN WEBSITE TERBARU — atas masukan owner ('kenapa readme ini belum di-updates sesuai dengan website terbaru kita'): audit berbasis kode (101 page.tsx + 31 folder api) menemukan ±25 rute publik yang belum terdaftar di Peta Halaman README — kini lengkap: Portal Klien /portal + /portal/dashboard (Task 94), 65 hub katalog-pp Task 103, /afiliasi, /dewan-pakar, /garansi, /sla, /ketentuan-refund, /dpa, /lacak, /status, /tanda-tangan/[id], /template-dokumen, /tim, /newsroom, /media-kit, /masa-depan, /logo, /kalkulator-kebutuhan, /katalog-merger, /kbli/benchmark-harga, /solusi(+[industri]), 2 jasa company profile, landing KBLI 85520, /webmaster/sop.",
           "SEKSI 10 API DILURUSKAN PASCA-TASK 75 — 13 endpoint /api/admin/* yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0 — berbahaya: pembaca bisa mengira API admin masih hidup di sini) dan diganti 3 tabel hasil inventarisasi nyata src/app/api/ (31 folder): Portal Klien & layanan mandiri (portal ×4 · order/track · refund · signature · rekrutmen/final-test · wizard-kebutuhan) · Data katalog & pencarian (katalog-v5 · katalog-merger-data · kbli-index/recommend · search · coupon/validate · activity) · Internal & infrastruktur (internal/revalidate Bearer REVALIDATE_SECRET · cron/seo-ping · health · og · catatan penghapusan admin); Area privat ikut diluruskan (/admin kini redirect saja) + diagram arsitektur 'Panel Admin' → 'Dashboard terpisah pusatperizinan.web.id'.",
-          "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task karena badge tidak masuk checklist versioning; AKAR MASALAH ditutup: poin 9 baru di CHANGELOG § Aturan Versioning ('badge README ikut di-update setiap rilis') agar tidak pernah drift lagi; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada) — nol perubahan kode runtime & nol perubahan URL."
+          "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task; AKAR MASALAH ditemukan & ditutup: checklist versioning di CHANGELOG § Aturan masih menulis '5 titik sinkronisasi' (stale — praktik nyata 8-9 titik) dan badge tidak tercantum sama sekali; kini checklist diperbarui menjadi 9 TITIK EKSPILISIT dgn badge ditandat WAJIB; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT) + seksi 01 gambaran kemampuan +2 baris (portal klien · kepercayaan); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada; 2 koreksi sendiri: /api/rekrutmen dasar tak ada → final-test saja, /api/coupon → /api/coupon/validate) — nol perubahan kode runtime & nol perubahan URL."
         ]
       },
       {

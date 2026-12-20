@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.75.1_Cermin-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-75-1)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.76.0_Kilat-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-76-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-100_(0.1.0_%E2%86%92_1.75.1)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-108_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.76.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-101_(0.1.0_%E2%86%92_1.76.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-109_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.77.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.75.1 — "Cermin"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.76.0 — "Kilat"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -412,6 +412,32 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-76-0"></a>
+
+## ⚡ [1.76.0] — 2026-12-20 — ⚡ "Kilat — WebMCP, Server Card & Agent-Readiness Beranda" (Task 109)
+
+Permintaan owner: **"god mode tier max … dikasih skor 44 untuk performa di mobile"** (laporan PageSpeed Insights mobile pusatperizinan.com). Task 109 mengambil dua sisi masukan itu sekaligus: (1) **agent-readiness** — situs kini bisa "diajak bicara" oleh agen/LLM secara terstandar (WebMCP, MCP Server Card, Markdown negotiation, Content-Signal); (2) **performa** — pengurangan beban head yang tidak perlu (preload font mono sitewide) + pekerjaan performa lanjutan (diet bobot halaman) tetap terjadwal sebagai Task berikutnya. Semua data yang diekspos ke agen = data statis publik yang PERSIS sama dengan yang dirender halaman — nol endpoint karangan, nol klaim kemampuan yang belum ada.
+
+### ✨ Added
+- **WebMCP — 6 tool baca-saja via `navigator.modelContext.registerTool`** (`src/components/webmcp/webmcp-tools.tsx`, dipasang di root layout): `get_business_information` · `list_services` · `get_service_details` · `get_contact_information` · `get_process_steps` · `get_frequently_asked_questions` — progressive enhancement sejati: feature-detect ketat (`navigator.modelContext` + `registerTool` fungsi), browser tanpa dukungan = no-op total (nol JS eksekusi berarti, nol console error); guard registrasi modul-level (idempoten — aman dari re-register hydration/route-transition/hot-reload); input divalidasi manual tanpa dependensi baru; output `{ok, data}` / `{ok:false, error}` terstruktur; nol eksekusi kode, nol secret/env, nol operasi destruktif; sumber data = `site.ts` + `landing-data.ts` yang sama dengan halaman (nol tool yang mengarang).
+- **Anotasi WebMCP di form publik**: `toolname="request_perizinan_consultation"` + `tooldescription` jujur (deskripsi fungsi form) di form hero & form final CTA — agen pengisi form paham konteks; browser biasa mengabaikan atribut tak dikenalnya (tipe React diaugmentasi via `src/types/webmcp-attributes.d.ts` agar type-check lolos).
+- **MCP Server Card `/.well-known/mcp/server-card.json`** (file statis di `public/.well-known/mcp/` — HTTP 200, Content-Type application/json, tanpa redirect, tanpa login): mengikuti pola SEP-1649 dengan kejujuran penuh — `capabilities.webMcp.available=true` (in-browser), `remoteMcp.available=false` + `endpoint: null` + catatan eksplisit *"server MCP remote perlu disediakan terpisah sebelum endpoint dapat dinyatakan aktif"* (TIDAK mengklaim endpoint yang belum ada); memuat transport, authentication (public metadata only), kontak resmi, dan tautan machine-readable (robots/sitemap/llms.txt).
+- **Content negotiation Markdown untuk beranda**: request `GET /` dengan `Accept: text/markdown` (tanpa `text/html`) → respons Markdown murni `text/markdown; charset=utf-8` via proxy rewrite ke `/api/home-markdown` (route handler `force-static`): nama bisnis, ringkasan, daftar layanan + harga + durasi, 4 langkah proses, FAQ lengkap, kontak resmi, tautan halaman penting, dan tautan kanonik — tanpa HTML wrapper/script/tracking, tanpa data internal. Dokumen Markdown juga tersedia eksplisit di `GET /api/home-markdown`.
+- **Header `Vary: Accept` pada SEMUA respons `/`** (HTML & Markdown) — cache CDN/browser tidak mungkin menukar dua representasi; **Link header RFC 8288** ke alternat yang benar-benar ada: `</>; rel="alternate"; type="text/markdown"` + `</llms.txt>; rel="alternate"; type="text/plain"` (dikombinasikan aman via append — tidak menimpa Link yang sudah ada).
+- **`Content-Signal: search=yes, ai-train=yes, ai-input=yes` di robots.txt** — mendeklarasikan eksplisit kebijakan konten yang memang sudah dijalankan sejak v1.25.0 (grup GPTBot/ClaudeBot/PerplexityBot di-Allow sengaja); komentar anotasi menjelaskan tiap sinyal + referensi.
+- **Node `WebPage` beranda di JSON-LD** (`@id` kanonik `/`, `isPartOf` → `#website`, `about` → `#organization`, `breadcrumb` → `#breadcrumb`) + `@id` eksplisit pada `BreadcrumbList` (kini dirujuk silang valid).
+- **Slot konfigurasi `sameAs`** (`SITE_SOCIAL_PROFILES` di `src/lib/site.ts`): kosong = field `sameAs` TIDAK disertakan sama sekali dalam schema (dilarang nilai kosong/placeholder & dilarang menebak URL profil); pengisian + verifikasi adalah keputusan pemilik — panduan pengisian tertulis inline.
+
+### 📝 Changed
+- **JSON-LD sitewide: 6 blok `<script>` terpisah → SATU blok `@graph`** (`seo-jsonld.tsx`): Organization/ProfessionalService, WebSite+SearchAction, WebPage beranda, ItemList panduan, ItemList sektor, Blog, BreadcrumbList — nol duplikasi deklarasi `@context`, seluruh referensi silang `@id` valid di dalam satu graf (pola resmi schema.org untuk multi-node; render browser & parser Google tidak berubah).
+- **llms.txt diperbarui ke v1.76.0** (baris "Terakhir diperbarui" kini menjelaskan kemampuan agent baru: WebMCP tools, server-card, Markdown negotiation, Content-Signal, @graph).
+- **`sw.js` CACHE_VERSION `pp-v1.53.0` → `pp-v1.76.0`** — precache offline shell naik versi bersama rilis (pemegang cache lama otomatis ter-sapu handler activate).
+- **PERF-13: `Geist_Mono` `preload: false` di root layout** — font mono hanya dipakai 5 halaman internal (tanda-tangan order, pelacakan, tools afiliasi, wizard, chart admin), tetapi sebelumnya `<link rel=preload>` woff2 mono-nya dicurahkan ke HEAD SEMUA halaman publik; kini preload hilang dari seluruh halaman yang tak memakainya (CSS variable tetap terdefinisi, font tetap terload on-demand di halaman pemakai) — HTML head lebih ramping tanpa mengubah satu piksel desain.
+
+### 🧪 QA
+- Build produksi webpack: kompilasi + type-check lolos (augmentasi tipe atribut WebMCP via d.ts) · `npm run ver:gen` — ver.json OK v1.76.0, 101 rilis · smoke test route lokal: `/` (200 HTML + Vary + Link), `GET /` Accept text/markdown (200, Content-Type benar, tanpa HTML), `/api/home-markdown` (200), `/.well-known/mcp/server-card.json` (200 application/json, JSON valid, tanpa endpoint palsu), `/robots.txt` (200, berisi Content-Signal), `/sitemap.xml` (200 XML), `/tentang-kami`, `/kontak`, `/syarat-ketentuan`, `/kebijakan-privasi` (200), `HEAD /` (200), JSON-LD beranda: satu blok `@graph` 7 node valid (parse JSON ok, @id unik, referensi silang terpenuhi, sameAs absen karena profil belum terverifikasi) · nol perubahan URL & nol perubahan visual.
 
 ---
 <a id="v1-75-1"></a>
@@ -2043,7 +2069,8 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | **🟢 AKTIF — versi berjalan** |
+| 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | **🟢 AKTIF — versi berjalan** |
+| 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | ✅ Rilis |
 | 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | ✅ Rilis |
 | 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | ✅ Rilis |
 | 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | ✅ Rilis |

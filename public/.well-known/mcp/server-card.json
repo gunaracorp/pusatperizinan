@@ -1,0 +1,52 @@
+{
+  "name": "PusatPerizinan.com",
+  "description": "Konsultan perizinan usaha, perpajakan & penempatan pekerja migran di Indonesia. Situs menyediakan WebMCP tools baca-saja di browser (navigator.modelContext) untuk informasi bisnis, layanan, proses, FAQ & kontak.",
+  "version": "1.76.0",
+  "homepageUrl": "https://pusatperizinan.com",
+  "capabilities": {
+    "webMcp": {
+      "available": true,
+      "mechanism": "navigator.modelContext.registerTool (progressive enhancement di browser pengguna)",
+      "tools": [
+        "get_business_information",
+        "list_services",
+        "get_service_details",
+        "get_contact_information",
+        "get_process_steps",
+        "get_frequently_asked_questions"
+      ]
+    },
+    "remoteMcp": {
+      "available": false,
+      "endpoint": null,
+      "note": "Belum ada server MCP remote (HTTP/SSE) yang berjalan di situs ini. Kartu ini HANYA menyatakan kemampuan yang benar-benar aktif: WebMCP in-browser. Server MCP remote perlu disediakan terpisah sebelum field endpoint diisi."
+    },
+    "contentNegotiation": {
+      "available": true,
+      "markdown": {
+        "url": "https://pusatperizinan.com/api/home-markdown",
+        "note": "GET / dengan Accept: text/markdown juga otomatis mengembalikan representasi Markdown beranda"
+      },
+      "llmsTxt": "https://pusatperizinan.com/llms.txt",
+      "llmsFullTxt": "https://pusatperizinan.com/llms-full.txt"
+    }
+  },
+  "transport": {
+    "webMcp": "in-browser (proposal WebMCP navigator.modelContext — tanpa transport jaringan)",
+    "remoteMcp": null
+  },
+  "authentication": {
+    "required": false,
+    "note": "Metadata publik & seluruh tool hanya membaca data publik situs; tidak ada autentikasi, tidak ada data pribadi."
+  },
+  "contact": {
+    "email": "halo@pusatperizinan.com",
+    "whatsapp": "https://wa.me/6281269999910",
+    "url": "https://pusatperizinan.com/kontak"
+  },
+  "machineReadable": {
+    "robots": "https://pusatperizinan.com/robots.txt",
+    "sitemapIndex": "https://pusatperizinan.com/sitemap.xml",
+    "organizationJsonLd": "https://pusatperizinan.com/#organization"
+  }
+}
