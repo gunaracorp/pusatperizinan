@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.73.0",
-    "label": "v1.73.0 — Panggung Ramping",
-    "releaseName": "Panggung Ramping",
+    "current": "1.74.0",
+    "label": "v1.74.0 — Nafas Lega",
+    "releaseName": "Nafas Lega",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 97,
+    "total": 98,
     "current": {
-      "version": "1.73.0",
+      "version": "1.74.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Panggung Ramping",
-      "taskId": "105",
+      "name": "Nafas Lega",
+      "taskId": "106",
       "highlights": [
-        "FIX build produksi EDQUOT (errno -122) — akar masalah dibedah dgn angka: cache webpack persisten dimatikan utk build rilis (one-shot, cache 0,61 GB tak pernah dipakai ulang — knob PP_BUILD_CACHE=1 utk opt-in); cache npm global ~/.npm dibersihkan otomatis di prebuild (±436 MB/install ikut kuota akun hosting); JSON-LD org sitewide dirampingkan (description per-offer dihapus: blok 27,4 → 18,5 KB × 3 artefak/halaman — HTML/RSC/segments).",
-        "BUG LATEN CSS dilunasi: Tailwind v4 auto-scan membaca SEMUA file non-gitignore (arsip halaman-layanan 130 MB, JSON katalog 70 MB, package-lock) — kini source(none) + deklarasi eksplisit src/**/*.ts-tsx; terbukti nol regresi (2.328 kelas terjaga, cek markup-vs-CSS 1.752 halaman smoke: nol kelas hilang; kelas custom footer hidup via style inline JSX).",
-        "Guard disk jujur: df ≠ kuota akun (insiden Task 105 membuktikan EDQUOT terjadi walau df ribuan GB bebas) + pesan gagal-cepat kini memberi 3 pilihan presisi (clean:deep · PP_PRERENDER_LIMIT di env panel → peak ±6-8 GB · upgrade kuota); trace node_modules standalone terukur ramping 19,9 MB (81 file) — tak perlu excludes.",
-        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (97 rilis) · build smoke SUKSES (PP_SMOKE_BUILD=1, 1.752 halaman, .next 3,67 → 2,97 GB) · nol perubahan runtime & URL (bytes HTML turun, struktur identik)."
+        "FIX tuntas insiden EDQUOT beruntun (build #1 mati saat salin standalone; retry mati di tengah prerender 5.289/7.053 dgn ENOENT mkdir + write errno -122) — diagnosis: kuota per-akun hosting habis utk peak prerender penuh ±23 GB, bukan bug kode. Kontrak build berubah: AUTO CAP default — dataset besar diprerender sebagian (V2 150/500 · V3 150/500 · V5 300/2.306 · KBLI 450/1.580; core 156 + hub 559 + ±1.452 halaman kecil penuh → ±3.200 halaman, peak ±7 GB), halaman di luar cap hidup on-demand ISR 300 s — URL/metadata/sitemap tak berubah (kontrak Task 77). Knob: PP_FULL_PRERENDER=1 (prerender penuh utk mesin disk lega) · PP_AUTO_PRERENDER=0 · PP_AUTO_V2/V3/V5/KBLI_CAP; PP_PRERENDER_LIMIT tetap berlaku di atas hasil AUTO.",
+        "prebuild-clean v2: pemindai BUILD LAMA PANEL (turunan hbuilds di atas repo — tiap build lama menyimpan node_modules ±150.000 inode + .next ±3-6 GB; dilaporkan dgn ukuran + perintah rm -rf presisi, folder build aktif terlindungi, TIDAK dihapus otomatis) + laporan kuota akun via quota -s (bila tersedia) + inode filesystem df -i (koreksi urutan kolom) + pesan gagal-cepat dgn angka requirement terbaru.",
+        "hosting-clean.sh v2 (npm run clean:deep): kini ikut menyapu build lama panel hosting — dgn konfirmasi y/N, folder yang menampung server hidup dilindungi via pgrep per-folder, teks SARAN diperbarui (AUTO ±7 GB / FULL ±23 GB) + docs/RECOVERY-EDQUOT.md baru (panduan pemulihan kuota 5 langkah: cek kuota panel → hapus build lama → bersih pelampiasan → deploy ulang → verifikasi) yang melunasi referensi stale di hosting-clean.sh.",
+        "postbuild: laporan bobot publish (server + standalone, mode AUTO/FULL) — angka kuota yang benar-benar dipakai panel; QA bukti: tsc --noEmit 0 · eslint 0 · node --check/bash -n OK · uji unit build-limits 6 perilaku · build smoke SUKSES ×2 (AUTO: 1.752/1.752 dgn 4 log cap benar; FULL: 1.752/1.752 dgn 0 log — opt-out terbukti) · simulasi pemindai hbuilds terbukti (build lama terdeteksi, build aktif terlindungi) · ver:gen (98 rilis)."
       ]
     },
     "history": [
+      {
+        "version": "1.74.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Nafas Lega",
+        "taskId": "106",
+        "highlights": [
+          "FIX tuntas insiden EDQUOT beruntun (build #1 mati saat salin standalone; retry mati di tengah prerender 5.289/7.053 dgn ENOENT mkdir + write errno -122) — diagnosis: kuota per-akun hosting habis utk peak prerender penuh ±23 GB, bukan bug kode. Kontrak build berubah: AUTO CAP default — dataset besar diprerender sebagian (V2 150/500 · V3 150/500 · V5 300/2.306 · KBLI 450/1.580; core 156 + hub 559 + ±1.452 halaman kecil penuh → ±3.200 halaman, peak ±7 GB), halaman di luar cap hidup on-demand ISR 300 s — URL/metadata/sitemap tak berubah (kontrak Task 77). Knob: PP_FULL_PRERENDER=1 (prerender penuh utk mesin disk lega) · PP_AUTO_PRERENDER=0 · PP_AUTO_V2/V3/V5/KBLI_CAP; PP_PRERENDER_LIMIT tetap berlaku di atas hasil AUTO.",
+          "prebuild-clean v2: pemindai BUILD LAMA PANEL (turunan hbuilds di atas repo — tiap build lama menyimpan node_modules ±150.000 inode + .next ±3-6 GB; dilaporkan dgn ukuran + perintah rm -rf presisi, folder build aktif terlindungi, TIDAK dihapus otomatis) + laporan kuota akun via quota -s (bila tersedia) + inode filesystem df -i (koreksi urutan kolom) + pesan gagal-cepat dgn angka requirement terbaru.",
+          "hosting-clean.sh v2 (npm run clean:deep): kini ikut menyapu build lama panel hosting — dgn konfirmasi y/N, folder yang menampung server hidup dilindungi via pgrep per-folder, teks SARAN diperbarui (AUTO ±7 GB / FULL ±23 GB) + docs/RECOVERY-EDQUOT.md baru (panduan pemulihan kuota 5 langkah: cek kuota panel → hapus build lama → bersih pelampiasan → deploy ulang → verifikasi) yang melunasi referensi stale di hosting-clean.sh.",
+          "postbuild: laporan bobot publish (server + standalone, mode AUTO/FULL) — angka kuota yang benar-benar dipakai panel; QA bukti: tsc --noEmit 0 · eslint 0 · node --check/bash -n OK · uji unit build-limits 6 perilaku · build smoke SUKSES ×2 (AUTO: 1.752/1.752 dgn 4 log cap benar; FULL: 1.752/1.752 dgn 0 log — opt-out terbukti) · simulasi pemindai hbuilds terbukti (build lama terdeteksi, build aktif terlindungi) · ver:gen (98 rilis)."
+        ]
+      },
       {
         "version": "1.73.0",
         "date": "2026-12-20",

@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.73.0";
+export const APP_VERSION = "1.74.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Panggung Ramping";
+export const RELEASE_NAME = "Nafas Lega";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 97 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 98 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.74.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Nafas Lega",
+      taskId: "106",
+      highlights: [
+        "FIX tuntas insiden EDQUOT beruntun (build #1 mati saat salin standalone; retry mati di tengah prerender 5.289/7.053 dgn ENOENT mkdir + write errno -122) — diagnosis: kuota per-akun hosting habis utk peak prerender penuh ±23 GB, bukan bug kode. Kontrak build berubah: AUTO CAP default — dataset besar diprerender sebagian (V2 150/500 · V3 150/500 · V5 300/2.306 · KBLI 450/1.580; core 156 + hub 559 + ±1.452 halaman kecil penuh → ±3.200 halaman, peak ±7 GB), halaman di luar cap hidup on-demand ISR 300 s — URL/metadata/sitemap tak berubah (kontrak Task 77). Knob: PP_FULL_PRERENDER=1 (prerender penuh utk mesin disk lega) · PP_AUTO_PRERENDER=0 · PP_AUTO_V2/V3/V5/KBLI_CAP; PP_PRERENDER_LIMIT tetap berlaku di atas hasil AUTO.",
+        "prebuild-clean v2: pemindai BUILD LAMA PANEL (turunan hbuilds di atas repo — tiap build lama menyimpan node_modules ±150.000 inode + .next ±3-6 GB; dilaporkan dgn ukuran + perintah rm -rf presisi, folder build aktif terlindungi, TIDAK dihapus otomatis) + laporan kuota akun via quota -s (bila tersedia) + inode filesystem df -i (koreksi urutan kolom) + pesan gagal-cepat dgn angka requirement terbaru.",
+        "hosting-clean.sh v2 (npm run clean:deep): kini ikut menyapu build lama panel hosting — dgn konfirmasi y/N, folder yang menampung server hidup dilindungi via pgrep per-folder, teks SARAN diperbarui (AUTO ±7 GB / FULL ±23 GB) + docs/RECOVERY-EDQUOT.md baru (panduan pemulihan kuota 5 langkah: cek kuota panel → hapus build lama → bersih pelampiasan → deploy ulang → verifikasi) yang melunasi referensi stale di hosting-clean.sh.",
+        "postbuild: laporan bobot publish (server + standalone, mode AUTO/FULL) — angka kuota yang benar-benar dipakai panel; QA bukti: tsc --noEmit 0 · eslint 0 · node --check/bash -n OK · uji unit build-limits 6 perilaku · build smoke SUKSES ×2 (AUTO: 1.752/1.752 dgn 4 log cap benar; FULL: 1.752/1.752 dgn 0 log — opt-out terbukti) · simulasi pemindai hbuilds terbukti (build lama terdeteksi, build aktif terlindungi) · ver:gen (98 rilis).",
+      ],
+    },
     {
       version: "1.73.0",
       date: "2026-12-20",

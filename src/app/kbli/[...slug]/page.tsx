@@ -34,19 +34,24 @@ import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 import { SITE_URL } from "@/lib/site";
 import { langAlternates, stableLastmod, formatLastmodId } from "@/lib/seo";
 import { ogImageUrl } from "@/lib/og-template";
-import { applyPrerenderLimit } from "@/lib/build-limits";
+import { applyPrerenderLimit, autoSlice } from "@/lib/build-limits";
 
 export const dynamicParams = true;
 
 export function generateStaticParams(): { slug: string[] }[] {
   // DEV-GUARD (OOM fix): dev → [] (render on-demand; handler notFound() untuk
-  // slug asing); prod → pre-build penuh 1.559 kode + 21 seksi (inti SEO —
-  // DIPERTAHANKAN penuh di rencana optimasi Task 77/P2, tidak dipangkas).
+  // slug asing); prod → pre-build inti KBLI. Dulu 1.559 kode + 21 seksi penuh
+  // (kontrak Task 77/P2); AUTO CAP (Task 106, v1.74.0 "Nafas Lega" —
+  // anti-EDQUOT default) memangkasnya ke 450 kode (knob PP_AUTO_KBLI_CAP)
+  // setelah retry panel Task 105+ membuktikan prerender penuh 7.053 halaman
+  // (±23 GB) tak muat di kuota per-akun hosting (mati di 5.289/7.053, errno
+  // -122). Kode di luar cap tetap hidup on-demand ISR 300 s — URL, metadata &
+  // sitemap tak berubah. PP_FULL_PRERENDER=1 mengembalikan prerender penuh.
   if (process.env.NODE_ENV !== "production") return [];
   // PP_PRERENDER_LIMIT (CI guard): smoke build di disk kecil memotong
   // daftar prerender; kode sisanya tetap hidup on-demand + ISR 300 s.
   return applyPrerenderLimit([
-    ...getAllKbliSlugs().map((s) => ({ slug: [s] })),
+    ...autoSlice(getAllKbliSlugs(), "kbli").map((s) => ({ slug: [s] })),
     ...KBLI_CATEGORY_PAGES.map((c) => ({ slug: c.slug.split("/") })),
   ]);
 }

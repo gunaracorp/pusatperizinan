@@ -81,6 +81,32 @@ while IFS= read -r f; do add "$(kb "$f")" "$f" rm "backup NDJSON lama (3 terbaru
 # 4) Cache npm global — di luar repo tapi ikut kuota akun hosting!
 add "$(kb "$HOME/.npm")" "$HOME/.npm" npm "cache npm global (~/.npm) — dihapus via npm cache clean"
 
+# 4b) PP-NAFAS-LEGA (v1.74.0): BUILD LAMA PANEL HOSTING — pemakan kuota
+#     terbesar. Layout panel: /home/<user>/domains/<domain>/hbuilds/<build>/…
+#     repo aktif ada di hbuilds/source/repository — semua child hbuilds yang
+#     BUKAN leluhur repo aktif adalah sisa build sebelumnya (node_modules
+#     ±150.000 inode + .next ±3-6 GB per build). Dilindungi: folder yang
+#     menjadi leluhur $APP, plus folder yang masih menampung proses server
+#     hidup (pgrep per-folder).
+HB=""
+_p="$APP"
+for _i in 1 2 3 4 5 6; do
+  _p="$(dirname "$_p")"
+  [ "$(basename "$_p")" = "hbuilds" ] && { HB="$_p"; break; }
+  [ "$_p" = "/" ] && break
+done
+if [ -n "$HB" ]; then
+  for d in "$HB"/* "$HB"/.[!.]*; do
+    [ -d "$d" ] || continue
+    case "$APP/" in "$d"/*) continue ;; esac   # leluhur repo aktif → lindungi
+    if pgrep -f "${d}/.*standalone/server.js" >/dev/null 2>&1; then
+      echo "👁  Lapor saja — $d masih menampung server HIDUP (build aktif/lama yang berjalan?) — jangan dihapus dari SSH; hapus lewat panel bila memang sudah tidak dipakai"
+      continue
+    fi
+    add "$(kb "$d")" "$d" rm "build lama panel hosting (bukan build aktif — dibuat ulang tiap deploy; hapus bebas)"
+  done
+fi
+
 # 5) Padatkan history git (repo sering commit besar → .git membengkak)
 add "$(kb "$APP/.git")" "$APP/.git" git "padatkan history git (git gc, aman)"
 
@@ -130,5 +156,9 @@ echo ""
 echo "✅ Selesai. Estimasi ruang dibebaskan: ±$(fmt_kb "$TOTAL")"
 echo "   Disk bebas sekarang: $(df -h "$APP" 2>/dev/null | tail -1 | awk '{print $4}') (sebelum: $DF_BEFORE)"
 echo ""
-echo "SARAN: build ±13.700 halaman butuh ±29 GB bebas. Bila disk bebas masih < 35 GB:"
-echo "  - hapus file lapor-saja (👁) di atas lewat File Manager, atau upgrade kuota/plan."
+echo "SARAN (v1.74.0 — angka requirement build terbaru):"
+echo "  • Mode AUTO (default): ±3.200 halaman diprerender, peak ±7 GB → cukup bila kuota akun lega ±8 GB"
+echo "  • Mode FULL (PP_FULL_PRERENDER=1): ±7.053 halaman, peak ±23 GB → butuh kuota lega ±24 GB"
+echo "  Bila kuota akun (bukan df!) masih sempit: hapus file lapor-saja (👁) di atas lewat File Manager,"
+echo "  hapus build lama panel (item 'build lama panel hosting'), atau minta penyedia naikkan kuota disk/inode."
+echo "  Panduan lengkap: docs/RECOVERY-EDQUOT.md"

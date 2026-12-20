@@ -131,4 +131,14 @@ if (process.env.VERCEL === "1" || process.env.PP_SMOKE_BUILD === "1") {
     rmSync(buildCache, { recursive: true, force: true, maxRetries: 3 });
     console.log(`🧹 [anti-EDQUOT] .next/cache dihapus (${fmtSize(size)}) — runtime standalone tidak membutuhkannya.`);
   }
+
+  // PP-NAFAS-LEGA (Task 106, v1.74.0): laporan bobot artefak publish —
+  // angka inilah yang di-copy panel hosting ke direktori aplikasi sehingga
+  // ikut kuota akun. Dipakai untuk memantau efektivitas AUTO cap.
+  const serverSize = dirSize(path.join(NEXT, "server"));
+  const standaloneSize = dirSize(STANDALONE);
+  const nextTotal = dirSize(NEXT);
+  console.log(
+    `📊 [bobot publish] .next total ${fmtSize(nextTotal)} (server ${fmtSize(serverSize)} + standalone ${fmtSize(standaloneSize)}) — mode ${process.env.PP_FULL_PRERENDER === "1" ? "FULL prerender (±23 GB peak build)" : "AUTO cap anti-EDQUOT (±7 GB peak build)"}`,
+  );
 }

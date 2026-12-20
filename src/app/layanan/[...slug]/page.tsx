@@ -61,7 +61,7 @@ import { CmsServiceDetail } from "@/components/catalog/cms-service-detail";
 // dalam catch-all ini memicu panic Turbopack 16 (boot mati total),
 // sehingga gambar per-halaman kini disuntik lewat generateMetadata.
 import { ogImageUrl } from "@/lib/og-template";
-import { applyPrerenderLimit } from "@/lib/build-limits";
+import { applyPrerenderLimit, autoSlice } from "@/lib/build-limits";
 
 // ============================================================
 // STATIC EXPORT READY — catch-all [...slug]
@@ -89,17 +89,26 @@ export function generateStaticParams(): { slug: string[] }[] {
   // P2 SELECTIVE PRERENDER (Task 77): build hanya membakar inti SEO —
   //   · halaman induk layanan + sertifikasi (getCoreSlugs → kind base/hub)
   //   · hub kategori / wilayah / kota (getHubSlugs)
-  //   · 500 Katalog Premium v2 (PP-XXX) + 500 Katalog Pro v3 (PP3-XXX)
+  //   · Katalog Premium v2 (PP-XXX) + Katalog Pro v3 (PP3-XXX)
   // Matriks wilayah/kota/VO/negara (~6.900 path, dulu ±20 GB artefak)
   // kini on-demand + ISR 300 s — URL, metadata & sitemap tidak berubah.
+  //
+  // AUTO CAP (Task 106, v1.74.0 "Nafas Lega" — anti-EDQUOT default):
+  // dataset besar dipotong per kelas (V2 150/500 · V3 150/500 · V5
+  // 300/2.306 — knob PP_AUTO_*_CAP); insiden retry panel Task 105+
+  // (mati di 5.289/7.053, errno -122) membuktikan prerender penuh
+  // ±23 GB tak muat di kuota per-akun hosting. Halaman di luar cap
+  // tetap hidup on-demand ISR 300 s — URL, metadata & sitemap tak
+  // berubah. PP_FULL_PRERENDER=1 untuk prerender penuh (mesin disk
+  // lega). Core (156) + hub (559) TIDAK pernah dipotong — inti SEO.
   const paths = [
     ...getCoreSlugs(),
     ...getHubSlugs(),
-    ...KATALOG_V2_SLUGS,
-    ...KATALOG_V3_SLUGS,
+    ...autoSlice(KATALOG_V2_SLUGS, "katalog-v2"),
+    ...autoSlice(KATALOG_V3_SLUGS, "katalog-v3"),
     // KATALOG v5 (kode PP-XXXX) — 2.306 layanan Excel, konten penuh
     // dimuat on-demand dari src/content/katalog-v5/ saat prerender.
-    ...KATALOG_V5_SLUGS,
+    ...autoSlice(KATALOG_V5_SLUGS, "katalog-v5"),
   ];
   // PP_PRERENDER_LIMIT (CI guard): smoke build di disk kecil memotong
   // daftar prerender; slug sisanya tetap hidup on-demand + ISR 300 s.

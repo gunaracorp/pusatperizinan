@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.73.0_Panggung_Ramping-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-73-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.74.0_Nafas_Lega-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-74-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-97_(0.1.0_%E2%86%92_1.73.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-105_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.74.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-98_(0.1.0_%E2%86%92_1.74.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-106_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.75.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.73.0 — "Panggung Ramping"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.74.0 — "Nafas Lega"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.74.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.75.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 97 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 98 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,38 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-74-0"></a>
+
+## 🩺 [1.74.0] — 2026-12-20 — 🌬️ "Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel" (Task 106)
+
+Retry build panel atas v1.73.0 MATI LAGI — kali ini lebih awal: di tengah prerender halaman 5.289/7.053 (`ENOENT mkdir` ×2 + `UNKNOWN: unknown error, write` errno -122 dari trace writer). Konklusi tegas: **prerender penuh 7.053 halaman (±23 GB peak) secara fisik tidak mampu dilalui kuota per-akun hosting ini berapa kali pun di-retry** — berapa pun artefak basi dibersihkan di dalam repo, puncak penggunaan kuota tetap melebihi sisa kuota. Task 106 membalik approach: build yang MENYESUAIKAN DIRI pada kuota, bukan kuota yang dipaksa menampung build.
+
+### 🔍 Diagnosis (log panel build #2, commit c7cf5bb)
+- **Kegagalan lebih awal dari build #1** (5.289/7.053 vs finalizing): sisa kuota akun semakin sempit — bersih-bersih di dalam repo (.next, ~/.npm) tidak mengembalikan cukup ruang karena pemakan terbesar ada DI LUAR repo (build lama panel `hbuilds/`, log, cache global).
+- **`ENOENT mkdir` pada `.segments` adalah gejala EDQUOT**, bukan race condition: ribuan halaman sebelumnya sukses dibuat di path yang sama; saat kuota penuh, alokasi file bisa gagal dgn errno aneh (perilaku filesystem overlay/ploop panel hosting).
+- **`UNKNOWN write errno -122` di trace writer Next.js** = EDQUOT murni — penulis trace hanya menulis log build.
+- Hitungan peak: node_modules ±1 GB + `.next/server` (1,5 MB/halaman × 7.053) ±11 GB + **duplikasi standalone ±4-5 GB** + static/public → ±23 GB, sedangkan sisa kuota akun saat build #2 ≈ 9-10 GB.
+
+### ✨ Added
+- **AUTO CAP default (kontrak build baru)** — `src/lib/build-limits.ts` v2: tanpa env apa pun, dataset besar diprerender sebagian: Katalog v2 **150/500** · v3 **150/500** · v5 **300/2.306** · KBLI **450/1.580**; core 156 + hub 559 + ±1.452 halaman kecil tetap PENUH → **±3.200 halaman, peak ±7 GB** (dari ±23 GB). Halaman di luar cap **tetap hidup on-demand ISR 300 s** (kontrak Task 77 — `dynamicParams=true`): URL, metadata, JSON-LD & sitemap tak berubah; permintaan pertama membalas HTML penuh — Googlebot aman.
+- **Knob presisi**: `PP_FULL_PRERENDER=1` (prerender penuh utk mesin disk lega) · `PP_AUTO_PRERENDER=0` · `PP_AUTO_V2_CAP` / `PP_AUTO_V3_CAP` / `PP_AUTO_V5_CAP` / `PP_AUTO_KBLI_CAP` · `PP_PRERENDER_LIMIT` (legacy CI guard) tetap berlaku DI ATAS hasil AUTO. Kedua catch-all (`layanan/[...slug]`, `kbli/[...slug]`) diubah memanggil `autoSlice()` dgn komentar kontrak baru.
+- **Pemindai BUILD LAMA PANEL** (`prebuild-clean.mjs` v2): naik dari cwd mencari ancestor `hbuilds`, ukur tiap child `du -sb`, lapor ukuran + perintah `rm -rf` presisi per folder — folder leluhur build aktif TERLINDUNGI, TIDAK ada penghapusan otomatis (aman; penghapusan via File Manager / `npm run clean:deep`).
+- **`docs/RECOVERY-EDQUOT.md`** — panduan pemulihan kuota 5 langkah (cek kuota panel → hapus build lama → bersih pelampiasan → deploy ulang → verifikasi) + tabel diagnosis + daftar JANGAN; melunasi referensi stale `RECOVERY-EDQUOT.md` di hosting-clean.sh (file tak pernah ada sejak Task 71).
+- **Laporan bobot publish** (`postbuild.mjs`): `.next` total = server + standalone + mode AUTO/FULL — angka kuota yang benar-benar dipakai panel utk memantau efektivitas cap.
+- **`.env.example`** — seksi "MESIN BUILD ANTI-EDQUOT" mendokumentasikan seluruh knob dgn angka terukur.
+
+### 📝 Changed
+- **`scripts/hosting-clean.sh` v2** (`npm run clean:deep` — perintah yang direkomendasikan panel hosting): seksi baru 4b menyapu **build lama panel** (`hbuilds/<uuid>` selain leluhur repo aktif) dgn konfirmasi y/N; folder yang menampung server hidup dilindungi via `pgrep` per-folder; teks SARAN diperbarui: AUTO ±3.200 halaman (±7 GB) / FULL ±7.053 (±23 GB).
+- **Pesan gagal-cepat `prebuild-clean`** diperbarui dgn angka requirement AUTO; tambahan laporan kuota akun (`quota -s` bila CLI tersedia) + inode filesystem (`df -i`).
+
+### 🐛 Fixed
+- **Build panel EDQUOT beruntun** — jalur lolos pasti: AUTO cap default (tanpa seting apa pun) memangkas peak ±23 GB → ±7 GB; sisa kuota ~9-10 GB kini lega ±7 GB ke atas.
+- **Urutan kolom `df -i` terbalik** di prebuild-clean (mount point ditukar dgn total inode) — koreksi cols[1]/cols[2]/cols[5].
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 temuan** · `node --check` ×2 + `bash -n` **OK** · uji unit `build-limits` **6 perilaku benar** (default 300 · env override 777 · FULL null · AUTO-off null · legacy limit di atas AUTO · mapping kind v2/v3/v5/kbli) · build smoke **SUKSES ×2**: mode AUTO **1.752/1.752** dgn 4 log cap persis (kbli 450/1559 · v2 150/500 · v3 150/500 · v5 300/2306) — `.next` 2,3 GB; mode FULL (PP_FULL_PRERENDER=1) **1.752/1.752** dgn **0 log cap** (opt-out terbukti) · simulasi pemindai hbuilds terbukti (2 build lama terdeteksi dgn ukuran, build aktif terlindungi, perintah rm -rf presisi) · `npm run ver:gen` **98 rilis, v1.74.0**.
 
 ---
 <a id="v1-73-0"></a>
@@ -1960,11 +1992,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 97 Rilis
+## 🪜 Tabel Lengkap 98 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | **🟢 AKTIF — versi berjalan** |
+| 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | **🟢 AKTIF — versi berjalan** |
+| 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | ✅ Rilis |
 | 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | ✅ Rilis |
 | 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | ✅ Rilis |
 | 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | ✅ Rilis |

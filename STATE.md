@@ -11,8 +11,8 @@
 |---|---|
 | Website | PusatPerizinan.com — konsultan perizinan, pajak & penempatan PMI Indonesia |
 | Repositori | https://github.com/gunaracorp/pusatperizinan (origin utuh, remote terpasang) |
-| Lokasi sandbox | `/home/z/my-project/pusatperizinan` (working tree bersih, origin terpasang — koreksi path Task 98; dulu tercatat `/home/z/my-project/repos/pusatperizinan` era Task 51) |
-| Versi aplikasi | v1.73.0 "Panggung Ramping — Build Produksi Anti-EDQUOT" (`src/lib/version.ts`, `package.json`) |
+| Lokasi sandbox | `/home/z/my-project/repo` (clone bersih origin; koreksi path Task 106 — dulu tercatat `/home/z/my-project/pusatperizinan` era Task 98) |
+| Versi aplikasi | v1.74.0 "Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel" (`src/lib/version.ts`, `package.json`) |
 | Stack | Next.js 16.4 (Turbopack dev) · React 19 · TypeScript 5 · Tailwind 4 · shadcn/ui · Prisma ORM 8 RC (`@prisma/orm-postgres 8.0.0-rc.20`) · PostgreSQL embedded |
 | Database | Embedded PostgreSQL (`node_modules/@embedded-postgres/linux-x64`), cluster di `.pgdata/`, port 5432, user `postgres` (trust), DB `pusatperizinan` |
 | Model data | **38 model** — 20 lama + 9 PP Content OS v1.43.0 + `MoEntry` v1.44.0 + `ClientUser` v1.63.0 + 4 ERP HRIS v1.68.0 (Employee, AttendanceRecord, LeaveRequest, EmployeeDocument) + 3 ERP Payroll v1.69.0 (PayrollPeriod, Payslip, InternalExpense) — semua additive |
