@@ -248,7 +248,7 @@
 **Dokumen ini adalah janji strategis, bukan daftar impian.**
 Setiap langkah dibuat spesifik untuk arsitektur yang sudah ada: 1.500 layanan orderable, KepatuhanPRO MRR, CRM Admin 13 modul + ERP & CRM seluruh karyawan (FASE 13 — Company OS, dashboard pusatperizinan.web.id), 11.629 URL SEO, 30 bahasa, dan jalur static-export ke hosting produksi.
 
-📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.74.0 "Nafas Lega"** · progres: **58/105 langkah penuh + 1 parsial (75 menunggu PSI produksi)** — hitungan dijaga mesin `scripts/verify-roadmap.mjs` (Task 98: hitungan manual lama "58/99" ternyata over-count; dikoreksi dari kotak centang nyata: 55 ✅ + 1 ⏳) · kandidat antrean berikutnya (luar 105 langkah): Task 107 diet bobot halaman (HTML v5 678 KB/halaman → target < 120 KB — akar biaya kuota build & kecepatan crawl; lihat docs/RECOVERY-EDQUOT.md)
+📚 Konteks penuh: [`README.md`](./README.md) · 📒 Rekam jejak ber-versi: [`WORKLOG.md`](./WORKLOG.md) · 📦 Riwayat rilis: [`CHANGELOG.md`](./CHANGELOG.md) — versi saat ini: **v1.75.0 "Pintu Utara"** · progres: **58/105 langkah penuh + 1 parsial (75 menunggu PSI produksi)** — hitungan dijaga mesin `scripts/verify-roadmap.mjs` (Task 98: hitungan manual lama "58/99" ternyata over-count; dikoreksi dari kotak centang nyata: 55 ✅ + 1 ⏳) · kandidat antrean berikutnya (luar 105 langkah): Task 108 diet bobot halaman (HTML v5 678 KB/halaman → target < 120 KB — akar biaya kuota build & kecepatan crawl; lihat docs/RECOVERY-EDQUOT.md)
 
 | Top | Strategi 3 Horison | Quick Wins |
 |---|---|---|

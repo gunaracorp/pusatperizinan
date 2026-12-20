@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.74.0_Nafas_Lega-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-74-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.75.0_Pintu_Utara-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-75-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-98_(0.1.0_%E2%86%92_1.74.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-106_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.75.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-99_(0.1.0_%E2%86%92_1.75.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-107_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.76.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.74.0 — "Nafas Lega"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.75.0 — "Pintu Utara"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.75.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.76.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 98 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 99 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,32 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-75-0"></a>
+
+## 🚪 [1.75.0] — 2026-12-20 — 🚪 "Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS" (Task 107)
+
+Dua permintaan owner dalam satu sesi: (1) **"tambahkan meta tag yandex-verification agar terindex oleh yandex"** (kode `fb505a25f403f701`, properti https://pusatperizinan.com di Yandex Webmaster) dan (2) **"delete build yang tidak terpakai & cache — banyak build memenuhi VPS"**. Task 107 membuka "pintu utara" (Yandex) sekaligus mengunci alur perawatan kuota VPS jadi runbook resmi — nol perubahan URL, nol perubahan perilaku aplikasi selain +1 meta tag.
+
+### ✨ Added
+- **Meta verifikasi Yandex AKTIF DEFAULT** (`src/app/layout.tsx`): `<meta name="yandex-verification" content="fb505a25f403f701">` kini tertanam di `<head>` SELURUH halaman sebagai fallback — tag muncul **tanpa set env panel hosting sekalipun** (dulu: hanya dirender bila env `NEXT_PUBLIC_YANDEX_VERIFICATION` diisi). Env tetap didukung untuk rotasi kode tanpa sentuh kode. Setelah deploy, langkah owner tinggal 2: klik **Verify** di Yandex Webmaster → submit **satu URL** `https://pusatperizinan.com/sitemap.xml` (indeks otomatis menarik 18 seksi).
+- **Clean-param YandexBot di robots.txt**: grup `User-agent: YandexBot` terpisah dengan direktori `Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&ref&gclid&fbclid&mc_cid&mc_eid` — URL berparameter pelacak dianggap duplikat kanonik sehingga crawl budget Yandex tidak terbakar di jutaan kombinasi URL ber-param; kanonik tetap id (hreflang `id-ID` + `x-default`). `?lang=` sengaja TIDAK masuk daftar (saklar 30 bahasa mengubah konten yang dilihat pengguna). Grup terpisah valid RFC 9309 — mesin lain mengabaikan direktori yang tak dikenalnya.
+- **Petunjuk operasional Yandex di robots.txt** (paralel petunjuk GSC Task 104): verify → submit satu URL sitemap → YandexBot sudah `Allow` penuh sejak v1.25.0 → ping instan via IndexNow (`api.indexnow.org` — Yandex co-founder protokol, sudah terpasang di `scripts/seo/auto-ping.mjs` & `/api/indexnow`). Jalur indeks Yandex kini lengkap: **meta → robots → sitemap → ping**.
+- **Runbook Pemeliharaan VPS di README** (seksi baru "Pemeliharaan VPS & Kuota"): audit mengonfirmasi pemakan kuota terbesar ada DI LUAR repo — build lama panel `hbuilds/<uuid>` (node_modules ±150.000 inode + `.next` ±3-6 GB per build), `~/.npm` ±436 MB/install, `~/.cache`, `error_log` — dan alur resminya kini 3 langkah: `npm run clean:deep -- --dry-run` (lihat rencana + ukuran) → `npm run clean:deep` (hapus dengan konfirmasi y/N; server hidup terlindungi `pgrep`; build lama panel ikut disapu sejak v1.74.0) → deploy ulang (prebuild-clean v2 melaporkan sisa build lama + perintah `rm -rf` presisi di log). Rujukan silang `docs/RECOVERY-EDQUOT.md`.
+
+### 📝 Changed
+- **`src/lib/webmaster-tools.ts`** (data halaman `/webmaster`): entri Yandex diperbarui — metode verifikasi kini menyatakan meta AKTIF default (env hanya untuk rotasi) + note memuat status langkah owner pasca-deploy.
+- **`.env.example`**: blok verifikasi mesin pencari diberi pengecualian Yandex — didokumentasikan bahwa kode sudah tertanam default dan variabel hanya diisi bila memutar kode baru.
+- **Header robots.txt** diberi anotasi Task 107 di samping v1.25.0 Task 53.
+
+### 🐛 Fixed
+- **(bug laten) Meta Yandex tak pernah bisa muncul di produksi tanpa konfigurasi panel**: hook env-nya ada sejak awal, tetapi tidak ada bukti env terpasang di panel — kode verifikasi yang owner berikan kini tertanam langsung, menghapus seluruh dependensi konfigurasi.
+- **`hosting-clean.sh`: `tsconfig.tsbuildinfo` terdaftar DOBEL** di rencana pembersihan (baris eksplisit + glob `*.tsbuildinfo` memuat path yang sama) — baris eksplisit dihapus, glob cukup (`add()` sudah memeriksa keberadaan file); terbukti via dry-run ulang (2 baris → 1).
+- **README seksi SEO stale**: "Sitemap index dan 15 bagian" → 18 bagian (stale sejak Task 103 menambah seksi ke-17/18 — pola drift yang sama dgn komentar robots.txt yang dikoreksi Task 104).
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 temuan** (3 file TS berubah) · `bash -n hosting-clean.sh` **OK** · `node --check` prebuild-clean/postbuild **OK** · `npm run ver:gen` **99 rilis, v1.75.0** ("ver.json OK — v1.75.0, 99 rilis, models 38, sitemap 18 seksi") + `scripts/ver.json` valid JSON · grup Clean-param direview RFC 9309 · nol perubahan URL & nol perubahan runtime selain +1 meta tag (±100 byte/halaman).
 
 ---
 <a id="v1-74-0"></a>
@@ -1996,7 +2022,8 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | **🟢 AKTIF — versi berjalan** |
+| 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | **🟢 AKTIF — versi berjalan** |
+| 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | ✅ Rilis |
 | 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | ✅ Rilis |
 | 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | ✅ Rilis |
 | 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | ✅ Rilis |

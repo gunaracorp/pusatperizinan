@@ -1,5 +1,6 @@
 # ============================================================
-# PUSATPERIZINAN.COM — robots.txt (v1.25.0 "AI Everywhere", Task 53)
+# PUSATPERIZINAN.COM — robots.txt (v1.25.0 "AI Everywhere", Task 53 ·
+#   Task 107/v1.75.0: +grup YandexBot Clean-param utk indeks Yandex)
 # Selamat datang, robot mesin pencari & AI seluruh dunia! 🤖💚
 # Grup multi User-agent valid RFC 9309 — beberapa UA share satu grup.
 # Konten dibuka penuh untuk AI: jawaban ChatGPT/Gemini/Perplexity/
@@ -20,6 +21,17 @@ User-agent: DuckDuckBot
 Allow: /
 Disallow: /api/
 Disallow: /admin
+
+# ── Direktif khusus Yandex (Task 107, v1.75.0 "Pintu Utara") ──
+# Clean-param: URL dengan parameter di bawah dianggap DUPLIKAT dari URL
+# kanoniknya — crawl budget Yandex jadi efisien, kanonik tetap id
+# (hreflang id-ID + x-default, konsisten kontrak canonical situs).
+# Semua parameter di daftar adalah pelacak murni tanpa variasi konten
+# (utm_*/ref/gclid/fbclid/mailchimp). Catatan: ?lang= SENGAJA TIDAK
+# masuk daftar — saklar 30 bahasa mengubah konten yang dilihat user,
+# jadi URL ber-lang dibiarkan hidup utk pencarian bahasa non-Indonesia.
+User-agent: YandexBot
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&ref&gclid&fbclid&mc_cid&mc_eid
 
 # ── AI Chat, AI Search & Asisten (GEO — dibuka sengaja) ──
 User-agent: GPTBot
@@ -99,6 +111,14 @@ Allow: /
 # 18 seksi /sitemap/<id>.xml di bawahnya. Tidak perlu submit seksi
 # satu per satu (opsional hanya utk monitoring granular per seksi).
 # Cadence: cek laporan Halaman (Pages) & Sitemaps seminggu sekali.
+#
+# YANDEX WEBMASTER (https://webmaster.yandex.com) — Task 107 (v1.75.0):
+# meta verifikasi AKTIF DEFAULT di <head> semua halaman (kode
+# fb505a25f403f701) → tinggal klik "Verify", lalu submit SATU URL
+# https://pusatperizinan.com/sitemap.xml (indeks → 18 seksi otomatis).
+# YandexBot sudah Allow penuh + Clean-param (dedup URL pelacak) di atas;
+# ping instan: protokol IndexNow (endpoint api.indexnow.org — Yandex
+# co-founder protokol) sudah terpasang via scripts/seo/auto-ping.mjs.
 Sitemap: https://pusatperizinan.com/sitemap.xml
 Sitemap: https://pusatperizinan.com/sitemap/static.xml
 Sitemap: https://pusatperizinan.com/sitemap/blog.xml

@@ -69,7 +69,9 @@ if [ -d "$APP/.next" ]; then
 fi
 add "$(kb "$APP/node_modules/.cache")" "$APP/node_modules/.cache" rm "cache tooling di node_modules"
 add "$(kb "$APP/.eslintcache")"        "$APP/.eslintcache"        rm "cache ESLint"
-add "$(kb "$APP/tsconfig.tsbuildinfo")" "$APP/tsconfig.tsbuildinfo" rm "cache TypeScript"
+# Task 107 (v1.75.0): bug laten dilunasi — tsconfig.tsbuildinfo dulu
+# terdaftar DOBEL (baris eksplisit + glob di bawahnya memuat path yang
+# sama). Cukup glob *.tsbuildinfo (add() sudah memeriksa keberadaan file).
 for f in "$APP"/*.tsbuildinfo; do add "$(kb "$f")" "$f" rm "cache TypeScript"; done
 
 # 2) Log basi di root repo (dibuat ulang otomatis saat dev/build berikutnya)

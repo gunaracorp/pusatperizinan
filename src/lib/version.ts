@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.74.0";
+export const APP_VERSION = "1.75.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Nafas Lega";
+export const RELEASE_NAME = "Pintu Utara";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 98 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 99 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.75.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Pintu Utara",
+      taskId: "107",
+      highlights: [
+        "VERIFIKASI YANDEX AKTIF DEFAULT — atas permintaan owner (meta tag yandex-verification content fb505a25f403f701 dgn instruksi 'tambahkan agar terindex oleh yandex'): layout.tsx kini menanamkan <meta name=\"yandex-verification\" content=\"fb505a25f403f701\"> di <head> SELURUH halaman sebagai fallback — tag muncul tanpa set env panel sekalipun; NEXT_PUBLIC_YANDEX_VERIFICATION tetap berlaku utk rotasi kode tanpa sentuh kode; sinkron tiga titik: data halaman /webmaster (webmaster-tools.ts — metode + status langkah owner: Verify → submit satu URL sitemap.xml), .env.example (dokumentasi rotasi), robots.txt (petunjuk operasional Yandex).",
+        "ROBOTS.TXT CLEAN-PARAM YANDEX — grup User-agent: YandexBot baru dgn direktori Clean-param (utm_source/medium/campaign/term/content + ref + gclid + fbclid + mc_cid + mc_eid): URL berparameter pelacak dianggap duplikat kanonik — crawl budget Yandex efisien di 11.898+ URL; ?lang= sengaja dikecualikan (saklar 30 bahasa mengubah konten yang dilihat user). YandexBot sudah Allow penuh sejak v1.25.0 + IndexNow (api.indexnow.org — Yandex co-founder protokol) sudah terpasang: jalur indeks Yandex kini lengkap meta → robots → sitemap → ping instan.",
+        "PERAWATAN KUOTA VPS DIKUNCI JADI RUNBOOK (permintaan owner 'delete build yang tidak terpakai & cache — banyak build memenuhi VPS'): audit ulang konfirmasi pemakan kuota terbesar DI LUAR repo — build lama panel hbuilds/<uuid> (node_modules ±150.000 inode + .next ±3-6 GB per build), ~/.npm ±436 MB/install, ~/.cache, error_log; alur resmi 3 langkah kini di README seksi Pemeliharaan VPS + docs/RECOVERY-EDQUOT.md: (1) npm run clean:deep -- --dry-run (lihat rencana + ukuran) → (2) npm run clean:deep (hapus dgn konfirmasi y/N; server hidup terlindungi pgrep; build lama panel ikut disapu sejak v1.74.0) → (3) deploy ulang — prebuild-clean v2 otomatis melaporkan sisa build lama dgn perintah rm -rf presisi di log build.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 (3 file TS berubah) · bash -n hosting-clean.sh OK · node --check prebuild-clean/postbuild OK · smoke npm run clean:deep -- --dry-run OK (rencana + ukuran tercetak, nol penghapusan) · scripts/ver.json regen (99 rilis, v1.75.0) + JSON valid · robots.txt grup YandexBot terpisah valid RFC 9309 (direktori tak dikenal diabaikan mesin lain) · nol perubahan URL & nol perubahan runtime selain +1 meta tag (±100 byte/halaman). Bonus bug laten dilunasi: tsconfig.tsbuildinfo terdaftar DOBEL di hosting-clean.sh (baris eksplisit + glob memuat path sama — glob cukup, terbukti dry-run ulang 2→1 baris) + README seksi SEO masih menulis '15 bagian' sitemap (nyata 18 sejak Task 103).",
+      ],
+    },
     {
       version: "1.74.0",
       date: "2026-12-20",

@@ -106,10 +106,14 @@ export const SEARCH_ENGINES: SearchEngine[] = [
     portalLabel: "Yandex Webmaster",
     metaName: "yandex-verification",
     envKey: "NEXT_PUBLIC_YANDEX_VERIFICATION",
-    methods: ["Meta tag HTML (via env)", "DNS TXT record", "File HTML di root"],
+    methods: [
+      "Meta tag HTML (AKTIF — kode fb505a25f403f701 tertanam default sejak v1.75.0; env hanya utk rotasi)",
+      "DNS TXT record",
+      "File HTML di root",
+    ],
     priority: "P1",
     indexNow: true,
-    note: "Saluran bagi ekspatriat Rusia/CIS yang mencari bisnis & perizinan di Indonesia. Dashboard-nya sangat detail ( crawl stats gratis ).",
+    note: "Saluran bagi ekspatriat Rusia/CIS yang mencari bisnis & perizinan di Indonesia. Dashboard-nya sangat detail ( crawl stats gratis ). Status Task 107 (v1.75.0): meta verifikasi sudah TERPASANG default di <head> semua halaman — setelah deploy, tinggal klik 'Verify' di Yandex Webmaster lalu submit https://pusatperizinan.com/sitemap.xml (robots.txt sudah membuka YandexBot + Clean-param).",
   },
   {
     id: "yahoo",

@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.74.0",
-    "label": "v1.74.0 — Nafas Lega",
-    "releaseName": "Nafas Lega",
+    "current": "1.75.0",
+    "label": "v1.75.0 — Pintu Utara",
+    "releaseName": "Pintu Utara",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 98,
+    "total": 99,
     "current": {
-      "version": "1.74.0",
+      "version": "1.75.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Nafas Lega",
-      "taskId": "106",
+      "name": "Pintu Utara",
+      "taskId": "107",
       "highlights": [
-        "FIX tuntas insiden EDQUOT beruntun (build #1 mati saat salin standalone; retry mati di tengah prerender 5.289/7.053 dgn ENOENT mkdir + write errno -122) — diagnosis: kuota per-akun hosting habis utk peak prerender penuh ±23 GB, bukan bug kode. Kontrak build berubah: AUTO CAP default — dataset besar diprerender sebagian (V2 150/500 · V3 150/500 · V5 300/2.306 · KBLI 450/1.580; core 156 + hub 559 + ±1.452 halaman kecil penuh → ±3.200 halaman, peak ±7 GB), halaman di luar cap hidup on-demand ISR 300 s — URL/metadata/sitemap tak berubah (kontrak Task 77). Knob: PP_FULL_PRERENDER=1 (prerender penuh utk mesin disk lega) · PP_AUTO_PRERENDER=0 · PP_AUTO_V2/V3/V5/KBLI_CAP; PP_PRERENDER_LIMIT tetap berlaku di atas hasil AUTO.",
-        "prebuild-clean v2: pemindai BUILD LAMA PANEL (turunan hbuilds di atas repo — tiap build lama menyimpan node_modules ±150.000 inode + .next ±3-6 GB; dilaporkan dgn ukuran + perintah rm -rf presisi, folder build aktif terlindungi, TIDAK dihapus otomatis) + laporan kuota akun via quota -s (bila tersedia) + inode filesystem df -i (koreksi urutan kolom) + pesan gagal-cepat dgn angka requirement terbaru.",
-        "hosting-clean.sh v2 (npm run clean:deep): kini ikut menyapu build lama panel hosting — dgn konfirmasi y/N, folder yang menampung server hidup dilindungi via pgrep per-folder, teks SARAN diperbarui (AUTO ±7 GB / FULL ±23 GB) + docs/RECOVERY-EDQUOT.md baru (panduan pemulihan kuota 5 langkah: cek kuota panel → hapus build lama → bersih pelampiasan → deploy ulang → verifikasi) yang melunasi referensi stale di hosting-clean.sh.",
-        "postbuild: laporan bobot publish (server + standalone, mode AUTO/FULL) — angka kuota yang benar-benar dipakai panel; QA bukti: tsc --noEmit 0 · eslint 0 · node --check/bash -n OK · uji unit build-limits 6 perilaku · build smoke SUKSES ×2 (AUTO: 1.752/1.752 dgn 4 log cap benar; FULL: 1.752/1.752 dgn 0 log — opt-out terbukti) · simulasi pemindai hbuilds terbukti (build lama terdeteksi, build aktif terlindungi) · ver:gen (98 rilis)."
+        "VERIFIKASI YANDEX AKTIF DEFAULT — atas permintaan owner (meta tag yandex-verification content fb505a25f403f701 dgn instruksi 'tambahkan agar terindex oleh yandex'): layout.tsx kini menanamkan <meta name=\"yandex-verification\" content=\"fb505a25f403f701\"> di <head> SELURUH halaman sebagai fallback — tag muncul tanpa set env panel sekalipun; NEXT_PUBLIC_YANDEX_VERIFICATION tetap berlaku utk rotasi kode tanpa sentuh kode; sinkron tiga titik: data halaman /webmaster (webmaster-tools.ts — metode + status langkah owner: Verify → submit satu URL sitemap.xml), .env.example (dokumentasi rotasi), robots.txt (petunjuk operasional Yandex).",
+        "ROBOTS.TXT CLEAN-PARAM YANDEX — grup User-agent: YandexBot baru dgn direktori Clean-param (utm_source/medium/campaign/term/content + ref + gclid + fbclid + mc_cid + mc_eid): URL berparameter pelacak dianggap duplikat kanonik — crawl budget Yandex efisien di 11.898+ URL; ?lang= sengaja dikecualikan (saklar 30 bahasa mengubah konten yang dilihat user). YandexBot sudah Allow penuh sejak v1.25.0 + IndexNow (api.indexnow.org — Yandex co-founder protokol) sudah terpasang: jalur indeks Yandex kini lengkap meta → robots → sitemap → ping instan.",
+        "PERAWATAN KUOTA VPS DIKUNCI JADI RUNBOOK (permintaan owner 'delete build yang tidak terpakai & cache — banyak build memenuhi VPS'): audit ulang konfirmasi pemakan kuota terbesar DI LUAR repo — build lama panel hbuilds/<uuid> (node_modules ±150.000 inode + .next ±3-6 GB per build), ~/.npm ±436 MB/install, ~/.cache, error_log; alur resmi 3 langkah kini di README seksi Pemeliharaan VPS + docs/RECOVERY-EDQUOT.md: (1) npm run clean:deep -- --dry-run (lihat rencana + ukuran) → (2) npm run clean:deep (hapus dgn konfirmasi y/N; server hidup terlindungi pgrep; build lama panel ikut disapu sejak v1.74.0) → (3) deploy ulang — prebuild-clean v2 otomatis melaporkan sisa build lama dgn perintah rm -rf presisi di log build.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 (3 file TS berubah) · bash -n hosting-clean.sh OK · node --check prebuild-clean/postbuild OK · smoke npm run clean:deep -- --dry-run OK (rencana + ukuran tercetak, nol penghapusan) · scripts/ver.json regen (99 rilis, v1.75.0) + JSON valid · robots.txt grup YandexBot terpisah valid RFC 9309 (direktori tak dikenal diabaikan mesin lain) · nol perubahan URL & nol perubahan runtime selain +1 meta tag (±100 byte/halaman). Bonus bug laten dilunasi: tsconfig.tsbuildinfo terdaftar DOBEL di hosting-clean.sh (baris eksplisit + glob memuat path sama — glob cukup, terbukti dry-run ulang 2→1 baris) + README seksi SEO masih menulis '15 bagian' sitemap (nyata 18 sejak Task 103)."
       ]
     },
     "history": [
+      {
+        "version": "1.75.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Pintu Utara",
+        "taskId": "107",
+        "highlights": [
+          "VERIFIKASI YANDEX AKTIF DEFAULT — atas permintaan owner (meta tag yandex-verification content fb505a25f403f701 dgn instruksi 'tambahkan agar terindex oleh yandex'): layout.tsx kini menanamkan <meta name=\"yandex-verification\" content=\"fb505a25f403f701\"> di <head> SELURUH halaman sebagai fallback — tag muncul tanpa set env panel sekalipun; NEXT_PUBLIC_YANDEX_VERIFICATION tetap berlaku utk rotasi kode tanpa sentuh kode; sinkron tiga titik: data halaman /webmaster (webmaster-tools.ts — metode + status langkah owner: Verify → submit satu URL sitemap.xml), .env.example (dokumentasi rotasi), robots.txt (petunjuk operasional Yandex).",
+          "ROBOTS.TXT CLEAN-PARAM YANDEX — grup User-agent: YandexBot baru dgn direktori Clean-param (utm_source/medium/campaign/term/content + ref + gclid + fbclid + mc_cid + mc_eid): URL berparameter pelacak dianggap duplikat kanonik — crawl budget Yandex efisien di 11.898+ URL; ?lang= sengaja dikecualikan (saklar 30 bahasa mengubah konten yang dilihat user). YandexBot sudah Allow penuh sejak v1.25.0 + IndexNow (api.indexnow.org — Yandex co-founder protokol) sudah terpasang: jalur indeks Yandex kini lengkap meta → robots → sitemap → ping instan.",
+          "PERAWATAN KUOTA VPS DIKUNCI JADI RUNBOOK (permintaan owner 'delete build yang tidak terpakai & cache — banyak build memenuhi VPS'): audit ulang konfirmasi pemakan kuota terbesar DI LUAR repo — build lama panel hbuilds/<uuid> (node_modules ±150.000 inode + .next ±3-6 GB per build), ~/.npm ±436 MB/install, ~/.cache, error_log; alur resmi 3 langkah kini di README seksi Pemeliharaan VPS + docs/RECOVERY-EDQUOT.md: (1) npm run clean:deep -- --dry-run (lihat rencana + ukuran) → (2) npm run clean:deep (hapus dgn konfirmasi y/N; server hidup terlindungi pgrep; build lama panel ikut disapu sejak v1.74.0) → (3) deploy ulang — prebuild-clean v2 otomatis melaporkan sisa build lama dgn perintah rm -rf presisi di log build.",
+          "QA bukti: tsc --noEmit 0 · eslint 0 (3 file TS berubah) · bash -n hosting-clean.sh OK · node --check prebuild-clean/postbuild OK · smoke npm run clean:deep -- --dry-run OK (rencana + ukuran tercetak, nol penghapusan) · scripts/ver.json regen (99 rilis, v1.75.0) + JSON valid · robots.txt grup YandexBot terpisah valid RFC 9309 (direktori tak dikenal diabaikan mesin lain) · nol perubahan URL & nol perubahan runtime selain +1 meta tag (±100 byte/halaman). Bonus bug laten dilunasi: tsconfig.tsbuildinfo terdaftar DOBEL di hosting-clean.sh (baris eksplisit + glob memuat path sama — glob cukup, terbukti dry-run ulang 2→1 baris) + README seksi SEO masih menulis '15 bagian' sitemap (nyata 18 sejak Task 103)."
+        ]
+      },
       {
         "version": "1.74.0",
         "date": "2026-12-20",

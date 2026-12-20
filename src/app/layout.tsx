@@ -219,12 +219,17 @@ export default function RootLayout({
         {/* M25 (audit): verifikasi Search Console via env — set
             NEXT_PUBLIC_GSC_VERIFICATION=<token> tanpa perlu ubah kode. */}
         {/* WEBMASTER TOOLS MASTER: verifikasi kepemilikan lintas mesin
-            pencari (Google #1, lalu Bing/Yahoo, Yandex, Baidu, Naver,
-            Seznam). Semua via env — tanpa token, tag tidak dirender. */}
+            pencari (Google #1, lalu Bing/Yandex, Baidu, Naver, Seznam).
+            Semua via env — tanpa token, tag tidak dirender.
+            Task 107 (v1.75.0 "Pintu Utara"): Yandex kini AKTIF DEFAULT —
+            kode fb505a25f403f701 (Yandex Webmaster, properti
+            https://pusatperizinan.com) tertanam sebagai fallback sehingga
+            meta tag muncul di seluruh halaman tanpa set env panel.
+            NEXT_PUBLIC_YANDEX_VERIFICATION tetap bisa menimpa utk rotasi. */}
         {([
           ["google-site-verification", process.env.NEXT_PUBLIC_GSC_VERIFICATION],
           ["msvalidate.01", process.env.NEXT_PUBLIC_BING_VERIFICATION],
-          ["yandex-verification", process.env.NEXT_PUBLIC_YANDEX_VERIFICATION],
+          ["yandex-verification", process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || "fb505a25f403f701"],
           ["baidu-site-verification", process.env.NEXT_PUBLIC_BAIDU_VERIFICATION],
           ["naver-site-verification", process.env.NEXT_PUBLIC_NAVER_VERIFICATION],
           ["seznam-wmt", process.env.NEXT_PUBLIC_SEZNAM_VERIFICATION],
