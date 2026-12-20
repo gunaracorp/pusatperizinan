@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.75.0",
-    "label": "v1.75.0 — Pintu Utara",
-    "releaseName": "Pintu Utara",
+    "current": "1.75.1",
+    "label": "v1.75.1 — Cermin",
+    "releaseName": "Cermin",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,32 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 99,
+    "total": 100,
     "current": {
-      "version": "1.75.0",
+      "version": "1.75.1",
       "date": "2026-12-20",
-      "type": "minor",
-      "name": "Pintu Utara",
-      "taskId": "107",
+      "type": "patch",
+      "name": "Cermin",
+      "taskId": "108",
       "highlights": [
-        "VERIFIKASI YANDEX AKTIF DEFAULT — atas permintaan owner (meta tag yandex-verification content fb505a25f403f701 dgn instruksi 'tambahkan agar terindex oleh yandex'): layout.tsx kini menanamkan <meta name=\"yandex-verification\" content=\"fb505a25f403f701\"> di <head> SELURUH halaman sebagai fallback — tag muncul tanpa set env panel sekalipun; NEXT_PUBLIC_YANDEX_VERIFICATION tetap berlaku utk rotasi kode tanpa sentuh kode; sinkron tiga titik: data halaman /webmaster (webmaster-tools.ts — metode + status langkah owner: Verify → submit satu URL sitemap.xml), .env.example (dokumentasi rotasi), robots.txt (petunjuk operasional Yandex).",
-        "ROBOTS.TXT CLEAN-PARAM YANDEX — grup User-agent: YandexBot baru dgn direktori Clean-param (utm_source/medium/campaign/term/content + ref + gclid + fbclid + mc_cid + mc_eid): URL berparameter pelacak dianggap duplikat kanonik — crawl budget Yandex efisien di 11.898+ URL; ?lang= sengaja dikecualikan (saklar 30 bahasa mengubah konten yang dilihat user). YandexBot sudah Allow penuh sejak v1.25.0 + IndexNow (api.indexnow.org — Yandex co-founder protokol) sudah terpasang: jalur indeks Yandex kini lengkap meta → robots → sitemap → ping instan.",
-        "PERAWATAN KUOTA VPS DIKUNCI JADI RUNBOOK (permintaan owner 'delete build yang tidak terpakai & cache — banyak build memenuhi VPS'): audit ulang konfirmasi pemakan kuota terbesar DI LUAR repo — build lama panel hbuilds/<uuid> (node_modules ±150.000 inode + .next ±3-6 GB per build), ~/.npm ±436 MB/install, ~/.cache, error_log; alur resmi 3 langkah kini di README seksi Pemeliharaan VPS + docs/RECOVERY-EDQUOT.md: (1) npm run clean:deep -- --dry-run (lihat rencana + ukuran) → (2) npm run clean:deep (hapus dgn konfirmasi y/N; server hidup terlindungi pgrep; build lama panel ikut disapu sejak v1.74.0) → (3) deploy ulang — prebuild-clean v2 otomatis melaporkan sisa build lama dgn perintah rm -rf presisi di log build.",
-        "QA bukti: tsc --noEmit 0 · eslint 0 (3 file TS berubah) · bash -n hosting-clean.sh OK · node --check prebuild-clean/postbuild OK · smoke npm run clean:deep -- --dry-run OK (rencana + ukuran tercetak, nol penghapusan) · scripts/ver.json regen (99 rilis, v1.75.0) + JSON valid · robots.txt grup YandexBot terpisah valid RFC 9309 (direktori tak dikenal diabaikan mesin lain) · nol perubahan URL & nol perubahan runtime selain +1 meta tag (±100 byte/halaman). Bonus bug laten dilunasi: tsconfig.tsbuildinfo terdaftar DOBEL di hosting-clean.sh (baris eksplisit + glob memuat path sama — glob cukup, terbukti dry-run ulang 2→1 baris) + README seksi SEO masih menulis '15 bagian' sitemap (nyata 18 sejak Task 103)."
+        "SINKRONISASI MENYELURUH README DGN WEBSITE TERBARU — atas masukan owner ('kenapa readme ini belum di-updates sesuai dengan website terbaru kita'): audit berbasis kode (101 page.tsx + 31 folder api) menemukan ±25 rute publik yang belum terdaftar di Peta Halaman README — kini lengkap: Portal Klien /portal + /portal/dashboard (Task 94), 65 hub katalog-pp Task 103, /afiliasi, /dewan-pakar, /garansi, /sla, /ketentuan-refund, /dpa, /lacak, /status, /tanda-tangan/[id], /template-dokumen, /tim, /newsroom, /media-kit, /masa-depan, /logo, /kalkulator-kebutuhan, /katalog-merger, /kbli/benchmark-harga, /solusi(+[industri]), 2 jasa company profile, landing KBLI 85520, /webmaster/sop.",
+        "SEKSI 10 API DILURUSKAN PASCA-TASK 75 — 13 endpoint /api/admin/* yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0 — berbahaya: pembaca bisa mengira API admin masih hidup di sini) dan diganti 3 tabel hasil inventarisasi nyata src/app/api/ (31 folder): Portal Klien & layanan mandiri (portal ×4 · order/track · refund · signature · rekrutmen/final-test · wizard-kebutuhan) · Data katalog & pencarian (katalog-v5 · katalog-merger-data · kbli-index/recommend · search · coupon/validate · activity) · Internal & infrastruktur (internal/revalidate Bearer REVALIDATE_SECRET · cron/seo-ping · health · og · catatan penghapusan admin); Area privat ikut diluruskan (/admin kini redirect saja) + diagram arsitektur 'Panel Admin' → 'Dashboard terpisah pusatperizinan.web.id'.",
+        "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task karena badge tidak masuk checklist versioning; AKAR MASALAH ditutup: poin 9 baru di CHANGELOG § Aturan Versioning ('badge README ikut di-update setiap rilis') agar tidak pernah drift lagi; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada) — nol perubahan kode runtime & nol perubahan URL."
       ]
     },
     "history": [
+      {
+        "version": "1.75.1",
+        "date": "2026-12-20",
+        "type": "patch",
+        "name": "Cermin",
+        "taskId": "108",
+        "highlights": [
+          "SINKRONISASI MENYELURUH README DGN WEBSITE TERBARU — atas masukan owner ('kenapa readme ini belum di-updates sesuai dengan website terbaru kita'): audit berbasis kode (101 page.tsx + 31 folder api) menemukan ±25 rute publik yang belum terdaftar di Peta Halaman README — kini lengkap: Portal Klien /portal + /portal/dashboard (Task 94), 65 hub katalog-pp Task 103, /afiliasi, /dewan-pakar, /garansi, /sla, /ketentuan-refund, /dpa, /lacak, /status, /tanda-tangan/[id], /template-dokumen, /tim, /newsroom, /media-kit, /masa-depan, /logo, /kalkulator-kebutuhan, /katalog-merger, /kbli/benchmark-harga, /solusi(+[industri]), 2 jasa company profile, landing KBLI 85520, /webmaster/sop.",
+          "SEKSI 10 API DILURUSKAN PASCA-TASK 75 — 13 endpoint /api/admin/* yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0 — berbahaya: pembaca bisa mengira API admin masih hidup di sini) dan diganti 3 tabel hasil inventarisasi nyata src/app/api/ (31 folder): Portal Klien & layanan mandiri (portal ×4 · order/track · refund · signature · rekrutmen/final-test · wizard-kebutuhan) · Data katalog & pencarian (katalog-v5 · katalog-merger-data · kbli-index/recommend · search · coupon/validate · activity) · Internal & infrastruktur (internal/revalidate Bearer REVALIDATE_SECRET · cron/seo-ping · health · og · catatan penghapusan admin); Area privat ikut diluruskan (/admin kini redirect saja) + diagram arsitektur 'Panel Admin' → 'Dashboard terpisah pusatperizinan.web.id'.",
+          "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task karena badge tidak masuk checklist versioning; AKAR MASALAH ditutup: poin 9 baru di CHANGELOG § Aturan Versioning ('badge README ikut di-update setiap rilis') agar tidak pernah drift lagi; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada) — nol perubahan kode runtime & nol perubahan URL."
+        ]
+      },
       {
         "version": "1.75.0",
         "date": "2026-12-20",

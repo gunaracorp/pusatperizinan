@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.75.0_Pintu_Utara-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-75-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.75.1_Cermin-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-75-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-99_(0.1.0_%E2%86%92_1.75.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-107_task-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-100_(0.1.0_%E2%86%92_1.75.1)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-108_task-059669?style=flat-square)
 ![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.76.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.75.0 — "Pintu Utara"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.75.1 — "Cermin"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -39,7 +39,7 @@
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
 | Rilis berikutnya | **`v1.76.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 99 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 100 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,27 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-75-1"></a>
+
+## 🪞 [1.75.1] — 2026-12-20 — 🪞 "Cermin — README Sinkron Website Terbaru" (Task 108)
+
+Masukan owner: **"kenapa readme ini belum di-updates sesuai dengan website terbaru kita"** — benar. Task 107 memutakhirkan rantai versi + menambah runbook, tetapi bagian deskriptif README (peta halaman, ringkasan API, badge) tertinggal beberapa rilis. Task 108 menyinkronkan seluruhnya **berbasis inventarisasi kode** (101 `page.tsx` + 31 folder `src/app/api/`), bukan dari ingatan — setiap rute/endpoint yang didokumentasikan dicek file-nya benar-benar ada. Nol perubahan kode runtime, nol perubahan URL.
+
+### 📝 Changed
+- **Peta Halaman (seksi 03) — ±25 rute publik yang belum terdaftar kini lengkap**: Portal Klien `/portal` + `/portal/dashboard` (Task 94), 65 hub katalog-pp Task 103 (`/layanan/katalog-pp`, `/layanan/kategori-pp/[folder]` ×25, `/layanan/lokasi/[provinsi]` ×39), `/afiliasi`, `/dewan-pakar`, `/garansi`, `/sla`, `/ketentuan-refund`, `/dpa`, `/lacak`, `/status`, `/tanda-tangan/[id]`, `/template-dokumen`, `/tim`, `/newsroom`, `/media-kit`, `/masa-depan`, `/logo`, `/kalkulator-kebutuhan`, `/katalog-merger`, `/kbli/benchmark-harga`, `/solusi` + `/solusi/[industri]`, `/jasa-pembuatan-company-profile`, `/jasa-pembuatan-website-company-profile`, landing `/pengurusan-perizinan-kbli-85520`, `/webmaster/sop`; duplikat baris `/solusi-korporat` & `/bumdes` (lama vs gabungan baru) dirapikan.
+- **Ringkasan API (seksi 10) — diluruskan pasca-Task 75**: 13 endpoint `/api/admin/*` yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0) dan diganti 3 tabel hasil inventarisasi nyata: *Portal klien, pesanan & layanan mandiri* (`/api/portal/register|login|logout|me`, `/api/order/track`, `/api/refund`, `/api/signature/[id]`, `/api/rekrutmen/final-test`, `/api/wizard-kebutuhan`) · *Data katalog & pencarian* (`/api/katalog-v5`, `/api/katalog-merger-data`, `/api/kbli-index|recommend`, `/api/search`, `/api/coupon/validate`, `/api/activity`) · *Internal & infrastruktur* (`/api/internal/revalidate` Bearer `REVALIDATE_SECRET`, `/api/cron/seo-ping`, `/api/health`, `/api/og`, + catatan resmi penghapusan `/api/admin/*`).
+- **Area privat (seksi 03)**: baris `/admin` ("Login dan dashboard admin") dan `/api/admin/*` diluruskan — kini `/admin` hanya redirect ke `ADMIN_SITE_URL` + catatan eksplisit Task 75 (panel pindah ke repositori dashboard pusatperizinan.web.id); ditambah `/portal/dashboard`, `/api/internal/revalidate`, `/api/cron/seo-ping`.
+- **Diagram arsitektur (seksi 04)**: simpul "Panel Admin" → "Dashboard terpisah (pusatperizinan.web.id — memicu revalidate via webhook)".
+- **Badge README "Versi-aplikasi" 1.70.0 → 1.75.1** — drift 5 rilis yang lolos 9 task karena badge tidak masuk checklist versioning (lihat Fixed).
+- **Tabel QA (seksi 13) +3 baris**: `npm run test:v5menu`, `npm run ver:gen`, `npm run clean:deep -- --dry-run`. **Dokumen Pendukung (seksi 16) +3**: SEO-PLAYBOOK-2026.md (Task 104), RECOVERY-EDQUOT.md (Task 106), PP-CONTENT-OS-AUDIT.md. **Gambaran kemampuan (seksi 01) +2 baris**: "Portal klien & layanan mandiri" dan "Kepercayaan & kepatuhan publik".
+
+### 🐛 Fixed
+- **Akar masalah drift badge ditutup**: checklist "Aturan Versioning Proyek Ini" ternyata masih menulis **"5 titik sinkronisasi"** (stale — praktik nyata sejak lama sudah 8-9 titik) dan badge README tidak tercantum sama sekali; kini diperbarui menjadi **9 titik eksplisit dengan badge `Versi-aplikasi_X.Y.Z` ditandat WAJIB** — penyebab tertahannya badge di 1.70.0 sejak Task 102 dilunasi dari akarnya.
+
+### 🧪 QA
+- Inventarisasi: `find src/app -name page.tsx` (101) & `ls src/app/api` (31 folder) dicocokkan baris-per-baris ke tabel README; setiap endpoint yang didokumentasikan diverifikasi file route-nya ada (`portal ×4` ✓, `order/track` ✓, `refund` ✓, `signature/[id]` ✓, `rekrutmen/final-test` ✓ — koreksi sendiri: `/api/rekrutmen` dasar tidak ada, ditulis `final-test` saja; `/api/coupon` → `/api/coupon/validate`) · `tsc --noEmit` 0 · `verify-roadmap` PASS · `ver:gen` "ver.json OK — v1.75.1, 100 rilis, models 38, sitemap 18 seksi" · nol perubahan kode runtime & URL.
 
 ---
 <a id="v1-75-0"></a>
@@ -2022,7 +2043,8 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | **🟢 AKTIF — versi berjalan** |
+| 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | **🟢 AKTIF — versi berjalan** |
+| 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | ✅ Rilis |
 | 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | ✅ Rilis |
 | 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | ✅ Rilis |
 | 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | ✅ Rilis |
@@ -2133,12 +2155,17 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
    - `MAJOR` (x.0.0) — perombakan arah produk, breaking change API/kontrak data, migrasi platform.
    - `MINOR` (1.x.0) — fitur baru, halaman baru, lever revenue baru, integrasi baru.
    - `PATCH` (1.4.x) — bug fix, hotfix, restore infra, perbaikan dokumen kecil.
-3. **5 titik sinkronisasi wajib** setiap rilis (checklist agent):
+3. **9 titik sinkronisasi wajib** setiap rilis (checklist agent — diperbarui Task 108; dulu tertulis "5 titik" padahal praktik nyata sejak lama sudah 8-9 titik, dan badge README terlewat karena tidak tercantum):
    - [ ] Entri baru di **`WORKLOG.md`** (format baku + baris `🏷️ Rilis`)
-   - [ ] Section baru di **`CHANGELOG.md`** (kategori Keep a Changelog)
+   - [ ] Section baru di **`CHANGELOG.md`** (kategori Keep a Changelog + badge Versi/Total/Worklog/Berikutnya + baris ladder + navigasi)
    - [ ] Update **`src/lib/version.ts`** (`APP_VERSION`, `RELEASE_NAME`, `RELEASE_DATE`, +1 entri `RELEASES`)
    - [ ] Update **`package.json`** (`version`)
-   - [ ] Footer & JSON-LD **otomatis ikut** (membaca `version.ts` — tidak perlu edit)
+   - [ ] Update **`package-lock.json`** (2 baris `version`)
+   - [ ] Regenerasi **`scripts/ver.json`** via `npm run ver:gen`
+   - [ ] Update **`STATE.md`** (baris versi + seksi Status)
+   - [ ] Update **`README.md`** — rantai "Versi aplikasi" + **badge `Versi-aplikasi_X.Y.Z` (WAJIB — dulu drift 1.70.0 selama 5 rilis karena tidak tercantum di checklist ini)** + bagian deskriptif yang tersentuh rilis
+   - [ ] Update footer **`ROADMAP-99.md`** (versi saat ini + kandidat antrean)
+   - Footer, JSON-LD, dan `/api/version` **otomatis ikut** (membaca `version.ts` — tidak perlu edit)
 4. **`[Unreleased]` adalah antrean resmi** — item dari ROADMAP-99 dipindah ke sini saat mulai dikerjakan, lalu diberi nomor versi saat rilis.
 5. **Append-only untuk sejarah** — entri versi lama tidak pernah diubah/dihapus; koreksi = versi baru (patch) + catatan.
 6. **Tanggal = WIB** (`Asia/Jakarta`), presisi hari untuk era 1.x, presisi bulan untuk era fondasi 0.x.

@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.75.0";
+export const APP_VERSION = "1.75.1";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Pintu Utara";
+export const RELEASE_NAME = "Cermin";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,22 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 99 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 100 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.75.1",
+      date: "2026-12-20",
+      type: "patch",
+      name: "Cermin",
+      taskId: "108",
+      highlights: [
+        "SINKRONISASI MENYELURUH README DGN WEBSITE TERBARU — atas masukan owner ('kenapa readme ini belum di-updates sesuai dengan website terbaru kita'): audit berbasis kode (101 page.tsx + 31 folder api) menemukan ±25 rute publik yang belum terdaftar di Peta Halaman README — kini lengkap: Portal Klien /portal + /portal/dashboard (Task 94), 65 hub katalog-pp Task 103, /afiliasi, /dewan-pakar, /garansi, /sla, /ketentuan-refund, /dpa, /lacak, /status, /tanda-tangan/[id], /template-dokumen, /tim, /newsroom, /media-kit, /masa-depan, /logo, /kalkulator-kebutuhan, /katalog-merger, /kbli/benchmark-harga, /solusi(+[industri]), 2 jasa company profile, landing KBLI 85520, /webmaster/sop.",
+        "SEKSI 10 API DILURUSKAN PASCA-TASK 75 — 13 endpoint /api/admin/* yang sudah TIDAK ADA di repo ini dihapus dari tabel (stale sejak v1.39.0 — berbahaya: pembaca bisa mengira API admin masih hidup di sini) dan diganti 3 tabel hasil inventarisasi nyata src/app/api/ (31 folder): Portal Klien & layanan mandiri (portal ×4 · order/track · refund · signature · rekrutmen/final-test · wizard-kebutuhan) · Data katalog & pencarian (katalog-v5 · katalog-merger-data · kbli-index/recommend · search · coupon/validate · activity) · Internal & infrastruktur (internal/revalidate Bearer REVALIDATE_SECRET · cron/seo-ping · health · og · catatan penghapusan admin); Area privat ikut diluruskan (/admin kini redirect saja) + diagram arsitektur 'Panel Admin' → 'Dashboard terpisah pusatperizinan.web.id'.",
+        "BADGE README 'Versi-aplikasi' 1.70.0 → 1.75.1 — drift 5 rilis lolos 9 task; AKAR MASALAH ditemukan & ditutup: checklist versioning di CHANGELOG § Aturan masih menulis '5 titik sinkronisasi' (stale — praktik nyata 8-9 titik) dan badge tidak tercantum sama sekali; kini checklist diperbarui menjadi 9 TITIK EKSPILISIT dgn badge ditandat WAJIB; + tabel QA seksi 13 +3 baris (test:v5menu · ver:gen · clean:deep --dry-run) + seksi 16 Dokumen Pendukung +3 dokumen (SEO-PLAYBOOK-2026 · RECOVERY-EDQUOT · PP-CONTENT-OS-AUDIT) + seksi 01 gambaran kemampuan +2 baris (portal klien · kepercayaan); QA: tsc --noEmit 0 · verify-roadmap PASS · ver:gen 100 rilis · inventaris rute/API divalidkan ls src/app (setiap endpoint yang didokumentasikan dicek file-nya ada; 2 koreksi sendiri: /api/rekrutmen dasar tak ada → final-test saja, /api/coupon → /api/coupon/validate) — nol perubahan kode runtime & nol perubahan URL.",
+      ],
+    },
     {
       version: "1.75.0",
       date: "2026-12-20",
