@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.72.0";
+export const APP_VERSION = "1.73.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Dominasi Pencarian";
+export const RELEASE_NAME = "Panggung Ramping";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 96 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 97 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.73.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Panggung Ramping",
+      taskId: "105",
+      highlights: [
+        "FIX build produksi EDQUOT (errno -122) — akar masalah dibedah dgn angka: cache webpack persisten dimatikan utk build rilis (one-shot, cache 0,61 GB tak pernah dipakai ulang — knob PP_BUILD_CACHE=1 utk opt-in); cache npm global ~/.npm dibersihkan otomatis di prebuild (±436 MB/install ikut kuota akun hosting); JSON-LD org sitewide dirampingkan (description per-offer dihapus: blok 27,4 → 18,5 KB × 3 artefak/halaman — HTML/RSC/segments).",
+        "BUG LATEN CSS dilunasi: Tailwind v4 auto-scan membaca SEMUA file non-gitignore (arsip halaman-layanan 130 MB, JSON katalog 70 MB, package-lock) — kini source(none) + deklarasi eksplisit src/**/*.ts-tsx; terbukti nol regresi (2.328 kelas terjaga, cek markup-vs-CSS 1.752 halaman smoke: nol kelas hilang; kelas custom footer hidup via style inline JSX).",
+        "Guard disk jujur: df ≠ kuota akun (insiden Task 105 membuktikan EDQUOT terjadi walau df ribuan GB bebas) + pesan gagal-cepat kini memberi 3 pilihan presisi (clean:deep · PP_PRERENDER_LIMIT di env panel → peak ±6-8 GB · upgrade kuota); trace node_modules standalone terukur ramping 19,9 MB (81 file) — tak perlu excludes.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (97 rilis) · build smoke SUKSES (PP_SMOKE_BUILD=1, 1.752 halaman, .next 3,67 → 2,97 GB) · nol perubahan runtime & URL (bytes HTML turun, struktur identik).",
+      ],
+    },
     {
       version: "1.72.0",
       date: "2026-12-20",

@@ -166,6 +166,23 @@ const nextConfig: NextConfig = {
     // di-transform jadi per-icon sehingga bundle ikut mengecil.
     optimizePackageImports: ["lucide-react"],
   },
+  // ============================================================
+  // PP-BUILD-LEAN (v1.73.0 — anti-EDQUOT): persistent cache webpack
+  // (.next/cache/webpack, terukur ±0,61 GB per build rilis) DIMATIKAN
+  // untuk build produksi. Build di panel hosting selalu one-shot (clone
+  // baru → install → build), sehingga cache persisten TIDAK PERNAH
+  // dipakai ulang — murni pemborosan kuota disk yang ikut menabrak
+  // EDQUOT ("Unknown system error -122") saat Next.js menyalin artefak
+  // ke .next/standalone. Dev (NODE_ENV != production) tetap memakai
+  // cache agar rebuild cepat. Set PP_BUILD_CACHE=1 untuk memaksa cache
+  // aktif di build rilis bila suatu saat buildnya inkremental.
+  // ============================================================
+  webpack: (config, { dev }) => {
+    if (!dev && process.env.PP_BUILD_CACHE !== "1") {
+      config.cache = false;
+    }
+    return config;
+  },
   async rewrites() {
     return {
       beforeFiles: [

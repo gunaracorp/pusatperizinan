@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.72.0_Dominasi_Pencarian-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-72-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.73.0_Panggung_Ramping-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-73-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-96_(0.1.0_%E2%86%92_1.72.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-104_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.73.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-97_(0.1.0_%E2%86%92_1.73.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-105_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.74.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.72.0 — "Dominasi Pencarian"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.73.0 — "Panggung Ramping"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.72.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.74.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 95 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap 97 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -412,6 +412,36 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-73-0"></a>
+
+## 🧹 [1.73.0] — 2026-12-20 — 🏗️ "Panggung Ramping — Build Produksi Anti-EDQUOT" (Task 105)
+
+Panel hosting melaporkan build mati `Unknown system error -122` saat menyalin artefak ke `.next/standalone` setelah 7.053 halaman selesai digenerate. Akar masalah dibedah dgn pengukuran nyata di sandbox (bukan tebakan), lalu dimatikan satu per satu — nol perubahan runtime & URL.
+
+### 🔍 Diagnosis (terukur, smoke build 1.752 halaman)
+- **EDQUOT (errno -122) = kuota akun hosting habis** — BUKAN bug kode: `df` melaporkan ribuan GB bebas, tetapi kuota per-akun (block/inode) habis duluan tepat saat Next.js menduplikasi `.next/server` (±10 GB pada 7.053 halaman) ke `.next/standalone`.
+- **Cache webpack persisten ±0,61 GB** ditulis tiap build padahal panel build selalu one-shot (clone baru → install → build) sehingga tak pernah terbaca ulang.
+- **Cache npm global `~/.npm` ±436 MB** ikut kuota akun — dijamin terisi besar karena `npm install` panel berjalan tepat sebelum build.
+- **Blok JSON-LD org sitewide 27,4 KB/halaman** (±60 `Offer` berisi `description` panjang) terduplikasi 3× per halaman (HTML + `.rsc` + `.segments`).
+- Trace `node_modules` standalone terukur **ramping 19,9 MB (81 file)** — file tracing Next.js sudah sehat, tak perlu `outputFileTracingExcludes`.
+
+### ✨ Added
+- **Knob `PP_BUILD_CACHE=1`** (next.config.ts): persistent cache webpack kini DIMATIKAN default utk build rilis (hemat 0,61 GB, tak pernah dipakai ulang di panel one-shot); dev tetap pakai cache; opt-in bila suatu saat buildnya inkremental.
+- **Knob operasional kuota** dipromosikan di pesan gagal-cepat `prebuild-clean`: `PP_PRERENDER_LIMIT` di env panel hosting (mis. `1500`) → hanya N path/route diprerender, sisanya tetap hidup **on-demand ISR 300 s** (URL, metadata & sitemap tak berubah — kontrak Task 77) → peak build turun dari ±26 GB ke ±6-8 GB; opsi ketiga: minta penyedia hosting menaikkan kuota disk/inode.
+
+### 📝 Changed
+- **`scripts/prebuild-clean.mjs`** — cache npm global `~/.npm` dibersihkan otomatis tiap prebuild (±436 MB/install ikut kuota akun); laporan df diberi catatan jujur "ruang filesystem ≠ kuota akun"; pesan gagal-cepat kini memberi 3 pilihan presisi (clean:deep · PP_PRERENDER_LIMIT · upgrade kuota) alih-alih angka butuh disk yang stale.
+- **`src/components/landing/seo-jsonld.tsx`** — katalog offer sitewide dirampingkan: `description` per-offer dihapus (tetap `name` + `serviceType` + `price` + `position`); blok org 27,4 → 18,5 KB × 3 artefak/halaman; deskripsi lengkap tiap layanan tetap hidup di halaman masing-masing (Service JSON-LD per halaman + konten) — sinyal schema.org tidak berkurang, redundansi antar-halaman hilang.
+- **`src/app/globals.css`** — scan Tailwind v4 dideklarasikan eksplisit (`source(none)` + `@source "../**/*.{ts,tsx}"`): auto-scan lama membaca SEMUA file non-gitignore (arsip `halaman-layanan/` 130 MB, `src/content/katalog-v5/` 70 MB JSON, `package-lock.json`, log) — kini hanya TS/TSX sumber; berfungsi sebagai pengunci drift bloat CSS di masa depan.
+
+### 🐛 Fixed
+- **Build produksi EDQUOT di panel hosting** — paket hemat penuh: cache webpack −0,61 GB · `~/.npm` −0,44 GB · JSON-LD −±0,19 GB (skala penuh) · total peak ±26 → ±25 GB pada build penuh, dan **±6-8 GB dgn `PP_PRERENDER_LIMIT`** — build 7.053 halaman kini punya jalur pasti untuk lolos di kuota apa pun.
+- **`tailwind.config.ts` mati tanpa diketahui** — repo memakai Tailwind v4 CSS-first (`@import "tailwindcss"`) sehingga blok `content` di config tidak pernah dibaca; kini digantikan deklarasi `@source` eksplisit di CSS (dibuktikan nol regresi: 2.328 kelas terjaga, uji markup-vs-CSS atas 1.752 halaman smoke nol kelas hilang; kelas custom footer ternyata hidup via `<style>` inline JSX — bukan Tailwind).
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 temuan** · build smoke **SUKSES** (PP_SMOKE_BUILD=1, 1.752 halaman, `.next` 3,67 → **2,97 GB**, `.next/cache` 0,61 → **0 GB**) · JSON-LD org terukur 27,4 → 18,5 KB · uji integritas kelas CSS: setiap kelas di markup hasil render ada di CSS baru (lucide-* = marker ikon tanpa rule, bukan regresi) · `npm run ver:gen` **97 rilis, v1.73.0** · nol perubahan runtime & URL.
 
 ---
 <a id="v1-72-0"></a>
@@ -1930,11 +1960,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 96 Rilis
+## 🪜 Tabel Lengkap 97 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | **🟢 AKTIF — versi berjalan** |
+| 97 | **[1.73.0](#v1-73-0)** | 2026-12-20 | minor | Panggung Ramping — Build Produksi Anti-EDQUOT | Task 105 | **🟢 AKTIF — versi berjalan** |
+| 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | ✅ Rilis |
 | 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | ✅ Rilis |
 | 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | ✅ Rilis |
 | 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | ✅ Rilis |

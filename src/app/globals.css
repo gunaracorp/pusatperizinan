@@ -1,5 +1,25 @@
-@import "tailwindcss";
+/* ============================================================
+   PP-BUILD-LEAN (v1.73.0 — anti-EDQUOT): konten CSS dideklarasikan
+   EKSPLISIT. Tanpa `source(none)`, Tailwind v4 auto-scan SEMUA file
+   dalam repo yang tak di-gitignore — termasuk halaman-layanan/ (130 MB
+   arsip HTML legacy, ±4.6k file), src/content/katalog-v5/ (70 MB JSON),
+   package-lock.json, WORKLOG/CHANGELOG, scripts/*.py — sehingga CSS
+   sitewide membengkak ke ±233 KB dan ikut TER-INLINE ke setiap halaman
+   (inlineCss) lalu TERDUPLIKASI ke .next/standalone → pemicu utama
+   "Unknown system error -122 (EDQUOT)" saat build di kuota hosting:
+   terukur 1.747 dari 2.323 kelas pada CSS hasil build TIDAK berasal
+   dari src/**. Dengan deklarasi eksplisit, scan hanya mencakup file
+   TS/TSX sumber (satu-satunya tempat className legal hidup — konten
+   JSON dirender sebagai elemen React, bukan HTML mentah; semua
+   dangerouslySetInnerHTML di repo hanya meng-serialize JSON-LD).
+   ============================================================ */
+@import "tailwindcss" source(none);
 @import "tw-animate-css";
+
+/* Sumber kelas CSS yang sah: seluruh TS/TSX di src/ (app, components,
+   lib, hooks, data, prisma) — brace-glob memastikan JSON/MD/arsip HTML
+   tidak ikut discan. */
+@source "../**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 

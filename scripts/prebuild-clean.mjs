@@ -58,10 +58,27 @@ if (existsSync(nmCache)) {
   console.log("[prebuild-clean] node_modules/.cache dihapus");
 }
 
+// 1b. PP-BUILD-LEAN (v1.73.0 — anti-EDQUOT): cache npm global (~/.npm) ikut
+//     kuota akun hosting dan DIJAMIN terisi besar pada panel build karena
+//     npm install selalu berjalan tepat sebelum `npm run build` (terukur
+//     ±436 MB per install di lingkungan sandbox). Cache aman dihapus —
+//     dibuat ulang otomatis pada install berikutnya.
+try {
+  execFileSync("npm", ["cache", "clean", "--force"], { stdio: "ignore" });
+  console.log("[prebuild-clean] cache npm global (~/.npm) dibersihkan — dibuat ulang otomatis saat install berikutnya");
+} catch {
+  console.log("[prebuild-clean] npm cache clean dilewati (npm tidak tersedia)");
+}
+
 // 2. Laporan disk
 const free = freeBytes(root);
 if (Number.isFinite(free)) {
   console.log(`[prebuild-clean] Ruang bebas di ${root}: ${human(free)}`);
+  // PP-BUILD-LEAN (v1.73.0): angka df TIDAK memperhitungkan kuota per-akun —
+  // insiden Task 105 membuktikan build bisa mati EDQUOT (errno -122) walau
+  // df melaporkan ribuan GB bebas, karena kuota akun hosting (block/inode)
+  // habis duluan sebelum free space. Angka df hanya batas bawah optimis.
+  console.log("[prebuild-clean] Catatan: angka di atas adalah ruang FILESYSTEM, bukan kuota akun — EDQUOT bisa terjadi walau df tampak lega.");
 } else {
   console.log("[prebuild-clean] df tidak tersedia — lewati pemeriksaan ruang");
 }
@@ -69,10 +86,10 @@ if (Number.isFinite(free)) {
 // 3. Fail cepat bila ruang tidak cukup
 if (process.env.PP_SKIP_DISK_GUARD !== "1" && Number.isFinite(free) && free < MIN_FREE_GB * 1024 ** 3) {
   console.error(`[prebuild-clean] GAGAL CEPAT: ruang bebas ${human(free)} < ${MIN_FREE_GB} GB.`);
-  console.error("[prebuild-clean] Build ±13.700 halaman butuh ±29 GB. Bersihkan dulu, contoh:");
-  console.error("[prebuild-clean]   du -sh ./* ./.next ./node_modules ~/.npm 2>/dev/null | sort -h   # lihat pemakan terbesar");
-  console.error("[prebuild-clean]   npm cache clean --force                                       # cache npm global (di luar repo, ikut kuota!)");
-  console.error("[prebuild-clean]   hapus backup/log lama di akun hosting (File Manager / rsync keluar)");
+  console.error("[prebuild-clean] Build rilis penuh ±7.053 halaman butuh ±23 GB (post PP-BUILD-LEAN; sebelumnya ±27 GB). Pilihan:");
+  console.error("[prebuild-clean]   a) Bersihkan kuota akun: npm run clean:deep, hapus backup/log/file lapor-saja lewat File Manager");
+  console.error("[prebuild-clean]   b) Kuota masih sempit? Set PP_PRERENDER_LIMIT di .env panel (mis. 1500) — sisa slug hidup on-demand ISR 300 s, URL & sitemap tak berubah → peak turun ke ±6-8 GB");
+  console.error("[prebuild-clean]   c) Atau minta penyedia hosting menaikkan kuota disk/inode akun");
   console.error("[prebuild-clean] Bila tetap ingin memaksa: PP_SKIP_DISK_GUARD=1 npm run build");
   process.exit(1);
 }

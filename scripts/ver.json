@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.72.0",
-    "label": "v1.72.0 — Dominasi Pencarian",
-    "releaseName": "Dominasi Pencarian",
+    "current": "1.73.0",
+    "label": "v1.73.0 — Panggung Ramping",
+    "releaseName": "Panggung Ramping",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 96,
+    "total": 97,
     "current": {
-      "version": "1.72.0",
+      "version": "1.73.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Dominasi Pencarian",
-      "taskId": "104",
+      "name": "Panggung Ramping",
+      "taskId": "105",
       "highlights": [
-        "Playbook SEO 2026 hidup di repo (docs/SEO-PLAYBOOK-2026.md): strategi lengkap menuju no.1 Google utk konsultan perizinan — peta cluster keyword (money/comparison/informasi/lokal), topical authority pillar→cluster di atas aset nyata situs (11.898 URL, 18 seksi sitemap, 500+ layanan, 516 hub kab/kota, glosarium 214 istilah), local SEO (GBP + hub wilayah), E-E-A-T, link earning & digital PR, AEO/GEO (llms.txt + FAQ schema), CRO WhatsApp, KPI + roadmap 90 hari.",
-        "Panduan Google Search Console disinkronkan dgn realitas kode (docs/SEARCH-CONSOLE-ANALYTICS.md): verifikasi env-driven NEXT_PUBLIC_GSC_VERIFICATION (layout.tsx) + file HTML di public/ + properti Domain DNS, submit sitemap cukup SATU URL https://pusatperizinan.com/sitemap.xml (indeks → 18 seksi otomatis), rotasi URL Inspection 20 halaman prioritas, cadence monitoring mingguan; robots.txt diberi petunjuk operasional GSC eksplisit.",
-        "Drift metadata versi dilunasi: STATE.md 'Versi aplikasi' yang tertinggal di v1.70.0 disinkronkan ke versi berjalan; komentar robots.txt '16 seksi' (stale sejak Task 103 menambah seksi ke-18) dikoreksi.",
-        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (96 rilis) · verify-v5-menu PASS · build smoke SUKSES (PP_SMOKE_BUILD=1) — nol perubahan runtime; murni dokumen strategi + metadata versi."
+        "FIX build produksi EDQUOT (errno -122) — akar masalah dibedah dgn angka: cache webpack persisten dimatikan utk build rilis (one-shot, cache 0,61 GB tak pernah dipakai ulang — knob PP_BUILD_CACHE=1 utk opt-in); cache npm global ~/.npm dibersihkan otomatis di prebuild (±436 MB/install ikut kuota akun hosting); JSON-LD org sitewide dirampingkan (description per-offer dihapus: blok 27,4 → 18,5 KB × 3 artefak/halaman — HTML/RSC/segments).",
+        "BUG LATEN CSS dilunasi: Tailwind v4 auto-scan membaca SEMUA file non-gitignore (arsip halaman-layanan 130 MB, JSON katalog 70 MB, package-lock) — kini source(none) + deklarasi eksplisit src/**/*.ts-tsx; terbukti nol regresi (2.328 kelas terjaga, cek markup-vs-CSS 1.752 halaman smoke: nol kelas hilang; kelas custom footer hidup via style inline JSX).",
+        "Guard disk jujur: df ≠ kuota akun (insiden Task 105 membuktikan EDQUOT terjadi walau df ribuan GB bebas) + pesan gagal-cepat kini memberi 3 pilihan presisi (clean:deep · PP_PRERENDER_LIMIT di env panel → peak ±6-8 GB · upgrade kuota); trace node_modules standalone terukur ramping 19,9 MB (81 file) — tak perlu excludes.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (97 rilis) · build smoke SUKSES (PP_SMOKE_BUILD=1, 1.752 halaman, .next 3,67 → 2,97 GB) · nol perubahan runtime & URL (bytes HTML turun, struktur identik)."
       ]
     },
     "history": [
+      {
+        "version": "1.73.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Panggung Ramping",
+        "taskId": "105",
+        "highlights": [
+          "FIX build produksi EDQUOT (errno -122) — akar masalah dibedah dgn angka: cache webpack persisten dimatikan utk build rilis (one-shot, cache 0,61 GB tak pernah dipakai ulang — knob PP_BUILD_CACHE=1 utk opt-in); cache npm global ~/.npm dibersihkan otomatis di prebuild (±436 MB/install ikut kuota akun hosting); JSON-LD org sitewide dirampingkan (description per-offer dihapus: blok 27,4 → 18,5 KB × 3 artefak/halaman — HTML/RSC/segments).",
+          "BUG LATEN CSS dilunasi: Tailwind v4 auto-scan membaca SEMUA file non-gitignore (arsip halaman-layanan 130 MB, JSON katalog 70 MB, package-lock) — kini source(none) + deklarasi eksplisit src/**/*.ts-tsx; terbukti nol regresi (2.328 kelas terjaga, cek markup-vs-CSS 1.752 halaman smoke: nol kelas hilang; kelas custom footer hidup via style inline JSX).",
+          "Guard disk jujur: df ≠ kuota akun (insiden Task 105 membuktikan EDQUOT terjadi walau df ribuan GB bebas) + pesan gagal-cepat kini memberi 3 pilihan presisi (clean:deep · PP_PRERENDER_LIMIT di env panel → peak ±6-8 GB · upgrade kuota); trace node_modules standalone terukur ramping 19,9 MB (81 file) — tak perlu excludes.",
+          "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (97 rilis) · build smoke SUKSES (PP_SMOKE_BUILD=1, 1.752 halaman, .next 3,67 → 2,97 GB) · nol perubahan runtime & URL (bytes HTML turun, struktur identik)."
+        ]
+      },
       {
         "version": "1.72.0",
         "date": "2026-12-20",

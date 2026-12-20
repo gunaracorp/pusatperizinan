@@ -141,12 +141,17 @@ export function SeoJsonLd() {
       "@type": "OfferCatalog",
       name: "Layanan Perizinan, Perpajakan & Penempatan PMI",
       itemListElement: [
+        // PP-BUILD-LEAN (v1.73.0): `description` per-offer DIHAPUS dari blok
+        // sitewide — ±60 deskripsi panjang × 7.053 halaman × 2 salinan
+        // (outer .next/server + standalone) makan kuota disk hosting dan
+        // adalah penyebab utama blok JSON-LD org membengkak ke 27 KB.
+        // Deskripsi lengkap tiap layanan tetap hidup di halaman masing-
+        // masing (Service JSON-LD per halaman + konten <h1>-<p>).
         ...SERVICES.map((s, i) => ({
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
             name: s.title,
-            description: s.desc,
             serviceType: "Perizinan Usaha",
           },
           priceCurrency: "IDR",
@@ -158,7 +163,6 @@ export function SeoJsonLd() {
           itemOffered: {
             "@type": "Service",
             name: s.title,
-            description: s.desc,
             serviceType: "Jasa Perpajakan",
           },
           priceCurrency: "IDR",
@@ -170,7 +174,6 @@ export function SeoJsonLd() {
           itemOffered: {
             "@type": "Service",
             name: s.title,
-            description: s.desc,
             serviceType: "Penempatan Pekerja Migran Indonesia",
           },
           priceCurrency: "IDR",
