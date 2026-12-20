@@ -5,7 +5,11 @@ import { Reveal } from "@/components/motion/reveal";
 import { Clock, ArrowRight, Flame, Calculator, User, Building } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// PERF-14 (Task 110): Radix Tabs (segmented control) DIHAPUS — TabsTrigger
+// me-render aria-controls ke id TabsContent yang TIDAK PERNAH ada (panel
+// dirender manual di luar Tabs), menggantung & gagal audit a11y/agentic
+// PSI (aria-valid-attr-value + integritas accessibility tree). Kini tombol
+// toggle aria-pressed — tampilan identik, tanpa referensi dangling.
 import { TAX_SERVICES_PERSONAL, TAX_SERVICES_CORPORATE, type TaxServiceItem } from "@/lib/tax-services";
 import { useLanguage } from "@/lib/i18n/language-provider";
 
@@ -91,26 +95,28 @@ export function TaxServices() {
           <p className="mt-4 text-muted-foreground text-lg">{t("taxSub")}</p>
         </div>
 
-        {/* Tabs */}
+        {/* Tabs — segmented control tombol aria-pressed (lihat catatan import) */}
         <div className="mt-10 flex justify-center">
-          <Tabs value={tab} onValueChange={(v) => setTab(v as "pribadi" | "badan")}>
-            <TabsList className="rounded-full h-12 p-1.5 bg-background border shadow-sm">
-              <TabsTrigger
-                value="badan"
-                className="rounded-full px-5 md:px-7 py-2 text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-              >
-                <Building className="h-4 w-4 mr-2" aria-hidden="true" />
-                {t("taxTabCorp")}
-              </TabsTrigger>
-              <TabsTrigger
-                value="pribadi"
-                className="rounded-full px-5 md:px-7 py-2 text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-              >
-                <User className="h-4 w-4 mr-2" aria-hidden="true" />
-                {t("taxTabPersonal")}
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="inline-flex w-fit items-center justify-center rounded-full h-12 p-1.5 bg-background border shadow-sm">
+            <button
+              type="button"
+              aria-pressed={tab === "badan"}
+              onClick={() => setTab("badan")}
+              className={`inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-full border border-transparent px-5 md:px-7 py-2 text-sm font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${tab === "badan" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground dark:text-muted-foreground"}`}
+            >
+              <Building className="h-4 w-4 mr-2" aria-hidden="true" />
+              {t("taxTabCorp")}
+            </button>
+            <button
+              type="button"
+              aria-pressed={tab === "pribadi"}
+              onClick={() => setTab("pribadi")}
+              className={`inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-full border border-transparent px-5 md:px-7 py-2 text-sm font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${tab === "pribadi" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground dark:text-muted-foreground"}`}
+            >
+              <User className="h-4 w-4 mr-2" aria-hidden="true" />
+              {t("taxTabPersonal")}
+            </button>
+          </div>
         </div>
 
         {/* Cards */}

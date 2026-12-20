@@ -232,9 +232,12 @@ export function LicenseChecker() {
               (tw-animate-css), tanpa AnimatePresence/framer-motion. */}
           <div className="lg:col-span-3 min-h-[420px]">
             {!result && !loading && (
+                /* PERF-14 (Task 110): placeholder statis — animasi animate-in
+                    memicu audit "animasi tidak tergabung" PSI (properti filter);
+                    box kosong dekoratif tidak butuh animasi. */
                 <div
                   key="empty"
-                  className="animate-in fade-in duration-300 h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-border p-10"
+                  className="h-full flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed border-border p-10"
                 >
                   <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
                     <Building2 className="h-8 w-8 text-primary" />

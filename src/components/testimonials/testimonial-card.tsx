@@ -16,7 +16,7 @@ function initialsOf(name: string): string {
 
 export function Stars({ rating, className = "h-4 w-4" }: { rating: number; className?: string }) {
   return (
-    <div className="flex gap-0.5" aria-label={`Rating ${rating} dari 5 bintang`}>
+    <div className="flex gap-0.5" role="img" aria-label={`Rating ${rating} dari 5 bintang`}>
       {[...Array(rating)].map((_, j) => (
         <Star key={j} className={`${className} fill-amber-400 text-amber-400`} aria-hidden />
       ))}

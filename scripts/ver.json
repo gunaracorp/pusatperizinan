@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.76.0",
-    "label": "v1.76.0 — Kilat",
-    "releaseName": "Kilat",
+    "current": "1.77.0",
+    "label": "v1.77.0 — Presisi",
+    "releaseName": "Presisi",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,20 +35,32 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 101,
+    "total": 102,
     "current": {
-      "version": "1.76.0",
+      "version": "1.77.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Kilat",
-      "taskId": "109",
+      "name": "Presisi",
+      "taskId": "110",
       "highlights": [
-        "AGENT-READINESS PENUH (permintaan owner 'god mode tier max' — latar: skor PageSpeed mobile 44 + temuan agent-readiness): WebMCP 6 tool baca-saja via navigator.modelContext.registerTool (feature-detect + guard idempoten anti re-register saat hydration/route transition/hot reload; input divalidasi manual tanpa dependensi baru; data statis PERSIS dari site.ts/landing-data.ts yang dirender halaman — nol tool karangan, nol eksekusi kode, nol secret): get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions; + anotasi toolname/tooldescription di form hero & final CTA; browser tanpa WebMCP = no-op total tanpa console error.",
-        "MCP SERVER CARD /.well-known/mcp/server-card.json (HTTP 200 application/json, file statis public/.well-known): JUJUR sesuai SEP-1649 — capabilities.webMcp.available=true (in-browser navigator.modelContext), remoteMcp.available=false dengan endpoint null + catatan eksplisit 'server MCP remote perlu disediakan terpisah' (TIDAK mengklaim endpoint yang belum ada); agent-readiness beranda: content negotiation Accept: text/markdown → representasi Markdown murni (src/proxy.ts Next 16 rewrite → /api/home-markdown force-static: nama bisnis, ringkasan, layanan+harga, 4 langkah proses, FAQ, kontak, tautan halaman penting, canonical) + header Vary: Accept di SEMUA respons '/' (anti tukar cache HTML/Markdown) + Link header RFC 8288 ke alternat nyata (</llms.txt> text/plain, </api/home-markdown> text/markdown); robots.txt +Content-Signal: search=yes, ai-train=yes, ai-input=yes (konsisten kebijakan open-to-AI eksplisit sejak v1.25.0); llms.txt refresh ke v1.76.0; sw.js CACHE_VERSION pp-v1.53.0 → pp-v1.76.0.",
-        "JSON-LD 6 BLOK TERPISAH → SATU @GRAPH (Org/ProfessionalService + WebSite+SearchAction + WEBPAGE BERANDA BARU [@id /, isPartOf #website, about #organization] + ItemList×2 + Blog + BreadcrumbList[+@id #breadcrumb, kini dirujuk WebPage.breadcrumb]) — nol duplikasi @context, referensi silang @id valid dalam satu graf; sameAs kini KONDISIONAL dari SITE_SOCIAL_PROFILES (site.ts): kosong = field TIDAK dirender sama sekali — dilarang menebak URL profil sosial; konfigurasi siap diisi & diverifikasi OWNER; PERF-13: Geist_Mono preload:false (font mono hanya dipakai 5 halaman internal — preload dihapus dari HEAD semua halaman publik, CSS var tetap hidup on-demand di halaman pemakai)."
+        "PERF-14 'PRESISI' — targetkan penyebab persis dari laporan PSI 20/12 (Performa 90, LCP 6,7s, TBT 1.660 ms, CLS 0,183, Penjelajahan Agentic 41, 1/3 lulus): (1) AKAR CLS + TBT = auto-detect bahasa browser pasca-hidrasi di language-provider (seluruh halaman di-render ulang id→en; ul hero berubah tinggi = CLS 0,183; 903 ms CPU dokumen) — dilepas: ganti bahasa kini HANYA via sinyal eksplisit ?lang= atau localStorage pilihan user; fitur 30 bahasa + switcher TETAP UTUH, kunjungan pertama tidak pernah swap.",
+        "(2) AKAR LCP (render delay 2.790 ms) = subtitle & teks above-fold hero memakai animate-fade-up (mulai opacity:0 + animation-delay) — kini SELURUH koreografi hero memakai animate-rise (transform-only, opacity tetap 1 sejak paint) sehingga elemen LCP ter-paint di frame pertama, koreografi visual TETAP BERJALAN; koreksi asumsi komentar lama 'fade-up tak mengunci LCP' yang terbukti keliru; (3) audit 'animasi tidak tergabung' = placeholder LicenseChecker animate-in (properti filter) → dibuat statis.",
+        "(4) Agentic Browsing (Lighthouse 13.3+): ARD manifest /.well-known/ai-catalog.json + alias /.well-known/ard.json (7 entri nyata: homepage, markdown, llms.txt, llms-full.txt, server-card, sitemap, robots) — divalidasi LOLOS ConformanceTester ARD resmi Lighthouse + diiklankan <link rel=ai-catalog / ard> di head; a11y agen: 2 segmented control Radix Tabs (tax-services, work-abroad) yang me-render aria-controls ke id TabsContent yang TIDAK PERNAH ADA (dangling — diverifikasi di HTML build: 13 aria-controls vs 4 id konten) diganti tombol toggle aria-pressed setara visual; rating bintang + hero mendapat role=img; (5) content-visibility: auto pada 4 seksi terberat di bawah lipat (peta-situs, jangkauan, testimoni, perbandingan) memangkas Style&Layout 694 ms; sw.js pp-v1.77.0."
       ]
     },
     "history": [
+      {
+        "version": "1.77.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Presisi",
+        "taskId": "110",
+        "highlights": [
+          "PERF-14 'PRESISI' — targetkan penyebab persis dari laporan PSI 20/12 (Performa 90, LCP 6,7s, TBT 1.660 ms, CLS 0,183, Penjelajahan Agentic 41, 1/3 lulus): (1) AKAR CLS + TBT = auto-detect bahasa browser pasca-hidrasi di language-provider (seluruh halaman di-render ulang id→en; ul hero berubah tinggi = CLS 0,183; 903 ms CPU dokumen) — dilepas: ganti bahasa kini HANYA via sinyal eksplisit ?lang= atau localStorage pilihan user; fitur 30 bahasa + switcher TETAP UTUH, kunjungan pertama tidak pernah swap.",
+          "(2) AKAR LCP (render delay 2.790 ms) = subtitle & teks above-fold hero memakai animate-fade-up (mulai opacity:0 + animation-delay) — kini SELURUH koreografi hero memakai animate-rise (transform-only, opacity tetap 1 sejak paint) sehingga elemen LCP ter-paint di frame pertama, koreografi visual TETAP BERJALAN; koreksi asumsi komentar lama 'fade-up tak mengunci LCP' yang terbukti keliru; (3) audit 'animasi tidak tergabung' = placeholder LicenseChecker animate-in (properti filter) → dibuat statis.",
+          "(4) Agentic Browsing (Lighthouse 13.3+): ARD manifest /.well-known/ai-catalog.json + alias /.well-known/ard.json (7 entri nyata: homepage, markdown, llms.txt, llms-full.txt, server-card, sitemap, robots) — divalidasi LOLOS ConformanceTester ARD resmi Lighthouse + diiklankan <link rel=ai-catalog / ard> di head; a11y agen: 2 segmented control Radix Tabs (tax-services, work-abroad) yang me-render aria-controls ke id TabsContent yang TIDAK PERNAH ADA (dangling — diverifikasi di HTML build: 13 aria-controls vs 4 id konten) diganti tombol toggle aria-pressed setara visual; rating bintang + hero mendapat role=img; (5) content-visibility: auto pada 4 seksi terberat di bawah lipat (peta-situs, jangkauan, testimoni, perbandingan) memangkas Style&Layout 694 ms; sw.js pp-v1.77.0."
+        ]
+      },
       {
         "version": "1.76.0",
         "date": "2026-12-20",

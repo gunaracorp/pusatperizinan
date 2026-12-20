@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.76.0";
+export const APP_VERSION = "1.77.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Kilat";
+export const RELEASE_NAME = "Presisi";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.77.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Presisi",
+      taskId: "110",
+      highlights: [
+        "PERF-14 'PRESISI' — targetkan penyebab persis dari laporan PSI 20/12 (Performa 90, LCP 6,7s, TBT 1.660 ms, CLS 0,183, Penjelajahan Agentic 41, 1/3 lulus): (1) AKAR CLS + TBT = auto-detect bahasa browser pasca-hidrasi di language-provider (seluruh halaman di-render ulang id→en; ul hero berubah tinggi = CLS 0,183; 903 ms CPU dokumen) — dilepas: ganti bahasa kini HANYA via sinyal eksplisit ?lang= atau localStorage pilihan user; fitur 30 bahasa + switcher TETAP UTUH, kunjungan pertama tidak pernah swap.",
+        "(2) AKAR LCP (render delay 2.790 ms) = subtitle & teks above-fold hero memakai animate-fade-up (mulai opacity:0 + animation-delay) — kini SELURUH koreografi hero memakai animate-rise (transform-only, opacity tetap 1 sejak paint) sehingga elemen LCP ter-paint di frame pertama, koreografi visual TETAP BERJALAN; koreksi asumsi komentar lama 'fade-up tak mengunci LCP' yang terbukti keliru; (3) audit 'animasi tidak tergabung' = placeholder LicenseChecker animate-in (properti filter) → dibuat statis.",
+        "(4) Agentic Browsing (Lighthouse 13.3+): ARD manifest /.well-known/ai-catalog.json + alias /.well-known/ard.json (7 entri nyata: homepage, markdown, llms.txt, llms-full.txt, server-card, sitemap, robots) — divalidasi LOLOS ConformanceTester ARD resmi Lighthouse + diiklankan <link rel=ai-catalog / ard> di head; a11y agen: 2 segmented control Radix Tabs (tax-services, work-abroad) yang me-render aria-controls ke id TabsContent yang TIDAK PERNAH ADA (dangling — diverifikasi di HTML build: 13 aria-controls vs 4 id konten) diganti tombol toggle aria-pressed setara visual; rating bintang + hero mendapat role=img; (5) content-visibility: auto pada 4 seksi terberat di bawah lipat (peta-situs, jangkauan, testimoni, perbandingan) memangkas Style&Layout 694 ms; sw.js pp-v1.77.0.",
+      ],
+    },
     {
       version: "1.76.0",
       date: "2026-12-20",

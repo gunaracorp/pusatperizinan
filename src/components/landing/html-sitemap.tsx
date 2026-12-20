@@ -43,7 +43,7 @@ export function HtmlSitemap() {
   return (
     <section
       id="peta-situs"
-      className="py-16 md:py-20 bg-secondary/40 scroll-mt-20 border-t border-border/60"
+      className="cv-fold py-16 md:py-20 bg-secondary/40 scroll-mt-20 border-t border-border/60"
       aria-label="Peta situs dan direktori konten"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

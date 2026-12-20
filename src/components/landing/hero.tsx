@@ -106,7 +106,12 @@ export function Hero() {
      berjalan, menghasilkan element render delay 4.051 ms → LCP 4,9 s.
      Dengan rise-in, H1 tercatat LCP di paint pertama (~FCP). Elemen lain
      (badge/paragraf/bullet) tetap fade-up — di bawah/kecil, tak mengunci
-     LCP. Reduced-motion ditangani media query global di globals.css. */
+     LCP. Reduced-motion ditangani media query global di globals.css.
+     PERF-14 (Task 110, koreksi setelah PSI 20/12): asumsi itu TERBUKTI
+     SALAH — subtitle <p> justru menjadi elemen LCP (render delay 2.790 ms)
+     karena animate-fade-up mulai opacity:0. Seluruh teks above-fold kini
+     memakai animate-rise (opacity tetap 1, transform-only): koreografi
+     delay tetap terasa, tapi SEMUA elemen ter-paint di frame pertama. */
   const enter = (delay: number) =>
     delay > 0 ? { style: { animationDelay: `${delay}s` } } : {};
 
@@ -132,7 +137,7 @@ export function Hero() {
           <div className="max-w-xl">
             <div
               {...enter(0)}
-              className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6"
+              className="animate-rise inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
@@ -156,7 +161,7 @@ export function Hero() {
 
             <p
               {...enter(0.2)}
-              className="animate-fade-up mt-6 text-lg text-muted-foreground leading-relaxed"
+              className="animate-rise mt-6 text-lg text-muted-foreground leading-relaxed"
             >
               {t("heroSubtitle")}
             </p>
@@ -169,7 +174,7 @@ export function Hero() {
               ].map((item, i) => (
                 <li
                   key={i}
-                  className="animate-fade-up flex items-start gap-3"
+                  className="animate-rise flex items-start gap-3"
                   style={{ ["--rise" as string]: "20px", animationDelay: `${0.3 + i * 0.08}s` }}
                 >
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -183,7 +188,7 @@ export function Hero() {
             {/* Mini social proof — baris penutup koreografi */}
             <div
               {...enter(0.55)}
-              className="animate-fade-up mt-8 flex items-center gap-4"
+              className="animate-rise mt-8 flex items-center gap-4"
               style={{ animationDelay: "0.55s" }}
             >
               <div className="flex -space-x-2.5">
@@ -200,7 +205,7 @@ export function Hero() {
                 </div>
               </div>
               <div>
-                <div className="flex items-center gap-1" aria-label="Rating 4.9 dari 5">
+                <div className="flex items-center gap-1" role="img" aria-label="Rating 4.9 dari 5">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   ))}
@@ -214,7 +219,7 @@ export function Hero() {
           {/* Right: Lead Form — kartu masuk bersamaan dengan value props */}
           <div
             {...enter(0.3)}
-            className="animate-fade-up relative"
+            className="animate-rise relative"
             style={{ animationDelay: "0.3s" }}
           >
             {/* Floating decorative cards */}

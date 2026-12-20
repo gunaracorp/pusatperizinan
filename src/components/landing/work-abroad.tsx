@@ -5,7 +5,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight, Globe2, PlaneTakeoff, Building2, UserRound, ChevronDown, ShieldCheck, Banknote, Users, FileSignature, BriefcaseBusiness } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// PERF-14 (Task 110): Radix Tabs DIHAPUS (segmented control tanpa
+// TabsContent → aria-controls menggantung, gagal audit a11y/agentic
+// PSI). Kini tombol toggle aria-pressed — tampilan identik.
 import { PMI_B2B_SERVICES, PMI_B2C_SERVICES, PMI_COUNTRIES, PMI_STATS, PMI_PROCESS_STEPS, type PmiServiceItem } from "@/lib/pmi-services";
 import { useLanguage, type LanguageContextValue } from "@/lib/i18n/language-provider";
 
@@ -208,24 +210,26 @@ export function WorkAbroad() {
             <p className="mt-3 text-muted-foreground">{t("pmiServicesSub")}</p>
           </div>
           <div className="mt-8 flex justify-center">
-            <Tabs value={audience} onValueChange={(v) => setAudience(v as "individu" | "perusahaan")} className="min-w-0 max-w-full">
-              <TabsList className="min-w-0 max-w-full rounded-full h-12 p-1.5 bg-accent border shadow-sm">
-                <TabsTrigger
-                  value="individu"
-                  className="min-w-0 rounded-full px-3.5 sm:px-5 md:px-7 py-2 text-[13px] sm:text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-                >
-                  <UserRound className="h-4 w-4 mr-1.5 sm:mr-2 shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 truncate">{t("pmiTabIndividu")}</span>
-                </TabsTrigger>
-                <TabsTrigger
-                  value="perusahaan"
-                  className="min-w-0 rounded-full px-3.5 sm:px-5 md:px-7 py-2 text-[13px] sm:text-sm font-semibold data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-                >
-                  <Building2 className="h-4 w-4 mr-1.5 sm:mr-2 shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 truncate">{t("pmiTabPerusahaan")}</span>
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <div className="inline-flex min-w-0 max-w-full items-center justify-center rounded-full h-12 p-1.5 bg-accent border shadow-sm">
+              <button
+                type="button"
+                aria-pressed={audience === "individu"}
+                onClick={() => setAudience("individu")}
+                className={`inline-flex min-w-0 h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-full border border-transparent px-3.5 sm:px-5 md:px-7 py-2 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${audience === "individu" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground dark:text-muted-foreground"}`}
+              >
+                <UserRound className="h-4 w-4 mr-1.5 sm:mr-2 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 truncate">{t("pmiTabIndividu")}</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={audience === "perusahaan"}
+                onClick={() => setAudience("perusahaan")}
+                className={`inline-flex min-w-0 h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-full border border-transparent px-3.5 sm:px-5 md:px-7 py-2 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 ${audience === "perusahaan" ? "bg-primary text-primary-foreground shadow-sm" : "text-foreground dark:text-muted-foreground"}`}
+              >
+                <Building2 className="h-4 w-4 mr-1.5 sm:mr-2 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 truncate">{t("pmiTabPerusahaan")}</span>
+              </button>
+            </div>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {services.map((service, i) => (

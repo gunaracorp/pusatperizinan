@@ -25,7 +25,7 @@ function initialsOf(name: string): string {
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-0.5" aria-label={`Rating ${rating} dari 5 bintang`}>
+    <div className="flex gap-0.5" role="img" aria-label={`Rating ${rating} dari 5 bintang`}>
       {[...Array(rating)].map((_, j) => (
         <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
       ))}
@@ -39,7 +39,7 @@ export function Testimonials() {
   const stats = RATING_STATS;
 
   return (
-    <section id="testimoni" className="py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
+    <section id="testimoni" className="cv-fold py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <Badge variant="outline" className="rounded-full border-gold/40 bg-gold/10 text-gold-foreground font-semibold px-4 py-1">

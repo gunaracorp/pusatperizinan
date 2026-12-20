@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n/language-provider";
 export function Comparison() {
   const { t } = useLanguage();
   return (
-    <section id="perbandingan" className="py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20" aria-label="Perbandingan layanan">
+    <section id="perbandingan" className="cv-fold py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20" aria-label="Perbandingan layanan">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <Badge variant="outline" className="rounded-full border-gold/40 bg-gold/10 text-gold-foreground font-semibold px-4 py-1">

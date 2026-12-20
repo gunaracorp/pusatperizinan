@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.76.0_Kilat-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-76-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.77.0_Presisi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-77-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-101_(0.1.0_%E2%86%92_1.76.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-109_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.77.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-102_(0.1.0_%E2%86%92_1.77.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-110_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.78.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.76.0 — "Kilat"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.77.0 — "Presisi"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -412,6 +412,25 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-77-0"></a>
+
+## 🎯 [1.77.0] — 2026-12-20 — 🎯 "Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3" (Task 110)
+
+Lanjutan langsung Task 109 setelah owner menjalankan PSI pada deploy v1.76.0: **Performa 90 (dari 44!) · Aksesibilitas 100 · Praktik Terbaik 100 · SEO 100 · Penjelajahan Agentic 41 dengan 1/3 audit lulus**. Sisa metrik dibedah satu per satu dari laporan, akarnya dicari di source, lalu diperbaiki presisi — tanpa menyentuh satu pun fitur bisnis.
+
+### 📝 Changed
+- **Akarnya CLS 0,183 + sebagian TBT 1.660 ms ditemukan & dilepas**: `language-provider.tsx` meng-auto-detect bahasa browser PASCA-hidrasi → seluruh halaman dirender ulang (id→en; terbukti dari teks EN di laporan PSI) → `<ul>` hero berubah tinggi (CLS 0,183) + 903 ms CPU di dokumen utama. Kini ganti bahasa HANYA via sinyal eksplisit: parameter `?lang=` (tautan) atau pilihan tersimpan `localStorage` (ditulis saat user memakai switcher) — auto-detect browser dilepas; fitur 30 bahasa + switcher UTUH; kunjungan pertama (termasuk bot/agen) tidak pernah menyaksikan swap teks.
+- **Akarnya LCP 6,7 s (render delay elemen 2.790 ms) ditemukan & dilepas**: elemen LCP adalah `<p>` subtitle hero dengan `animate-fade-up` (mulai `opacity: 0` + `animation-delay: 0.2s` via helper `enter()`) — elemen baru jadi kandidat LCP setelah animasinya jalan. Seluruh teks/kartu above-fold hero (badge, subtitle, 3 bullet, bukti sosial, kolom form) beralih ke `animate-rise` (transform-only, `opacity` tetap 1 sejak paint) — koreografi delay tetap terasa, SEMUA elemen ter-paint di frame pertama. Komentar lama "fade-up di bawah/kecil tak mengunci LCP" dikoreksi dengan catatan bukti PSI.
+- **PERF-14 kontinu**: placeholder kosong LicenseChecker `animate-in fade-in` (audit "animasi tidak tergabung" — properti filter memindahkan piksel) → statis; `content-visibility: auto` + `contain-intrinsic-size` (utility `.cv-fold`) pada 4 seksi terberat di bawah lipat (peta-situs, jangkauan, testimoni, perbandingan) memangkas biaya Style & Layout awal (694 ms); `sw.js` CACHE_VERSION → `pp-v1.77.0`.
+
+### ✨ Added
+- **ARD manifest (Agentic Resource Discovery)**: `/.well-known/ai-catalog.json` + alias `/.well-known/ard.json` — 7 entri NYATA (homepage, beranda-Markdown, llms.txt, llms-full.txt, MCP server card, sitemap index, robots.txt) dengan `identifier` konvensi `urn:air:pusatperizinan.com:*`, `representativeQueries`, `tags`, `updatedAt` RFC 3339. **Divalidasi LOLOS `ConformanceTester` ARD resmi Lighthouse** (validator pihak ketiga yang sama dipakai audit `ard-schema`), diiklankan via `<link rel="ai-catalog">` + `<link rel="ard">` di head semua halaman. Ini menyasar audit kedua kategori Agentic Browsing yang sebelumnya gagal.
+- **Integritas a11y untuk agen**: dua segmented control Radix Tabs (`tax-services.tsx`, `work-abroad.tsx`) terbukti me-render `aria-controls` ke id `TabsContent` yang TIDAK PERNAH ada (panel dirender manual di luar Tabs; diverifikasi di HTML build: 13 `aria-controls` vs hanya 4 id konten radix) → audit `aria-valid-attr-value` + integritas accessibility tree gagal. Diganti tombol toggle `aria-pressed` setara visual 1:1 (kelas dasar TabsTrigger direplikasi), tanpa referensi menggantung; komponen rating bintang (testimoni + hero) mendapat `role="img"` agar `aria-label` sah.
+
+### 🧪 QA
+- Build produksi + type-check + eslint 0 · HTML build: 0 dangling `aria-controls` radix (grup LicenseChecker utuh dengan TabsContent-nya) · `<link rel=ai-catalog>` hadir · ARD manifest lolos ConformanceTester (`true`) · smoke 36/36 PASS (route/header/markdown/server-card/robots/Content-Sitemap/legal) · `/api/version` 1.77.0 · Lighthouse lokal (chrome-headless-shell 159, mobile simulated) dijalankan untuk validasi arah sebelum push — skor final resmi tetap diukur owner via PSI setelah deploy.
 
 ---
 <a id="v1-76-0"></a>
@@ -2069,7 +2088,8 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | **🟢 AKTIF — versi berjalan** |
+| 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | **🟢 AKTIF — versi berjalan** |
+| 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | ✅ Rilis |
 | 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | ✅ Rilis |
 | 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | ✅ Rilis |
 | 98 | **[1.74.0](#v1-74-0)** | 2026-12-20 | minor | Nafas Lega — AUTO Cap Anti-EDQUOT + Pemindai Build Lama Panel | Task 106 | ✅ Rilis |

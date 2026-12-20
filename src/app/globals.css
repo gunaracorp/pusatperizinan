@@ -390,6 +390,16 @@ html.theme-anim *::after {
 .reveal-5 { animation-delay: 0.5s; }
 .reveal-6 { animation-delay: 0.6s; }
 
+/* PERF-14 (Task 110): render seksi berat jauh di bawah lipat hanya
+   saat mendekati viewport (content-visibility). Memangkas biaya
+   style-layout-render awal (PSI: Style & Layout 694 ms) tanpa
+   mengubah DOM/SEO — konten tetap ada, hanya render-nya ditunda.
+   contain-intrinsic-size = estimasi tinggi agar scrollbar tidak loncat. */
+.cv-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ============================================================
    PERF-10: SISTEM MOTION ZERO-JS (pengganti framer-motion di
    landing page) — seluruh entrance & marquee kini murni CSS.

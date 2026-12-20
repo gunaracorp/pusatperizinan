@@ -1,0 +1,98 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "PusatPerizinan.com",
+    "identifier": "pusatperizinan.com",
+    "documentationUrl": "https://pusatperizinan.com/llms.txt",
+    "logoUrl": "https://pusatperizinan.com/logo-icon.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:pusatperizinan.com:homepage",
+      "type": "text/html",
+      "url": "https://pusatperizinan.com/",
+      "displayName": "PusatPerizinan.com — Jasa Pengurusan Perizinan Usaha",
+      "description": "Konsultan perizinan usaha, perpajakan & penempatan PMI Indonesia: NIB, PT/CV/PMA, halal, BPOM, PBG/SLF, AMDAL, PPIU/PPIH, IATA, pajak — garansi 100% uang kembali bila gagal karena kesalahan proses.",
+      "representativeQueries": [
+        "bagaimana cara membuat NIB untuk usaha baru?",
+        "berapa biaya dan berapa lama pendirian PT?",
+        "konsultan perizinan BPOM dan halal untuk produk makanan"
+      ],
+      "tags": ["perizinan", "NIB", "OSS-RBA", "PT", "CV", "PMA", "BPOM", "halal", "Indonesia"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:homepage-markdown",
+      "type": "text/markdown",
+      "url": "https://pusatperizinan.com/api/home-markdown",
+      "displayName": "Beranda versi Markdown (content negotiation Accept: text/markdown)",
+      "description": "Representasi Markdown murni beranda: nama bisnis, ringkasan, layanan + harga, langkah proses, FAQ, kontak, tautan penting — tanpa HTML/script. Juga tersedia otomatis via GET / dengan header Accept: text/markdown.",
+      "representativeQueries": [
+        "ringkasan layanan pusatperizinan dalam bentuk teks",
+        "daftar harga jasa pengurusan izin"
+      ],
+      "tags": ["markdown", "machine-readable", "agent"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:llms-txt",
+      "type": "text/plain",
+      "url": "https://pusatperizinan.com/llms.txt",
+      "displayName": "llms.txt — ringkasan mesin-baca situs",
+      "description": "Ringkasan bisnis, fakta kunci, harga berjalan, dan tautan penting untuk LLM/agen (format llmstxt.org).",
+      "representativeQueries": [
+        "apa itu pusatperizinan.com",
+        "fakta kunci dan kontak pusatperizinan"
+      ],
+      "tags": ["llms-txt", "ringkasan", "agent"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:llms-full-txt",
+      "type": "text/plain",
+      "url": "https://pusatperizinan.com/llms-full.txt",
+      "displayName": "llms-full.txt — katalog mesin-baca lengkap",
+      "description": "Katalog konten lengkap format mesin-baca: seluruh layanan, panduan, dan halaman penting situs.",
+      "representativeQueries": [
+        "katalog lengkap layanan perizinan",
+        "daftar seluruh halaman panduan perizinan"
+      ],
+      "tags": ["llms-txt", "katalog", "agent"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:mcp-server-card",
+      "type": "application/json",
+      "url": "https://pusatperizinan.com/.well-known/mcp/server-card.json",
+      "displayName": "MCP Server Card (SEP-1649) — kemampuan agen situs",
+      "description": "Kartu server MCP: WebMCP in-browser aktif (6 tool baca-saja via navigator.modelContext), server MCP remote belum tersedia (endpoint null — jujur, tanpa klaim palsu).",
+      "representativeQueries": [
+        "kemampuan MCP dan WebMCP yang tersedia di situs ini",
+        "daftar tool agen pusatperizinan"
+      ],
+      "tags": ["mcp", "webmcp", "server-card", "agent"],
+      "version": "1.77.0",
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:sitemap-index",
+      "type": "application/xml",
+      "url": "https://pusatperizinan.com/sitemap.xml",
+      "displayName": "Sitemap index (18 seksi)",
+      "description": "Indeks sitemap XML: seluruh URL publik kanonik dengan lastmod deterministik.",
+      "representativeQueries": ["daftar semua URL situs"],
+      "tags": ["sitemap", "seo"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:robots-txt",
+      "type": "text/plain",
+      "url": "https://pusatperizinan.com/robots.txt",
+      "displayName": "robots.txt — kebijakan crawling & Content-Signal",
+      "description": "Direktif crawling multi-agen (mesin pencari + AI dibuka penuh) dengan Content-Signal: search=yes, ai-train=yes, ai-input=yes.",
+      "representativeQueries": ["kebijakan crawling dan AI situs ini"],
+      "tags": ["robots", "content-signal", "crawling"],
+      "updatedAt": "2026-12-20T12:00:00+07:00"
+    }
+  ]
+}

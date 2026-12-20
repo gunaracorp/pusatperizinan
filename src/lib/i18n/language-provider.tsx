@@ -37,19 +37,15 @@ export interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function detectFromBrowser(): LangCode | null {
-  if (typeof navigator === "undefined") return null;
-  const candidates = [...(navigator.languages ?? []), navigator.language].filter(Boolean);
-  for (const c of candidates) {
-    const lower = c.toLowerCase();
-    if (LANG_MAP[lower]) return lower as LangCode;
-    const base = lower.split("-")[0];
-    if (LANG_MAP[base]) return base as LangCode;
-  }
-  return null;
-}
-
-/** Prioritas: ?lang= URL -> localStorage -> bahasa browser -> id */
+/** Prioritas bahasa awal: ?lang= URL -> localStorage -> id
+ *  PERF-14 (Task 110, koreksi CWV): auto-detect bahasa browser DILEPAS
+ *  dari deteksi pasca-mount. Sebelumnya: pengunjung ber-browser EN mendapat
+ *  HTML Indonesia lalu SELURUH halaman di-render ulang ke EN setelah
+ *  hydration — terukur di PSI 20/12 sebagai CLS 0,183 (ul hero berubah
+ *  tinggi), +TBT re-render, dan menggeser kandidat LCP. Kini ganti bahasa
+ *  hanya lewat sinyal eksplisit: parameter ?lang= (tautan) atau pilihan
+ *  tersimpan (localStorage, ditulis saat user memakai switcher) — fitur
+ *  30 bahasa & switcher TETAP UTUH, kunjungan pertama tidak pernah swap. */
 function detectInitialLang(): LangCode {
   if (typeof window === "undefined") return DEFAULT_LANG;
   try {
@@ -60,7 +56,7 @@ function detectInitialLang(): LangCode {
   } catch {
     // localStorage bisa terblokir — abaikan
   }
-  return detectFromBrowser() ?? DEFAULT_LANG;
+  return DEFAULT_LANG;
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {

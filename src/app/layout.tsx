@@ -259,6 +259,12 @@ export default function RootLayout({
   function gtag(){dataLayer.push(arguments);}`,
           }}
         />
+        {/* Task 110: ARD manifest (Agentic Resource Discovery) — kategori
+            "Agentic Browsing" Lighthouse 13.3+ menemukan manifest via
+            <link rel="ai-catalog"> / <link rel="ard"> / /.well-known/*.
+            File lolos ConformanceTester ARD resmi (7 entri nyata). */}
+        <link rel="ai-catalog" href="/.well-known/ai-catalog.json" />
+        <link rel="ard" href="/.well-known/ard.json" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
