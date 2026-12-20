@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.71.0",
-    "label": "v1.71.0 — Jelajah Layanan",
-    "releaseName": "Jelajah Layanan",
+    "current": "1.72.0",
+    "label": "v1.72.0 — Dominasi Pencarian",
+    "releaseName": "Dominasi Pencarian",
     "releasedAt": "2026-12-20",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,21 +35,34 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 95,
+    "total": 96,
     "current": {
-      "version": "1.71.0",
+      "version": "1.72.0",
       "date": "2026-12-20",
       "type": "minor",
-      "name": "Jelajah Layanan",
-      "taskId": "103",
+      "name": "Dominasi Pencarian",
+      "taskId": "104",
       "highlights": [
-        "Menu layanan tersinkron dengan 2.306 halaman baru (permintaan owner: 'updates menu layanan harusnya kan kita bisa pilih dimana mencari layanan yang baru kamu buat itu, tolong syncronkan menu'): browser interaktif Katalog PP di /layanan#katalog-pp — pilih kategori (25) & provinsi (38 + Nasional) + pencarian debounced + sort harga/nama + batch 24 'Muat lagi'; data slim ±400 KB dilayani on-demand /api/katalog-v5 (force-static, immutable 1 hari) — muatan awal halaman hanya 24 item unggulan RSC, LCP/TBT tak tersentuh.",
-        "65 hub statis SEO baru: /layanan/katalog-pp (indeks master 25 kategori + 39 lokasi + JSON-LD CollectionPage/ItemList) · /layanan/kategori-pp/<folder> ×25 (semua item kategori + rentang harga + provinsi yang dicakup) · /layanan/lokasi/<slug> ×39 (Service JSON-LD areaServed State + GeoCoordinates ISO 3166-2:ID + OfferCatalog 40 offer IDR) — partisi terverifikasi mesin: 25+39 hub menjangkau 2.306 layanan, nol bocor, nol tautan mati (404 guard untuk param tak dikenal).",
-        "Sinkronisasi permukaan menu: header mega-menu Layanan +2 entri ('Katalog Baru — 2.306 Layanan' & 'Cari Layanan per Provinsi', desktop & mobile ikut GROUPS) + label 'Semua Layanan' diperbarui 1.500+→12.300+ (angka lama stale sejak katalog v5); footer 'Semua 1.000+' → 'Semua 12.300+'; sitemap seksi baru 'layanan-v5-hubs' (65 URL); stat 'Total halaman layanan' kini grand-total 12.335+ (katalog lama + v2 + v3 + v5) sebelumnya hanya menghitung dataset lama.",
-        "QA bukti: tsc 0 · eslint 0 · verify-v5-menu.ts PASS (38+ asersi: partisi 25 kategori & 39 lokasi = 2.306, slug/href/geo konsisten, slim valid) · build smoke SUKSES 1.543 halaman · runtime 200 OK utk /layanan#katalog-pp, /layanan/katalog-pp, kategori-pp ×2, lokasi ×3, /api/katalog-v5 (2.306 item) + 404 benar utk param hantu · browser E2E: filter kategori 469, muat-lagi 24→48, pencarian 'halal' 154, state kosong + reset, mega-menu & menu mobile berisi 2 entri baru, navigasi klik menu → halaman master, nol error konsol · regresi halaman lama 200 (v1 & v5)."
+        "Playbook SEO 2026 hidup di repo (docs/SEO-PLAYBOOK-2026.md): strategi lengkap menuju no.1 Google utk konsultan perizinan — peta cluster keyword (money/comparison/informasi/lokal), topical authority pillar→cluster di atas aset nyata situs (11.898 URL, 18 seksi sitemap, 500+ layanan, 516 hub kab/kota, glosarium 214 istilah), local SEO (GBP + hub wilayah), E-E-A-T, link earning & digital PR, AEO/GEO (llms.txt + FAQ schema), CRO WhatsApp, KPI + roadmap 90 hari.",
+        "Panduan Google Search Console disinkronkan dgn realitas kode (docs/SEARCH-CONSOLE-ANALYTICS.md): verifikasi env-driven NEXT_PUBLIC_GSC_VERIFICATION (layout.tsx) + file HTML di public/ + properti Domain DNS, submit sitemap cukup SATU URL https://pusatperizinan.com/sitemap.xml (indeks → 18 seksi otomatis), rotasi URL Inspection 20 halaman prioritas, cadence monitoring mingguan; robots.txt diberi petunjuk operasional GSC eksplisit.",
+        "Drift metadata versi dilunasi: STATE.md 'Versi aplikasi' yang tertinggal di v1.70.0 disinkronkan ke versi berjalan; komentar robots.txt '16 seksi' (stale sejak Task 103 menambah seksi ke-18) dikoreksi.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (96 rilis) · verify-v5-menu PASS · build smoke SUKSES (PP_SMOKE_BUILD=1) — nol perubahan runtime; murni dokumen strategi + metadata versi."
       ]
     },
     "history": [
+      {
+        "version": "1.72.0",
+        "date": "2026-12-20",
+        "type": "minor",
+        "name": "Dominasi Pencarian",
+        "taskId": "104",
+        "highlights": [
+          "Playbook SEO 2026 hidup di repo (docs/SEO-PLAYBOOK-2026.md): strategi lengkap menuju no.1 Google utk konsultan perizinan — peta cluster keyword (money/comparison/informasi/lokal), topical authority pillar→cluster di atas aset nyata situs (11.898 URL, 18 seksi sitemap, 500+ layanan, 516 hub kab/kota, glosarium 214 istilah), local SEO (GBP + hub wilayah), E-E-A-T, link earning & digital PR, AEO/GEO (llms.txt + FAQ schema), CRO WhatsApp, KPI + roadmap 90 hari.",
+          "Panduan Google Search Console disinkronkan dgn realitas kode (docs/SEARCH-CONSOLE-ANALYTICS.md): verifikasi env-driven NEXT_PUBLIC_GSC_VERIFICATION (layout.tsx) + file HTML di public/ + properti Domain DNS, submit sitemap cukup SATU URL https://pusatperizinan.com/sitemap.xml (indeks → 18 seksi otomatis), rotasi URL Inspection 20 halaman prioritas, cadence monitoring mingguan; robots.txt diberi petunjuk operasional GSC eksplisit.",
+          "Drift metadata versi dilunasi: STATE.md 'Versi aplikasi' yang tertinggal di v1.70.0 disinkronkan ke versi berjalan; komentar robots.txt '16 seksi' (stale sejak Task 103 menambah seksi ke-18) dikoreksi.",
+          "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (96 rilis) · verify-v5-menu PASS · build smoke SUKSES (PP_SMOKE_BUILD=1) — nol perubahan runtime; murni dokumen strategi + metadata versi."
+        ]
+      },
       {
         "version": "1.71.0",
         "date": "2026-12-20",

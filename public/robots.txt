@@ -90,8 +90,15 @@ Allow: /
 # Tidak ada halaman konten yang dilarang — seluruh konten panduan & layanan
 # dibuka penuh untuk diindeks & dikutip AI.
 
-# Sitemap — indeks + 16 seksi programatik (M03: lastmod deterministik;
-# FIX Task 76: glosarium & layanan-cms yang hilang kini tercantum)
+# Sitemap — 1 indeks + 18 seksi programatik (lastmod deterministik;
+# Task 103: +layanan-v5 & layanan-v5-hubs · Task 104: petunjuk GSC).
+#
+# GOOGLE SEARCH CONSOLE — cukup submit SATU URL:
+#   https://pusatperizinan.com/sitemap.xml
+# Ini file indeks (<sitemapindex>) — Google otomatis mengambil seluruh
+# 18 seksi /sitemap/<id>.xml di bawahnya. Tidak perlu submit seksi
+# satu per satu (opsional hanya utk monitoring granular per seksi).
+# Cadence: cek laporan Halaman (Pages) & Sitemaps seminggu sekali.
 Sitemap: https://pusatperizinan.com/sitemap.xml
 Sitemap: https://pusatperizinan.com/sitemap/static.xml
 Sitemap: https://pusatperizinan.com/sitemap/blog.xml

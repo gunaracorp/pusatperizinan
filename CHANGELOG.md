@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.71.0_Jelajah_Layanan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-71-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.72.0_Dominasi_Pencarian-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-72-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-95_(0.1.0_%E2%86%92_1.71.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-103_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.72.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-96_(0.1.0_%E2%86%92_1.72.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-104_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.73.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.71.0 — "Jelajah Layanan"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.72.0 — "Dominasi Pencarian"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -412,6 +412,28 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-72-0"></a>
+
+## 📈 [1.72.0] — 2026-12-20 — 🔍 "Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console" (Task 104)
+
+Permintaan owner ("**sitemap yang di updates untuk mendeteksi seluruh halaman apa saja yang harus aku submit ke google search console? tolong maksimalkan seo nya agar perusahaan ku menjadi terus nomor 1 di google sebagai konsultan perizinan terbesar di indonesia berikan tips keluarkan semua super idea brilliantmu**"). Strategi SEO lengkap dikunci jadi dokumen hidup di repo, panduan GSC disinkronkan dengan realitas kode — nol perubahan runtime, nol URL berubah.
+
+### ✨ Added
+- **`docs/SEO-PLAYBOOK-2026.md` — playbook strategi no.1 Google** (14 seksi): jawaban resmi "sitemap mana yang disubmit" (cukup indeks `/sitemap.xml` — 18 seksi otomatis) · peta cluster keyword (money / comparison / informasi / lokal) yang diikat ke halaman nyata situs · topical authority pillar→cluster di atas aset eksisting (11.898 URL terindeks, 500+ layanan, 516 hub kab/kota, glosarium 214 istilah, panduan, katalog merger) · local SEO (Google Business Profile per cabang + hub `/wilayah` + ulasan) · E-E-A-T (dewan-pakar, tim, garansi, kanal-resmi) · link earning & digital PR 10 ide konkret · AEO/GEO (llms.txt hidup, FAQ schema, jawaban definisi) · CRO funnel WhatsApp + kepatuhan-pro recurring · KPI + ritual mingguan · roadmap 90 hari 3 fase · daftar "JANGAN" (doorway spam, backlink murahan, lastmod palsu).
+
+### 📝 Changed
+- **`docs/SEARCH-CONSOLE-ANALYTICS.md` ditulis ulang mengikuti realitas kode**: instruksi placeholder lama `pusatperizinan-gwt-token` (tidak ada lagi di `layout.tsx`) diganti 3 jalur verifikasi aktif — properti **Domain via DNS** (direkomendasikan), **file HTML** (dua token sudah terpasang di `public/`), **meta env-driven** `NEXT_PUBLIC_GSC_VERIFICATION`; submit sitemap **SATU URL** + rotasi URL Inspection 20 halaman prioritas + 4 laporan wajib mingguan + rujukan dashboard `/webmaster` & automasi `seo:ping`/`seo:google`.
+- **robots.txt** — petunjuk operasional GSC eksplisit di komentar (submit cukup indeks; 18 seksi diambil otomatis; cadence mingguan).
+- **README** — peta `docs/` + seksi analitik menaut playbook; **ROADMAP-99** footer v1.72.0; **STATE.md** seksi 4 diperbarui.
+
+### 🐛 Fixed
+- **STATE.md "Versi aplikasi" tertinggal di v1.70.0** (stale sejak Task 103 — rilis berjalan sudah v1.71.0) → disinkronkan ke versi berjalan; pola drift yang sama pernah jadi bug versioning v1.40.2 — kini bagian ritual QA tiap rilis.
+- **Komentar robots.txt "indeks + 16 seksi" stale** (18 seksi sejak Task 103) → dikoreksi.
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 temuan** · `npm run ver:gen` **96 rilis, v1.72.0** · `npm run test:v5menu` **PASS** · build smoke **SUKSES** (PP_SMOKE_BUILD=1 + PP_PRERENDER_LIMIT=60) · grep residu versi lama pada dokumen status **nol** — murni perubahan dokumen + metadata versi.
 
 ---
 <a id="v1-71-0"></a>
@@ -1908,11 +1930,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 95 Rilis
+## 🪜 Tabel Lengkap 96 Rilis
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | **🟢 AKTIF — versi berjalan** |
+| 96 | **[1.72.0](#v1-72-0)** | 2026-12-20 | minor | Dominasi Pencarian — Playbook SEO 2026 & Mastery Search Console | Task 104 | **🟢 AKTIF — versi berjalan** |
+| 95 | **[1.71.0](#v1-71-0)** | 2026-12-20 | minor | Jelajah Layanan — Menu Layanan Sinkron Katalog PP-XXXX | Task 103 | ✅ Rilis |
 | 94 | **[1.70.0](#v1-70-0)** | 2026-12-20 | minor | Menyatu Sempurna — Sapu Bersih Bug Katalog v5, Animasi Menyatu & Penguat CI | Task 102 | ✅ Rilis |
 | 93 | **[1.69.0](#v1-69-0)** | 2026-12-18 | minor | Payroll Internal — ERP Payroll & Keuangan Internal | Task 101 | ✅ Rilis |
 | 92 | **[1.68.0](#v1-68-0)** | 2026-12-18 | minor | Sinyal Kepatuhan — Reminder Kewajiban Bulanan via WhatsApp | Task 100 | ✅ Rilis |

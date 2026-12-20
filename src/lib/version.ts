@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.71.0";
+export const APP_VERSION = "1.72.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Jelajah Layanan";
+export const RELEASE_NAME = "Dominasi Pencarian";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-20";
 /** Channel rilis: stable | beta | alpha. */
@@ -43,10 +43,23 @@ export interface ReleaseEntry {
 }
 
 /**
- * Riwayat lengkap 95 rilis — urut TERBARU lebih dulu.
+ * Riwayat lengkap 96 rilis — urut TERBARU lebih dulu.
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.72.0",
+      date: "2026-12-20",
+      type: "minor",
+      name: "Dominasi Pencarian",
+      taskId: "104",
+      highlights: [
+        "Playbook SEO 2026 hidup di repo (docs/SEO-PLAYBOOK-2026.md): strategi lengkap menuju no.1 Google utk konsultan perizinan — peta cluster keyword (money/comparison/informasi/lokal), topical authority pillar→cluster di atas aset nyata situs (11.898 URL, 18 seksi sitemap, 500+ layanan, 516 hub kab/kota, glosarium 214 istilah), local SEO (GBP + hub wilayah), E-E-A-T, link earning & digital PR, AEO/GEO (llms.txt + FAQ schema), CRO WhatsApp, KPI + roadmap 90 hari.",
+        "Panduan Google Search Console disinkronkan dgn realitas kode (docs/SEARCH-CONSOLE-ANALYTICS.md): verifikasi env-driven NEXT_PUBLIC_GSC_VERIFICATION (layout.tsx) + file HTML di public/ + properti Domain DNS, submit sitemap cukup SATU URL https://pusatperizinan.com/sitemap.xml (indeks → 18 seksi otomatis), rotasi URL Inspection 20 halaman prioritas, cadence monitoring mingguan; robots.txt diberi petunjuk operasional GSC eksplisit.",
+        "Drift metadata versi dilunasi: STATE.md 'Versi aplikasi' yang tertinggal di v1.70.0 disinkronkan ke versi berjalan; komentar robots.txt '16 seksi' (stale sejak Task 103 menambah seksi ke-18) dikoreksi.",
+        "QA bukti: tsc --noEmit 0 · eslint 0 · ver:gen (96 rilis) · verify-v5-menu PASS · build smoke SUKSES (PP_SMOKE_BUILD=1) — nol perubahan runtime; murni dokumen strategi + metadata versi.",
+      ],
+    },
     {
       version: "1.71.0",
       date: "2026-12-20",
