@@ -203,6 +203,9 @@ function buildStaticPages(): SitemapEntry[] {
     entry("/cek-izin", "monthly", 0.9),
     entry("/kalkulator", "monthly", 0.9),
     entry("/panduan", "weekly", 0.9),
+    // E-Book lead magnet utama (langkah 40, Task 111) — halaman
+    // unduh + kursus email 7 hari.
+    entry("/panduan-izin-usaha", "monthly", 0.85),
     entry("/kalkulator-pajak", "monthly", 0.9),
     entry("/roadmap", "monthly", 0.9),
     entry("/cek-dokumen", "monthly", 0.9),

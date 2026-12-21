@@ -117,6 +117,7 @@ const TOOL_LINKS = [
   { label: "Perbandingan Badan Usaha (PT vs CV)", href: "/bandingkan" },
   { label: "Glosarium Perizinan (200+ Istilah)", href: "/glosarium" },
   { label: "Panduan Lengkap", href: "/panduan" },
+  { label: "E-Book: Panduan Lengkap Izin Usaha (Gratis)", href: "/panduan-izin-usaha" },
   { label: "Blog Perizinan", href: "/blog" },
 ];
 

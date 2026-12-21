@@ -21,6 +21,7 @@ import { sweepFollowUps } from "./followup";
 import { sweepAbandonedCheckouts } from "./recovery";
 import { sweepOnboarding } from "./onboarding";
 import { sweepMonthlyReminders } from "./obligations";
+import { sweepClientOrderEvents } from "./client-notify";
 
 /** Guard proses panjang: interval hanya pernah dipasang sekali. */
 let started = false;
@@ -114,6 +115,20 @@ export function startFollowUpScheduler(): void {
     } catch (e) {
       console.error("[detak-jantung] sweep reminder-bulanan gagal (denyut berikutnya lanjut):", e);
     }
+    // ---- Sweep notifikasi klien (langkah 52, Task 111) — denyut sama;
+    //      update progres pesanan (verifikasi → dokumen terbit → selesai)
+    //      dikabarkan ke klien via email/WA. Idempoten per OrderEvent
+    //      (NotificationLog); tanpa kredensial = menunggu (fail-closed). ----
+    try {
+      const r = await sweepClientOrderEvents();
+      if (r.sent > 0 || r.failed > 0 || r.skippedNoKey > 0 || r.skippedNoChannel > 0) {
+        console.log(
+          `[detak-jantung] sweep client-notify: scan=${r.scanned} sent=${r.sent} gagal=${r.failed} deduped=${r.deduped} no-key=${r.skippedNoKey} no-channel=${r.skippedNoChannel}${r.skippedConcurrent ? " (denyut lain sedang jalan)" : ""}`
+        );
+      }
+    } catch (e) {
+      console.error("[detak-jantung] sweep client-notify gagal (denyut berikutnya lanjut):", e);
+    }
   };
 
   // Denyut pertama 25 detik pasca-boot — beri waktu Prisma/DB siap.
@@ -121,6 +136,6 @@ export function startFollowUpScheduler(): void {
   setInterval(() => void tick(), Math.round(minutes * 60_000));
 
   console.log(
-    `[detak-jantung] ON — sweep follow-up + pemulihan checkout + onboarding email + reminder kewajiban bulanan otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
+    `[detak-jantung] ON — sweep follow-up + pemulihan checkout + onboarding email + reminder kewajiban bulanan + notifikasi klien otomatis tiap ${minutes} menit (idempoten, tanpa cron eksternal)`
   );
 }

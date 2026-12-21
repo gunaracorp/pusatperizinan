@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.77.0";
+export const APP_VERSION = "1.78.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Presisi";
+export const RELEASE_NAME = "Magnet";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-20";
+export const RELEASE_DATE = "2026-12-22";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -47,6 +47,19 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.78.0",
+      date: "2026-12-22",
+      type: "minor",
+      name: "Magnet",
+      taskId: "111",
+      highlights: [
+        "LANGKAH 40 PENUH (P1) — E-book lead magnet utama 'Panduan Lengkap Izin Usaha 2026' (PDF 12 halaman, public/download/panduan-izin-usaha-2026.pdf, 34 KB, generator scripts/gen-ebook-panduan-izin.py): 9 bab faktual — OSS-RBA berbasis risiko (PP 5/2021), memilih bentuk badan usaha (tabel perbandingan), KBLI→NIB 7 langkah, izin sektoral per industri, kewajiban pasca-terbit (LKPM/PPh final 0,5%/BPJS — identik obligations.ts), 9 kesalahan termahal, kalender kepatuhan tahunan, FAQ 12 — seluruh harga server-truth dari pricing.ts (nol angka karangan). Halaman baru /panduan-izin-usaha (SSG, canonical, OG image, JSON-LD FAQPage+BreadcrumbList satu blok @graph-less 2 objek): hero + 9 kartu isi + FAQ accordion + CTA lanjutan 3 halaman; form lead magnet nama+email(+WA opsional) → /api/subscribe existing (upsert anti-duplikat + otomatis masuk Kursus Perizinan 7 Hari — funnel utuh tanpa endpoint baru) + tautan unduh langsung anti-frustrasi; footer TOOL_LINKS +1; sitemap static +1 URL (62 entri) — sitemap tetap 18 seksi, indexedUrls tetap 11.898 (angka GSC terukur).",
+        "LANGKAH 52 PENUH (P1) — Notifikasi klien otomatis (email/WA): sisi 'dashboard klien' telah hidup sejak Task 94, kini sisi notifikasinya dilunasi src/lib/client-notify.ts — DUA pemicu: (1) notifyClientOrderPaid() dipanggil di jalur transisi PAID orders.ts (hanya pemenang transisi — idempoten bawaan CAS); (2) sweepClientOrderEvents() di denyut detak jantung + cron GET/POST /api/cron/client-notify (Bearer CRON_SECRET, P-01 fail-closed, tier 'cron' terdaftar) memindai OrderEvent baru ≤14 hari pada pesanan PAID — stage VERIFIKASI/DIPROSES/DOKUMEN ('dokumen jadi')/SELESAI/CATATAN diberi label konsisten STAGE_META /lacak. Kanal env-gated fail-closed: email Resend (RESEND_API_KEY, hanya bila customerEmail ada) + WA gateway settings getEffectiveSettings dengan TARGET = nomor klien (normalizeClientWa 62xxx).",
+        "Idempotensi tiga arah NotificationLog (source 'client-order', kunci leadId 'order:<orderNo>:<eventId|PAID>'): sent → deduped final (menutup jendela sweep paralel dengan cek ulang pre-send) · skipped → idempoten tanpa baris audit baru (retry-when-ready saat kredensial terpasang — pola onboarding) · failed → dicoba lagi denyut berikutnya; kap MAX_PER_SWEEP 30/denyut, jendela WINDOW_DAYS 14, guard sweeping anti-denyut-paralel, TIDAK PERNAH throw (penelepon tak boleh terganggu), pesan event pesanan PENDING diabaikan (tak ada janji progres sebelum lunas). Suite penjaga baru scripts/verify-client-notify.ts (30 PASS/0 FAIL: konstanta, label stage, idempotensi DB nyata ×3 skenario, PENDING-ignored, wiring 6 file, PDF+halaman lead magnet, cleanup data uji) — daftar npm run test:client-notify.",
+        "PERBURUAN BUG full-scope atas permintaan owner (sesi Task 111) — hasil: NOL bug runtime pada 11.960+ URL: QA statis hijau semua (tsc 0 · eslint 0 · verify-roadmap PASS 105 langkah · v5menu PASS partisi 2.306 · onboarding 118 · reminders 82 · followup PASS · db smoke PASS); audit browser E2E 10 halaman kunci + katalog v5 interaktif (cari 'halal' 154, muat-lagi 24→48, filter kategori/provinsi) + portal register→login→dashboard (pesanan PAID otomatis tersambung via nomor WA) + wizard 4 langkah (rekomendasi harga server-truth) + checkout UI penuh (create→demo-pay→PAID→portal) — nol error konsol; crawler internal 793 tautan unik dari 24 halaman seed → NOL tautan mati; JSON-LD valid di semua sampel; canonical/robots/CSP/header keamanan lengkap; i18n ?lang=en persistensi pp-lang OK; dark mode OK; mobile 390px NOL horizontal overflow (10 halaman + halaman baru); proteksi endpoint cron 401 fail-closed terverifikasi ×3; OG image 1200×630 OK; RSS OK. 3 temuan antrean dev palsu (OOM SIGKILL sandbox oleh crawler paralel — bukan bug kode) terdokumentasi WORKLOG Task 111.",
+      ],
+    },
     {
       version: "1.77.0",
       date: "2026-12-20",

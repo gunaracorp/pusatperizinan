@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.77.0_Presisi-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-77-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.78.0_Magnet-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-78-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-102_(0.1.0_%E2%86%92_1.77.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-110_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.78.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-103_(0.1.0_%E2%86%92_1.78.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-111_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.79.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.77.0 — "Presisi"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.78.0 — "Magnet"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,9 +37,9 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.76.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.79.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
-> 🔗 Navigasi cepat: **[Tabel Lengkap 100 Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
+> 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
 ---
 
@@ -414,6 +414,27 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-78-0"></a>
+
+## 🧲 [1.78.0] — 2026-12-22 — 🧲 "Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis" (Task 111)
+
+Sesi berburu bug full-scope atas permintaan owner ("aku mau berburu bug fix semua bug yang ada lalu lanjutkan phase atau kerjaan2 yang belum selesai sempurnakan websiteku"). Hasil perburuan: **NOL bug runtime** pada 11.960+ URL — semua suite QA hijau, audit browser E2E + crawler 793 tautan internal bersih. Sesi lalu berlanjut ke ROADMAP-99: dua langkah P1 yang bisa dieksekusi penuh tanpa kredensial owner dilunasi — langkah 40 (e-book lead magnet) dan langkah 52 (notifikasi klien otomatis).
+
+### ✨ Added
+- **E-book lead magnet utama (langkah 40, P1)**: "Panduan Lengkap Izin Usaha 2026" — PDF 12 halaman (34 KB) dari generator `scripts/gen-ebook-panduan-izin.py` (pola `gen-checklist-47.py` Task 97). 9 bab faktual tanpa satu angka karangan: kerangka OSS-RBA berbasis risiko (PP 5/2021), memilih bentuk badan usaha (tabel perbandingan Perseorangan/PT Perorangan/CV/PT), alur KBLI→NIB 7 langkah, peta izin sektoral per industri, kewajiban pasca-terbit (LKPM PP 5/2021, PPh final UMKM 0,5% UU HPP, BPJS — konsisten `obligations.ts` Task 100), biaya & waktu **server-truth dari `pricing.ts`**, 9 kesalahan paling mahal, kalender kepatuhan tahunan, FAQ 12.
+- **Halaman landing `/panduan-izin-usaha`** (SSG + canonical + OG image + JSON-LD FAQPage/BreadcrumbList): hero + benefit, 9 kartu isi e-book, FAQ accordion 4 pertanyaan, CTA lanjutan (kalkulator-kebutuhan, kalender-kepatuhan, katalog) + audit kepatuhan WhatsApp. **Form lead magnet** (`src/components/landing/ebook-form.tsx`) mengirim ke `/api/subscribe` yang SUDAH ADA — upsert anti-duplikat + otomatis terdaftar Kursus Perizinan 7 Hari (langkah 18) → funnel utuh tanpa endpoint baru; tautan unduh langsung tersedia sebagai jalur anti-frustrasi. Footer TOOL_LINKS +1 entri; sitemap seksi static +1 URL (61 → 62).
+- **Notifikasi klien otomatis (langkah 52, P1)** — `src/lib/client-notify.ts`: sisi "dashboard klien" telah hidup sejak Task 94; kini sisi notifikasinya dilunasi. Dua pemicu: (1) `notifyClientOrderPaid()` dipanggil di jalur transisi PAID (`orders.ts`, hanya pemenang transisi CAS); (2) `sweepClientOrderEvents()` di denyut detak jantung + cron baru **GET/POST `/api/cron/client-notify`** (Bearer `CRON_SECRET`, P-01 fail-closed, tier `cron` di `api-rate-limit`). Memindai `OrderEvent` baru ≤14 hari pada pesanan PAID; stage VERIFIKASI/DIPROSES/DOKUMEN ("dokumen jadi")/SELESAI/CATATAN memakai label konsisten `STAGE_META` /lacak.
+- **Kanal env-gated fail-closed**: email Resend (`RESEND_API_KEY`, hanya bila `Order.customerEmail` ada; template HTML ber-brand seperti onboarding) + WhatsApp gateway dari `getEffectiveSettings()` dengan **TARGET = nomor klien** (normalize 62xxx) — tanpa kredensial = NOL attempt, rencana menunggu (pola onboarding/reminder Task 97/100). Dokumentasi `.env.example` seksi baru.
+- **Suite penjaga baru `scripts/verify-client-notify.ts`** (npm run `test:client-notify`) — **30 PASS / 0 FAIL**: konstanta anti-flood, label stage, idempotensi DB nyata (attempt dobel → skip idempoten tanpa baris audit baru), sweep idempoten penuh, pesanan PENDING diabaikan, wiring 6 file (orders/scheduler/tier/cron/.env/sitemap), PDF + halaman lead magnet, cleanup data uji bersih.
+
+### 🔒 Keamanan & Idempotensi
+- Dedupe tiga arah via `NotificationLog` (source `client-order`, kunci `leadId = order:<orderNo>:<eventId|PAID>`): **sent → deduped final** (cek ulang pre-send menutup jendela sweep paralel lintas proses) · **skipped → idempoten tanpa baris audit baru** (retry-when-ready saat kredensial terpasang) · **failed → dicoba lagi** denyut berikutnya. Kap `MAX_PER_SWEEP = 30`/denyut + jendela `WINDOW_DAYS = 14` + guard `sweeping` anti-denyut-paralel; mesin TIDAK PERNAH throw — kegagalan notifikasi tak boleh mengganggu transaksi/webhook/denyut lain; tanpa model Prisma baru (skema ter-hash-gate lintas repo).
+- Identitas klien TIDAK PERNAH keluar dari server: respons cron = ringkasan angka tanpa PII.
+
+### 🧪 QA
+- `tsc --noEmit` 0 · `eslint .` 0 · verify-roadmap PASS (105 langkah, 13 fase) · `test:v5menu` PASS (partisi 2.306) · onboarding 118 · reminders 82 · followup PASS · db smoke PASS · **client-notify 30/0** (baru) · `/api/version` = 1.78.0 "Magnet" · cron client-notify 401 tanpa secret / 200 dengan Bearer (ringkasan tanpa PII) · sitemap static 62 URL termasuk halaman baru.
+- **Perburuan bug sesi ini** (per hasil = nol temuan runtime): audit browser E2E 10 halaman kunci + katalog v5 interaktif (cari "halal" → 154, muat-lagi 24→48, filter kategori+provinsi) nol error konsol; portal register→login→dashboard (pesanan PAID tersambung otomatis via nomor WA); wizard 4 langkah → rekomendasi harga server-truth; checkout UI penuh create→demo-pay→PAID→tampil di portal; crawler 24 seed → **793 tautan internal unik → NOL tautan mati**; JSON-LD valid semua sampel; canonical/robots/CSP/HSTS lengkap; i18n `?lang=en` → `pp-lang` persist OK; dark mode OK; mobile 390px NOL overflow horizontal (11 halaman); proteksi cron ×3 fail-closed; OG image 1200×630; RSS OK. Catatan: 3× SIGKILL dev server sandbox = OOM akibat crawler paralel 12 thread (batas RAM 4 GB), bukan bug kode — audit ulang dengan konkurensi rendah bersih.
+
 <a id="v1-77-0"></a>
 
 ## 🎯 [1.77.0] — 2026-12-20 — 🎯 "Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3" (Task 110)
@@ -2084,11 +2105,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap 98 Rilis
+## 🪜 Tabel Lengkap Rilis (103)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | **🟢 AKTIF — versi berjalan** |
+| 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | **🟢 AKTIF — versi berjalan** |
+| 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | ✅ Rilis |
 | 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | ✅ Rilis |
 | 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | ✅ Rilis |
 | 99 | **[1.75.0](#v1-75-0)** | 2026-12-20 | minor | Pintu Utara — Verifikasi Yandex Aktif Default + Runbook Kuota VPS | Task 107 | ✅ Rilis |

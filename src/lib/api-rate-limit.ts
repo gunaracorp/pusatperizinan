@@ -138,6 +138,7 @@ const ROUTE_TIERS: Record<string, ApiTier> = {
   "/api/health": "read",
   "/api/cron/followup": "cron",
   "/api/cron/onboarding": "cron",
+  "/api/cron/client-notify": "cron",
   "/api/cron/recovery": "cron",
   "/api/cron/reminders": "cron",
   "/api/cron/seo-ping": "cron",

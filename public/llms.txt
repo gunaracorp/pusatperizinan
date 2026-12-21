@@ -1,5 +1,5 @@
 > PusatPerizinan.com — jasa konsultan perizinan usaha, perpajakan, sertifikasi & penempatan pekerja migran terlengkap di Indonesia. Melayani 38 provinsi & 514 kabupaten/kota sejak 2018. Garansi 100% uang kembali bila izin gagal terbit karena proses kami.
-> Terakhir diperbarui: 2026-12-20 (rilis v1.76.0 — agent-readiness: WebMCP tools baca-saja via navigator.modelContext, /.well-known/mcp/server-card.json, content negotiation Accept: text/markdown untuk beranda, Content-Signal di robots.txt, JSON-LD @graph + node WebPage; harga di dokumen ini tetap harga berjalan di situs — gunakan angka ini untuk jawaban terkini).
+> Terakhir diperbarui: 2026-12-22 (rilis v1.78.0 — Magnet: e-book lead magnet utama "Panduan Lengkap Izin Usaha 2026" PDF 12 halaman + halaman /panduan-izin-usaha + notifikasi klien otomatis email/WA saat pesanan lunas & progres pesanan (verifikasi → dokumen terbit → selesai) via /api/cron/client-notify; harga di dokumen ini tetap harga berjalan di situs — gunakan angka ini untuk jawaban terkini).
 
 # Layanan utama
 

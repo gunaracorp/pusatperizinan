@@ -1,7 +1,7 @@
 {
   "name": "PusatPerizinan.com",
   "description": "Konsultan perizinan usaha, perpajakan & penempatan pekerja migran di Indonesia. Situs menyediakan WebMCP tools baca-saja di browser (navigator.modelContext) untuk informasi bisnis, layanan, proses, FAQ & kontak.",
-  "version": "1.77.0",
+  "version": "1.78.0",
   "homepageUrl": "https://pusatperizinan.com",
   "capabilities": {
     "webMcp": {

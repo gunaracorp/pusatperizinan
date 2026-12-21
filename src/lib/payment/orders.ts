@@ -10,6 +10,7 @@
 
 import { db } from "@/lib/db";
 import { notifyOrder } from "@/lib/notify";
+import { notifyClientOrderPaid } from "@/lib/client-notify";
 export interface Order {
   id: string;
   orderNo: string;
@@ -122,6 +123,18 @@ export async function applyOrderStatus(
             },
             "PAID"
           );
+          // Langkah 52 (Task 111) — notifikasi KLIEN: email/WA otomatis
+          // "pembayaran diterima" ke nomor & email klien (env-gated
+          // fail-closed, idempoten per orderNo via NotificationLog).
+          void notifyClientOrderPaid({
+            orderNo: updated?.orderNo ?? order.orderNo,
+            serviceName: updated?.serviceName ?? order.serviceName,
+            amount: updated?.amount ?? order.amount,
+            customerName: updated?.customerName ?? order.customerName,
+            customerPhone: updated?.customerPhone ?? order.customerPhone,
+            customerEmail: updated?.customerEmail ?? order.customerEmail,
+            paymentMethod: updated?.paymentMethod ?? order.paymentMethod,
+          });
         }
         return { ok: true, changed: true, order: updated };
       }

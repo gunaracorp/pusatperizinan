@@ -1,6 +1,6 @@
 {
   "name": "pusatperizinan",
-  "version": "1.77.0",
+  "version": "1.78.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
@@ -33,7 +33,8 @@
     "seo:ping": "node scripts/seo/auto-ping.mjs --daily",
     "seo:gsc": "node scripts/seo/auto-ping.mjs --rotation-only",
     "seo:google": "node scripts/seo/google-indexing.mjs --jobs",
-    "seo:priority": "bash scripts/gen-ping-priority.sh"
+    "seo:priority": "bash scripts/gen-ping-priority.sh",
+    "test:client-notify": "tsx scripts/verify-client-notify.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
