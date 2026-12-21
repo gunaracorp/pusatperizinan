@@ -1,9 +1,39 @@
 {
-  "name": "PusatPerizinan.com",
-  "description": "Konsultan perizinan usaha, perpajakan & penempatan pekerja migran di Indonesia. Situs menyediakan WebMCP tools baca-saja di browser (navigator.modelContext) untuk informasi bisnis, layanan, proses, FAQ & kontak.",
-  "version": "1.78.0",
-  "homepageUrl": "https://pusatperizinan.com",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.pusatperizinan/mcp",
+  "title": "PusatPerizinan.com — Perizinan, Pajak & Penempatan PMI",
+  "description": "Server MCP read-only untuk data publik PusatPerizinan.com (konsultan perizinan usaha, perpajakan & penempatan pekerja migran Indonesia): informasi bisnis, katalog layanan + harga, detail layanan, kontak resmi, langkah proses, dan FAQ. Endpoint remote Streamable HTTP aktif di https://pusatperizinan.com/mcp (JSON-RPC 2.0, initialize/tools/list/tools/call), tanpa autentikasi, tanpa penulisan data.",
+  "version": "1.79.0",
+  "websiteUrl": "https://pusatperizinan.com",
+  "repository": {
+    "url": "https://github.com/gunaracorp/pusatperizinan",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://pusatperizinan.com/logo-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pusatperizinan.com/mcp"
+    }
+  ],
   "capabilities": {
+    "tools": {
+      "listChanged": false,
+      "names": [
+        "get_business_information",
+        "list_services",
+        "get_service_details",
+        "get_contact_information",
+        "get_process_steps",
+        "get_frequently_asked_questions"
+      ]
+    },
     "webMcp": {
       "available": true,
       "mechanism": "navigator.modelContext.registerTool (progressive enhancement di browser pengguna)",
@@ -17,9 +47,11 @@
       ]
     },
     "remoteMcp": {
-      "available": false,
-      "endpoint": null,
-      "note": "Belum ada server MCP remote (HTTP/SSE) yang berjalan di situs ini. Kartu ini HANYA menyatakan kemampuan yang benar-benar aktif: WebMCP in-browser. Server MCP remote perlu disediakan terpisah sebelum field endpoint diisi."
+      "available": true,
+      "endpoint": "https://pusatperizinan.com/mcp",
+      "transport": "streamable-http",
+      "protocolVersions": ["2025-06-18", "2025-03-26"],
+      "note": "POST JSON-RPC 2.0 (initialize · ping · tools/list · tools/call); GET/DELETE 405 (stateless tanpa stream SSE); rate limit per-IP; read-only."
     },
     "contentNegotiation": {
       "available": true,
@@ -32,8 +64,8 @@
     }
   },
   "transport": {
-    "webMcp": "in-browser (proposal WebMCP navigator.modelContext — tanpa transport jaringan)",
-    "remoteMcp": null
+    "remoteMcp": "streamable-http (JSON-RPC 2.0 over HTTP POST, stateless tanpa sesi)",
+    "webMcp": "in-browser (proposal WebMCP navigator.modelContext — tanpa transport jaringan)"
   },
   "authentication": {
     "required": false,
@@ -47,6 +79,7 @@
   "machineReadable": {
     "robots": "https://pusatperizinan.com/robots.txt",
     "sitemapIndex": "https://pusatperizinan.com/sitemap.xml",
-    "organizationJsonLd": "https://pusatperizinan.com/#organization"
+    "organizationJsonLd": "https://pusatperizinan.com/#organization",
+    "aiCatalog": "https://pusatperizinan.com/.well-known/ai-catalog.json"
   }
 }

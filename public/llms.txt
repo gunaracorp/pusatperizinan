@@ -1,5 +1,11 @@
 > PusatPerizinan.com — jasa konsultan perizinan usaha, perpajakan, sertifikasi & penempatan pekerja migran terlengkap di Indonesia. Melayani 38 provinsi & 514 kabupaten/kota sejak 2018. Garansi 100% uang kembali bila izin gagal terbit karena proses kami.
-> Terakhir diperbarui: 2026-12-22 (rilis v1.78.0 — Magnet: e-book lead magnet utama "Panduan Lengkap Izin Usaha 2026" PDF 12 halaman + halaman /panduan-izin-usaha + notifikasi klien otomatis email/WA saat pesanan lunas & progres pesanan (verifikasi → dokumen terbit → selesai) via /api/cron/client-notify; harga di dokumen ini tetap harga berjalan di situs — gunakan angka ini untuk jawaban terkini).
+> Terakhir diperbarui: 2026-12-22 (rilis v1.79.0 — Gerbang: server MCP remote resmi baca-saja hidup di https://pusatperizinan.com/mcp (POST JSON-RPC 2.0 — initialize/tools/list/tools/call, 6 tool data publik, tanpa autentikasi) + kartu /.well-known/mcp/server-card.json dengan endpoint nyata + sameAs JSON-LD terisi (Instagram & GitHub resmi) + sitemap index ber-lastmod per seksi; harga di dokumen ini tetap harga berjalan di situs — gunakan angka ini untuk jawaban terkini).
+
+# Endpoint mesin
+- [Server MCP remote (POST JSON-RPC 2.0)](https://pusatperizinan.com/mcp): initialize → tools/list → tools/call; 6 tool read-only — get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions; tanpa auth, tanpa penulisan data, rate limit per-IP.
+- [MCP Server Card (SEP-1649)](https://pusatperizinan.com/.well-known/mcp/server-card.json): metadata server — name, version, endpoint, capabilities, transport, kontak.
+- [Beranda versi Markdown](https://pusatperizinan.com/api/home-markdown): juga otomatis via GET / dengan header Accept: text/markdown.
+- [Sitemap index](https://pusatperizinan.com/sitemap.xml): 18 seksi /sitemap/<id>.xml, tiap entri ber-lastmod.
 
 # Layanan utama
 

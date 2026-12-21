@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.78.0";
+export const APP_VERSION = "1.79.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Magnet";
+export const RELEASE_NAME = "Gerbang";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-22";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.79.0",
+      date: "2026-12-22",
+      type: "minor",
+      name: "Gerbang",
+      taskId: "112",
+      highlights: [
+        "SERVER MCP REMOTE RESMI (read-only) — endpoint https://pusatperizinan.com/mcp (transport Streamable HTTP, JSON-RPC 2.0): POST initialize · ping · tools/list · tools/call, GET/DELETE 405 (stateless tanpa stream SSE), OPTIONS CORS, rate limit tier baru 'mcp' (120/menit/IP) di api-rate-limit. 6 tool data publik — get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions — kini hidup di SATU registry bersama src/lib/mcp/registry.ts yang dipakai dua kanal sekaligus (WebMCP in-browser Task 109 di-refactor mengimpor registry ini → jawaban browser dan HTTP tidak mungkin beda). Tanpa auth, tanpa DB, tanpa secret, tanpa operasi tulis; body cap 64 KB; batching JSON-RPC ditolak rapi (dihapus spesifikasi 2025-06-18); kegagalan tool = result isError:true (endpoint tak pernah jatuh).",
+        "MCP SERVER CARD SEP-1649/2127 KINI BERISI ENDPOINT NYATA — public/.well-known/mcp/server-card.json ditulis ulang mengikuti skema registry MCP 2025-10-17: $schema, name reverse-DNS 'com.pusatperizinan/mcp', title, description, version, websiteUrl, repository (github), icons, remotes [{type:'streamable-http', url:'https://pusatperizinan.com/mcp'}], capabilities (tools + webMcp + remoteMcp available:true + contentNegotiation), transport, authentication, contact, machineReadable — nama+versi+endpoint+capabilities lengkap; validator agent-ready yang semula gagal kini menemukan semua field. llms.txt + seksi baru '# Endpoint mesin' + robots.txt + blok MCP AGENT DISCOVERY + /.well-known/ai-catalog.json & ard.json +1 entri (urn:air:...:mcp-server, 8 entri, validasi field wajib lolos).",
+        "AGENT-READY FIX 5 ITEM (skor 84 → target 100): (1) JSON-LD Organization — @type array ['ProfessionalService','LocalBusiness','Organization'] (rantai sub-type schema.org agar validator nama-tipe literal ikut mengenali) + contactPoint + sameAs TERISI pertama kalinya (2 profil terverifikasi: instagram.com/pusatperizinan — akun resmi bisnis; github.com/gunaracorp — organisasi pemilik repo); (2) sameAs eksplisit di org node; (3) MCP Server Card endpoint (di atas); (4) sitemap index /sitemap.xml kini membawa <lastmod> per entri <sitemap> = tanggal konten TERBARU seksi (buildSection nyata, fail-safe tanpa lastmod bila seksi gagal — dev-guard lewati hitung demi OOM sandbox); (5) lastmod SEGAR: ujung jendela stableLastmod diangkor ke hari BUILD (was: dibekukan 1 Okt 2026 → menua tanpa batas) — maksimum lastmod = hari deploy, monoton ±1 hari/hari antar-build, deterministik per build, rentang tetap 334 hari; (6) diet token JSON-LD: hasOfferCatalog → 3 sub-katalog per serviceType, field position & serviceType per-offer dihapus (hemat ±65 B × 65 offer di SEMUA halaman). PLUS PERF-15: inlineCss dibalik true→false — trade-off PERF-11 terbukti berbalik (CSS 35 KB → 240 KB dikirim DUPLIKAT <style>+payload RSC = ±480 KB/32% per halaman); HTML beranda 1,50 → 1,01 MB (−32,2%), RSC flight 466 → 223 KB, rasio teks 3,7% → 5,45%, .next 2,1 GB → 657 MB; suite baru npm run test:mcp 34 PASS/0 FAIL di server produksi nyata.",
+      ],
+    },
     {
       version: "1.78.0",
       date: "2026-12-22",

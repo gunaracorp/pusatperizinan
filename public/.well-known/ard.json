@@ -18,7 +18,17 @@
         "berapa biaya dan berapa lama pendirian PT?",
         "konsultan perizinan BPOM dan halal untuk produk makanan"
       ],
-      "tags": ["perizinan", "NIB", "OSS-RBA", "PT", "CV", "PMA", "BPOM", "halal", "Indonesia"],
+      "tags": [
+        "perizinan",
+        "NIB",
+        "OSS-RBA",
+        "PT",
+        "CV",
+        "PMA",
+        "BPOM",
+        "halal",
+        "Indonesia"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
     },
     {
@@ -31,7 +41,11 @@
         "ringkasan layanan pusatperizinan dalam bentuk teks",
         "daftar harga jasa pengurusan izin"
       ],
-      "tags": ["markdown", "machine-readable", "agent"],
+      "tags": [
+        "markdown",
+        "machine-readable",
+        "agent"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
     },
     {
@@ -44,7 +58,11 @@
         "apa itu pusatperizinan.com",
         "fakta kunci dan kontak pusatperizinan"
       ],
-      "tags": ["llms-txt", "ringkasan", "agent"],
+      "tags": [
+        "llms-txt",
+        "ringkasan",
+        "agent"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
     },
     {
@@ -57,7 +75,11 @@
         "katalog lengkap layanan perizinan",
         "daftar seluruh halaman panduan perizinan"
       ],
-      "tags": ["llms-txt", "katalog", "agent"],
+      "tags": [
+        "llms-txt",
+        "katalog",
+        "agent"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
     },
     {
@@ -70,9 +92,14 @@
         "kemampuan MCP dan WebMCP yang tersedia di situs ini",
         "daftar tool agen pusatperizinan"
       ],
-      "tags": ["mcp", "webmcp", "server-card", "agent"],
+      "tags": [
+        "mcp",
+        "webmcp",
+        "server-card",
+        "agent"
+      ],
       "version": "1.77.0",
-      "updatedAt": "2026-12-20T12:00:00+07:00"
+      "updatedAt": "2026-12-22T23:59:00+07:00"
     },
     {
       "identifier": "urn:air:pusatperizinan.com:sitemap-index",
@@ -80,8 +107,13 @@
       "url": "https://pusatperizinan.com/sitemap.xml",
       "displayName": "Sitemap index (18 seksi)",
       "description": "Indeks sitemap XML: seluruh URL publik kanonik dengan lastmod deterministik.",
-      "representativeQueries": ["daftar semua URL situs"],
-      "tags": ["sitemap", "seo"],
+      "representativeQueries": [
+        "daftar semua URL situs"
+      ],
+      "tags": [
+        "sitemap",
+        "seo"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
     },
     {
@@ -90,9 +122,35 @@
       "url": "https://pusatperizinan.com/robots.txt",
       "displayName": "robots.txt — kebijakan crawling & Content-Signal",
       "description": "Direktif crawling multi-agen (mesin pencari + AI dibuka penuh) dengan Content-Signal: search=yes, ai-train=yes, ai-input=yes.",
-      "representativeQueries": ["kebijakan crawling dan AI situs ini"],
-      "tags": ["robots", "content-signal", "crawling"],
+      "representativeQueries": [
+        "kebijakan crawling dan AI situs ini"
+      ],
+      "tags": [
+        "robots",
+        "content-signal",
+        "crawling"
+      ],
       "updatedAt": "2026-12-20T12:00:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:mcp-server",
+      "type": "application/json",
+      "url": "https://pusatperizinan.com/mcp",
+      "displayName": "Server MCP Remote — Streamable HTTP (JSON-RPC 2.0)",
+      "description": "Endpoint MCP resmi baca-saja: POST JSON-RPC 2.0 (initialize · ping · tools/list · tools/call) dengan 6 tool data publik — get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions. Tanpa autentikasi, tanpa penulisan data; rate limit per-IP. Kartu server: /.well-known/mcp/server-card.json.",
+      "representativeQueries": [
+        "berapa biaya pendirian PT lewat pusatperizinan?",
+        "hubungi kontak resmi pusatperizinan.com",
+        "daftar layanan perizinan dan harga mulainya"
+      ],
+      "tags": [
+        "mcp",
+        "json-rpc",
+        "agent",
+        "tools",
+        "read-only"
+      ],
+      "updatedAt": "2026-12-22T23:59:00+07:00"
     }
   ]
 }

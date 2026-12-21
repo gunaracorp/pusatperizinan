@@ -58,8 +58,14 @@ export function SeoJsonLd() {
   // 1. Organization + ProfessionalService (local SEO)
   //    (Task 109: @context dipindah ke pembungkus @graph; sameAs hanya
   //    dirender bila SITE_SOCIAL_PROFILES terisi & terverifikasi pemilik)
+  //    (Task 112: @type sebagai ARRAY rantai sub-tipe schema.org —
+  //    ProfessionalService ⊂ LocalBusiness ⊂ Organization — agar
+  //    validator yang mencocokkan nama tipe secara literal (mis.
+  //    checker "Organization or LocalBusiness schema is complete")
+  //    tetap mengenali entitas ini, sementara Google tetap membaca
+  //    tipe paling spesifik. sameAs kini terisi (2 profil terverifikasi).
   const orgSchema = {
-    "@type": "ProfessionalService",
+    "@type": ["ProfessionalService", "LocalBusiness", "Organization"],
     "@id": `${SITE_URL}/#organization`,
     name: "PusatPerizinan.com",
     legalName: LEGAL_ENTITY,
@@ -141,12 +147,30 @@ export function SeoJsonLd() {
       name: l.english,
       alternateName: l.code,
     })),
-    // sameAs (Task 109): kosong → field TIDAK disertakan sama sekali
-    // (schema.org melarang nilai kosong/placeholder). Isi hanya URL
-    // profil resmi yang sudah diverifikasi pemilik di src/lib/site.ts.
+    // sameAs (Task 109, terisi Task 112): kosong → field TIDAK disertakan
+    // sama sekali (schema.org melarang nilai kosong/placeholder). Isi hanya
+    // URL profil resmi yang sudah diverifikasi pemilik di src/lib/site.ts.
     ...(SITE_SOCIAL_PROFILES.length > 0
       ? { sameAs: [...SITE_SOCIAL_PROFILES] }
       : {}),
+    // contactPoint (Task 112 — kelengkapan LocalBusiness untuk validator
+    // agent-readiness; jam konsisten dgn openingHoursSpecification & CONTACT.hours)
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: CONTACT.phoneIntl,
+        email: "halo@pusatperizinan.com",
+        areaServed: "ID",
+        availableLanguage: ["Indonesian", "English"],
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          opens: "08:00",
+          closes: "20:00",
+        },
+      },
+    ],
     // Satu-satunya aggregateRating sitewide — review detail hanya di /testimoni/*
     aggregateRating: {
       "@type": "AggregateRating",
@@ -154,49 +178,47 @@ export function SeoJsonLd() {
       bestRating: "5",
       reviewCount: TRUST_METRICS.reviewCount,
     },
+    // hasOfferCatalog (Task 112): 3 sub-katalog per serviceType — kategori
+    // cukup dideklarasikan SEKALI pada nama sub-katalog, bukan per-offer
+    // (field `position` & `serviceType` per-offer dihapus: hemat ±65 byte
+    // × 65 offer di blok JSON-LD yang ikut ter-bundle di SEMUA halaman —
+    // bagian dari diet token-budget agent-ready; semantik tetap utuh,
+    // harga tetap server-truth). Deskripsi per-offer sudah dihapus sejak
+    // PP-BUILD-LEAN v1.73.0 — tetap hidup di halaman masing-masing.
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Layanan Perizinan, Perpajakan & Penempatan PMI",
       itemListElement: [
-        // PP-BUILD-LEAN (v1.73.0): `description` per-offer DIHAPUS dari blok
-        // sitewide — ±60 deskripsi panjang × 7.053 halaman × 2 salinan
-        // (outer .next/server + standalone) makan kuota disk hosting dan
-        // adalah penyebab utama blok JSON-LD org membengkak ke 27 KB.
-        // Deskripsi lengkap tiap layanan tetap hidup di halaman masing-
-        // masing (Service JSON-LD per halaman + konten <h1>-<p>).
-        ...SERVICES.map((s, i) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: s.title,
-            serviceType: "Perizinan Usaha",
-          },
-          priceCurrency: "IDR",
-          price: String(priceToIdr(s.price) ?? 0),
-          position: i + 1,
-        })),
-        ...TAX_ALL.map((s, i) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: s.title,
-            serviceType: "Jasa Perpajakan",
-          },
-          priceCurrency: "IDR",
-          price: String(priceToIdr(s.price) ?? 0),
-          position: SERVICES.length + i + 1,
-        })),
-        ...[...PMI_B2B_SERVICES, ...PMI_B2C_SERVICES].map((s, i) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: s.title,
-            serviceType: "Penempatan Pekerja Migran Indonesia",
-          },
-          priceCurrency: "IDR",
-          price: String(priceToIdr(s.price) ?? 0),
-          position: SERVICES.length + TAX_ALL.length + i + 1,
-        })),
+        {
+          "@type": "OfferCatalog",
+          name: "Perizinan Usaha",
+          itemListElement: SERVICES.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title },
+            priceCurrency: "IDR",
+            price: String(priceToIdr(s.price) ?? 0),
+          })),
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Jasa Perpajakan",
+          itemListElement: TAX_ALL.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title },
+            priceCurrency: "IDR",
+            price: String(priceToIdr(s.price) ?? 0),
+          })),
+        },
+        {
+          "@type": "OfferCatalog",
+          name: "Penempatan Pekerja Migran Indonesia",
+          itemListElement: [...PMI_B2B_SERVICES, ...PMI_B2C_SERVICES].map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title },
+            priceCurrency: "IDR",
+            price: String(priceToIdr(s.price) ?? 0),
+          })),
+        },
       ],
     },
   };

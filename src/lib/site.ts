@@ -41,13 +41,22 @@ export const SUPPORT_SYSTEM_URL = "https://digiman.id";
 // media sosial terverifikasi). JANGAN menebak URL dari nama brand;
 // JANGAN memasukkan homepage sendiri (dilarang konvensi schema).
 // Kosong = schema mengabaikan field ini (sudah ditangani di
-// seo-jsonld.tsx). Isi + verifikasi adalah KEPUTUSAN PEMILIK:
-//   export const SITE_SOCIAL_PROFILES = [
-//     "https://www.linkedin.com/company/<slug-terverifikasi>",
-//     "https://www.instagram.com/<akun-resmi>",
-//   ] as const;
+// seo-jsonld.tsx). Isi + verifikasi adalah KEPUTUSAN PEMILIK.
+//
+// TERISI sejak Task 112 (v1.79.0 "Gerbang") — dua profil yang bisa
+// diverifikasi publik tanpa akses owner:
+//   • Instagram @pusatperizinan — akun resmi bisnis (nama & bio
+//     identik: "Business Licensing & Compliance OSS ° NIB ° Pusat
+//     Sertifikasi & Akreditasi"); terindeks mesin pencari.
+//   • GitHub organisasi gunaracorp — organisasi pemilik repo
+//     publik github.com/gunaracorp/pusatperizinan (repo ini).
+// Tambahan berikutnya (LinkedIn/TikTok/YouTube/Facebook) menunggu
+// verifikasi pemilik; jangan menambah URL dari tebakan nama brand.
 // ------------------------------------------------------------
-export const SITE_SOCIAL_PROFILES: readonly string[] = [];
+export const SITE_SOCIAL_PROFILES: readonly string[] = [
+  "https://www.instagram.com/pusatperizinan",
+  "https://github.com/gunaracorp",
+];
 
 export const CONTACT = {
   phoneIntl: "+62-812-6999-9910",

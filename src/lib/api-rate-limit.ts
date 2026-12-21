@@ -101,6 +101,8 @@ export const API_TIER_LIMITS = {
   webhook: 120,
   /** Sinkronisasi lintas-app dashboard. */
   internal: 120,
+  /** Endpoint MCP remote read-only publik (POST /mcp — Task 112). */
+  mcp: 120,
   /** Bacaan ringan dinamis (config, resolve, status, activity, stats). */
   read: 60,
   /** Beacon browser (web-vitals) — NAT kantor ramai. */
@@ -144,6 +146,7 @@ const ROUTE_TIERS: Record<string, ApiTier> = {
   "/api/cron/seo-ping": "cron",
   "/api/cron/uptime": "cron",
   "/api/internal/revalidate": "internal",
+  "/mcp": "mcp",
   "/api/payment/webhook/midtrans": "webhook",
   "/api/payment/webhook/tripay": "webhook",
   "/api/vitals": "beacon",

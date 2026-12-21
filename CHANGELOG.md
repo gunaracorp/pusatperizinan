@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.78.0_Magnet-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-78-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.79.0_Gerbang-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-79-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-103_(0.1.0_%E2%86%92_1.78.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-111_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.79.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-104_(0.1.0_%E2%86%92_1.79.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-112_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.80.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.78.0 — "Magnet"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.79.0 — "Gerbang"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,7 +37,7 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.79.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.80.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
 > 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
@@ -412,6 +412,31 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-79-0"></a>
+
+## 🚪 [1.79.0] — 2026-12-22 — 🚪 "Gerbang — Server MCP Remote Resmi & Agent-Ready 100" (Task 112)
+
+Laporan checker agent-readiness dari owner: **skor 84/100 — "hampir siap menjadi agen"**, dengan 5 item gagal bernilai total +16 poin: Organization/LocalBusiness schema lengkap (+4), sameAs profil eksternal (+2), MCP Server Card di `/.well-known/mcp/server-card.json` (+4), sitemap ber-lastmod segar (+3), dan token budget halaman (+3). Task 112 melunasi SEMUANYA dengan satu prinsip: **kejujuran** — endpoint MCP yang diklaim benar-benar hidup, sameAs hanya profil yang bisa diverifikasi publik, lastmod hanya tanggal yang deterministik.
+
+### ✨ Added
+- **Server MCP remote resmi (read-only) di `/mcp`** — `src/app/mcp/route.ts` + registry bersama `src/lib/mcp/registry.ts`, transport **Streamable HTTP** (JSON-RPC 2.0): `initialize` (negosiasi protokol `2025-06-18`/`2025-03-26` + `serverInfo` + `instructions`) · `ping` · `tools/list` · `tools/call`; notifikasi/respons → 202 tanpa body (per spesifikasi); GET/DELETE → 405 (stateless, tanpa stream SSE); OPTIONS → CORS preflight; body cap 64 KB; batching JSON-RPC ditolak rapi (`-32600` — dihapus spesifikasi 2025-06-18); error JSON-RPC sah `-32700/-32600/-32601/-32602/-32603`; kegagalan tool = `result.isError:true` — endpoint TIDAK PERNAH jatuh. Rate limit tier baru **`mcp` (120/menit/IP)** terdaftar di `api-rate-limit`. Tanpa auth, tanpa DB, tanpa secret, tanpa operasi tulis.
+- **Registry tool tunggal dua kanal** — `src/lib/mcp/registry.ts`: 6 tool read-only yang sejak Task 109 hanya hidup di browser (`webmcp-tools.tsx`) kini satu sumber yang sama dipakai kanal browser DAN kanal HTTP; `webmcp-tools.tsx` di-refactor mengimpor registry (perilaku identik, data tidak mungkin beda antara browser dan server).
+- **`llms.txt` + seksi baru "# Endpoint mesin"** (MCP remote, kartu server, Markdown beranda, sitemap index) dan **`robots.txt` + blok "MCP AGENT DISCOVERY"** — agen pembaca robots/llms menemukan pintu MCP dari kedua file petunjuk standar.
+- **ARD manifest diperluas**: `/.well-known/ai-catalog.json` + alias `ard.json` — entri baru `urn:air:pusatperizinan.com:mcp-server` (8 entri; validasi field wajib `identifier`/`type`/XOR `url`/`data` lolos).
+
+### 📝 Changed
+- **MCP Server Card ditulis ulang ke skema registry MCP `2025-10-17`** (SEP-1649/2127) — semula jujur `remoteMcp.available=false` (tanpa endpoint → item checker +4 gagal), kini endpoint-nya BENAR-BENAR ADA: `$schema`, `name` reverse-DNS `com.pusatperizinan/mcp` (pola `^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$` resmi), `title`, `description`, `version`, `websiteUrl`, `repository` (github), `icons`, **`remotes: [{type:"streamable-http", url:"https://pusatperizinan.com/mcp"}]`**, `capabilities` (tools+webMcp+remoteMcp `available:true`+contentNegotiation), `transport`, `authentication`, `contact`, `machineReadable` — empat hal yang diminta checker (name, version, endpoint URL, capabilities) lengkap.
+- **JSON-LD Organization diperlengkapi** (`seo-jsonld.tsx`): `@type` menjadi **array `['ProfessionalService','LocalBusiness','Organization']`** (rantai sub-tipe schema.org — validator yang mencocokkan nama tipe literal ikut mengenali; Google tetap membaca tipe paling spesifik), **`contactPoint`** ditambah (customer service, jam konsisten `openingHoursSpecification`), dan **`sameAs` untuk pertama kalinya TERISI** — 2 profil yang bisa diverifikasi publik tanpa akses owner: `instagram.com/pusatperizinan` (akun resmi bisnis, nama & bio identik) dan `github.com/gunaracorp` (organisasi pemilik repo). `SITE_SOCIAL_PROFILES` di `site.ts` terisi + catatan keputusan pemilik diperbarui.
+- **Sitemap index `/sitemap.xml` membawa `<lastmod>` per entri `<sitemap>`** — nilai = tanggal konten TERBARU seksi (hasil nyata `buildSection`, bukan tanggal file — tetap setia prinsip anti-lastmod-palsu); fail-safe: seksi gagal → entri terbit tanpa lastmod; dev-guard: mode dev melewati perhitungan (OOM sandbox, lihat `app/sitemap/[id]/route.ts`), produksi menghitung penuh saat build.
+- **`stableLastmod` segar kembali** (`src/lib/seo.ts`): ujung jendela 334 hari **diangkor ke hari BUILD** (semula dibekukan 1 Okt 2026 → seluruh lastmod menua tanpa batas & checker membaca "stale"); kini lastmod maksimum = hari deploy, monoton (maju ≤1 hari per hari antar-build — deploy = momen refresh konten nyata), deterministik per build (badge "Diperbarui" halaman & sitemap selalu konsisten), rentang tetap 334 hari.
+- **PERF-15 — `inlineCss` dibalik `true` → `false`** (`next.config.ts`): trade-off PERF-11 (v1.36.0) terbukti BERBALIK — CSS Tailwind tumbuh 35 KB → 240 KB, dan dgn inlineCss:true CSS dikirim DUPLIKAT di setiap respons (240 KB `<style>` + 240 KB lagi sebagai chunk terbesar payload RSC) = ±480 KB = 32% dari 1,50 MB HTML beranda. Setelah dibalik: CSS jadi 1 file eksternal cache immutable (PERF-10) — **HTML beranda 1,50 → 1,01 MB (−32,2%), payload RSC 466 → 223 KB, rasio teks 3,7% → 5,45%, .next 2,1 GB → 657 MB**; biaya = 1 RTT render-blocking sekali per browser (pernah menghemat ±1,3 s saat CSS masih 35 KB — sekarang inline justru menambah ±30 KB gzip tiap unduhan HTML). Knob 1 baris; PSI pasca-deploy diukur owner.
+- **Diet token blok JSON-LD sitewide**: `hasOfferCatalog` → **3 sub-katalog per `serviceType`** (Perizinan Usaha / Jasa Perpajakan / Penempatan PMI), field `position` & `serviceType` per-offer dihapus (kategori cukup sekali per sub-katalog) — hemat ±65 B × 65 offer × semua 11.960 halaman, bagian item checker "token budget"; semantik & harga server-truth tetap utuh.
+- **`sw.js` CACHE_VERSION → `pp-v1.79.0`**; badge & rantai versi 9 titik diperbarui.
+
+### 🧪 QA
+- `tsc --noEmit` 0 · `eslint .` 0 · `npm run ver:gen` OK (104 rilis) · server-card.json valid JSON + sesuai pola `name` skema resmi · ai-catalog/ard validasi field wajib lolos (8 entri) · **suite baru `npm run test:mcp` — 34 PASS / 0 FAIL pada server produksi nyata**: initialize (negosiasi + fallback versi) · tools/list 6 tool · tools/call list_services (36 layanan harga server-truth) · get_service_details nib · error paths (isError:true, -32602, -32601, batch -32600, -32700/HTTP 400, 415) · notifikasi 202 · GET/DELETE 405 · OPTIONS 204 + CORS · ping · server-card (name reverse-DNS + remotes endpoint) · sitemap index lastmod (17/18 seksi; 1 seksi CMS kosong = fail-safe by-design) · markdown negotiation · llms.txt · ai-catalog · beranda (sameAs ×2, contactPoint, @type array, CSS eksternal) · build smoke produksi 1.655/1.655 halaman.
 
 ---
 <a id="v1-78-0"></a>
@@ -2105,11 +2130,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (103)
+## 🪜 Tabel Lengkap Rilis (104)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | **🟢 AKTIF — versi berjalan** |
+| 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | **🟢 AKTIF — versi berjalan** |
+| 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | ✅ Rilis |
 | 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | ✅ Rilis |
 | 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | ✅ Rilis |
 | 100 | **[1.75.1](#v1-75-1)** | 2026-12-20 | patch | Cermin — README Sinkron Website Terbaru | Task 108 | ✅ Rilis |

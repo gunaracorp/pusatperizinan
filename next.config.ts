@@ -160,7 +160,25 @@ const nextConfig: NextConfig = {
     // "Render-blocking requests — est savings 1,280 ms"). CSP style-src
     // sudah mengizinkan 'unsafe-inline'. Total HTML naik ~8KB gzip —
     // jauh lebih murah daripada 1 RTT + unduhan CSS sebelum render.
-    inlineCss: true,
+    //
+    // PERF-15 (v1.79.0 "Gerbang", Task 112): inlineCss DIBALIK ke false
+    // — trade-off TELAH BERBALIK dengan data build: CSS Tailwind kini
+    // 240 KB (dulu 35 KB saat PERF-11 diambil). Dengan inlineCss:true,
+    // CSS dikirim DUPLIKAT di setiap respons halaman: 240 KB sebagai
+    // <style> inline + 240 KB LAGI sebagai string di payload RSC
+    // (self.__next_f — pengukuran build v1.79.0: chunk terbesar flight
+    // 239.747 char = teks tailwindcss persis) = ±480 KB = 32% dari
+    // 1,50 MB HTML beranda; gzip-nya menambah ±30 KB pada SETIAP
+    // unduhan HTML di 11.960 halaman tanpa cache lintas-halaman.
+    // Dengan false: CSS jadi 1 file eksternal (~35 KB gzip, cache
+    // immutable PERF-10, dibagikan semua halaman) — HTML beranda
+    // 1,50 → ±1,02 MB (−32%) dan payload RSC bebas CSS; biaya = 1 RTT
+    // render-blocking sekali per browser (cache immutable selanjutnya).
+    // Item checker agent-readiness "Page fits a reasonable token budget
+    // — trim inline scripts, styles" langsung terbantu ±480 KB/halaman.
+    // Kapan pun PSI pasca-deploy menunjukkan regresi LCP yang tak
+    // terima, kembalikan ke true (knob 1 baris) — diputuskan owner.
+    inlineCss: false,
     // PERF-11: lucide-react diimpor di puluhan komponen; tanpa optimasi,
     // tree-shaking kurang agresif (chunk 240KB). Dengan opsi ini impornya
     // di-transform jadi per-icon sehingga bundle ikut mengecil.

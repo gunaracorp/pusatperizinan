@@ -144,6 +144,12 @@ Sitemap: https://pusatperizinan.com/sitemap/seo-expansion.xml
 #   https://pusatperizinan.com/llms-full.txt   — katalog mesin-baca lengkap
 # Feed artikel: https://pusatperizinan.com/feed.xml
 #
+# MCP AGENT DISCOVERY (Task 112, v1.79.0 "Gerbang") — server MCP remote
+# resmi baca-saja: POST https://pusatperizinan.com/mcp (JSON-RPC 2.0:
+# initialize → tools/list → tools/call; 6 tool data publik; tanpa auth;
+# tanpa penulisan data). Kartu server: /.well-known/mcp/server-card.json
+# (SEP-1649) — name, version, endpoint URL, capabilities, transport.
+#
 # CONTENT SIGNALS (Task 109, v1.76.0) — kebijakan konten situs ini memang
 # terbuka penuh untuk AI (lihat grup GPTBot/ClaudeBot/PerplexityBot di atas
 # yang di-Allow sengaja sejak v1.25.0), maka sinyal dideklarasikan eksplisit:
