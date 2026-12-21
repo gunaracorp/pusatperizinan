@@ -212,12 +212,17 @@ export default function RootLayout({
             __html: THEME_INIT_SCRIPT,
           }}
         />
-        {/* RESOURCE HINTS — preconnect ke origin pihak ketiga kritis
-            (analytics + WhatsApp CTA): hemat DNS+TLS ~100-300ms,
-            menyehatkan Core Web Vitals → sinyal ranking. */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        {/* RESOURCE HINTS — PERF-16 (v1.81.0): preconnect ke
+            googletagmanager.com & clarity.ms DIHAPUS. Insight PSI
+            "Origin yang dihubungkan sebelumnya — prakoneksi yang tidak
+            digunakan": GA4 & Clarity dimuat lazyOnload DI BELAKANG
+            persetujuan cookie UU PDP (sering kali tak pernah dimuat
+            selama trace), sehingga preconnect-nya sia-sia dan justru
+            ditandai audit. Turunkan ke dns-prefetch (murah, tak
+            ditandai); koneksi penuh dibuat otomatis saat script benar-
+            benar aktif. */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.clarity.ms" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.clarity.ms" />
         <link rel="dns-prefetch" href="https://wa.me" />
         {/* CATATAN AUDIT: canonical hardcode DIHAPUS — sebelumnya menyebabkan
             canonical GANDA di semua 2.830 halaman (hardcode homepage vs canonical

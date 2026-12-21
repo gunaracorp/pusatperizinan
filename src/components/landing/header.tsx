@@ -394,7 +394,7 @@ export function Header() {
                                           className="group/item flex items-start gap-2.5 rounded-lg px-2 py-2 hover:bg-accent transition-colors"
                                         >
                                           <item.icon
-                                            className="mt-0.5 h-4 w-4 shrink-0 text-primary/70 group-hover/item:text-primary transition-colors"
+                                            className="mt-0.5 h-4 w-4 shrink-0 text-primary/80 group-hover/item:text-primary transition-colors"
                                             aria-hidden="true"
                                           />
                                           <span className="min-w-0">
@@ -426,7 +426,7 @@ export function Header() {
                                     className="group/item flex items-start gap-3 rounded-lg px-2.5 py-2 hover:bg-accent transition-colors"
                                   >
                                     <item.icon
-                                      className="mt-0.5 h-4 w-4 shrink-0 text-primary/70 group-hover/item:text-primary transition-colors"
+                                      className="mt-0.5 h-4 w-4 shrink-0 text-primary/80 group-hover/item:text-primary transition-colors"
                                       aria-hidden="true"
                                     />
                                     <span className="min-w-0">
@@ -541,7 +541,7 @@ export function Header() {
                               className="flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-accent transition-colors"
                             >
                               <item.icon
-                                className="mt-0.5 h-4 w-4 shrink-0 text-primary/70"
+                                className="mt-0.5 h-4 w-4 shrink-0 text-primary/80"
                                 aria-hidden="true"
                               />
                               <span>{item.label}</span>

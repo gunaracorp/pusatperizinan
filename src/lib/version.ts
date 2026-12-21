@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.80.0";
+export const APP_VERSION = "1.81.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Radar";
+export const RELEASE_NAME = "Zona Hijau";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-22";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.81.0",
+      date: "2026-12-22",
+      type: "minor",
+      name: "Zona Hijau",
+      taskId: "114",
+      highlights: [
+        "PERF-16 — INSIGHT PSI 22/12 DILUNASI (render-blocking + render delay LCP): laporan PSI beranda mobile menunjukkan 'Render-blocking requests — est savings 240 ms' (2 file CSS 3,7 KB + 34 KB gzip; latensi jalur kritis maks 2.244 ms) dan 'LCP breakdown: element render delay 1.830 ms' — subjudul hero SSR menunggu kedua CSS selesai sebelum boleh melukis. Sesuai rencana fallback yang sudah ditulis owner di PERF-15 ('kembalikan ke true kapan pun PSI menunjukkan regresi LCP yang tak terima'), inlineCss kembali TRUE dgn mitigasi penuh: (1) diet CSS lebih dulu — 29 komponen ui/shadcn yang TIDAK PERNAH diimpor di luar src/components/ui (verifikasi rg alias + path relatif; chain internal command→dialog & toaster→toast tetap hidup) dikecualikan dari scan Tailwind via @source not per-file → utilitas mati sidebar/chart/calendar/dropdown-menu/navigation-menu/form/table/dll hilang, gzip CSS 33,2 → 27,5 KB (−17%); (2) HTML beranda hasil build ±1,43 MB raw (vs 1,50 MB titik gagal checker token-budget & 1,01 MB titik lulus) — trade-off didokumentasi jujur di next.config.ts.",
+        "A11Y-AA — AUDIT KONTRAS PSI BERANDA DILUNASI (semua pasangan dihitung mesin, scripts/contrast-lab.mjs oklch→sRGB→WCAG): token --primary L 0.52→0.50 (teks primary 4,87→5,28 · di atas badge bg-primary/5 4,61→4,98 · tombol primary-foreground 4,74→5,14) · --muted-foreground L 0.5→0.45 (5,86→7,29 di background; 7,08 di atas seksi bg-secondary/40 & bg-accent/30) · tiga p.text-muted-foreground/85 (4,23 FAIL) → penuh (knowledge-hub, blog-hub, html-sitemap — elemen 'Panduan lengkap… tanya RIZKI AI' yang ditandai PSI) · text-emerald-600 (3,77 FAIL) → text-emerald-700 (5,48) di team/office-gallery/bottom-nav/ebook-form · SEMUA tombol WhatsApp bg-#25D366+putih (1,98 FAIL) → bg-#0B7A3B+putih (5,44 PASS) — 9 titik di virtual-office ×3, katalog-v5-detail ×4, floating-whatsapp, /testimoni (ping dekoratif tetap #25D366) · ikon menu header text-primary/70 (3,07 < 3:1 non-teks) → /80 (3,69).",
+        "BP & RESOURCE-HINTS — productionBrowserSourceMaps: true (insight 'Tidak ada peta sumber untuk JS pihak pertama berukuran besar' dilunasi; biaya ±20 MB hanya di static/chunks, aman thd EDQUOT) · preconnect googletagmanager.com & clarity.ms DIHAPUS dari head sitewide (insight 'Prakoneksi yang tidak digunakan' — analytics lazyOnload di belakang consent UU PDP sering tak pernah dimuat selama trace) → dns-prefetch murah · aria-label unik 'Pesan Sekarang — <layanan>' ×4 di services.tsx (insight 'Link identik memiliki fungsi yang sama') · TTL 7 jam /logo-icon.* TERBUKTI BUKAN berasal dari Next (curl lokal: Cache-Control public, max-age=31536000, immutable sesuai headers() v1.36.0) — residu berasal dari lapisan statis/CDN panel hosting; tindak lanjut terdokumentasi di WORKLOG/README.",
+      ],
+    },
     {
       version: "1.80.0",
       date: "2026-12-22",

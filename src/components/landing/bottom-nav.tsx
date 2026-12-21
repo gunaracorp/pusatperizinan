@@ -66,7 +66,7 @@ export function BottomNav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("whatsapp_click", { source: "bottom_nav" })}
-              className="flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold text-emerald-600 hover:text-emerald-700"
+              className="flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold text-emerald-700 hover:text-emerald-800"
             >
               <MessageCircle className="h-5 w-5" aria-hidden />
               WhatsApp

@@ -59,7 +59,7 @@ export function BlogHub() {
           <p className="mt-4 text-muted-foreground text-lg">
             {t("blogSub").replace("{n}", String(BLOG_ARTICLES.length))}
           </p>
-          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/85">
+          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
             <Languages className="h-3.5 w-3.5 text-primary" aria-hidden /> {t("contentNote")}
           </p>
           <Link

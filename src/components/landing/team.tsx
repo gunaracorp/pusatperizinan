@@ -52,7 +52,7 @@ function MemberCard({ member, featured = false, index = 0 }: { member: TeamMembe
           <h3 className={`font-bold leading-snug ${featured ? "text-lg" : "text-base"}`}>
             {member.name}
           </h3>
-          <p className="mt-0.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+          <p className="mt-0.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
             {L(member.title)}
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -86,7 +86,7 @@ export function TeamSection() {
     <section id="tim" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-300">
             {lang === "en" ? "Our Consultants" : "Tim Kami"}
           </p>
           <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">

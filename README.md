@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.80.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.81.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-38-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -101,7 +101,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.80.0 ("Radar": ROADMAP-99 **langkah 89 (🔥🔥🔥 · P2) penuh** — mesin **Radar Kepatuhan** `src/lib/compliance-forecast.ts` (pure, deterministik, server-truth): profil usaha (12 izin dimiliki · 7 sektor · skala UMK PP 7/2021 · pegawai · usia izin) → **timeline kewajiban berikutnya dgn tanggal riil** + perpanjangan + peluang sektoral, semua ber-basis hukum eksplisit (LKPM Peraturan BKPM 5/2024 — semesteran mikro/kecil s.d. 20 Jan/Jul vs triwulanan menengah/besar s.d. 10 Jan/Apr/Jul/Okt · SPT Tahunan UU KUP Ps 12 · SPT Masa PPN Ps 16B · PPh final 0,5% UU HPP 15C · BPJS · WLKP PP 35/2021 · RPTKA PP 34/2021 · tenggat halal dinamis PP 42/2024 (label "SUDAH LEWAT" otomatis) · SLF 5 tahun PP 16/2021 · PIRT 3 tahun Permenkes 1/2023 · PSE PP 71/2019 · SBU · merek UU 20/2016 · sertifikasi PPIU KMA 1251/2021). **Tiga kanal satu mesin**: halaman SSG `/prediksi-kepatuhan` (wizard 5 langkah + WA prefill membawa hasil + LeadForm) · `POST /api/compliance-forecast` (tier read) · **tool MCP ke-7 `predict_compliance_forecast`** (registry bersama → browser WebMCP & endpoint HTTP `/mcp`; skema enum turunan konstanta engine). **BUG FAKTA ×2 dilunasi**: jadwal LKPM reminder WA (`obligations.ts`) & e-book PDF yang masih SE BKPM 6/2021 disinkron BKPM 5/2024 — situs kini SATU HUKUM di semua kanal (halaman/WA/PDF/radar/MCP); e-book diregenerasi. QA baru `npm run test:forecast` **670 PASS/0 FAIL**; `test:reminders` diperluas 91→94 asersi (94 PASS). Riwayat detail v1.79.0 "Gerbang" (server MCP remote `/mcp`, server-card SEP-1649, sameAs, sitemap lastmod, PERF-15 beranda −32%): [CHANGELOG §1.79.0](./CHANGELOG.md).
+- **Versi aplikasi:** 1.81.0 ("Zona Hijau": seluruh insight PageSpeed Insights beranda mobile yang bisa dilunasi dari kode — **render-blocking CSS dilunasi** via `inlineCss` kembali `true` sesuai rencana fallback v1.79.0 + diet CSS 29 komponen ui mati via `@source not` (gzip CSS 33,2→27,5 KB; latensi jalur kritis 2.244 ms & *LCP element render delay* 1.830 ms hilang bersama chain-nya); **kontras WCAG AA semua elemen yang ditandai PSI** (token `--primary` 0.52→0.50 = rasio 5,28; `--muted-foreground` 0.5→0.45 = 7,29; tiga `p.text-muted-foreground/85` → penuh; `text-emerald-600`→700 ×5; 9 tombol WhatsApp `#25D366`→`#0B7A3B` = 1,98→5,44 — dihitung mesin `scripts/contrast-lab.mjs`); **link identik "Pesan Sekarang" ×4 ber-aria-label unik**; `productionBrowserSourceMaps: true`; preconnect GTM/Clarity mati → dns-prefetch. Riwayat detail v1.80.0 "Radar" (langkah 89 mesin Radar Kepatuhan tiga kanal): [CHANGELOG §1.81.0](./CHANGELOG.md).
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
@@ -822,6 +822,8 @@ Keluhan "kuota VPS penuh karena build yang menumpuk" hampir selalu BUKAN karena 
 3. **Deploy ulang** — build berikutnya otomatis memindai sisa build lama (<code>prebuild-clean</code> v2, Task 106) dan melaporkan ukuran + perintah <code>rm -rf</code> presisi per folder di log, jadi sisa lama tidak pernah jadi tebakan.
 
 Kuota masih sempit setelah bersih? Ikuti pesan gagal-cepat build (3 pilihan presisi) atau panduan pemulihan penuh di [<code>docs/RECOVERY-EDQUOT.md</code>](./docs/RECOVERY-EDQUOT.md): mode AUTO cap default membuat build berjalan pada peak ±7 GB (±3.200 halaman), dan <code>PP_FULL_PRERENDER=1</code> (prerender penuh 7.053 halaman, peak ±23 GB) hanya untuk akun berkuota lega.
+
+**Catatan CDN/panel (v1.81.0):** PSI menampilkan TTL 7 jam untuk `/logo-icon.png|webp` padahal Next sudah mengirim `Cache-Control: public, max-age=31536000, immutable` (terbukti via curl langsung ke server Node — headers() v1.36.0 aktif). Artinya ada lapisan di depan Node (panel hosting/CDN) yang menimpa header untuk file statis ber-ekstensi. Tindak lanjut di panel: nonaktifkan override "Browser Cache TTL" / cache statis LiteSpeed untuk ekstensi gambar, atau whitelist path `/logo-*` agar header origin diteruskan. Insight ini tidak ber-skor (est. savings 1 KiB).
 
 Prasyarat:
 - <code>DATABASE_URL</code> yang benar tersedia saat instalasi/build.

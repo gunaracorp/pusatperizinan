@@ -10,7 +10,7 @@
 // berubah besar.
 // ============================================================
 
-const CACHE_VERSION = "pp-v1.80.0";
+const CACHE_VERSION = "pp-v1.81.0";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const ASSET_CACHE = `${CACHE_VERSION}-asset`;
 const OFFLINE_URL = "/offline.html";

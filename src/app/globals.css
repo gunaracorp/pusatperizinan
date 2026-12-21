@@ -21,6 +21,44 @@
    tidak ikut discan. */
 @source "../**/*.{ts,tsx}";
 
+/* PERF-16 (v1.81.0 — diet CSS lanjutan): 29 komponen ui (shadcn) TIDAK
+   PERNAH diimpor di luar src/components/ui (terverifikasi rg alias +
+   path relatif; chain internal command→dialog & toaster→toast tetap
+   hidup). Kelas-kelas di file-file ini tetap di-scan Tailwind dan
+   menghasilkan ±40 KB utilitas mati di CSS sitewide (sidebar, chart,
+   calendar, dropdown-menu, navigation-menu, form, table, dll.).
+   @source not per-file menghapusnya dari output tanpa menyentuh satu
+   pun komponen yang benar-benar terpakai. */
+@source not "../components/ui/alert.tsx";
+@source not "../components/ui/alert-dialog.tsx";
+@source not "../components/ui/aspect-ratio.tsx";
+@source not "../components/ui/breadcrumb.tsx";
+@source not "../components/ui/calendar.tsx";
+@source not "../components/ui/carousel.tsx";
+@source not "../components/ui/chart.tsx";
+@source not "../components/ui/checkbox.tsx";
+@source not "../components/ui/collapsible.tsx";
+@source not "../components/ui/context-menu.tsx";
+@source not "../components/ui/drawer.tsx";
+@source not "../components/ui/dropdown-menu.tsx";
+@source not "../components/ui/form.tsx";
+@source not "../components/ui/hover-card.tsx";
+@source not "../components/ui/input-otp.tsx";
+@source not "../components/ui/menubar.tsx";
+@source not "../components/ui/navigation-menu.tsx";
+@source not "../components/ui/pagination.tsx";
+@source not "../components/ui/radio-group.tsx";
+@source not "../components/ui/resizable.tsx";
+@source not "../components/ui/scroll-area.tsx";
+@source not "../components/ui/sheet.tsx";
+@source not "../components/ui/sidebar.tsx";
+@source not "../components/ui/sonner.tsx";
+@source not "../components/ui/switch.tsx";
+@source not "../components/ui/table.tsx";
+@source not "../components/ui/toggle.tsx";
+@source not "../components/ui/toggle-group.tsx";
+@source not "../components/ui/tooltip.tsx";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -73,13 +111,21 @@
   --card-foreground: oklch(0.19 0.02 160);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.19 0.02 160);
-  /* Emerald brand — kemakmuran & kepercayaan */
-  --primary: oklch(0.52 0.14 163);
+  /* Emerald brand — kemakmuran & kepercayaan.
+     A11Y-AA (v1.81.0): L 0.52 → 0.50 — rasio teks-primary di latar
+     terang naik 4,87 → 5,28 (dan 4,61 → 4,98 di atas bg-primary/5
+     badge outline yang ditandai audit kontras PSI). Tombol primary
+     + teks primary-foreground ikut menguat 4,74 → 5,14. */
+  --primary: oklch(0.5 0.145 163);
   --primary-foreground: oklch(0.985 0.01 140);
   --secondary: oklch(0.962 0.015 155);
   --secondary-foreground: oklch(0.32 0.06 165);
   --muted: oklch(0.965 0.008 130);
-  --muted-foreground: oklch(0.5 0.02 160);
+  /* A11Y-AA (v1.81.0): L 0.5 → 0.45 — teks sekunder naik 5,86 → 7,29
+     di background, 5,70 → 7,08 di atas seksi bg-secondary/40 &
+     bg-accent/30 (elemen p.text-muted-foreground ditandai audit
+     kontras PSI beranda). Dark mode punya token sendiri (0.708). */
+  --muted-foreground: oklch(0.45 0.022 160);
   --accent: oklch(0.955 0.03 150);
   --accent-foreground: oklch(0.32 0.07 165);
   --destructive: oklch(0.577 0.245 27.325);
@@ -96,7 +142,7 @@
   --gold-foreground: oklch(0.32 0.08 75);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.19 0.02 160);
-  --sidebar-primary: oklch(0.52 0.14 163);
+  --sidebar-primary: oklch(0.5 0.145 163);
   --sidebar-primary-foreground: oklch(0.985 0.01 140);
   --sidebar-accent: oklch(0.962 0.015 155);
   --sidebar-accent-foreground: oklch(0.32 0.06 165);

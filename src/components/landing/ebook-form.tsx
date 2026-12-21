@@ -51,7 +51,7 @@ export function EbookForm() {
   if (done) {
     return (
       <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-center" role="status">
-        <MailCheck className="mx-auto mb-3 h-10 w-10 text-emerald-600" aria-hidden="true" />
+        <MailCheck className="mx-auto mb-3 h-10 w-10 text-emerald-700" aria-hidden="true" />
         <p className="font-bold text-emerald-900">Terkirim! Materi Hari 1 sedang meluncur ke {email}.</p>
         <p className="mt-1 text-sm text-emerald-800/80">Sambil menunggu, e-booknya langsung diambil saja:</p>
         <a

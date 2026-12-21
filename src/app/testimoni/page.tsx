@@ -262,7 +262,7 @@ export default function TestimoniPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 font-semibold text-white shadow-lg transition-all hover:brightness-105 min-h-[44px]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0B7A3B] px-6 py-3.5 font-semibold text-white shadow-lg transition-all hover:brightness-105 min-h-[44px]"
           >
             <MessageCircle className="h-5 w-5" aria-hidden />
             Chat WhatsApp — Balas Cepat

@@ -121,7 +121,7 @@ export function OfficeGallery() {
           y={24}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-600 dark:text-emerald-400">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-300">
             {en ? "Our Offices" : "Kantor Resmi Kami"}
           </p>
           <h2 id="kantor-heading" className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">

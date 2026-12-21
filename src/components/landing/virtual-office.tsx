@@ -83,7 +83,7 @@ export function VirtualOfficeSection() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo, saya tertarik paket ${p.name}. Mohon info lengkap.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-semibold text-white shadow-md transition-all hover:brightness-105 min-h-[44px]"
+                className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#0B7A3B] px-5 py-3 font-semibold text-white shadow-md transition-all hover:brightness-105 min-h-[44px]"
               >
                 <PhoneCall className="h-4 w-4" aria-hidden />
                 Ambil Paket

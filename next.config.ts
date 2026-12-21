@@ -105,6 +105,12 @@ const nextConfig: NextConfig = {
   },
   // Hardening: jangan bocorkan stack/framework di header respons.
   poweredByHeader: false,
+  // BP-01 (v1.81.0): source maps pihak pertama untuk produksi —
+  // melunasi insight PSI "Tidak ada peta sumber untuk JavaScript
+  // pihak pertama berukuran besar" (debug produksi + data Lighthouse).
+  // Biaya: file .map hanya utk static/chunks klien (±7 MB → ±20 MB)
+  // — tidak menyentuh .next/server per-halaman, aman thd kuota EDQUOT.
+  productionBrowserSourceMaps: true,
   // PERF-10: format gambar modern — AVIF lebih kecil ~20-30% dari WebP
   // untuk foto kantor & OG image (fallback WebP otomatis).
   images: {
@@ -176,9 +182,21 @@ const nextConfig: NextConfig = {
     // render-blocking sekali per browser (cache immutable selanjutnya).
     // Item checker agent-readiness "Page fits a reasonable token budget
     // — trim inline scripts, styles" langsung terbantu ±480 KB/halaman.
-    // Kapan pun PSI pasca-deploy menunjukkan regresi LCP yang tak
-    // terima, kembalikan ke true (knob 1 baris) — diputuskan owner.
-    inlineCss: false,
+    // PERF-16 (v1.81.0 "Zona Hijau", Task 114): inlineCss KEMBALI ke true
+    // sesuai rencana fallback yang sudah ditulis di PERF-15 — laporan PSI
+    // 22/12 pasca-deploy membuktikan regresi LCP yang tak terima:
+    //   • "Render-blocking requests — est savings 240 ms" (2 file CSS:
+    //     3,7 KB + 34 KB gzip, latensi chain kritis maks 2.244 ms)
+    //   • "LCP breakdown: element render delay 1.830 ms" — LCP (subjudul
+    //     hero, SSR) menunggu kedua CSS selesai sebelum boleh melukis.
+    // Mitigasi biaya inline yang dulu membuat flip balik (PERF-15):
+    //   1. CSS DIEDIT dulu: 29 ui komponen mati dikecualikan dari scan
+    //      (@source not) → gzip CSS 34 → ±27,5 KB; HTML +inline ≈ +55 KB
+    //      gzip (style + flight) vs +62 KB sebelumnya.
+    //   2. HTML beranda tetap ±1,4 MB raw (vs 1,50 MB dulu) — masih di
+    //      bawah titik checker agent-readiness yang dulu gagal.
+    // CSS eksternal tetap ada utk client navigation (Next kelola sendiri).
+    inlineCss: true,
     // PERF-11: lucide-react diimpor di puluhan komponen; tanpa optimasi,
     // tree-shaking kurang agresif (chunk 240KB). Dengan opsi ini impornya
     // di-transform jadi per-icon sehingga bundle ikut mengecil.

@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.80.0_Radar-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-80-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.81.0_Zona_Hijau-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-81-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-105_(0.1.0_%E2%86%92_1.80.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-113_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.81.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-106_(0.1.0_%E2%86%92_1.81.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-114_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.82.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.80.0 — "Radar"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.81.0 — "Zona Hijau"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,7 +37,7 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.80.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.82.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
 > 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
@@ -412,6 +412,36 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-81-0"></a>
+
+## ⚡ [1.81.0] — 2026-12-22 — ⚡ "Zona Hijau — PSI Perfect Push & Kontras AA" (Task 114)
+
+> Perbaikan menyeluruh atas laporan **PageSpeed Insights beranda (mobile)** yang dilampirkan owner lengkap — semua insight yang bisa dilunasi dari kode dilunasi; sisa (TTL 7 jam logo, DOM 6.088 elemen, polyfill Next internal) didiagnosis dengan pengujian empiris dan didokumentasikan tindak lanjutnya. Nol fitur bisnis berubah; nol URL berubah.
+
+### Changed
+- **PERF-16 — `inlineCss` kembali `true`** sesuai rencana fallback yang tertulis di v1.79.0 ("kembalikan ke true kapan pun PSI pasca-deploy menunjukkan regresi LCP yang tak terima — diputuskan owner"): PSI menunjukkan *Render-blocking requests* (est. savings 240 ms; dua file CSS 3,7 KB + 34 KB gzip, jalur kritis maks 2.244 ms) dan *LCP element render delay 1.830 ms* — subjudul hero (SSR) baru bisa melukis setelah kedua CSS selesai.
+- **Diet CSS −17% sebelum inline** — 29 komponen `ui/shadcn` yang terverifikasi **tidak pernah diimpor** di luar `src/components/ui` (rg alias + path relatif; rantai internal `command→dialog` & `toaster→toast` tetap hidup) dikecualikan dari scan Tailwind via `@source not` per-file di `globals.css`: utilitas mati (sidebar, chart, calendar, dropdown-menu, navigation-menu, form, table, menubar, dsb.) hilang dari CSS sitewide — gzip CSS 33,2 → **27,5 KB**; HTML beranda hasil build ±**1,43 MB** raw (di bawah titik gagal checker token-budget 1,50 MB).
+- **Kontras AA global** (semua pasangan dihitung mesin oklch→sRGB→rasio WCAG): `--primary` L 0.52→**0.50** (teks primary 4,87→5,28; badge `bg-primary/5` 4,61→4,98; tombol `primary-foreground` 4,74→5,14) · `--muted-foreground` L 0.5→**0.45** (5,86→7,29; di seksi `bg-secondary/40`/`bg-accent/30` 7,08) · `--sidebar-primary` ikut disinkron.
+- **Preconnect mati** — `<link rel=preconnect>` ke `googletagmanager.com` & `clarity.ms` dihapus dari head semua halaman (insight *Prakoneksi yang tidak digunakan*: analytics lazyOnload di belakang consent UU PDP sering tak pernah dimuat selama trace), diganti `dns-prefetch` murah.
+- **Tombol WhatsApp AA** — `bg-[#25D366]` + teks putih (rasio 1,98 FAIL) → `bg-[#0B7A3B]` + putih (**5,44 PASS**) di 9 titik: virtual-office ×3, katalog-v5-detail ×4, floating-whatsapp, /testimoni (lingkar ping dekoratif tetap #25D366).
+- **Emerald text AA** — `text-emerald-600` (3,77 FAIL) → `text-emerald-700` (5,48) di team ×2, office-gallery, bottom-nav, ebook-form; varian dark naik ke `emerald-300`.
+- **Ikon menu header** `text-primary/70` (3,07 < ambang non-teks 3:1) → `text-primary/80` (3,69).
+
+### Fixed
+- **Audit kontras PSI beranda** — seluruh elemen yang ditandai (badge outline pajak/jangkauan/peta-situs, p `text-muted-foreground` di seksi ber-tint, "TIM KAMI", tombol WA "Ambil Paket" ×3, p "Panduan lengkap… RIZKI AI" ×2) kini lulus AA 4,5:1 — tiga `p.text-muted-foreground/85` (4,23 FAIL) di knowledge-hub/blog-hub/html-sitemap dinaikkan ke token penuh.
+- **Audit "Link identik memiliki fungsi yang sama"** — 4 tautan "Pesan Sekarang" (4 tujuan `/checkout?paket=…` berbeda) kini ber-`aria-label` unik "Pesan Sekarang — <nama layanan>".
+- **Insight "Tidak ada peta sumber untuk JS pihak pertama"** — `productionBrowserSourceMaps: true` (BP-01); biaya ±20 MB hanya di `static/chunks`, tak menyentuh prerender per-halaman (aman kuota EDQUOT).
+- **Diagnosis TTL 7 jam `/logo-icon.*`** — server Next terbukti SUDAH benar (`curl` lokal: `Cache-Control: public, max-age=31536000, immutable` dari `headers()` v1.36.0); residu 7 jam berasal dari lapisan statis/CDN panel hosting di depan Node — tindak lanjut: setting "Browser Cache TTL"/static-file panel (terdokumentasi README §12).
+
+### Docs
+- WORKLOG Task 114 · README (badge, rantai versi, QA) · ROADMAP-99 footer v1.81.0 · server-card.json v1.81.0 · llms.txt header v1.81.0 · sw.js pp-v1.81.0.
+
+### 🧪 QA
+- `node css-size-lab` (compile Tailwind langsung): 283 KB → **235,8 KB** raw / gzip **27,5 KB** (−17%).
+- `scripts/contrast-lab.mjs`: seluruh pasangan token & komponen hasil ubahan **PASS ≥ 4,5:1** (non-teks ≥ 3:1).
+- `npx tsc --noEmit` **0 error** · esbuild-parse 14 file ubahan OK · `next build` Compiled successfully + TypeScript 0.
 
 ---
 <a id="v1-80-0"></a>
@@ -2150,11 +2180,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (105)
+## 🪜 Tabel Lengkap Rilis (106)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | **🟢 AKTIF — versi berjalan** |
+| 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | **🟢 AKTIF — versi berjalan** |
+| 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | ✅ Rilis |
 | 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | ✅ Rilis |
 | 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | ✅ Rilis |
 | 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | ✅ Rilis |

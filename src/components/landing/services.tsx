@@ -94,8 +94,12 @@ export function Services() {
                   <div className="mt-5 space-y-2">
                     {SELLABLE.has(service.id) && (
                       <>
+                        {/* A11Y (PSI "link identik"): 4 tautan "Pesan Sekarang"
+                            mempunyai 4 tujuan berbeda — nama aksesibel unik
+                            agar screen reader & agent tahu bedanya. */}
                         <a
                           href={`/checkout?paket=${service.id}`}
+                          aria-label={`Pesan Sekarang — ${service.title}`}
                           className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-primary-foreground shadow-md shadow-primary/20 transition-all hover:shadow-lg hover:brightness-110"
                         >
                           <Wallet className="h-4 w-4" />

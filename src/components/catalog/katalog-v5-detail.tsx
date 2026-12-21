@@ -211,7 +211,7 @@ function PriceBlock({ p }: { p: KatalogV5Page }) {
               href={waHref(`Halo ${SITE_NAME}, saya ingin konsultasi tentang: ${p.h1}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 font-semibold text-white shadow-md transition-all hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
+              className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0B7A3B] px-5 py-3 font-semibold text-white shadow-md transition-all hover:brightness-105 hover:shadow-lg active:scale-[0.98]"
             >
               <PhoneCall className="h-5 w-5" aria-hidden />
               Konsultasi WhatsApp
@@ -405,7 +405,7 @@ function SectionRenderer({ p, s }: { p: KatalogV5Page; s: KatalogV5Section }) {
                     href={waHref(`Halo ${SITE_NAME}, saya siap mulai pengurusan: ${p.h1}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-105 active:scale-[0.98]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0B7A3B] px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-105 active:scale-[0.98]"
                   >
                     <PhoneCall className="h-5 w-5" aria-hidden />
                     Konsultasi WhatsApp Sekarang
@@ -559,7 +559,7 @@ export function KatalogV5Detail({ p }: { p: KatalogV5Page }) {
               href={waHref(`Halo ${SITE_NAME}, saya ingin konsultasi tentang: ${p.h1}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-sm font-semibold text-white shadow transition-all hover:brightness-105 sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1.5 rounded-full bg-[#0B7A3B] px-4 py-1.5 text-sm font-semibold text-white shadow transition-all hover:brightness-105 sm:inline-flex"
             >
               <PhoneCall className="h-4 w-4" aria-hidden />
               Konsultasi
@@ -620,7 +620,7 @@ export function KatalogV5Detail({ p }: { p: KatalogV5Page }) {
                   href={waHref(`Halo ${SITE_NAME}, saya ingin konsultasi tentang: ${p.h1}`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-105 active:scale-[0.98]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#0B7A3B] px-6 py-3 font-bold text-white shadow-lg transition-all hover:brightness-105 active:scale-[0.98]"
                 >
                   <PhoneCall className="h-5 w-5" aria-hidden />
                   Chat WhatsApp Sekarang
