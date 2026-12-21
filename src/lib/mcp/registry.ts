@@ -29,6 +29,7 @@ import {
 } from "@/lib/landing-data";
 import { SITE_URL, SITE_NAME, LEGAL_ENTITY, CONTACT, TRUST_METRICS } from "@/lib/site";
 import { APP_VERSION } from "@/lib/version";
+import { buildRadar, parseRadarInput, RADAR_SEKTOR, RADAR_SKALA, RADAR_PERMITS, RADAR_USIA } from "@/lib/compliance-forecast";
 
 export type ToolOutput = { ok: true; data: unknown } | { ok: false; error: string };
 
@@ -181,6 +182,50 @@ export const MCP_TOOLS: McpTool[] = [
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     execute: (): ToolOutput => ({ ok: true, data: { count: FAQS.length, faqs: FAQS } }),
   },
+  {
+    name: "predict_compliance_forecast",
+    title: "Radar Kepatuhan — Prediksi Kewajiban Berikutnya",
+    description:
+      "Prediksi kewajiban & izin berikutnya dari PROFIL USAHA (deterministik, mengikuti regulasi Indonesia berlaku — BKPM 5/2024, UU KUP, UU PPN, PP 42/2024): LKPM, SPT tahunan/masa, PPh final 0,5%, BPJS, WLKP, tenggat halal, perpanjangan SLF/PIRT, peluang sektoral (PSE/SBU/PIRT). Input: { sektor, skala, karyawan, usia, permits } — semua opsional, punya default aman. Output: headline tenggat terdekat (dengan tanggal riil & hitungan hari) + timeline item (category kewajiban/perpanjangan/peluang, basis hukum, CTA). Read-only, tanpa data personal.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        sektor: {
+          type: "string",
+          enum: [...RADAR_SEKTOR],
+          description: "Sektor usaha: dagang, mamin (makanan-minuman), digital, konstruksi, kesehatan, transportasi, umum.",
+        },
+        skala: {
+          type: "string",
+          enum: [...RADAR_SKALA],
+          description: "Skala UMK per PP 7/2021: mikro, kecil, menengah, besar.",
+        },
+        karyawan: {
+          type: "integer",
+          enum: [0, 1, 10],
+          description: "Bucket pegawai: 0 = tanpa pegawai, 1 = 1–9 pegawai, 10 = 10 pegawai ke atas.",
+        },
+        usia: {
+          type: "string",
+          enum: [...RADAR_USIA],
+          description: "Usia izin sejak terbit: belum (belum punya), baru (<3 bulan), berjalan (3–12 bulan), lama (>1 tahun).",
+        },
+        permits: {
+          type: "array",
+          items: { type: "string", enum: [...RADAR_PERMITS] },
+          description:
+            "Izin/dokumen yang SUDAH dimiliki: nib, badan (PT/CV), pma, pkp, halal, bpom, pirt, pbg, slf, pse, ppiu, tka (memakai tenaga kerja asing).",
+        },
+      },
+      required: [],
+      additionalProperties: false,
+    },
+    execute: (input: unknown): ToolOutput => {
+      const parsed = parseRadarInput(input);
+      const radar = buildRadar(parsed, new Date());
+      return { ok: true, data: { ...radar, input: parsed } };
+    },
+  },
 ];
 
 // ------------------------------------------------------------
@@ -202,5 +247,6 @@ export const MCP_SERVER_INFO = {
 export const MCP_INSTRUCTIONS =
   "Server MCP read-only untuk data publik PusatPerizinan.com (konsultan perizinan, pajak & penempatan PMI Indonesia). " +
   "Gunakan list_services lalu get_service_details untuk harga layanan, get_contact_information untuk kontak resmi, " +
-  "get_process_steps untuk alur pengurusan izin, dan get_frequently_asked_questions untuk FAQ. " +
+  "get_process_steps untuk alur pengurusan izin, get_frequently_asked_questions untuk FAQ, dan " +
+  "predict_compliance_forecast untuk memprediksi kewajiban & izin berikutnya dari profil usaha (LKPM, SPT, BPJS, halal, perpanjangan — per regulasi Indonesia berlaku). " +
   "Seluruh tool hanya membaca data publik — tanpa autentikasi, tanpa penulisan data.";

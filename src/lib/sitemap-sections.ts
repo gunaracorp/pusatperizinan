@@ -230,6 +230,8 @@ function buildStaticPages(): SitemapEntry[] {
     // Program 46-Council (IDE 1-10): tool kepatuhan, paket vertikal,
     // PMA EN, mitra, korporat, BUMDes — lead engine baru
     entry("/kalender-kepatuhan", "weekly", 0.9),
+    // Radar Kepatuhan (langkah 89, Task 113) — prediksi kewajiban & izin berikutnya
+    entry("/prediksi-kepatuhan", "weekly", 0.9),
     entry("/paket-usaha", "weekly", 0.9),
     entry("/pma-company-registration", "weekly", 0.9),
     entry("/mitra", "weekly", 0.9), // Program Kemitraan Cabang — funnel bisnis utama

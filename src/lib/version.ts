@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.79.0";
+export const APP_VERSION = "1.80.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Gerbang";
+export const RELEASE_NAME = "Radar";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-22";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.80.0",
+      date: "2026-12-22",
+      type: "minor",
+      name: "Radar",
+      taskId: "113",
+      highlights: [
+        "LANGKAH 89 PENUH (🔥🔥🔥 · P2) — MESIN RADAR KEPATUHAN: prediksi kebutuhan izin berikutnya dari profil usaha — proactive selling otomatis ('izin Anda siap; X bulan lagi wajib laporan Y'). Engine PURE & DETERMINISTIK src/lib/compliance-forecast.ts (tanpa DB/fs/env/PII — aman tiga kanal sekaligus): input profil (12 jenis izin dimiliki, 7 sektor serumpun wizard, skala UMK PP 7/2021, bucket pegawai, usia izin) → timeline kewajiban dengan TANGGAL RIIL berikutnya + perpanjangan + peluang sektoral, semua ber-basis hukum eksplisit: LKPM semesteran (mikro/kecil s.d. 20 Jan & 20 Jul) vs triwulanan (menengah/besar s.d. 10 Jan/Apr/Jul/Okt) per Peraturan BKPM 5/2024 · SPT Tahunan Badan 30 April / OP 31 Maret dgn denda riil UU KUP Ps 12 · SPT Masa PPN UU PPN Ps 16B · PPh final 0,5% UU HPP Ps 15C + PP 55/2022 · BPJS Peraturan 1/2014 · WLKP PP 35/2021 Ps 83 · RPTKA PP 34/2021 · tenggat halal dinamis PP 42/2024 Ps 143 (17 Okt 2026 UMK / 17 Okt 2024 menengah-besar — label otomatis 'SUDAH LEWAT' bila tanggal lewat) · SLF 5 tahun PP 16/2021 · PIRT 3 tahun Permenkes 1/2023 · PSE PP 71/2019 · SBU Permen PUPR 10/2021 · merek UU 20/2016 · sertifikasi PPIU KMA 1251/2021.",
+        "TIGA KANAL SATU MESIN: (1) halaman SSG /prediksi-kepatuhan (canonical, OG, JSON-LD FAQPage+BreadcrumbList, LeadForm source 'radar-kepatuhan' — melengkapi /kalender-kepatuhan & /kalkulator-kebutuhan, bukan pengganti) + wizard client 5 langkah src/components/tools/radar-kepatuhan-client.tsx (multi-select izin → timeline ter-badge kategori, tanggal + hitungan hari, CTA per item, WA prefill membawa headline hasil, trackEvent radar_result); (2) API POST /api/compliance-forecast (tier 'read' terdaftar di ROUTE_TIERS, input divalidasi parseRadarInput — client tak bisa merusak); (3) TOOL MCP KE-7 predict_compliance_forecast di registry bersama (kanal browser WebMCP & endpoint HTTP /mcp) — inputSchema enum TURUNAN konstanta engine (anti-drift), MCP_INSTRUCTIONS + server-card description diperbarui; server-card version 1.80.0 + 7 tool di capabilities.tools.names & webMcp.tools; llms.txt (tool baru + halaman baru + header v1.80.0) · ai-catalog.json & ard.json +1 entri (9 entri) · sitemap static +1 (/prediksi-kepatuhan) · footer TOOL_LINKS +1.",
+        "BUG FAKTA REGULASI ×2 DILUNASI — situs sebelumnya SALING BERTENTANGAN soal jadwal LKPM: obligations.ts (reminder WA bulanan, v1.68.0) & e-book PDF masih SE BKPM 6/2021 (menengah bulanan tgl 10, mikro/kecil kuartalan) sementara FAQ /kalender-kepatuhan sudah BKPM 5/2024 — kini SATU HUKUM: obligations.ts kunci lkpm-bulanan/lkpm-kuartalan → lkpm-triwulanan + lkpm-semesteran (tanggal 10/20 sesuai Peraturan BKPM 5/2024), e-book Bab 3+8+FAQ + PDF diregenerasi, suite verify-reminders diperluas 91→94 asersi (Jan = bulan ganda triwulanan+semesteran, Jul juga ganda, Des TANPA LKPM) — 94 PASS/0 FAIL. Suite penjaga baru npm run test:forecast 669 PASS/0 FAIL (determinisme · fakta tanggal riil dari today tetap · dinamika tenggat halal antar-tanggal · cover 21 profil · bentuk output serializable · CTA rute nyata · wiring 13 titik). Versioning 9 titik (version.ts 1.80.0 'Radar' RELEASES #105 · package.json+lockfile · ver.json 105 rilis · CHANGELOG badge/seksi/ladder · WORKLOG Task 113 · STATE · README · ROADMAP-99 langkah 89 ✅ footer · sw.js pp-v1.80.0).",
+      ],
+    },
     {
       version: "1.79.0",
       date: "2026-12-22",

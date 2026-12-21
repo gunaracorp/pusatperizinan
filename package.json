@@ -1,11 +1,11 @@
 {
   "name": "pusatperizinan",
-  "version": "1.79.0",
+  "version": "1.80.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "predev": "bash scripts/ensure-pg.sh",
-    "db:push": "node -e \"console.log('[db:push] No-op — skema Prisma 8 dikelola via db:init/sign/verify (lihat scripts/ensure-pg.sh).')\"",
+    "db:push": "node -e \"console.log('[db:push] No-op \u2014 skema Prisma 8 dikelola via db:init/sign/verify (lihat scripts/ensure-pg.sh).')\"",
     "prebuild": "node scripts/prebuild-clean.mjs",
     "build": "prisma contract emit && node scripts/verify-prisma-contract.mjs && next build --webpack && node scripts/postbuild.mjs && node scripts/build-report.mjs",
     "postinstall": "prisma contract emit",
@@ -35,7 +35,8 @@
     "seo:google": "node scripts/seo/google-indexing.mjs --jobs",
     "seo:priority": "bash scripts/gen-ping-priority.sh",
     "test:client-notify": "tsx scripts/verify-client-notify.ts",
-    "test:mcp": "bash scripts/verify-mcp-endpoint.sh"
+    "test:mcp": "bash scripts/verify-mcp-endpoint.sh",
+    "test:forecast": "tsx scripts/verify-forecast.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

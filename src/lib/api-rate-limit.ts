@@ -134,6 +134,7 @@ const ROUTE_TIERS: Record<string, ApiTier> = {
   "/api/payment/config": "read",
   "/api/payment/service-resolve": "read",
   "/api/payment/status/[orderNo]": "read",
+  "/api/compliance-forecast": "read",
   "/api/activity": "read",
   "/api/stats": "read",
   "/api/og": "read",

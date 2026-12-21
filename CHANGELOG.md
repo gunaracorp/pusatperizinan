@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.79.0_Gerbang-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-79-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.80.0_Radar-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-80-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-104_(0.1.0_%E2%86%92_1.79.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-112_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.80.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-105_(0.1.0_%E2%86%92_1.80.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-113_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.81.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.79.0 — "Gerbang"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.80.0 — "Radar"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -414,6 +414,26 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-80-0"></a>
+
+## 📡 [1.80.0] — 2026-12-22 — 📡 "Radar — Prediksi Kewajiban & Izin Berikutnya" (Task 113)
+
+ROADMAP-99 **langkah 89 (🔥🔥🔥 · P2)** penuh: *prediksi kebutuhan izin berikutnya dari profil usaha — proactive selling otomatis ("izin Anda siap; 6 bulan lagi wajib laporan X")*. Satu mesin deterministik kini hidup di tiga kanal sekaligus — halaman web, API, dan tool MCP — dan dua bug fakta regulasi LKPM ikut dilunasi.
+
+### ✨ Added
+- **Mesin Radar Kepatuhan** (`src/lib/compliance-forecast.ts`) — pure & deterministik (tanpa DB/fs/env/PII): profil usaha (12 jenis izin dimiliki, 7 sektor, skala UMK PP 7/2021, bucket pegawai, usia izin) → timeline **kewajiban dengan tanggal riil berikutnya** + perpanjangan + peluang sektoral; seluruh item ber-basis hukum eksplisit dan output 100% serializable.
+- **Halaman `/prediksi-kepatuhan`** (SSG — canonical, OG, JSON-LD FAQPage + BreadcrumbList) + wizard client 5 langkah (`radar-kepatuhan-client.tsx`): hasil ter-badge kategori (Kewajiban/Perpanjangan/Peluang) dengan tanggal + hitungan hari, CTA per item, tombol WhatsApp yang membawa ringkasan hasil, `trackEvent radar_result`, dan LeadForm (`source="radar-kepatuhan"`) untuk pengingat bulanan.
+- **API `POST /api/compliance-forecast`** — input divalidasi server (`parseRadarInput`), tier rate-limit `read` terdaftar eksplisit.
+- **Tool MCP ke-7 `predict_compliance_forecast`** di registry bersama (`src/lib/mcp/registry.ts`) — kanal browser WebMCP & endpoint HTTP `/mcp` memakai engine yang sama; inputSchema enum diturunkan dari konstanta engine (anti-drift); `MCP_INSTRUCTIONS` memperkenalkan tool baru.
+- **Suite penjaga `npm run test:forecast`** (`scripts/verify-forecast.ts`) — **670 PASS / 0 FAIL**: determinisme, fakta tanggal riil (BKPM 5/2024, UU KUP, UU PPN, UU HPP), dinamika tenggat halal antar-tanggal uji, cover 21 profil, bentuk output, rute CTA nyata, wiring 13 titik.
+- Sitemap static +1 URL (`/prediksi-kepatuhan`) · footer TOOL_LINKS +1 · llms.txt (header v1.80.0, 7 tool, halaman baru) · `ai-catalog.json` & `ard.json` +1 entri (9 entri).
+
+### 📚 Docs
+- **`server-card.json` v1.80.0** — description memperkenalkan radar; capabilities `tools.names` & `webMcp.tools` kini 7 tool.
+
+### 🔧 Fixed
+- **BUG FAKTA REGULASI ×2 (LKPM)** — situs sebelumnya saling bertentangan: reminder WA (`obligations.ts`, v1.68.0) dan e-book PDF masih memakai jadwal lama SE BKPM 6/2021 (menengah bulanan tgl 10; mikro/kecil kuartalan), sementara FAQ `/kalender-kepatuhan` sudah Peraturan BKPM 5/2024. Kini satu hukum: **mikro/kecil semesteran (s.d. 20 Januari & 20 Juli), menengah/besar/non-UMK triwulanan (s.d. 10 Jan/Apr/Jul/Okt)** — `obligations.ts` (kunci `lkpm-triwulanan` + `lkpm-semesteran`), e-book Bab 3/8/FAQ + PDF diregenerasi, `verify-reminders` diperluas 91 → **94 asersi (94 PASS / 0 FAIL)**.
+
 <a id="v1-79-0"></a>
 
 ## 🚪 [1.79.0] — 2026-12-22 — 🚪 "Gerbang — Server MCP Remote Resmi & Agent-Ready 100" (Task 112)
@@ -2130,11 +2150,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (104)
+## 🪜 Tabel Lengkap Rilis (105)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | **🟢 AKTIF — versi berjalan** |
+| 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | **🟢 AKTIF — versi berjalan** |
+| 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | ✅ Rilis |
 | 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | ✅ Rilis |
 | 102 | **[1.77.0](#v1-77-0)** | 2026-12-20 | minor | Presisi — Bedah Metrik PSI 20/12: CLS, LCP, Agentic 1/3 → 3/3 | Task 110 | ✅ Rilis |
 | 101 | **[1.76.0](#v1-76-0)** | 2026-12-20 | minor | Kilat — WebMCP, Server Card & Agent-Readiness Beranda | Task 109 | ✅ Rilis |

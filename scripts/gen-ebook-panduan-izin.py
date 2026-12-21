@@ -394,7 +394,7 @@ newpage()
 y = h1(5, "Kewajiban Pasca-Terbit yang Sering Lupa", "Izin terbit bukan garis akhir — ini ronde kedua")
 y = para_justify(y, "Di titik ini hampir semua pemilik usaha berhenti — dan justru di sini denda bermulai. Setelah izin terbit, tiga kelompok kewajiban rutin ikut menyala:")
 y = bullets(y, [
-    "LKPM (Laporan Kegiatan Penanaman Modal) — wajib setiap periode bagi seluruh usaha ber-NIB (PP 5/2021). UMK menengah & pengusaha non-UMK: bulanan, s.d. tgl 10 bulan berikutnya. UMK mikro & kecil: kuartalan, s.d. tgl 10 di Jan/Apr/Jul/Okt.",
+    "LKPM (Laporan Kegiatan Penanaman Modal) — wajib setiap periode bagi seluruh usaha ber-NIB (PP 5/2021). FIX 2026 — Peraturan BKPM 5/2024: UMK mikro & kecil SEMESTERAN, s.d. 20 Januari & 20 Juli. UMK menengah, besar & pengusaha non-UMK: TRIWULANAN, s.d. tgl 10 di Jan/Apr/Jul/Okt.",
     "Kewajiban pajak — setor & lapor sesuai masa (detail di Bab 8): PPh final UMKM 0,5%, PPN bila PKP, PPh 21 untuk karyawan, SPT tahunan.",
     "Kewajiban ketenagakerjaan & lingkungan — BPJS Kesehatan & Ketenagakerjaan untuk seluruh karyawan, kelengkapan K3 sesuai risiko, dan komitmen lingkungan pada sertifikat standar Anda.",
 ])
@@ -455,8 +455,8 @@ y = h1(8, "Kalender Kepatuhan Tahunan", "Tenggat pasti — konsisten dengan remi
 y = table(y,
     ["Kewajiban", "Jatuh tempo", "Dasar"],
     [
-        ["LKPM bulanan (UMK menengah / non-UMK)", "s.d. tgl 10 bulan berikutnya", "PP 5/2021"],
-        ["LKPM kuartalan (UMK mikro & kecil)", "s.d. tgl 10 Jan / Apr / Jul / Okt", "PP 5/2021"],
+        ["LKPM triwulanan (menengah, besar & non-UMK)", "s.d. tgl 10 Jan / Apr / Jul / Okt", "PP 5/2021 + BKPM 5/2024"],
+        ["LKPM semesteran (UMK mikro & kecil)", "s.d. tgl 20 Januari & 20 Juli", "PP 5/2021 + BKPM 5/2024"],
         ["Setor PPh 21 / 23 / 4(2)", "±10 hari kerja setelah akhir masa", "UU PPh & peraturan DJP"],
         ["SPT Masa PPh", "±20 hari kerja setelah akhir masa", "UU PPh & peraturan DJP"],
         ["SPT Masa PPN", "s.d. akhir bulan berikutnya", "UU PPN"],
@@ -486,7 +486,7 @@ faqs = [
     ("Halal wajib atau tidak?", "Produk F&B terhitung wajib halal bertahap menurut UU JPH — menuju kewajiban penuh untuk produk yang dipasarkan di Indonesia. Memulai sekarang lebih murah daripada mengejar tenggat."),
     ("PIRT atau BPOM?", "PIRT untuk pangan olahan skala kecil (jarak produksi terbatas); BPOM MD/ML untuk distribusi lebih luas, suplemen, dan impor."),
     ("Kapan harus PKP?", "Bila peredaran/omzet memenuhi ambang PPN — pengukuhan diurus, faktur pajak jalan, dan pembukuan disiplin sejak itu."),
-    ("LKPM apa yang harus diisi?", "Ringkasan kegiatan usaha & investasi per periode via OSS-RBA. Mikro/kecil kuartalan, menengah ke atas bulanan."),
+    ("LKPM apa yang harus diisi?", "Ringkasan kegiatan usaha & investasi per periode via OSS-RBA. Mikro/kecil semesteran (20 Jan & 20 Jul), menengah ke atas triwulanan (10 Jan/Apr/Jul/Okt) — Peraturan BKPM 5/2024."),
     ("Usaha online/PSE juga perlu izin?", "Penyelenggara sistem elektronik & PMSE wajib terdaftar sebagai PSE (PP 80/2019). Toko di marketplace umumnya dijalankan di bawah registrasi marketplace — tapi usaha Anda sendiri tetap butuh NIB + KBLI yang benar."),
     ("Bagaimana untuk usaha ekspor-impor?", "API dari OSS + NIK Bea Cukai; pilih API-U (barang umum) atau API-M (produsen)."),
     ("Kalau izin sudah terbit, apakah perlu dipantau?", "Perlu — LKPM, pajak, BPJS, dan pembaruan sertifikat berjalan terus. Itulah alasan kalender kepatuhan Bab 8 ada."),

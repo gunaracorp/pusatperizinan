@@ -137,7 +137,7 @@
       "type": "application/json",
       "url": "https://pusatperizinan.com/mcp",
       "displayName": "Server MCP Remote — Streamable HTTP (JSON-RPC 2.0)",
-      "description": "Endpoint MCP resmi baca-saja: POST JSON-RPC 2.0 (initialize · ping · tools/list · tools/call) dengan 6 tool data publik — get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions. Tanpa autentikasi, tanpa penulisan data; rate limit per-IP. Kartu server: /.well-known/mcp/server-card.json.",
+      "description": "Endpoint MCP resmi baca-saja: POST JSON-RPC 2.0 (initialize · ping · tools/list · tools/call) dengan 7 tool data publik — get_business_information, list_services, get_service_details, get_contact_information, get_process_steps, get_frequently_asked_questions, predict_compliance_forecast (radar kepatuhan). Tanpa autentikasi, tanpa penulisan data; rate limit per-IP. Kartu server: /.well-known/mcp/server-card.json.",
       "representativeQueries": [
         "berapa biaya pendirian PT lewat pusatperizinan?",
         "hubungi kontak resmi pusatperizinan.com",
@@ -148,6 +148,28 @@
         "json-rpc",
         "agent",
         "tools",
+        "read-only"
+      ],
+      "updatedAt": "2026-12-22T23:59:00+07:00"
+    },
+    {
+      "identifier": "urn:air:pusatperizinan.com:compliance-forecast",
+      "type": "application/json",
+      "url": "https://pusatperizinan.com/api/compliance-forecast",
+      "displayName": "Radar Kepatuhan — Prediksi Kewajiban & Izin Berikutnya",
+      "description": "POST profil usaha {sektor, skala, karyawan, usia, permits} → prediksi deterministik kewajiban & izin berikutnya dengan tanggal riil per regulasi Indonesia berlaku (LKPM BKPM 5/2024, SPT UU KUP, PPh final 0,5% UU HPP, BPJS, WLKP PP 35/2021, tenggat halal PP 42/2024, SLF PP 16/2021, PIRT Permenkes 1/2023). Halaman interaktif: /prediksi-kepatuhan; tool MCP: predict_compliance_forecast.",
+      "representativeQueries": [
+        "kapan saya wajib lapor LKPM berikutnya?",
+        "izin apa berikutnya untuk usaha makanan saya?",
+        "kewajiban usaha setelah NIB terbit"
+      ],
+      "tags": [
+        "kepatuhan",
+        "lkpm",
+        "spt",
+        "halal",
+        "radar",
+        "tool",
         "read-only"
       ],
       "updatedAt": "2026-12-22T23:59:00+07:00"

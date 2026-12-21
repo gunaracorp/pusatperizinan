@@ -129,27 +129,37 @@ export function buildMonthlyCalendar(year: number, monthIdx: number): Obligation
   const items: ObligationItem[] = [];
 
   // 1. LKPM — laporan kegiatan penanaman modal (OSS-RBA).
-  //    • UMK menengah & Pengusaha Non-UMK: bulanan, s.d. tgl 10 bulan berikutnya.
-  //    • UMK mikro & kecil: kuartalan, s.d. tgl 10 di bulan pertama setelah kuartal.
-  items.push({
-    key: "lkpm-bulanan",
-    title: "LKPM bulanan (UMK menengah & non-UMK)",
-    dueDate: new Date(Date.UTC(year, monthIdx, 10, 12, 0, 0)),
-    dueLabel: "s.d. tgl 10",
-    appliesTo: "usaha menengah/non-UMK terdaftar OSS",
-    legalBasis: "PP 5/2021 Pasal 39 + SE BKPM 6/2021",
-    note: "Laporan kegiatan tiap bulan via OSS-RBA — diabaikan lama-lama bisa berujung sanksi penghentian sementara kegiatan.",
-  });
-  const kuartal = monthIdx === 0 || monthIdx === 3 || monthIdx === 6 || monthIdx === 9;
-  if (kuartal) {
+  //    ⚠️ FIX Task 113 (v1.80.0): jadwal lama (menengah bulanan,
+  //    mikro/kecil kuartalan tgl 10 per SE BKPM 6/2021) sudah STALE —
+  //    Peraturan BKPM No. 5 Tahun 2024 (Pasal 18) mengubah frekuensi:
+  //    • UMK mikro & kecil  : SEMESTERAN — s.d. 20 Januari (laporan
+  //       Jul–Des) & 20 Juli (laporan Jan–Jun)
+  //    • UMK menengah, besar & pengusaha non-UMK: TRIWULANAN — s.d.
+  //       10 Januari, 10 April, 10 Juli, 10 Oktober
+  //    Sinkron dengan FAQ /kalender-kepatuhan & mesin radar kepatuhan
+  //    (compliance-forecast.ts) — sebelumnya situs saling bertentangan.
+  const triwulan = monthIdx === 0 || monthIdx === 3 || monthIdx === 6 || monthIdx === 9;
+  if (triwulan) {
     items.push({
-      key: "lkpm-kuartalan",
-      title: "LKPM kuartalan (UMK mikro & kecil)",
+      key: "lkpm-triwulanan",
+      title: "LKPM triwulanan (UMK menengah, besar & non-UMK)",
       dueDate: new Date(Date.UTC(year, monthIdx, 10, 12, 0, 0)),
       dueLabel: "s.d. tgl 10",
+      appliesTo: "usaha menengah/besar & non-UMK terdaftar OSS",
+      legalBasis: "PP 5/2021 Pasal 39 + Peraturan BKPM 5/2024",
+      note: "Laporan kegiatan 3 bulan terakhir via OSS-RBA — diabaikan lama-lama bisa berujung sanksi sampai pembekuan NIB.",
+    });
+  }
+  const semesteran = monthIdx === 0 || monthIdx === 6;
+  if (semesteran) {
+    items.push({
+      key: "lkpm-semesteran",
+      title: "LKPM semesteran (UMK mikro & kecil)",
+      dueDate: new Date(Date.UTC(year, monthIdx, 20, 12, 0, 0)),
+      dueLabel: "s.d. tgl 20",
       appliesTo: "UMK mikro & kecil terdaftar OSS",
-      legalBasis: "PP 5/2021 Pasal 39 + SE BKPM 6/2021",
-      note: "Bulan ini jatuh tempo LKPM kuartalan — cukup satu laporan berisi kegiatan 3 bulan terakhir.",
+      legalBasis: "PP 5/2021 Pasal 39 + Peraturan BKPM 5/2024",
+      note: "Cukup SATU laporan per 6 bulan: s.d. 20 Juli (kegiatan Jan–Jun) & s.d. 20 Januari (kegiatan Jul–Des).",
     });
   }
 

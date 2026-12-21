@@ -105,6 +105,7 @@ const TOOL_LINKS = [
   { label: "Paket Usaha per Industri (Kopi, Klinik, Umroh…)", href: "/paket-usaha" },
   { label: "Paket Bundel Hemat (GO UMRAH, dll.)", href: "/paket" },
   { label: "Kalender Kepatuhan (LKPM, SPT, JAMSOSTEK)", href: "/kalender-kepatuhan" },
+  { label: "Radar Kepatuhan (Prediksi Kewajiban Berikutnya)", href: "/prediksi-kepatuhan" },
   { label: "AI Roadmap Perizinan 12 Bulan", href: "/roadmap" },
   { label: "Laporan Masa Depan 2126 (Time Traveller)", href: "/masa-depan" },
   { label: "Kalkulator Pajak (PPh 21, UMKM, PPN)", href: "/kalkulator-pajak" },

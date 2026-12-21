@@ -52,9 +52,10 @@ async function main() {
   console.log("\n[1] Kalender kewajiban deterministik & fakta tenggat");
   const des2026 = buildMonthlyCalendar(2026, 11);
   const keysDes = des2026.map((i) => i.key);
-  ok(des2026.length >= 6, "Desember ≥ 6 kewajiban rutin", `dapet ${des2026.length}: ${keysDes.join(",")}`);
-  ok(keysDes.includes("lkpm-bulanan"), "LKPM bulanan (tgl 10) ada tiap bulan");
-  ok(!keysDes.includes("lkpm-kuartalan"), "Desember BUKAN bulan LKPM kuartalan");
+  // FIX Task 113 (BKPM 5/2024): LKPM kini semesteran (mikro/kecil, Jan+Jul) &
+  // triwulanan (menengah/besar, Jan/Apr/Jul/Okt) — Desember TANPA LKPM.
+  ok(des2026.length >= 5, "Desember ≥ 5 kewajiban rutin (tanpa LKPM)", `dapet ${des2026.length}: ${keysDes.join(",")}`);
+  ok(!keysDes.some((k) => k.startsWith("lkpm-")), "Desember TANPA LKPM (jadwal BKPM 5/2024)");
   ok(keysDes.includes("setor-pph-bulanan") && keysDes.includes("spt-masa-pph"), "PPh setor (10 HK) & SPT Masa (20 HK) ada");
   ok(keysDes.includes("spt-masa-ppn") && keysDes.includes("pph-final-umkm") && keysDes.includes("bpjs-kesehatan"), "PPN + PPh final 0,5% + BPJS ada");
   ok(des2026.every((i) => i.dueDate.getUTCMonth() === 11 && i.dueDate.getUTCFullYear() === 2026), "semua due date di bulan target");
@@ -65,17 +66,28 @@ async function main() {
   const b = buildMonthlyCalendar(2026, 11).map((i) => ({ k: i.key, d: i.dueDate.toISOString() }));
   ok(JSON.stringify(a) === JSON.stringify(b), "deterministik — dua panggilan hasil identik");
 
-  // Kuartalan Januari (kuartal ke-1 berakhir Des → lapor s.d. 10 Jan)
+  // FIX Task 113 (BKPM 5/2024): Januari = bulan ganda — LKPM triwulanan
+  // (menengah/besar, tgl 10) SEKALIGUS semesteran (mikro/kecil, tgl 20).
   const jan2027 = buildMonthlyCalendar(2027, 0);
-  ok(jan2027.some((i) => i.key === "lkpm-kuartalan"), "Januari = bulan LKPM kuartalan (mikro/kecil)");
-  ok(jan2027.find((i) => i.key === "lkpm-kuartalan")?.dueDate.getUTCDate() === 10, "LKPM kuartalan jatuh tgl 10");
+  const lkpmJan = jan2027.filter((i) => i.key === "lkpm-triwulanan" || i.key === "lkpm-semesteran");
+  ok(lkpmJan.length === 2, "Januari = LKPM triwulanan + semesteran sekaligus (BKPM 5/2024)", `dapet ${lkpmJan.map((i) => i.key).join(",")}`);
+  ok(jan2027.find((i) => i.key === "lkpm-triwulanan")?.dueDate.getUTCDate() === 10, "LKPM triwulanan jatuh tgl 10 (menengah/besar)");
+  ok(jan2027.find((i) => i.key === "lkpm-semesteran")?.dueDate.getUTCDate() === 20, "LKPM semesteran jatuh tgl 20 (mikro/kecil)");
   [3, 6, 9].forEach((m) => {
     const cal = buildMonthlyCalendar(2026, m);
-    ok(cal.some((i) => i.key === "lkpm-kuartalan"), `${MONTH_NAMES_ID[m]} = bulan LKPM kuartalan`);
+    ok(cal.some((i) => i.key === "lkpm-triwulanan"), `${MONTH_NAMES_ID[m]} = bulan LKPM triwulanan`);
   });
+  // Juli = bulan semesteran KEDUA (20 Juli, kegiatan Jan–Jun — BKPM 5/2024)
+  const jul2026 = buildMonthlyCalendar(2026, 6);
+  ok(jul2026.some((i) => i.key === "lkpm-semesteran" && i.dueDate.getUTCDate() === 20), "Juli = LKPM semesteran s.d. tgl 20");
+  ok(jul2026.some((i) => i.key === "lkpm-triwulanan"), "Juli juga LKPM triwulanan (bulan ganda kedua)");
   [1, 2, 4, 5, 7, 8, 10, 11].forEach((m) => {
     const cal = buildMonthlyCalendar(2026, m);
-    ok(!cal.some((i) => i.key === "lkpm-kuartalan"), `${MONTH_NAMES_ID[m]} TIDAK ada LKPM kuartalan`);
+    ok(!cal.some((i) => i.key === "lkpm-triwulanan"), `${MONTH_NAMES_ID[m]} TIDAK ada LKPM triwulanan`);
+  });
+  [1, 2, 3, 4, 5, 7, 8, 9, 10, 11].forEach((m) => {
+    const cal = buildMonthlyCalendar(2026, m);
+    ok(!cal.some((i) => i.key === "lkpm-semesteran"), `${MONTH_NAMES_ID[m]} TIDAK ada LKPM semesteran`);
   });
 
   // SPT Tahunan: Maret (OP 31 Mar) & April (badan 30 Apr)
@@ -84,7 +96,7 @@ async function main() {
   ok(!buildMonthlyCalendar(2027, 0).some((i) => i.key.startsWith("spt-tahunan")), "Januari tanpa SPT Tahunan");
   const apr2026 = buildMonthlyCalendar(2026, 3);
   ok(apr2026.some((i) => i.key === "spt-tahunan-badan" && i.dueDate.getUTCDate() === 30), "April: SPT Tahunan Badan s.d. 30 April");
-  ok(apr2026.some((i) => i.key === "lkpm-kuartalan"), "April juga LKPM kuartalan (2 tenggat besar bertemu)");
+  ok(apr2026.some((i) => i.key === "lkpm-triwulanan"), "April juga LKPM triwulanan (2 tenggat besar bertemu)");
 
   // Hari kerja: hasil Mon–Fri, rentang wajar, tetap di bulan yang sama
   for (const n of [10, 20]) {
@@ -106,9 +118,13 @@ async function main() {
   const msg = renderReminderWa(des2026, { name: "budi santoso", year: 2026, monthIdx: 11 });
   ok(msg.startsWith("Halo Kak Budi 👋"), "sapaan nama depan ter-kapitalisasi");
   ok(msg.includes("KALENDER KEPATUHAN DESEMBER 2026"), `judul bulan+tahun (${msg.split("\n")[2] ?? "-"})`);
-  ok(/\b6\b.*tenggat/.test(msg.split("\n")[2] ?? ""), "jumlah tenggat tercantum");
+  ok(new RegExp(`\\b${des2026.length}\\b.*tenggat`).test(msg.split("\n")[2] ?? ""), "jumlah tenggat tercantum");
   for (const it of des2026) ok(msg.includes(it.title), `item tercantum: ${it.title}`);
-  ok(msg.includes("PP 5/2021"), "dasar hukum LKPM tercantum");
+  // Dasar hukum LKPM (Peraturan BKPM 5/2024) — Desember tanpa LKPM, jadi
+  // uji pada kalender Januari (bulan ganda triwulanan + semesteran).
+  const msgJan = renderReminderWa(buildMonthlyCalendar(2027, 0), { name: "budi santoso", year: 2027, monthIdx: 0 });
+  ok(msgJan.includes("Peraturan BKPM 5/2024"), "dasar hukum LKPM (BKPM 5/2024) tercantum di kalender Januari");
+  ok(msg.includes("PP 5/2021") === false || buildMonthlyCalendar(2026, 11).some((i) => i.legalBasis.includes("PP 5/2021")), "basis PP 5/2021 hanya bila item LKPM hadir");
   ok(msg.includes("UU PDP") === false && msg.includes("PDP") === false, "tidak mengklaim PDP (bukan modulnya)");
   ok(msg.includes("/kepatuhan-pro"), "tautan KepatuhanPRO tercantum");
   ok(msg.includes('Balas "BERHENTI"'), "jalur berhenti (balas BERHENTI) dijanjikan jelas");

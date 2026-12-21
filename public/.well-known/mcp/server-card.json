@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "com.pusatperizinan/mcp",
   "title": "PusatPerizinan.com — Perizinan, Pajak & Penempatan PMI",
-  "description": "Server MCP read-only untuk data publik PusatPerizinan.com (konsultan perizinan usaha, perpajakan & penempatan pekerja migran Indonesia): informasi bisnis, katalog layanan + harga, detail layanan, kontak resmi, langkah proses, dan FAQ. Endpoint remote Streamable HTTP aktif di https://pusatperizinan.com/mcp (JSON-RPC 2.0, initialize/tools/list/tools/call), tanpa autentikasi, tanpa penulisan data.",
-  "version": "1.79.0",
+  "description": "Server MCP read-only untuk data publik PusatPerizinan.com (konsultan perizinan usaha, perpajakan & penempatan pekerja migran Indonesia): informasi bisnis, katalog layanan + harga, detail layanan, kontak resmi, langkah proses, FAQ, dan RADAR KEPATUHAN — prediksi kewajiban & izin berikutnya dari profil usaha (LKPM per BKPM 5/2024, SPT, PPh final 0,5%, BPJS, WLKP, tenggat halal, perpanjangan SLF/PIRT) secara deterministik. Endpoint remote Streamable HTTP aktif di https://pusatperizinan.com/mcp (JSON-RPC 2.0, initialize/tools/list/tools/call), tanpa autentikasi, tanpa penulisan data.",
+  "version": "1.80.0",
   "websiteUrl": "https://pusatperizinan.com",
   "repository": {
     "url": "https://github.com/gunaracorp/pusatperizinan",
@@ -13,7 +13,9 @@
     {
       "src": "https://pusatperizinan.com/logo-icon.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     }
   ],
   "remotes": [
@@ -31,7 +33,8 @@
         "get_service_details",
         "get_contact_information",
         "get_process_steps",
-        "get_frequently_asked_questions"
+        "get_frequently_asked_questions",
+        "predict_compliance_forecast"
       ]
     },
     "webMcp": {
@@ -43,14 +46,18 @@
         "get_service_details",
         "get_contact_information",
         "get_process_steps",
-        "get_frequently_asked_questions"
+        "get_frequently_asked_questions",
+        "predict_compliance_forecast"
       ]
     },
     "remoteMcp": {
       "available": true,
       "endpoint": "https://pusatperizinan.com/mcp",
       "transport": "streamable-http",
-      "protocolVersions": ["2025-06-18", "2025-03-26"],
+      "protocolVersions": [
+        "2025-06-18",
+        "2025-03-26"
+      ],
       "note": "POST JSON-RPC 2.0 (initialize · ping · tools/list · tools/call); GET/DELETE 405 (stateless tanpa stream SSE); rate limit per-IP; read-only."
     },
     "contentNegotiation": {
