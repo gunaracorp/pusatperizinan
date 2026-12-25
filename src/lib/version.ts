@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.81.0";
+export const APP_VERSION = "1.82.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Zona Hijau";
+export const RELEASE_NAME = "Perpustakaan";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-22";
+export const RELEASE_DATE = "2026-12-25";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.82.0",
+      date: "2026-12-25",
+      type: "minor",
+      name: "Perpustakaan",
+      taskId: "115",
+      highlights: [
+        "BATCH KONTEN UMKM — 7 artikel blog statis berbahasa Indonesia baru di src/lib/blog-content-plus.ts (tergabung ke BLOG_ARTICLES → URL /blog/<slug> otomatis SSG + masuk sitemap seksi blog, feed.xml, llms-full.txt): biaya pendirian PT 2026 (rincian PNBP PP 30/2026: tier ≤Rp25 jt Rp300 rb tetap · Rp25 jt–1 M Rp600 rb tetap, notaris estimasi Rp1–3 jt, PT Perorangan Rp0) · cara cek NIB perusahaan online + arti status · KBLI toko online/dropship (pemecahan kode e-commerce lama jadi kode 5-digit per komoditas di OSS-RBA) · PPh final UMKM 0,5% PP 55/2022 dgn contoh angka terhitung (OP: Rp500 jt pertama bebas; contoh omzet 600 jt = Rp500 rb; PT omzet 800 jt = Rp4 jt) · halal self declare UMK di SiHalal (kewajiban mamin UMK berlaku 17–18 Okt 2026, KK BPJPH 146/2025) · kapan wajib PKP (batas Rp4,8 M, PPN 12% dgn DPP 11/12 utk barang umum) · cara mengisi LKPM di OSS-RBA (mikro-kecil semesteran tgl 20, menengah-besar triwulanan tgl 10 — SATU hukum dengan mesin Radar v1.80.0, catatan penyesuaian tgl 15 disebut jujur sebagai 'perlu konfirmasi OSS')",
+        "ATURAN AKURASI KONTEN DITEGAKKAN: semua angka regulasi diverifikasi lewat pencarian sumber resmi/berita terkini sebelum ditulis; angka estimasi (honorarium notaris) ditandai eksplisit sebagai estimasi; kalender LKPM diselaraskan ke Peraturan BKPM 5/2024 yang dipakai engine compliance-forecast agar situs tidak kontradiksi dengan dirinya sendiri; semua artikel menjawab intent di paragraf pertama (pola featured snippet) + FAQ ber-skema + relatedArticles/relatedGuides saling menyambung (internal link 7-arah) + CTA #konsultasi.",
+        "Blog statis dari 1 artikel (EN) menjadi 8 artikel (7 baru berbahasa Indonesia menargetkan long-tail money-intent UMKM: 'biaya pendirian PT', 'cek NIB perusahaan', 'KBLI toko online', 'PPh final 0,5%', 'halal self declare', 'wajib PKP', 'LKPM') — +7 URL indeks baru, nol URL lama berubah.",
+      ],
+    },
     {
       version: "1.81.0",
       date: "2026-12-22",

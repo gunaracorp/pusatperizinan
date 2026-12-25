@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.81.0_Zona_Hijau-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-81-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.0_Perpustakaan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-106_(0.1.0_%E2%86%92_1.81.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-114_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.82.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-107_(0.1.0_%E2%86%92_1.82.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-115_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.83.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.81.0 — "Zona Hijau"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.0 — "Perpustakaan"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,7 +37,7 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.82.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.83.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
 > 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
@@ -412,6 +412,33 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-82-0"></a>
+
+## 📚 [1.82.0] — 2026-12-25 — 📚 "Perpustakaan — Batch Konten UMKM Blog" (Task 115)
+
+Permintaan owner (konteks: kunjungan masih sedikit): dorongan konten ber-SEO yang benar-benar menang long-tail. Blog statis hanya berisi 1 artikel (EN) — kini bertambah 7 artikel berbahasa Indonesia yang menjawab query ber-intent uang/keputusan tertinggi di niche ini, dengan angka regulasi yang diverifikasi sebelum ditulis. +7 URL baru; nol URL lama berubah.
+
+### ✨ Added
+- **7 artikel statis baru** — `src/lib/blog-content-plus.ts` (`EXTRA_ARTICLES` digabung ke `BLOG_ARTICLES` → otomatis SSG `/blog/<slug>` + masuk sitemap seksi blog, feed, llms-full):
+  1. `biaya-pendirian-pt-2026-rincian-lengkap` — PNBP PP 30/2026 (tier ≤Rp25 jt **Rp300 rb tetap** · Rp25 jt–1 M **Rp600 rb tetap** · modal besar naik signifikan — verifikasi lampiran), estimasi notaris Rp1–3 jt (ditandai eksplisit sebagai estimasi), PT Perorangan Rp0, biaya pasca-pendirian.
+  2. `cara-cek-nib-perusahaan-online` — verifikasi pihak ketiga via jalur resmi OSS-RBA, arti status NIB, membaca KBLI mitra, ciri dokumen patut dicurigai, checklist due diligence 15 menit.
+  3. `kbli-toko-online-dropship-online-shop` — pemecahan kode e-commerce lama jadi kode 5-digit per komoditas di OSS-RBA, alur ubah KBLI, KBLI 2020→2025, checklist legal seller.
+  4. `pph-final-umkm-05-persen-cara-hitung` — PP 55/2022: pembebasan Rp500 jt pertama (khusus orang pribadi), contoh terhitung mesin (OP omzet 600 jt → **Rp500 rb**; OP 4,8 M → **Rp21,5 jt**; PT 800 jt → **Rp4 jt**; PT 576 jt → **Rp2,88 jt**).
+  5. `halal-self-declare-umkm-sihalal` — kewajiban mamin UMK **17–18 Okt 2026** (sudah berlaku), KK BPJPH 146/2025, dokumen + alur SiHalal, sanksi UU JPH.
+  6. `kapan-wajib-jadi-pkp-umkm` — batas Rp4,8 M (PP 55/2022, sejak 1 Apr 2022), PPN 12% dengan DPP 11/12 untuk barang umum, alur pendaftaran DJP, analisis sebelum/sesudah PKP.
+  7. `cara-mengisi-lkpm-oss-rba` — mikro-kecil semesteran (tgl 20), menengah-besar triwulanan (tgl 10) per BKPM 5/2024 — **SATU hukum dengan mesin Radar v1.80.0**; klaim "tgl 15" dari sumber pihak ketiga disebut jujur sebagai hal yang perlu dikonfirmasi di OSS.
+- **Interkoneksi internal** — 7 artikel saling merekam via `relatedArticles` (semua valid) + `relatedGuides` ke pillar `/panduan` (nib, oss, pt, pajak, halal, kuliner) + CTA `#konsultasi`; setiap artikel menjawab intent di paragraf pertama (pola featured snippet).
+
+### Docs
+- Versioning 9 titik v1.82.0: `version.ts` (APP_VERSION 1.82.0 "Perpustakaan", RELEASES 106 → 107) · `package.json` + lockfile · `scripts/ver.json` regen ("107 rilis") · badge & ladder dokumen ini · WORKLOG Task 115 · STATE (versi + lokasi sandbox `repo-pusatperizinan`) · README (badge + rantai versi) · ROADMAP-99 footer · `sw.js` pp-v1.82.0 · `server-card.json` v1.82.0 · `llms.txt` (header v1.82.0 + hitungan artikel blog 13+ → 20+).
+
+### 🧪 QA
+- `npx tsc --noEmit` **0 error** (5 kandidat error awal — seksi bullets tanpa `paragraphs` — dilunasi dulu).
+- `npm run lint` (eslint .) **0 error 0 warning**.
+- Sanity data via tsx: **8 artikel / 8 slug unik**; semua `relatedArticles` artikel baru valid; 2 slug invalid bawaan artikel OSS EN lama (`panduan-nib-oss-rba`, `pma-vs-pt-lokal`) dibiarkan — aman karena difilter `getRelatedArticles` (dicatat untuk bersih-bersih berikutnya).
+- `npx tsx scripts/gen-ver-json.ts` — "ver.json OK — v1.82.0, 107 rilis".
 
 ---
 <a id="v1-81-0"></a>
@@ -2180,11 +2207,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (106)
+## 🪜 Tabel Lengkap Rilis (107)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | **🟢 AKTIF — versi berjalan** |
+| 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | **🟢 AKTIF — versi berjalan** |
+| 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | ✅ Rilis |
 | 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | ✅ Rilis |
 | 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | ✅ Rilis |
 | 103 | **[1.78.0](#v1-78-0)** | 2026-12-22 | minor | Magnet — E-Book Lead Magnet Utama & Notifikasi Klien Otomatis | Task 111 | ✅ Rilis |

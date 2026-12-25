@@ -2,6 +2,8 @@
 // PUSATPERIZINAN.COM — Blog Engine: Artikel Panduan Mendalam
 // ============================================================
 
+import { EXTRA_ARTICLES } from "./blog-content-plus";
+
 export type BlogCategory =
   | "Panduan"
   | "Biaya & Modal"
@@ -159,7 +161,8 @@ const EXISTING_ARTICLES: BlogArticle[] = [
 ];
 export const BLOG_ARTICLES: BlogArticle[] = [
   OSS_PASSWORD_GUIDE,
-  ...EXISTING_ARTICLES
+  ...EXISTING_ARTICLES,
+  ...EXTRA_ARTICLES
 ];
 
 export function getArticle(slug: string): BlogArticle | undefined {

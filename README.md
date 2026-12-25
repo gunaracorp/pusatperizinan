@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.81.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.82.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-38-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -101,7 +101,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.81.0 ("Zona Hijau": seluruh insight PageSpeed Insights beranda mobile yang bisa dilunasi dari kode — **render-blocking CSS dilunasi** via `inlineCss` kembali `true` sesuai rencana fallback v1.79.0 + diet CSS 29 komponen ui mati via `@source not` (gzip CSS 33,2→27,5 KB; latensi jalur kritis 2.244 ms & *LCP element render delay* 1.830 ms hilang bersama chain-nya); **kontras WCAG AA semua elemen yang ditandai PSI** (token `--primary` 0.52→0.50 = rasio 5,28; `--muted-foreground` 0.5→0.45 = 7,29; tiga `p.text-muted-foreground/85` → penuh; `text-emerald-600`→700 ×5; 9 tombol WhatsApp `#25D366`→`#0B7A3B` = 1,98→5,44 — dihitung mesin `scripts/contrast-lab.mjs`); **link identik "Pesan Sekarang" ×4 ber-aria-label unik**; `productionBrowserSourceMaps: true`; preconnect GTM/Clarity mati → dns-prefetch. Riwayat detail v1.80.0 "Radar" (langkah 89 mesin Radar Kepatuhan tiga kanal): [CHANGELOG §1.81.0](./CHANGELOG.md).
+- **Versi aplikasi:** 1.82.0 ("Perpustakaan": batch konten SEO — 7 artikel blog statis berbahasa Indonesia baru di `src/lib/blog-content-plus.ts` yang menargetkan long-tail intent UMKM dengan angka regulasi terverifikasi (PNBP PP 30/2026, PPh final 0,5% PP 55/2022, kewajiban halal UMK 17 Okt 2026, kalender LKPM BKPM 5/2024, batas PKP Rp4,8 M, kode e-commerce 5-digit OSS-RBA); blog statis 1 → 8 artikel, +7 URL baru, nol URL lama berubah. Riwayat detail v1.81.0 "Zona Hijau" (PSI Perfect Push & kontras AA): [CHANGELOG §1.81.0](./CHANGELOG.md).
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.
