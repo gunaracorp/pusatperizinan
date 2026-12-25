@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.82.2";
+export const APP_VERSION = "1.83.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Lancah";
+export const RELEASE_NAME = "Semesta ISO";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-25";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.83.0",
+      date: "2026-12-25",
+      type: "minor",
+      name: "Semesta ISO",
+      taskId: "118",
+      highlights: [
+        "8 halaman jenis ISO baru katalog-v5 (kode PP-0510–0517, folder k3-iso-sistem-manajemen): Sertifikasi ISO 21001 Manajemen Lembaga Pendidikan · ISO 28000 Keamanan Rantai Pasok · ISO 41001 Manajemen Fasilitas · ISO 20121 Keberlanjutan Acara · Penerapan ISO 31000 Manajemen Risiko · Penerapan ISO 26000 Tanggung Jawab Sosial · Penerapan ISO 10002 Penanganan Keluhan Pelanggan · Sertifikasi ISO/IEC 42001 Manajemen AI — pola “Sertifikasi” utk standar persyaratan & “Penerapan” utk standar pedoman agar tidak salah klaim sertifikasi; katalog v5 2.306 → 2.315 URL (sitemap layanan-v5, hub kategori/lokasi, mega-menu & footer ikut otomatis via KATALOG_V5_INDEX).",
+        "1 halaman nasional PT Perorangan (/layanan/pt-perorangan, kode PP-0509, 2.095 kata) — NIB berlaku sebagai akta pendirian, anggaran dasar & bukti legalisasi, tanpa akta notaris (UU Cipta Kerja & PP 8/2021, OSS-RBA + ACL Kemenkumham); melengkapi 38 halaman provinsi & /jasa-pendirian-pt-perorangan yang sudah ada.",
+        "Materi distribusi SEO: 2.000 tagar (public/tags/pt-perorangan-1000-tagar.{txt,json} & sertifikasi-iso-1000-tagar.{txt,json}, pola sertifikasi-ppiu, 1.000 tagar unik per file, WA resmi 6281269999910) + llms.txt seksi baru “PT Perorangan & Sertifikasi ISO — referensi utama” (22 jenis ISO + halaman nasional + tagar) untuk answer-engine/AI.",
+      ],
+    },
     {
       version: "1.82.2",
       date: "2026-12-25",

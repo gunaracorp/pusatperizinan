@@ -1705,3 +1705,22 @@ Work Log:
 Stage Summary:
 - v1.82.2 "Lancah" — dua kontributor TBT terbesar beranda keluar dari jalur muat awal (0 di chunk eager, terverifikasi build) dan elemen LCP statis; ekspektasi jujur: TBT turun signifikan → skor PSI mobile naik ke 90+; angka final tetap diukur owner lewat PSI pasca-deploy (variance lab ±5 poin).
 - Deploy: push ≠ live — owner redeploy Hostinger, lalu re-ukur PSI mobile beranda; sisa insight unscored/terdokumentasi di atas.
+
+
+---
+
+Task ID: 118
+Agent: Z.ai Code (main agent)
+Task: Permintaan owner — produk ISO (semua jenis) & PT Perorangan dimaksimalkan SEO-nya sehingga situs menjadi referensi utama pencarian (Google + mesin AI), lengkap dengan tagar 1.000 per produk; hasil di-push ke GitHub.
+
+Work Log:
+- 8 halaman jenis ISO baru katalog-v5 (folder k3-iso-sistem-manajemen, kode PP-0510–0517): Sertifikasi ISO 21001 Manajemen Lembaga Pendidikan · ISO 28000 Keamanan Rantai Pasok · ISO 41001 Manajemen Fasilitas · ISO 20121 Keberlanjutan Acara · Penerapan ISO 31000 Manajemen Risiko · Penerapan ISO 26000 Tanggung Jawab Sosial · Penerapan ISO 10002 Penanganan Keluhan Pelanggan · Sertifikasi ISO/IEC 42001 Manajemen AI — pola "Sertifikasi" untuk standar persyaratan dan "Penerapan" untuk standar pedoman (31000/26000/10002) agar tidak salah klaim sertifikasi; katalog v5 2.306 → 2.315.
+- 1 halaman nasional PT Perorangan (/layanan/pt-perorangan, kode PP-0509, 2.095 kata): NIB = akta pendirian + anggaran dasar + bukti legalisasi, tanpa akta notaris (UU Cipta Kerja & PP 8/2021, OSS-RBA + ACL Kemenkumham), perbandingan vs PT/CV, syarat, alur, harga Rp693.000, 9 FAQ — melengkapi /jasa-pendirian-pt-perorangan + 38 halaman provinsi.
+- Sitemap (seksi layanan-v5), hub kategori/lokasi, mega-menu & footer otomatis via KATALOG_V5_INDEX — tanpa perubahan kode renderer.
+- Tagar: public/tags/pt-perorangan-1000-tagar.{txt,json} & sertifikasi-iso-1000-tagar.{txt,json} — 1.000 tagar unik per file (pola sertifikasi-ppiu-1000-tagar), kombinasi layanan × modifikasi × 38 provinsi × 50 kota, WhatsApp resmi 6281269999910.
+- llms.txt: header rilis + seksi baru "PT Perorangan & Sertifikasi ISO — referensi utama" (22 jenis ISO + halaman nasional + file tagar) untuk answer-engine/AI discovery.
+- Verifikasi: skema 9 JSON identik referensi ISO 9001 (28 kunci, 13 seksi, 9 FAQ, related valid), slug & kode unik (2.315/2.315), index total 2.315; build sandbox BUILD-EXIT:0 (PP_PRERENDER_LIMIT=120 PP_SKIP_DISK_GUARD=1).
+
+Stage Summary:
+- v1.83.0 "Semesta ISO" — pencarian "pt perorangan" dan "ISO <jenis apa pun>" kini punya halaman tujuan kuat di situs (22 jenis ISO × nasional + 38 provinsi) plus materi distribusi 2.000 tagar untuk kampanye sosial & AI answer engines.
+- Catatan deploy: push ≠ live — owner redeploy dari panel hosting; setelah live: daftarkan 9 URL baru ke GSC (URL Inspection) dan jalankan npm run seo:ping untuk rotasi ping sitemap.

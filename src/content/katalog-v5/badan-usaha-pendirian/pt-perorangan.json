@@ -1,0 +1,584 @@
+{
+ "kode": "PP-0509",
+ "slug": "pt-perorangan",
+ "folder": "badan-usaha-pendirian",
+ "kategori": "Badan Usaha & Pendirian",
+ "title": "Pendirian PT Perorangan 2026 Online | pusatperizinan.com",
+ "name": "Pendirian PT Perorangan (Perseroan Perorangan)",
+ "h1": "Jasa Pendirian PT Perorangan Online 2026 - Resmi, Cepat & Bergaransi",
+ "kicker": "Layanan Perizinan 2026",
+ "val": "PT Perorangan dibuat langsung via OSS-RBA tanpa akta notaris: kami pimpin dari pemilihan KBLI, pengecekan nama, sampai NIB dan NPWP badan terbit di tangan Anda.",
+ "badges": [
+  "Terdaftar Resmi",
+  "Melayani Seluruh Indonesia",
+  "Tanpa Akta Notaris"
+ ],
+ "stats": [
+  {
+   "t": "NIB Berlaku sebagai Legalitas",
+   "d": "Untuk PT Perorangan, NIB sekaligus menjadi akta pendirian, anggaran dasar, dan bukti legalisasi badan usaha."
+  },
+  {
+   "t": "Proses Daring & Cepat",
+   "d": "Pengajuan online via OSS-RBA; NIB bisa terbit 1-3 hari kerja setelah data pemohon lengkap dan benar."
+  },
+  {
+   "t": "Melayani Seluruh Indonesia",
+   "d": "Seluruh 38 provinsi dilayani daring, mulai dari pemilihan KBLI sampai izin turunan bila diperlukan."
+  }
+ ],
+ "metaDesc": "Pendirian PT Perorangan (Perseroan Perorangan) 2026 — syarat, biaya, dan pendampingan NIB-OSS hingga terbit oleh pusatperizinan.com. Harga mulai Rp693.000.",
+ "serviceType": "Pendirian dan legalitas badan usaha",
+ "areaServed": [
+  "Indonesia"
+ ],
+ "provinsi": null,
+ "price": 693000,
+ "priceOld": 770000,
+ "hematPct": 10,
+ "priceBasis": "Sekali bayar per pengurusan",
+ "termasuk": [
+  "Konsultasi awal & pemetaan KBLI kegiatan usaha",
+  "Penyiapan dan pemeriksaan data & dokumen pemohon",
+  "Pengecekan nama perseroan & pengajuan NIB via OSS-RBA",
+  "Pendampingan data perseroan pada sistem ACL Kemenkumham",
+  "Pengurusan NPWP badan & fasilitas kepatuhan dasar",
+  "Pendampingan izin turunan sesuai KBLI (bila diperlukan)"
+ ],
+ "terpisah": [
+  "PNBP/retribusi instansi untuk izin tertentu (NIB sendiri tidak dikenakan PNBP)",
+  "Biaya alamat usaha/virtual office bila belum punya",
+  "Izin spesifik tertentu di luar lingkup NIB",
+  "Biaya pembukaan rekening bank badan usaha",
+  "Layanan kepatuhan lanjutan (pelaporan pajak & LKPM bulanan)"
+ ],
+ "disclaimers": [
+  "Harga berlaku untuk pengurusan dengan dokumen standar. Perubahan lingkup dibicarakan terlebih dahulu sebelum tagihan apa pun dikeluarkan."
+ ],
+ "sections": [
+  {
+   "id": "tentang",
+   "h2": "Apa Itu PT Perorangan (Perseroan Perorangan)?",
+   "lead": null,
+   "paras": [
+    "PT Perorangan — dalam regulasi disebut perseroan perorangan — adalah bentuk badan usaha yang diperkenalkan UU Cipta Kerja untuk pelaku usaha individu. Bentuk ini menggantikan urusan legalitas yang dulu harus dilakukan lewat pendirian PT biasa atau CV: badan usaha berbadan hukum, tetapi cukup didirikan satu orang WNI.",
+    "Kabar baiknya untuk UMKM: perseroan perorangan didirikan TANPA akta notaris. Pengajuan dilakukan daring via OSS-RBA, dan NIB yang terbit sekaligus berlaku sebagai akta pendirian, anggaran dasar, dan bukti legalisasi badan usaha. Data perseroan tercatat pada sistem administrasi hukum umum (ACL) Kemenkumham, sehingga status badan hukumnya sah dan dapat dicek.",
+    "Nilai strategisnya ada pada tanggung jawab terbatas: selama pemisahan kekayaan pribadi dan perusahaan dilakukan dan dicatat benar, tanggung jawab pemilik terhadap hutang usaha terbatas pada modal yang disetor. Ditambah NPWP badan dan kemudahan mengurus izin turunan, PT Perorangan menjadi pintu masuk termurah ke dunia badan usaha formal."
+   ],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "untuk-siapa",
+   "h2": "Untuk Siapa & Kapan PT Perorangan Dibutuhkan?",
+   "lead": "Profil pelaku usaha yang paling cocok dengan bentuk badan usaha ini:",
+   "paras": [
+    "Mendapat badan hukum tanpa biaya akta notaris seperti PT umum.",
+    "Legalitas badan usaha membuat akun bisnis & kemitraan lebih mudah.",
+    "Kepercayaan klien korporat naik dengan invoice atas nama badan usaha.",
+    "NPWP badan & rekening badan usaha siap untuk pembukuan rapi.",
+    "Perseroan perorangan dapat mengambil bagian pengadaan tertentu.",
+    "Tanggung jawab terbatas selama pemisahan keuangan dilakukan benar.",
+    "Rekening atas nama perseroan memisahkan uang usaha & pribadi.",
+    "Legalitas badan hukum mempermudah penilaian pembiayaan usaha.",
+    "Alur konversi UD → PT Perorangan dipandu sampai selesai."
+   ],
+   "cards": [
+    {
+     "t": "UMKM yang naik kelas dari UD",
+     "d": "Mendapat badan hukum tanpa biaya akta notaris seperti PT umum."
+    },
+    {
+     "t": "Penjual marketplace & toko online",
+     "d": "Legalitas badan usaha membuat akun bisnis & kemitraan lebih mudah."
+    },
+    {
+     "t": "Freelancer & konsultan profesional",
+     "d": "Kepercayaan klien korporat naik dengan invoice atas nama badan usaha."
+    },
+    {
+     "t": "Usaha rumahan yang sedang ekspansi",
+     "d": "NPWP badan & rekening badan usaha siap untuk pembukuan rapi."
+    },
+    {
+     "t": "Pelaku usaha yang butuh tender kecil",
+     "d": "Perseroan perorangan dapat mengambil bagian pengadaan tertentu."
+    },
+    {
+     "t": "Pemilik tunggal yang takut hutang pribadi",
+     "d": "Tanggung jawab terbatas selama pemisahan keuangan dilakukan benar."
+    },
+    {
+     "t": "Yang butuh akun bank atas nama badan",
+     "d": "Rekening atas nama perseroan memisahkan uang usaha & pribadi."
+    },
+    {
+     "t": "Yang akan mengajukan pembiayaan",
+     "d": "Legalitas badan hukum mempermudah penilaian pembiayaan usaha."
+    },
+    {
+     "t": "Pemilik UD yang akan konversi bentuk",
+     "d": "Alur konversi UD → PT Perorangan dipandu sampai selesai."
+    }
+   ],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "regulasi",
+   "h2": "Dasar Regulasi & Instansi Terkait",
+   "lead": "Pengurusan pendirian PT Perorangan berjalan pada jalur daring. Peta pihak yang terlibat sebagai berikut:",
+   "paras": [
+    "Pendirian perseroan perorangan dilakukan daring via OSS-RBA; peran kami adalah menata data, memilih KBLI yang tepat, dan mendampingi seluruh proses sampai NIB dan NPWP badan terbit — bukan menerbitkan dokumen.",
+    "Catatan penting: halaman ini menggambarkan alur secara umum tanpa mengutip nomor peraturan. Bentuk pasti kewajiban Anda selalu dikonfirmasi pada konsultasi awal agar pengajuan memakai jalur yang benar."
+   ],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [
+    "OSS-RBA (pengajuan NIB daring)",
+    "Kemenkumham — ACL (administrasi hukum umum)",
+    "KPP Pajak (NPWP badan)",
+    "UU Cipta Kerja (kerangka perseroan perorangan)",
+    "PP 8/2021 (ketentuan pendirian & pemisahan kekayaan)",
+    "Instansi terkait untuk izin turunan sesuai KBLI"
+   ],
+   "list": []
+  },
+  {
+   "id": "kbli",
+   "h2": "Panduan Memilih KBLI untuk PT Perorangan",
+   "lead": null,
+   "paras": [
+    "Pemilihan KBLI adalah jantung pendirian: profil risiko KBLI menentukan izin turunan yang menyertai NIB. Mayoritas usaha mikro-kecil berisiko rendah cukup NIB; KBLI bertingkat risiko menengah-tinggi menambah persyaratan. Kami petakan keduanya saat konsultasi awal."
+   ],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "syarat",
+   "h2": "Syarat & Dokumen Pendirian PT Perorangan",
+   "lead": "Checklist berikut adalah dasar pengurusan. Versi personal yang menyesuaikan profil Anda dikirim pada konsultasi awal.",
+   "paras": [],
+   "cards": [],
+   "steps": [],
+   "table": {
+    "head": [
+     "Dokumen",
+     "Keterangan",
+     "Pemilik Dokumen"
+    ],
+    "rows": [
+     [
+      "KTP & NPWP pemilik",
+      "Identitas WNI tunggal pendiri perseroan",
+      "Pemohon"
+     ],
+     [
+      "Email & nomor HP aktif",
+      "Untuk akun OSS-RBA dan notifikasi status",
+      "Pemohon"
+     ],
+     [
+      "Alamat usaha",
+      "Alamat kantor/domisili usaha yang dapat dilacak",
+      "Pemohon"
+     ],
+     [
+      "Deskripsi kegiatan usaha",
+      "Dasar pemilihan KBLI yang tepat",
+      "Pemohon"
+     ],
+     [
+      "Bukti pemisahan keuangan (rencana)",
+      "Dasar tanggung jawab terbatas pemilik",
+      "Pemohon"
+     ],
+     [
+      "Peta KBLI & rencana izin (kami susun)",
+      "Pemilihan KBLI dan izin turunan yang diperlukan",
+      "Tim"
+     ],
+     [
+      "Berkas pengajuan OSS (kami susun)",
+      "Data perseroan disusun dan diajukan via OSS-RBA",
+      "Tim"
+     ]
+    ]
+   },
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "alur",
+   "h2": "Alur Proses Pendirian PT Perorangan",
+   "lead": "Rencana kerja pendirian kami susun sebagai rangkaian langkah berurutan dengan estimasi per tahapan:",
+   "paras": [],
+   "cards": [],
+   "steps": [
+    {
+     "t": "Konsultasi awal & pemetaan KBLI",
+     "d": "Kegiatan usaha dipetakan ke KBLI dan tingkat risikonya.",
+     "tags": [
+      "Pelaku: Klien + Konsultan",
+      "Estimasi: 1 hari kerja"
+     ]
+    },
+    {
+     "t": "Penyiapan data & dokumen",
+     "d": "KTP, NPWP, alamat, dan deskripsi usaha diperiksa.",
+     "tags": [
+      "Pelaku: Klien + Konsultan",
+      "Estimasi: 1 hari kerja"
+     ]
+    },
+    {
+     "t": "Pengecekan nama perseroan",
+     "d": "Nama usaha disiapkan agar tidak bertabrakan.",
+     "tags": [
+      "Pelaku: Klien + Konsultan",
+      "Estimasi: 1 hari kerja"
+     ]
+    },
+    {
+     "t": "Pengajuan NIB via OSS-RBA",
+     "d": "Data perseroan diajukan; akta otomatis tercatat di ACL.",
+     "tags": [
+      "Pelaku: Tim",
+      "Estimasi: 1-2 hari kerja"
+     ]
+    },
+    {
+     "t": "NIB & NPWP badan terbit",
+     "d": "NIB diterbitkan dan NPWP badan diaktifkan.",
+     "tags": [
+      "Pelaku: Lembaga/OSS",
+      "Estimasi: 1 hari kerja"
+     ]
+    },
+    {
+     "t": "Izin turunan sesuai KBLI",
+     "d": "Izin spesifik diurus bila KBLI Anda memerlukan.",
+     "tags": [
+      "Pelaku: Tim",
+      "Estimasi: sesuai izin"
+     ]
+    },
+    {
+     "t": "Serah terima & panduan kepatuhan",
+     "d": "Dokumen diserahkan beserta panduan pelaporan bulanan.",
+     "tags": [
+      "Pelaku: Tim",
+      "Estimasi: 1 hari kerja"
+     ]
+    }
+   ],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "deliverables",
+   "h2": "Yang Anda Terima",
+   "lead": "Setiap layanan pendirian PT Perorangan diakhiri serah terima berkas berikut:",
+   "paras": [
+    "Identitas usaha sekaligus akta pendirian & anggaran dasar.",
+    "Pajak badan terpisah dari pajak pribadi Anda.",
+    "Status badan hukum sah dan dapat dicek.",
+    "Izin spesifik yang perlu diurus jelas sejak awal.",
+    "Kewajiban bulanan yang perlu dijaga tercantum rapi.",
+    "Pertanyaan lanjutan dijawab tim yang sama."
+   ],
+   "cards": [
+    {
+     "t": "NIB (Nomor Induk Berusaha)",
+     "d": "Identitas usaha sekaligus akta pendirian & anggaran dasar."
+    },
+    {
+     "t": "NPWP badan",
+     "d": "Pajak badan terpisah dari pajak pribadi Anda."
+    },
+    {
+     "t": "Data perseroan tercatat ACL",
+     "d": "Status badan hukum sah dan dapat dicek."
+    },
+    {
+     "t": "Peta KBLI & izin turunan",
+     "d": "Izin spesifik yang perlu diurus jelas sejak awal."
+    },
+    {
+     "t": "Panduan kepatuhan pertama",
+     "d": "Kewajiban bulanan yang perlu dijaga tercantum rapi."
+    },
+    {
+     "t": "Pendampingan pasca-terbit",
+     "d": "Pertanyaan lanjutan dijawab tim yang sama."
+    }
+   ],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "harga",
+   "h2": "Harga & Biaya Jasa Pendirian PT Perorangan 2026",
+   "lead": "Biaya layanan pendirian PT Perorangan adalah nilai pendampingan profesional; komponen pihak ketiga transparan dan dijelaskan di bawah.",
+   "paras": [
+    "Disclaimer harga: tarif di halaman ini adalah jasa profesional pendampingan. PNBP/retribusi instansi, biaya notaris, pengujian laboratorium, dan layanan pihak ketiga dikenakan terpisah kecuali dinyatakan lain pada lingkup layanan.",
+    "Disclaimer regulasi: ketentuan perizinan dapat berubah sewaktu-waktu mengikuti kebijakan instansi. Konfirmasi kondisi terkini melalui konsultasi awal sebelum mengambil keputusan."
+   ],
+   "cards": [],
+   "steps": [],
+   "table": {
+    "head": [
+     "Komponen",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Konsultasi awal & pemetaan KBLI kegiatan usaha",
+      "Termasuk"
+     ],
+     [
+      "Penyiapan dan pemeriksaan data & dokumen pemohon",
+      "Termasuk"
+     ],
+     [
+      "Pengecekan nama perseroan & pengajuan NIB via OSS-RBA",
+      "Termasuk"
+     ],
+     [
+      "Pendampingan data perseroan pada sistem ACL Kemenkumham",
+      "Termasuk"
+     ],
+     [
+      "Pengurusan NPWP badan & fasilitas kepatuhan dasar",
+      "Termasuk"
+     ],
+     [
+      "Pendampingan izin turunan sesuai KBLI (bila diperlukan)",
+      "Termasuk"
+     ],
+     [
+      "PNBP/retribusi instansi untuk izin tertentu (NIB sendiri tidak dikenakan PNBP)",
+      "Terpisah"
+     ],
+     [
+      "Biaya alamat usaha/virtual office bila belum punya",
+      "Terpisah"
+     ],
+     [
+      "Izin spesifik tertentu di luar lingkup NIB",
+      "Terpisah"
+     ],
+     [
+      "Biaya pembukaan rekening bank badan usaha",
+      "Terpisah"
+     ],
+     [
+      "Layanan kepatuhan lanjutan (pelaporan pajak & LKPM bulanan)",
+      "Terpisah"
+     ]
+    ]
+   },
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "estimasi",
+   "h2": "Estimasi Waktu & Jaminan Proses",
+   "lead": "Estimasi durasi pendirian PT Perorangan: 1-3 hari kerja sejak data pemohon lengkap. Faktor yang memengaruhi kecepatan:",
+   "paras": [
+    "Keputusan penerbitan NIB berada pada sistem OSS. Yang kami jamin adalah proses: data dan pemilihan KBLI disusun benar, pengajuan tepat jalur, dan catatan administratif diperbaiki cepat bila ada."
+   ],
+   "cards": [
+    {
+     "t": "Jaminan Proses Layanan",
+     "d": ""
+    },
+    {
+     "t": "Batas Jaminan",
+     "d": "Keputusan penerbitan NIB berada pada sistem OSS. Yang kami jamin adalah proses: data dan pemilihan KBLI disusun benar, pengajuan tepat jalur, dan catatan administratif diperbaiki cepat bila ada."
+    }
+   ],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "keunggulan",
+   "h2": "Kenapa Memilih PusatPerizinan.com",
+   "lead": "Enam standar kerja yang kami pegang di setiap layanan:",
+   "paras": [
+    "Bicara langsung dengan tim perizinan sebelum memutuskan apa pun, tanpa biaya.",
+    "Anda tahu persis berkas apa yang harus disiapkan sejak hari pertama.",
+    "Dokumen usaha hanya dipakai untuk pengurusan Anda, tidak dibagikan.",
+    "Dipandu sampai dokumen terbit, termasuk revisi bila ada catatan administrasi.",
+    "Ketentuan perizinan terus dipantau agar pengajuan memakai jalur yang benar.",
+    "Status setiap tahapan dikirim kepada Anda tanpa perlu mengejar sendiri."
+   ],
+   "cards": [
+    {
+     "t": "Konsultasi Awal Gratis",
+     "d": "Bicara langsung dengan tim perizinan sebelum memutuskan apa pun, tanpa biaya."
+    },
+    {
+     "t": "Checklist Dokumen Jelas",
+     "d": "Anda tahu persis berkas apa yang harus disiapkan sejak hari pertama."
+    },
+    {
+     "t": "Data Dijaga Kerahasiaannya",
+     "d": "Dokumen usaha hanya dipakai untuk pengurusan Anda, tidak dibagikan."
+    },
+    {
+     "t": "Pendampingan Hingga Tuntas",
+     "d": "Dipandu sampai dokumen terbit, termasuk revisi bila ada catatan administrasi."
+    },
+    {
+     "t": "Pemahaman Regulasi Terkini",
+     "d": "Ketentuan perizinan terus dipantau agar pengajuan memakai jalur yang benar."
+    },
+    {
+     "t": "Laporan Progres Berkala",
+     "d": "Status setiap tahapan dikirim kepada Anda tanpa perlu mengejar sendiri."
+    }
+   ],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "faq",
+   "h2": "FAQ Pendirian PT Perorangan",
+   "lead": "Pertanyaan yang paling sering kami terima tentang pendirian PT Perorangan:",
+   "paras": [
+    "Berapa biaya pendirian PT Perorangan?",
+    "Bagaimana jika pengajuan saya ditolak atau diberi catatan?",
+    "Bagaimana cara mulai mengurus layanan ini hari ini?",
+    "Apa bedanya PT Perorangan dengan PT biasa?",
+    "Apa bedanya PT Perorangan dengan CV?",
+    "Apakah benar tanpa akta notaris?",
+    "Apakah bisa dua pemilik atau lebih?",
+    "Bisakah nanti dikonversi ke PT biasa?",
+    "Setelah NIB terbit, apa lagi yang harus diurus?"
+   ],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  },
+  {
+   "id": "cta",
+   "h2": "Mulai Pendirian PT Perorangan Hari Ini",
+   "lead": null,
+   "paras": [
+    "Legalitas badan hukum untuk satu orang — tanpa akta notaris, dipandu dari pemilihan KBLI sampai NIB terbit. Konsultasi gratis di halaman ini."
+   ],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": [
+    "Konsultasi awal gratis lewat WhatsApp: ceritakan kebutuhan Anda.",
+    "Kirim dokumen dasar; kami susun checklist dan berkas pengajuan.",
+    "Kami ajukan dan pantau statusnya, Anda menerima laporan progres."
+   ]
+  },
+  {
+   "id": "terkait",
+   "h2": "Layanan Terkait & Jangkauan Wilayah",
+   "lead": "Layanan jangkauan nasional: tim kami mendampingi pelaku usaha di 38 provinsi Indonesia, dari Aceh sampai Papua, dengan proses daring sehingga lokasi kantor Anda bukan penghalang.",
+   "paras": [],
+   "cards": [],
+   "steps": [],
+   "table": null,
+   "chips": [],
+   "list": []
+  }
+ ],
+ "faq": [
+  {
+   "q": "Berapa biaya pendirian PT Perorangan?",
+   "a": "Pendampingan layanan ini bernilai Rp693.000; PNBP/retribusi instansi untuk izin tertentu dikenakan terpisah sesuai kebutuhan pengurusan Anda — NIB sendiri tidak dikenakan PNBP."
+  },
+  {
+   "q": "Bagaimana jika pengajuan saya ditolak atau diberi catatan?",
+   "a": "Kami menganalisis catatan instansi, memperbaiki berkas pada titik kesalahannya, lalu mengajukan ulang tanpa biaya tambahan sepanjang penolakan bersifat administratif."
+  },
+  {
+   "q": "Bagaimana cara mulai mengurus layanan ini hari ini?",
+   "a": "Klik tombol konsultasi WhatsApp di halaman ini, ceritakan kebutuhan Anda secara singkat, dan tim kami mengirim checklist serta estimasi jalur pada hari yang sama."
+  },
+  {
+   "q": "Apa bedanya PT Perorangan dengan PT biasa?",
+   "a": "PT biasa didirikan minimal dua orang dengan akta notaris dan proses kemenkumham; PT Perorangan cukup satu pemilik WNI, tanpa akta notaris — NIB langsung menjadi akta pendirian, anggaran dasar, dan bukti legalisasi. Modal disetor ditentukan pemilik, tanpa ketentuan modal minimum kuorum seperti PT umum."
+  },
+  {
+   "q": "Apa bedanya PT Perorangan dengan CV?",
+   "a": "CV adalah persekutuan dengan tanggung jawab pemilik tidak terbatas; PT Perorangan berbadan hukum dengan tanggung jawab terbatas selama pemisahan keuangan pribadi dan perusahaan dilakukan dan dicatat benar."
+  },
+  {
+   "q": "Apakah benar tanpa akta notaris?",
+   "a": "Ya. Pendirian perseroan perorangan dilakukan daring via OSS-RBA; NIB berlaku sebagai akta pendirian dan anggaran dasar, dan data perseroan tercatat pada sistem ACL Kemenkumham."
+  },
+  {
+   "q": "Apakah bisa dua pemilik atau lebih?",
+   "a": "Tidak. Perseroan perorangan hanya untuk satu pemilik WNI. Jika rencananya berdua atau lebih, jalurnya PT biasa atau CV — kami bantu pilih bentuk yang paling cocok saat konsultasi."
+  },
+  {
+   "q": "Bisakah nanti dikonversi ke PT biasa?",
+   "a": "Bisa. Ketika usaha tumbuh dan Anda menambah pemilik atau investor, perseroan perorangan dapat dikonversi ke PT — kami layani alur konversinya juga."
+  },
+  {
+   "q": "Setelah NIB terbit, apa lagi yang harus diurus?",
+   "a": "NPWP badan diaktifkan, izin turunan diurus bila KBLI memerlukan, dan kewajiban rutin seperti pelaporan pajak (PPh final 0,5% untuk omzet di bawah Rp4,8 miliar/tahun) serta LKPM per ketentuan BKPM — semuanya kami pandu."
+  }
+ ],
+ "related": [
+  {
+   "t": "Pendirian PT Perorangan di DKI Jakarta",
+   "u": "/layanan/pt-perorangan-dki-jakarta",
+   "tag": "Se-kategori"
+  },
+  {
+   "t": "Pendirian PT Perorangan di Jawa Barat",
+   "u": "/layanan/pt-perorangan-jawa-barat",
+   "tag": "Se-kategori"
+  },
+  {
+   "t": "Pendirian PT Perorangan di Jawa Timur",
+   "u": "/layanan/pt-perorangan-jawa-timur",
+   "tag": "Se-kategori"
+  },
+  {
+   "t": "Pendirian PT Perorangan di Banten",
+   "u": "/layanan/pt-perorangan-banten",
+   "tag": "Se-kategori"
+  },
+  {
+   "t": "Jasa Pendirian PT Perorangan (halaman utama layanan)",
+   "u": "/jasa-pendirian-pt-perorangan",
+   "tag": "Layanan utama"
+  },
+  {
+   "t": "Katalog layanan Badan Usaha & Pendirian",
+   "u": "/katalog",
+   "tag": "Hub kategori"
+  }
+ ],
+ "regionNote": "Layanan jangkauan nasional: tim kami mendampingi pelaku usaha di 38 provinsi Indonesia, dari Aceh sampai Papua, dengan proses daring sehingga lokasi kantor Anda bukan penghalang.",
+ "assumptions": "kode=nasional-badan-usaha; folder=kategori-slug; basis-tagihan=sekali-bayar-per-pengurusan; durasi=estimasi-internal; WA=wa.me/6281269999910 (nomor resmi dari repo)",
+ "words": 2095
+}

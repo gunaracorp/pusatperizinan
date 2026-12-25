@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.2_Lancah-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-2)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.83.0_Semesta_ISO-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-109_(0.1.0_%E2%86%92_1.82.2)-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-110_(0.1.0_%E2%86%92_1.83.0)-059669?style=flat-square)
 ![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-117_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.83.0_(Unreleased)-f59e0b?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.84.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.2 — "Lancah"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.83.0 — "Semesta ISO"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,7 +37,7 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.83.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.84.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
 > 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
@@ -412,6 +412,27 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-83-0"></a>
+
+## 🌐 [1.83.0] — 2026-12-25 — 🌐 "Semesta ISO — 8 Jenis ISO Baru + PT Perorangan Nasional + 2.000 Tagar" (Task 118)
+
+> Permintaan owner: produk **ISO (semua jenis)** dan **PT Perorangan** dimaksimalkan SEO-nya sehingga pencari dibawa ke situs sebagai referensi utama — Google maupun mesin pencari AI — lengkap dengan tagar 1.000 per produk.
+
+### ✨ Added
+- **8 halaman jenis ISO baru** (katalog-v5, folder `k3-iso-sistem-manajemen`, kode PP-0510–0517; katalog 2.306 → **2.315** URL): [ISO 21001 Manajemen Lembaga Pendidikan](https://pusatperizinan.com/layanan/sertifikasi-iso-21001-manajemen-lembaga-pendidikan) · [ISO 28000 Keamanan Rantai Pasok](https://pusatperizinan.com/layanan/sertifikasi-iso-28000-keamanan-rantai-pasok) · [ISO 41001 Manajemen Fasilitas](https://pusatperizinan.com/layanan/sertifikasi-iso-41001-manajemen-fasilitas) · [ISO 20121 Keberlanjutan Acara](https://pusatperizinan.com/layanan/sertifikasi-iso-20121-keberlanjutan-acara) · [Penerapan ISO 31000 Manajemen Risiko](https://pusatperizinan.com/layanan/penerapan-iso-31000-manajemen-risiko) · [Penerapan ISO 26000 Tanggung Jawab Sosial](https://pusatperizinan.com/layanan/penerapan-iso-26000-tanggung-jawab-sosial) · [Penerapan ISO 10002 Penanganan Keluhan Pelanggan](https://pusatperizinan.com/layanan/penerapan-iso-10002-penanganan-keluhan-pelanggan) · [ISO/IEC 42001 Manajemen Kecerdasan Artifisial (AI)](https://pusatperizinan.com/layanan/sertifikasi-iso-iec-42001-manajemen-kecerdasan-artifisial). Pola nama disiplin: standar **persyaratan** pakai "Sertifikasi…", standar **pedoman** (31000/26000/10002) pakai "Penerapan…" agar tidak salah klaim. Sitemap seksi `layanan-v5`, hub kategori/lokasi, mega-menu & footer ikut otomatis via `KATALOG_V5_INDEX`.
+- **1 halaman nasional PT Perorangan** — [/layanan/pt-perorangan](https://pusatperizinan.com/layanan/pt-perorangan) (kode PP-0509, 2.095 kata): definisi & dasar hukum (UU Cipta Kerja + PP 8/2021 — NIB berlaku sebagai akta pendirian, anggaran dasar & bukti legalisasi, tanpa akta notaris, data ACL Kemenkumham), perbandingan vs PT/CV, syarat, alur OSS-RBA, harga Rp693.000, 9 FAQ — melengkapi [halaman layanan utama](https://pusatperizinan.com/jasa-pendirian-pt-perorangan) + 38 halaman provinsi yang sudah ada.
+- **2.000 tagar kampanye**: `public/tags/pt-perorangan-1000-tagar.{txt,json}` & `public/tags/sertifikasi-iso-1000-tagar.{txt,json}` — pola file `sertifikasi-ppiu-1000-tagar`, **1.000 tagar unik per file** (kombinasi layanan × modifikasi × 38 provinsi × 50 kota), WhatsApp resmi 6281269999910, landing per produk.
+- **llms.txt (GEO/AI discovery)**: header rilis diperbarui + **seksi baru** "PT Perorangan & Sertifikasi ISO — referensi utama" — 22 jenis ISO + halaman nasional PT Perorangan + tautan file tagar; mesin jawaban kini punya peta layanan fokus ini dalam satu seksi.
+
+### 🧪 QA
+- Skema 9 JSON baru identik dengan referensi ISO 9001 (28 kunci, 13 seksi standar, 9 FAQ, related valid semuanya mengarah ke slug yang ada) · slug & kode unik di seluruh index (2.315/2.315) · `words` per halaman 1.835–2.095.
+- Build sandbox (`PP_PRERENDER_LIMIT=120 PP_SKIP_DISK_GUARD=1 npm run build`) — **BUILD-EXIT:0**, TypeScript 0 error; halaman baru ikut prerender/ISR jalur katalog v5.
+- Tagar: 2 file txt = tepat 1.000 baris unik; JSON `count: 1000` konsisten.
+
+### Docs
+- Versioning 11 titik v1.83.0: `version.ts` (APP_VERSION 1.83.0 "Semesta ISO", RELEASES 109 → 110) · `package.json` + lockfile · `scripts/ver.json` regen ("110 rilis") · badge, ladder & entri dokumen ini · WORKLOG Task 118 · STATE (baris versi) · README (badge + rantai versi) · ROADMAP-99 footer · `sw.js` pp-v1.83.0 · `server-card.json` v1.83.0 · `llms.txt` header + seksi baru.
 
 ---
 <a id="v1-82-2"></a>
@@ -2247,11 +2268,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (109)
+## 🪜 Tabel Lengkap Rilis (110)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 109 | **[1.82.2](#v1-82-2)** | 2026-12-25 | patch | Lancah — PERF-16 PSI TBT/LCP Dilunasi | Task 117 | **🟢 AKTIF — versi berjalan** |
+| 110 | **[1.83.0](#v1-83-0)** | 2026-12-25 | minor | Semesta ISO — 8 Jenis ISO Baru + PT Perorangan Nasional + 2.000 Tagar | Task 118 | **🟢 AKTIF — versi berjalan** |
+| 109 | **[1.82.2](#v1-82-2)** | 2026-12-25 | patch | Lancah — PERF-16 PSI TBT/LCP Dilunasi | Task 117 | ✅ Rilis |
 | 108 | **[1.82.1](#v1-82-1)** | 2026-12-25 | patch | Cuplikan Bersih — Schema Review GSC Dilunasi | Task 116 | ✅ Rilis |
 | 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | ✅ Rilis |
 | 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | ✅ Rilis |

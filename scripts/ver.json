@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.82.2",
-    "label": "v1.82.2 — Lancah",
-    "releaseName": "Lancah",
+    "current": "1.83.0",
+    "label": "v1.83.0 — Semesta ISO",
+    "releaseName": "Semesta ISO",
     "releasedAt": "2026-12-25",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,20 +35,32 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 109,
+    "total": 110,
     "current": {
-      "version": "1.82.2",
+      "version": "1.83.0",
       "date": "2026-12-25",
-      "type": "patch",
-      "name": "Lancah",
-      "taskId": "117",
+      "type": "minor",
+      "name": "Semesta ISO",
+      "taskId": "118",
       "highlights": [
-        "PERF-16 — PSI mobile 74 (TBT 1.310 ms) dilunasi di sumbernya: LicenseChecker (radix Select + use-toast + i18n, 416 baris, seksi jauh di bawah lipatan) dipindah dari bundle awal beranda ke mount-saat-interaksi-pertama (dynamic import ssr:false, fallback 6 dtk, placeholder min-height anti-CLS) dan ChatWidget dari idle-mount (masih menyala di jendela TBT lab) ke mount-saat-interaksi (fallback 8 dtk) — lab PSI tidak pernah berinteraksi → 0 kontribusi TBT dari keduanya; /cek-izin tetap eager (memang halamannya).",
-        "LCP: subtitle hero (elemen LCP) dibebaskan dari animate-rise + animation-delay 0.2s — fill-mode 'both' membuat Lighthouse terus memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms); kini statis, LCP tercatat di paint pertama. H1/badge/koreografi lain dipertahankan (delay 0, terbukti LCP≈FCP sejak Task 110).",
-        "TTL 7 jam /logo-icon.* dipastikan berasal dari lapisan statis/CDN panel hosting (headers Next immutable 1 tahun terbukti Task 114 — bukan kode); tindak lanjut di panel hosting. DOM 6.327 elemen & polyfill Next internal: unscored, debt terdokumentasi."
+        "8 halaman jenis ISO baru katalog-v5 (kode PP-0510–0517, folder k3-iso-sistem-manajemen): Sertifikasi ISO 21001 Manajemen Lembaga Pendidikan · ISO 28000 Keamanan Rantai Pasok · ISO 41001 Manajemen Fasilitas · ISO 20121 Keberlanjutan Acara · Penerapan ISO 31000 Manajemen Risiko · Penerapan ISO 26000 Tanggung Jawab Sosial · Penerapan ISO 10002 Penanganan Keluhan Pelanggan · Sertifikasi ISO/IEC 42001 Manajemen AI — pola “Sertifikasi” utk standar persyaratan & “Penerapan” utk standar pedoman agar tidak salah klaim sertifikasi; katalog v5 2.306 → 2.315 URL (sitemap layanan-v5, hub kategori/lokasi, mega-menu & footer ikut otomatis via KATALOG_V5_INDEX).",
+        "1 halaman nasional PT Perorangan (/layanan/pt-perorangan, kode PP-0509, 2.095 kata) — NIB berlaku sebagai akta pendirian, anggaran dasar & bukti legalisasi, tanpa akta notaris (UU Cipta Kerja & PP 8/2021, OSS-RBA + ACL Kemenkumham); melengkapi 38 halaman provinsi & /jasa-pendirian-pt-perorangan yang sudah ada.",
+        "Materi distribusi SEO: 2.000 tagar (public/tags/pt-perorangan-1000-tagar.{txt,json} & sertifikasi-iso-1000-tagar.{txt,json}, pola sertifikasi-ppiu, 1.000 tagar unik per file, WA resmi 6281269999910) + llms.txt seksi baru “PT Perorangan & Sertifikasi ISO — referensi utama” (22 jenis ISO + halaman nasional + tagar) untuk answer-engine/AI."
       ]
     },
     "history": [
+      {
+        "version": "1.83.0",
+        "date": "2026-12-25",
+        "type": "minor",
+        "name": "Semesta ISO",
+        "taskId": "118",
+        "highlights": [
+          "8 halaman jenis ISO baru katalog-v5 (kode PP-0510–0517, folder k3-iso-sistem-manajemen): Sertifikasi ISO 21001 Manajemen Lembaga Pendidikan · ISO 28000 Keamanan Rantai Pasok · ISO 41001 Manajemen Fasilitas · ISO 20121 Keberlanjutan Acara · Penerapan ISO 31000 Manajemen Risiko · Penerapan ISO 26000 Tanggung Jawab Sosial · Penerapan ISO 10002 Penanganan Keluhan Pelanggan · Sertifikasi ISO/IEC 42001 Manajemen AI — pola “Sertifikasi” utk standar persyaratan & “Penerapan” utk standar pedoman agar tidak salah klaim sertifikasi; katalog v5 2.306 → 2.315 URL (sitemap layanan-v5, hub kategori/lokasi, mega-menu & footer ikut otomatis via KATALOG_V5_INDEX).",
+          "1 halaman nasional PT Perorangan (/layanan/pt-perorangan, kode PP-0509, 2.095 kata) — NIB berlaku sebagai akta pendirian, anggaran dasar & bukti legalisasi, tanpa akta notaris (UU Cipta Kerja & PP 8/2021, OSS-RBA + ACL Kemenkumham); melengkapi 38 halaman provinsi & /jasa-pendirian-pt-perorangan yang sudah ada.",
+          "Materi distribusi SEO: 2.000 tagar (public/tags/pt-perorangan-1000-tagar.{txt,json} & sertifikasi-iso-1000-tagar.{txt,json}, pola sertifikasi-ppiu, 1.000 tagar unik per file, WA resmi 6281269999910) + llms.txt seksi baru “PT Perorangan & Sertifikasi ISO — referensi utama” (22 jenis ISO + halaman nasional + tagar) untuk answer-engine/AI."
+        ]
+      },
       {
         "version": "1.82.2",
         "date": "2026-12-25",
