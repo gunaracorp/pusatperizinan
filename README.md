@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.82.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.82.1-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-38-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -101,7 +101,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.82.0 ("Perpustakaan": batch konten SEO — 7 artikel blog statis berbahasa Indonesia baru di `src/lib/blog-content-plus.ts` yang menargetkan long-tail intent UMKM dengan angka regulasi terverifikasi (PNBP PP 30/2026, PPh final 0,5% PP 55/2022, kewajiban halal UMK 17 Okt 2026, kalender LKPM BKPM 5/2024, batas PKP Rp4,8 M, kode e-commerce 5-digit OSS-RBA); blog statis 1 → 8 artikel, +7 URL baru, nol URL lama berubah. Riwayat detail v1.81.0 "Zona Hijau" (PSI Perfect Push & kontras AA): [CHANGELOG §1.81.0](./CHANGELOG.md).
+- **Versi aplikasi:** 1.82.1 ("Cuplikan Bersih": perbaikan JSON-LD — blok `aggregateRating` + `review` dipindah dari tipe `Service` yang tidak didukung rich result bintang Google ke `provider` ProfessionalService pada halaman `/layanan/*` & `/virtual-office`, melunasi error GSC "Jenis objek `<parent_node>` tidak valid" pada laporan Cuplikan ulasan (328 halaman); nol URL berubah. Riwayat v1.82.0 "Perpustakaan" (7 artikel blog UMKM dengan angka regulasi terverifikasi): [CHANGELOG §1.82.0](./CHANGELOG.md).
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.

@@ -1668,3 +1668,21 @@ Stage Summary:
 - v1.82.0 "Perpustakaan" — blog statis dari 1 artikel (EN) menjadi 8 (7 baru berbahasa Indonesia) menargetkan query intent tertinggi UMKM: "biaya pendirian PT", "cek NIB perusahaan", "KBLI toko online/dropship", "PPh final 0,5%", "halal self declare", "wajib PKP", "LKPM". +7 URL baru; nol URL lama berubah; nol kontrak data berubah.
 - Aturan akurasi ditegakkan: hanya angka bersumber resmi; estimasi ditandai; kalender LKPM SATU hukum dengan mesin Radar; contoh pajak dihitung mesin.
 - Ekspektasi jujur: artikel baru butuh indeksasi + 6–12 minggu untuk berpeluang ranking long-tail; kontributor traffic jangka menengah terbesar tetap otoritas luar (backlink/brand/GBP/kanal distribusi) yang berada di luar cakupan kode — roadmap lengkap disampaikan langsung ke owner.
+
+---
+
+Task ID: 116
+Agent: Z.ai Code (main agent)
+Task: Lunasi error GSC "Cuplikan ulasan — Jenis objek untuk kolom `<parent_node>` tidak valid" (328 halaman, dilaporkan owner via screenshot laporan) + versioning patch.
+
+Work Log:
+- Diagnosis dari laporan GSC owner (328 item; contoh /layanan/pariwisata-gorontalo, /layanan/halal-sulawesi-selatan, /layanan/tax-pkp-op-nusa-tenggara-timur): JSON-LD memasang `aggregateRating` + `review` langsung pada item top-level `@type: "Service"` — rich result bintang Google hanya mendukung tipe LocalBusiness/ProfessionalService/Organization/Product/SoftwareApplication dsb., BUKAN `Service` → seluruh blok review ditandai "invalid object type" dan tidak memenuhi syarat rich result.
+- Verifikasi pedoman review: testimoni TAMPIL di halaman (`ServiceTestimonials`, dipanggil di [...slug]/page.tsx) → rating bersumber konten halaman, sesuai aturan Google (rating mandiri LocalBusiness diperbolehkan).
+- FIX `src/app/layanan/[...slug]/page.tsx`: blok `aggregateRating` + `review` (3 testimoni per kategori: author Person, publisher Organization, reviewRating Rating, worstRating) dipindah ke dalam `provider` `ProfessionalService`; duplikat aggregateRating di level Service dihapus; FAQPage/HowTo/BreadcrumbList tidak disentuh.
+- FIX `src/app/virtual-office/page.tsx`: pola sama — `aggregateRating` dipindah ke provider `ProfessionalService`, salinan di level Service dihapus.
+- Audit 6 file schema lain untuk pola serupa: seo-jsonld.tsx (aggregateRating pada ["ProfessionalService","LocalBusiness","Organization"] ✓ sah), katalog-v2-detail.tsx (Product + offers ✓), cek-izin/page.tsx (SoftwareApplication + offers ✓), testimoni/page.tsx & testimoni/[kategori]/page.tsx (ProfessionalService ✓) — hanya 2 file di atas yang invalid.
+- QA sandbox: `npx tsc --noEmit` 0 error pada file berubah (2 error sandbox = artefak `generated/prisma8/` butuh `prisma contract emit` + .env PostgreSQL produksi — bukan regresi kode) · `npx eslint` 2 file berubah 0 error 0 warning.
+
+Stage Summary:
+- v1.82.1 "Cuplikan Bersih" — error "Cuplikan ulasan" GSC dilunasi di sumbernya (kode), bukan ditutup manual: setelah deploy + tombol VALIDASI PERBAIKAN di GSC, 328 item akan terverifikasi hilang dan blok review kini memenuhi syarat rich result bintang di halaman layanan kota-kategori & virtual office. Nol URL baru/berubah; nol kontrak data berubah.
+- Catatan deploy: push ke GitHub tidak otomatis mengubah situs live — owner redeploy dari panel Hostinger; setelah live: GSC → Penyusunan indeks → Cuplikan ulasan → buka masalah "Jenis objek <parent_node>" → klik VALIDASI PERBAIKAN (Google re-crawl sampel; beres ±1–2 minggu) + rotasi URL Inspection utk 5–10 URL kategori pariwisata/halal/tax yang paling bernilai.

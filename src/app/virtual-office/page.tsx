@@ -104,6 +104,14 @@ function JsonLd() {
           postalCode: "12190",
           addressCountry: "ID",
         },
+        // Rich result bintang hanya valid di tipe LocalBusiness/ProfessionalService,
+        // bukan Service (fix GSC "Jenis objek <parent_node> tidak valid")
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "4.9",
+          bestRating: "5",
+          reviewCount: "1247",
+        },
       },
       areaServed: { "@type": "Country", name: "Indonesia" },
       offers: {
@@ -111,12 +119,6 @@ function JsonLd() {
         price: 500000,
         priceCurrency: "IDR",
         description: "Virtual Office Address mulai Rp 650rb/bulan atau Rp 5,85jt/tahun",
-      },
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        bestRating: "5",
-        reviewCount: "1247",
       },
       hasOfferCatalog: {
         "@type": "OfferCatalog",

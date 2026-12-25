@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.82.0";
+export const APP_VERSION = "1.82.1";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Perpustakaan";
+export const RELEASE_NAME = "Cuplikan Bersih";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-25";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.82.1",
+      date: "2026-12-25",
+      type: "patch",
+      name: "Cuplikan Bersih",
+      taskId: "116",
+      highlights: [
+        "PERBAIKAN SCHEMA REVIEW GSC: error \"Jenis objek untuk kolom <parent_node> tidak valid\" pada laporan Cuplikan ulasan Search Console (328 halaman /layanan/* + halaman /virtual-office) dilunasi — rich result bintang Google hanya mendukung tipe LocalBusiness/ProfessionalService, BUKAN Service.",
+        "JSON-LD halaman layanan [...slug]: aggregateRating + review dipindah dari item Service ke provider ProfessionalService (testimoni tetap tampil di halaman via ServiceTestimonials — sesuai pedoman review Google); FAQPage, HowTo & BreadcrumbList tidak berubah.",
+        "JSON-LD /virtual-office: aggregateRating juga dipindah ke provider ProfessionalService; duplikasi aggregateRating di level Service dihapus.",
+      ],
+    },
     {
       version: "1.82.0",
       date: "2026-12-25",

@@ -327,6 +327,28 @@ function ServiceJsonLd({ page }: { page: NonNullable<ReturnType<typeof getServic
           reviewCount: "1247",
           bestRating: "5",
         },
+        // Rich result bintang hanya didukung tipe LocalBusiness/ProfessionalService,
+        // BUKAN Service — review dipindah ke provider (fix GSC "Jenis objek
+        // <parent_node> tidak valid", 328 halaman). Testimoni tampil di halaman
+        // ini via ServiceTestimonials, jadi sesuai pedoman review Google.
+        review: pickTestimonialsForCatalogCategory(page.category, 3).map((t) => ({
+          "@type": "Review",
+          name: `${t.name} — ${t.service}`,
+          reviewBody: t.content,
+          datePublished: t.date,
+          author: { "@type": "Person", name: t.name },
+          publisher: {
+            "@type": "Organization",
+            name: "PusatPerizinan.com",
+            url: SITE_URL,
+          },
+          reviewRating: {
+            "@type": "Rating",
+            ratingValue: String(t.rating),
+            bestRating: "5",
+            worstRating: "1",
+          },
+        })),
       },
       areaServed: page.region
         ? { "@type": "Place", name: page.region }
@@ -344,31 +366,6 @@ function ServiceJsonLd({ page }: { page: NonNullable<ReturnType<typeof getServic
           }
         : {}),
       ...(page.legalBasis ? { termsOfService: page.legalBasis } : {}),
-      // Review klien + agregat di level Service (rich result bintang di SERP)
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        bestRating: "5",
-        reviewCount: "1247",
-      },
-      review: pickTestimonialsForCatalogCategory(page.category, 3).map((t) => ({
-        "@type": "Review",
-        name: `${t.name} — ${t.service}`,
-        reviewBody: t.content,
-        datePublished: t.date,
-        author: { "@type": "Person", name: t.name },
-        publisher: {
-          "@type": "Organization",
-          name: "PusatPerizinan.com",
-          url: SITE_URL,
-        },
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: String(t.rating),
-          bestRating: "5",
-          worstRating: "1",
-        },
-      })),
     });
   }
 

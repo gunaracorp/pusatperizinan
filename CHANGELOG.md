@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.0_Perpustakaan-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.1_Cuplikan_Bersih-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-107_(0.1.0_%E2%86%92_1.82.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-115_task-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-108_(0.1.0_%E2%86%92_1.82.1)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-116_task-059669?style=flat-square)
 ![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.83.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.0 — "Perpustakaan"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.1 — "Cuplikan Bersih"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -412,6 +412,26 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-82-1"></a>
+
+## 🩹 [1.82.1] — 2026-12-25 — 🩹 "Cuplikan Bersih — Schema Review GSC Dilunasi" (Task 116)
+
+> Laporan **Cuplikan ulasan (Review snippets) Search Console** melaporkan error "Jenis objek untuk kolom `<parent_node>` tidak valid" pada **328 halaman** (`/layanan/*` kota-kategori; contoh: pariwisata-gorontalo, halal-sulawesi-selatan, tax-pkp-op-nusa-tenggara-timur) + berlaku juga di `/virtual-office`. Akar masalah: rich result bintang Google hanya mendukung tipe LocalBusiness/ProfessionalService/Organization/Product/SoftwareApplication — **bukan `Service`** — sementara `aggregateRating` + `review` dipasang langsung pada item `Service`. Nol URL berubah; nol kontrak data berubah; tampilan halaman tidak berubah.
+
+### 🐛 Fixed
+- **`src/app/layanan/[...slug]/page.tsx`** — blok `aggregateRating` + `review` (3 testimoni per kategori: author Person, publisher Organization, reviewRating Rating dengan worstRating) dipindah dari item top-level `Service` ke dalam `provider` `ProfessionalService` (subtype LocalBusiness — DIDUKUNG rich result bintang); duplikat `aggregateRating` di level Service dihapus. Testimoni tetap tampil di halaman via `ServiceTestimonials` → rating bersumber konten halaman, sesuai pedoman review Google.
+- **`src/app/virtual-office/page.tsx`** — pola sama: `aggregateRating` dipindah ke provider `ProfessionalService`, salinan di level Service dihapus.
+- **Audit 6 file schema lain** — seo-jsonld.tsx (aggregateRating pada `["ProfessionalService","LocalBusiness","Organization"]` ✓ sah), katalog-v2-detail.tsx (Product + offers ✓), cek-izin (SoftwareApplication + offers ✓), testimoni ×2 (ProfessionalService ✓) — hanya 2 file di atas yang memakai pola invalid.
+
+### Docs
+- Versioning 9 titik v1.82.1: `version.ts` (APP_VERSION 1.82.1 "Cuplikan Bersih", RELEASES 107 → 108) · `package.json` + lockfile · `scripts/ver.json` regen ("108 rilis") · badge & ladder dokumen ini · WORKLOG Task 116 · STATE (baris versi) · README (badge + rantai versi) · ROADMAP-99 footer · `sw.js` pp-v1.82.1 · `server-card.json` v1.82.1 · `llms.txt` header.
+
+### 🧪 QA
+- `npx tsc --noEmit` — **0 error pada file berubah** (2 error sandbox = artefak `generated/prisma8/` butuh `prisma contract emit` + `.env` PostgreSQL produksi — bukan regresi kode).
+- `npx eslint` pada 2 file berubah — **0 error 0 warning**.
+- Pasca-deploy (owner): GSC → Penyusunan indeks → Cuplikan ulasan → buka masalah → **VALIDASI PERBAIKAN**; re-crawl sampel ±1–2 minggu → 328 item terverifikasi hilang.
 
 ---
 <a id="v1-82-0"></a>
@@ -2207,11 +2227,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (107)
+## 🪜 Tabel Lengkap Rilis (108)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | **🟢 AKTIF — versi berjalan** |
+| 108 | **[1.82.1](#v1-82-1)** | 2026-12-25 | patch | Cuplikan Bersih — Schema Review GSC Dilunasi | Task 116 | **🟢 AKTIF — versi berjalan** |
+| 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | ✅ Rilis |
 | 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | ✅ Rilis |
 | 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | ✅ Rilis |
 | 104 | **[1.79.0](#v1-79-0)** | 2026-12-22 | minor | Gerbang — Server MCP Remote Resmi & Agent-Ready 100 | Task 112 | ✅ Rilis |
