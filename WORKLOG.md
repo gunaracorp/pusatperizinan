@@ -1686,3 +1686,22 @@ Work Log:
 Stage Summary:
 - v1.82.1 "Cuplikan Bersih" — error "Cuplikan ulasan" GSC dilunasi di sumbernya (kode), bukan ditutup manual: setelah deploy + tombol VALIDASI PERBAIKAN di GSC, 328 item akan terverifikasi hilang dan blok review kini memenuhi syarat rich result bintang di halaman layanan kota-kategori & virtual office. Nol URL baru/berubah; nol kontrak data berubah.
 - Catatan deploy: push ke GitHub tidak otomatis mengubah situs live — owner redeploy dari panel Hostinger; setelah live: GSC → Penyusunan indeks → Cuplikan ulasan → buka masalah "Jenis objek <parent_node>" → klik VALIDASI PERBAIKAN (Google re-crawl sampel; beres ±1–2 minggu) + rotasi URL Inspection utk 5–10 URL kategori pariwisata/halal/tax yang paling bernilai.
+
+---
+
+Task ID: 117
+Agent: Z.ai Code (main agent)
+Task: Lunasi PSI mobile beranda 74 (TBT 1.310 ms + render delay LCP 650 ms) dilaporkan owner + versioning patch.
+
+Work Log:
+- Diagnosis laporan PSI 25/12: FCP 1,7 · LCP 1,7 · CLS 0 · SI 2,8 semua hijau — skor 74 ditarik TBT 1.310 ms (main-thread 3,2 dtk; chunk 3069 = 887 ms & 3794 = 882 ms CPU) + render delay LCP 650 ms pada subtitle hero (`animation-delay:0.2s`).
+- FIX LicenseChecker: keluar dari bundle awal beranda → `license-checker-lazy.tsx` BARU (dynamic ssr:false, mount-on-first-interaction 5 event `{once:true, passive:true}`, fallback 6 dtk, placeholder `min-h-[420px]` anti-CLS); `page.tsx` swap import; `/cek-izin` tetap eager (memang halamannya).
+- FIX ChatWidgetLazy: idle-callback (timeout 3 dtk) terbukti menyala di jendela TBT lab PSI → interaction-mount (pointerdown/keydown/wheel/touchstart/scroll) + fallback 8 dtk.
+- FIX `hero.tsx`: subtitle (elemen LCP) SEPENUHNYA STATIS — fill-mode 'both' membuat Lighthouse memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms); koreografi H1/badge/bullet/form dipertahankan (terbukti LCP≈FCP sejak Task 110).
+- Verifikasi build sandbox: `PP_PRERENDER_LIMIT=120 PP_SKIP_DISK_GUARD=1 npm run build` BUILD-EXIT:0 (compile 37,4 dtk + TS 0); audit hasil: HTML beranda `checker-sector` = 0; 28 chunk eager → 0 LicenseChecker (pindah ke chunk lazy 821) & 0 ChatWidget; footer v1.82.2. False-positive audit 'RIZKI' (juga di footer/analytics/floating-wa/i18n) dilunasi dgn tes presisi.
+- Di luar kode (terdokumentasi): TTL 7 jam `/logo-icon.*` = lapisan statis/CDN panel hosting (headers Next immutable terbukti Task 114) → tindak lanjut panel hosting owner; DOM 6.327 & polyfill Next internal unscored.
+- Catatan proses: 2 build gagal ENOENT (sisa `.next` korban build yang di-kill + prerender penuh 1.703 halaman kena race worker) — beres dgn `rm -rf .next` + resep QA resmi `PP_PRERENDER_LIMIT=120` (produksi jalur normal).
+
+Stage Summary:
+- v1.82.2 "Lancah" — dua kontributor TBT terbesar beranda keluar dari jalur muat awal (0 di chunk eager, terverifikasi build) dan elemen LCP statis; ekspektasi jujur: TBT turun signifikan → skor PSI mobile naik ke 90+; angka final tetap diukur owner lewat PSI pasca-deploy (variance lab ±5 poin).
+- Deploy: push ≠ live — owner redeploy Hostinger, lalu re-ukur PSI mobile beranda; sisa insight unscored/terdokumentasi di atas.

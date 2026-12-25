@@ -7,7 +7,7 @@ import { TaxServices } from "@/components/landing/tax-services";
 import { WorkAbroad } from "@/components/landing/work-abroad";
 import { VirtualOfficeSection } from "@/components/landing/virtual-office";
 import { CertificationsSection } from "@/components/landing/certifications";
-import { LicenseChecker } from "@/components/landing/license-checker";
+import { LicenseCheckerLazy } from "@/components/landing/license-checker-lazy";
 import { KnowledgeHub } from "@/components/landing/knowledge-hub";
 import { BlogHub } from "@/components/landing/blog-hub";
 import { EmailCourse } from "@/components/landing/email-course";
@@ -72,7 +72,7 @@ export default function Home() {
         <VirtualOfficeSection />
         <CertificationsSection />
         <CatalogTeaser />
-        <LicenseChecker />
+        <LicenseCheckerLazy />
         <CostCalculator />
         <KnowledgeHub />
         <BlogHub />

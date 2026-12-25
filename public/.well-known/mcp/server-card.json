@@ -3,7 +3,7 @@
   "name": "com.pusatperizinan/mcp",
   "title": "PusatPerizinan.com — Perizinan, Pajak & Penempatan PMI",
   "description": "Server MCP read-only untuk data publik PusatPerizinan.com (konsultan perizinan usaha, perpajakan & penempatan pekerja migran Indonesia): informasi bisnis, katalog layanan + harga, detail layanan, kontak resmi, langkah proses, FAQ, dan RADAR KEPATUHAN — prediksi kewajiban & izin berikutnya dari profil usaha (LKPM per BKPM 5/2024, SPT, PPh final 0,5%, BPJS, WLKP, tenggat halal, perpanjangan SLF/PIRT) secara deterministik. Endpoint remote Streamable HTTP aktif di https://pusatperizinan.com/mcp (JSON-RPC 2.0, initialize/tools/list/tools/call), tanpa autentikasi, tanpa penulisan data.",
-  "version": "1.82.1",
+  "version": "1.82.2",
   "websiteUrl": "https://pusatperizinan.com",
   "repository": {
     "url": "https://github.com/gunaracorp/pusatperizinan",

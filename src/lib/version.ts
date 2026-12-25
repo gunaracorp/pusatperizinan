@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.82.1";
+export const APP_VERSION = "1.82.2";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Cuplikan Bersih";
+export const RELEASE_NAME = "Lancah";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-25";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.82.2",
+      date: "2026-12-25",
+      type: "patch",
+      name: "Lancah",
+      taskId: "117",
+      highlights: [
+        "PERF-16 — PSI mobile 74 (TBT 1.310 ms) dilunasi di sumbernya: LicenseChecker (radix Select + use-toast + i18n, 416 baris, seksi jauh di bawah lipatan) dipindah dari bundle awal beranda ke mount-saat-interaksi-pertama (dynamic import ssr:false, fallback 6 dtk, placeholder min-height anti-CLS) dan ChatWidget dari idle-mount (masih menyala di jendela TBT lab) ke mount-saat-interaksi (fallback 8 dtk) — lab PSI tidak pernah berinteraksi → 0 kontribusi TBT dari keduanya; /cek-izin tetap eager (memang halamannya).",
+        "LCP: subtitle hero (elemen LCP) dibebaskan dari animate-rise + animation-delay 0.2s — fill-mode 'both' membuat Lighthouse terus memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms); kini statis, LCP tercatat di paint pertama. H1/badge/koreografi lain dipertahankan (delay 0, terbukti LCP≈FCP sejak Task 110).",
+        "TTL 7 jam /logo-icon.* dipastikan berasal dari lapisan statis/CDN panel hosting (headers Next immutable 1 tahun terbukti Task 114 — bukan kode); tindak lanjut di panel hosting. DOM 6.327 elemen & polyfill Next internal: unscored, debt terdokumentasi.",
+      ],
+    },
     {
       version: "1.82.1",
       date: "2026-12-25",

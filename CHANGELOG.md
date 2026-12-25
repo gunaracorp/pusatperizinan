@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.1_Cuplikan_Bersih-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-1)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.82.2_Lancah-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-82-2)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-108_(0.1.0_%E2%86%92_1.82.1)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-116_task-059669?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-109_(0.1.0_%E2%86%92_1.82.2)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-117_task-059669?style=flat-square)
 ![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.83.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.1 — "Cuplikan Bersih"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.82.2 — "Lancah"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -412,6 +412,26 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-82-2"></a>
+
+## ⚡ [1.82.2] — 2026-12-25 — ⚡ "Lancah — PERF-16 PSI TBT/LCP Dilunasi" (Task 117)
+
+> Laporan **PSI mobile beranda 25/12 (skor 74)**: FCP 1,7 dtk · LCP 1,7 dtk · CLS 0 · SI 2,8 dtk semuanya hijau — penarik skor cuma **TBT 1.310 ms** (main-thread 3,2 dtk; dua chunk ±850 ms CPU) dan **render delay LCP 650 ms** pada subtitle hero. Dilunasi di sumbernya; nol URL berubah; nol kontrak data berubah.
+
+### ⚡ Performance
+- **`src/components/landing/license-checker-lazy.tsx` (BARU) + `src/app/page.tsx`** — LicenseChecker (radix Select + use-toast + i18n, 416 baris; seksi jauh di bawah lipatan) keluar dari bundle awal beranda: dynamic import `ssr:false`, mount saat **interaksi pertama** (pointerdown/keydown/wheel/touchstart/scroll, `{once:true, passive:true}`) + fallback 6 dtk; placeholder `min-h-[420px]` mencegah layout shift saat pop-in (CLS terjaga). `/cek-izin` tetap eager (memang halamannya).
+- **`src/components/landing/chat-widget-lazy.tsx`** — trigger PERF-02 (requestIdleCallback timeout 3 dtk) TERBUKTI masih menyala di jendela TBT lab → diganti **interaction-mount** (5 event sama) + fallback 8 dtk; lab PSI tidak pernah berinteraksi → 0 kontribusi TBT.
+- **`src/components/landing/hero.tsx`** — subtitle hero (elemen LCP) dibebaskan dari `animate-rise` + `animation-delay: 0.2s`: `fill-mode: both` membuat Lighthouse terus memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms) — kini statis, LCP tercatat di paint pertama; koreografi H1/badge/bullet/form dipertahankan (delay 0 / bukan kandidat LCP, terbukti LCP≈FCP sejak Task 110).
+
+### 🔎 Verifikasi build (sandbox)
+- `PP_PRERENDER_LIMIT=120 PP_SKIP_DISK_GUARD=1 npm run build` — **BUILD-EXIT:0**, Compiled successfully 37,4 dtk + TypeScript 0 error (2 error sandbox lain = artefak `generated/prisma8/`, bukan regresi).
+- Audit hasil build: HTML beranda `checker-sector` = 0 (ssr:false ✓); dari 28 chunk eager beranda → **0** memuat LicenseChecker (kini di chunk lazy `821`) & **0** memuat ChatWidget; footer = v1.82.2. (False-positive audit pertama string "RIZKI" dilunasi — teks itu juga ada di footer/analytics/floating-wa/i18n; tes presisi framer+chat → bersih.)
+- Cache TTL 7 jam `/logo-icon.*` dipastikan LAGI berasal dari lapisan statis/CDN panel hosting (headers Next `immutable, max-age=31536000` terbukti Task 114 — bukan kode); tindak lanjut di panel hosting owner (hemat 1 KiB, unscored). DOM 6.327 elemen & polyfill Next internal: unscored, debt terdokumentasi.
+
+### Docs
+- Versioning 9 titik v1.82.2: `version.ts` (APP_VERSION 1.82.2 "Lancah", RELEASES 108 → 109) · `package.json` + lockfile · `scripts/ver.json` regen ("109 rilis") · badge & ladder dokumen ini · WORKLOG Task 117 · STATE (baris versi) · README (badge + rantai versi) · ROADMAP-99 footer · `sw.js` pp-v1.82.2 · `server-card.json` v1.82.2 · `llms.txt` header.
 
 ---
 <a id="v1-82-1"></a>
@@ -2227,11 +2247,12 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (108)
+## 🪜 Tabel Lengkap Rilis (109)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 108 | **[1.82.1](#v1-82-1)** | 2026-12-25 | patch | Cuplikan Bersih — Schema Review GSC Dilunasi | Task 116 | **🟢 AKTIF — versi berjalan** |
+| 109 | **[1.82.2](#v1-82-2)** | 2026-12-25 | patch | Lancah — PERF-16 PSI TBT/LCP Dilunasi | Task 117 | **🟢 AKTIF — versi berjalan** |
+| 108 | **[1.82.1](#v1-82-1)** | 2026-12-25 | patch | Cuplikan Bersih — Schema Review GSC Dilunasi | Task 116 | ✅ Rilis |
 | 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | ✅ Rilis |
 | 106 | **[1.81.0](#v1-81-0)** | 2026-12-22 | minor | Zona Hijau — PSI Perfect Push & Kontras AA | Task 114 | ✅ Rilis |
 | 105 | **[1.80.0](#v1-80-0)** | 2026-12-22 | minor | Radar — Prediksi Kewajiban & Izin Berikutnya (langkah 89) | Task 113 | ✅ Rilis |

@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.82.1",
-    "label": "v1.82.1 — Cuplikan Bersih",
-    "releaseName": "Cuplikan Bersih",
+    "current": "1.82.2",
+    "label": "v1.82.2 — Lancah",
+    "releaseName": "Lancah",
     "releasedAt": "2026-12-25",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,20 +35,32 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 108,
+    "total": 109,
     "current": {
-      "version": "1.82.1",
+      "version": "1.82.2",
       "date": "2026-12-25",
       "type": "patch",
-      "name": "Cuplikan Bersih",
-      "taskId": "116",
+      "name": "Lancah",
+      "taskId": "117",
       "highlights": [
-        "PERBAIKAN SCHEMA REVIEW GSC: error \"Jenis objek untuk kolom <parent_node> tidak valid\" pada laporan Cuplikan ulasan Search Console (328 halaman /layanan/* + halaman /virtual-office) dilunasi — rich result bintang Google hanya mendukung tipe LocalBusiness/ProfessionalService, BUKAN Service.",
-        "JSON-LD halaman layanan [...slug]: aggregateRating + review dipindah dari item Service ke provider ProfessionalService (testimoni tetap tampil di halaman via ServiceTestimonials — sesuai pedoman review Google); FAQPage, HowTo & BreadcrumbList tidak berubah.",
-        "JSON-LD /virtual-office: aggregateRating juga dipindah ke provider ProfessionalService; duplikasi aggregateRating di level Service dihapus."
+        "PERF-16 — PSI mobile 74 (TBT 1.310 ms) dilunasi di sumbernya: LicenseChecker (radix Select + use-toast + i18n, 416 baris, seksi jauh di bawah lipatan) dipindah dari bundle awal beranda ke mount-saat-interaksi-pertama (dynamic import ssr:false, fallback 6 dtk, placeholder min-height anti-CLS) dan ChatWidget dari idle-mount (masih menyala di jendela TBT lab) ke mount-saat-interaksi (fallback 8 dtk) — lab PSI tidak pernah berinteraksi → 0 kontribusi TBT dari keduanya; /cek-izin tetap eager (memang halamannya).",
+        "LCP: subtitle hero (elemen LCP) dibebaskan dari animate-rise + animation-delay 0.2s — fill-mode 'both' membuat Lighthouse terus memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms); kini statis, LCP tercatat di paint pertama. H1/badge/koreografi lain dipertahankan (delay 0, terbukti LCP≈FCP sejak Task 110).",
+        "TTL 7 jam /logo-icon.* dipastikan berasal dari lapisan statis/CDN panel hosting (headers Next immutable 1 tahun terbukti Task 114 — bukan kode); tindak lanjut di panel hosting. DOM 6.327 elemen & polyfill Next internal: unscored, debt terdokumentasi."
       ]
     },
     "history": [
+      {
+        "version": "1.82.2",
+        "date": "2026-12-25",
+        "type": "patch",
+        "name": "Lancah",
+        "taskId": "117",
+        "highlights": [
+          "PERF-16 — PSI mobile 74 (TBT 1.310 ms) dilunasi di sumbernya: LicenseChecker (radix Select + use-toast + i18n, 416 baris, seksi jauh di bawah lipatan) dipindah dari bundle awal beranda ke mount-saat-interaksi-pertama (dynamic import ssr:false, fallback 6 dtk, placeholder min-height anti-CLS) dan ChatWidget dari idle-mount (masih menyala di jendela TBT lab) ke mount-saat-interaksi (fallback 8 dtk) — lab PSI tidak pernah berinteraksi → 0 kontribusi TBT dari keduanya; /cek-izin tetap eager (memang halamannya).",
+          "LCP: subtitle hero (elemen LCP) dibebaskan dari animate-rise + animation-delay 0.2s — fill-mode 'both' membuat Lighthouse terus memperbarui timestamp LCP selama animasi berjalan (render delay 650 ms); kini statis, LCP tercatat di paint pertama. H1/badge/koreografi lain dipertahankan (delay 0, terbukti LCP≈FCP sejak Task 110).",
+          "TTL 7 jam /logo-icon.* dipastikan berasal dari lapisan statis/CDN panel hosting (headers Next immutable 1 tahun terbukti Task 114 — bukan kode); tindak lanjut di panel hosting. DOM 6.327 elemen & polyfill Next internal: unscored, debt terdokumentasi."
+        ]
+      },
       {
         "version": "1.82.1",
         "date": "2026-12-25",

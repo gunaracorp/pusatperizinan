@@ -111,7 +111,12 @@ export function Hero() {
      SALAH — subtitle <p> justru menjadi elemen LCP (render delay 2.790 ms)
      karena animate-fade-up mulai opacity:0. Seluruh teks above-fold kini
      memakai animate-rise (opacity tetap 1, transform-only): koreografi
-     delay tetap terasa, tapi SEMUA elemen ter-paint di frame pertama. */
+     delay tetap terasa, tapi SEMUA elemen ter-paint di frame pertama.
+     PERF-16 (Task 117, koreksi setelah PSI 25/12): subtitle <p> dengan
+     animation-delay 0.2s + fill-mode "both" MASIH tercatat sebagai LCP
+     dgn render delay 650 ms — selama animasi berjalan, Lighthouse
+     terus memperbarui timestamp LCP-nya. Subtitle (elemen LCP) kini
+     SEPENUHNYA STATIS tanpa animasi: LCP tercatat di paint pertama. */
   const enter = (delay: number) =>
     delay > 0 ? { style: { animationDelay: `${delay}s` } } : {};
 
@@ -159,10 +164,7 @@ export function Hero() {
               </span>
             </h1>
 
-            <p
-              {...enter(0.2)}
-              className="animate-rise mt-6 text-lg text-muted-foreground leading-relaxed"
-            >
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
               {t("heroSubtitle")}
             </p>
 
