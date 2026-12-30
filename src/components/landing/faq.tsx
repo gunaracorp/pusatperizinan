@@ -1,24 +1,29 @@
-"use client";
+// ============================================================
+// PUSATPERIZINAN.COM — FAQ Section (BERANDA)
+// PERF-17 (v1.84.0): "use client" DIHAPUS + Radix Accordion DIGANTI
+// <details>/<summary> NATIVE:
+//   • Nol JS: accordion bekerja tanpa hydrasi (dan tanpa JS apa pun).
+//   • Radix @radix-ui/react-accordion + runtime-nya keluar dari chunk
+//     beranda (kontributor Script Evaluation PSI 2.068 ms).
+//   • SEO iden — konten Q&A tetap di HTML sejak render pertama.
+//   • UI identik: kartu border, chevron berputar via group-open:,
+//     open:border-primary + open:shadow-md.
+// Judul pakai T() dual-render id+en via CSS (server-text.tsx).
+// ============================================================
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { FAQS } from "@/lib/landing-data";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 import { faqUiT } from "@/lib/faq-data";
 
 export function Faq() {
-  const { t, lang } = useLanguage();
-  // Tombol "Lihat semua FAQ" memakai string i18n halaman /faq
-  // (FAQ_UI 30 bahasa) mengikuti bahasa aktif.
+  // Tombol "Lihat semua FAQ" memakai string i18n halaman /faq —
+  // dual-render id+en tanpa JS (fallback bahasa lain → teks id).
   const viewAllHref = "/faq";
-  const viewAllLabel = faqUiT(lang, "allFaqCta");
+  const viewAllId = faqUiT("id", "allFaqCta");
+  const viewAllEn = faqUiT("en", "allFaqCta") || viewAllId;
 
   return (
     <section id="faq" className="py-20 md:py-28 scroll-mt-20">
@@ -28,29 +33,32 @@ export function Faq() {
             FAQ
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("faqT1")} <span className="text-gradient-brand">{t("faqTHigh")}</span>
+            <T k="faqT1"/> <span className="text-gradient-brand"><T k="faqTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("faqSub")}
+            <T k="faqSub"/>
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="mt-12 space-y-3">
+        <div className="mt-12 space-y-3">
           {FAQS.map((faq, i) => (
-            <AccordionItem
+            <details
               key={i}
-              value={`faq-${i}`}
-              className="border border-border/70 rounded-xl px-5 bg-card data-[state=open]:border-primary/30 data-[state=open]:shadow-md transition-all last:border-b"
+              className="group border border-border/70 rounded-xl px-5 bg-card open:border-primary/30 open:shadow-md transition-all"
             >
-              <AccordionTrigger className="text-left font-semibold text-[15px] py-4 hover:no-underline hover:text-primary">
+              <summary className="flex w-full items-center justify-between gap-4 cursor-pointer list-none text-left font-semibold text-[15px] py-4 hover:text-primary [&::-webkit-details-marker]:hidden">
                 {faq.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-5">
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="text-sm text-muted-foreground leading-relaxed pb-5">
                 {faq.a}
-              </AccordionContent>
-            </AccordionItem>
+              </p>
+            </details>
           ))}
-        </Accordion>
+        </div>
 
         {/* CTA ke halaman FAQ pusat (51 Q&A, pencarian, 10 kategori) */}
         <div className="mt-10 text-center">
@@ -58,7 +66,8 @@ export function Faq() {
             href={viewAllHref}
             className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
           >
-            {viewAllLabel}
+            <span data-lang-if="id">{viewAllId}</span>
+            <span data-lang-if="en">{viewAllEn}</span>
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
           </Link>
         </div>

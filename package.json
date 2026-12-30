@@ -1,13 +1,13 @@
 {
   "name": "pusatperizinan",
-  "version": "1.83.0",
+  "version": "1.84.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "predev": "bash scripts/ensure-pg.sh",
-    "db:push": "node -e \"console.log('[db:push] No-op \u2014 skema Prisma 8 dikelola via db:init/sign/verify (lihat scripts/ensure-pg.sh).')\"",
+    "db:push": "node -e \"console.log('[db:push] No-op — skema Prisma 8 dikelola via db:init/sign/verify (lihat scripts/ensure-pg.sh).')\"",
     "prebuild": "node scripts/prebuild-clean.mjs",
-    "build": "prisma contract emit && node scripts/verify-prisma-contract.mjs && next build --webpack && node scripts/postbuild.mjs && node scripts/build-report.mjs",
+    "build": "prisma contract emit && node scripts/verify-prisma-contract.mjs && next build --webpack && node scripts/perf17-inline-css.mjs && node scripts/postbuild.mjs && node scripts/build-report.mjs",
     "postinstall": "prisma contract emit",
     "start": "node .next/standalone/server.js",
     "clean:deep": "bash scripts/hosting-clean.sh",
@@ -123,6 +123,19 @@
     "tw-animate-css": "^1.3.5",
     "typescript": "5.9.3"
   },
+  "browserslist": [
+    "chrome >= 90",
+    "edge >= 90",
+    "firefox >= 90",
+    "safari >= 14",
+    "ios_saf >= 14",
+    "opera >= 76",
+    "android >= 90",
+    "samsung >= 14",
+    "not dead",
+    "not op_mini all",
+    "not ie <= 11"
+  ],
   "engines": {
     "node": ">=22.18.0"
   },

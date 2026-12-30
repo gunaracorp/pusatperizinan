@@ -1,5 +1,6 @@
-"use client";
-
+// PERF-17 (v1.84.0): "use client" DIHAPUS — section harga kini server
+// component (nol JS). Judul pakai T() dual-render id+en via CSS.
+// Button asChild + <a> tanpa handler → aman server.
 import { Check, Sparkles, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -7,10 +8,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Reveal, RevealScale, STAGGER } from "@/components/motion/reveal";
 import { PRICING } from "@/lib/landing-data";
 import { cn } from "@/lib/utils";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 
 export function Pricing() {
-  const { t } = useLanguage();
   return (
     <section id="harga" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -19,10 +19,10 @@ export function Pricing() {
             Harga Transparan
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("pricingT1")} <span className="text-gradient-brand">{t("pricingTHigh")}</span>
+            <T k="pricingT1"/> <span className="text-gradient-brand"><T k="pricingTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("pricingSub")}
+            <T k="pricingSub"/>
           </p>
         </div>
 

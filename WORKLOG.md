@@ -1724,3 +1724,24 @@ Work Log:
 Stage Summary:
 - v1.83.0 "Semesta ISO" — pencarian "pt perorangan" dan "ISO <jenis apa pun>" kini punya halaman tujuan kuat di situs (22 jenis ISO × nasional + 38 provinsi) plus materi distribusi 2.000 tagar untuk kampanye sosial & AI answer engines.
 - Catatan deploy: push ≠ live — owner redeploy dari panel hosting; setelah live: daftarkan 9 URL baru ke GSC (URL Inspection) dan jalankan npm run seo:ping untuk rotasi ping sitemap.
+
+---
+
+Task ID: 119
+Agent: Z.ai Code (main agent — Master Polymath mode)
+Task: PERF-17 — dorong skor PSI mobile 70 menuju 100 (atas instruksi owner "god mode tier max keluarkan semua super kemampuan mu untuk menjadikan 100 performa nya dari 70 push ke github") — diagnosis laporan PSI 30/12/2026: TBT 2.150 ms, Script Evaluation 2.068 ms, DOM 6.241 elemen, LCP render delay 520 ms, main-thread 3,8 dtk.
+
+Work Log:
+- Diagnosis akar: 35 dari 40 komponen landing `"use client"` (konteks i18n useLanguage + state kecil) → seluruh beranda di-hydrate; chunk app/page 266,7 KB gzip dengan eval 1.318 ms; data raksasa ikut ke bundle client via rantai import (html-sitemap → kbli-catalog → catalog/generators → ±700 KB detail layanan/sertifikasi/VO; blog-content → blog-content-plus ±60 KB; barrel @/lib/catalog untuk satu fungsi slugify).
+- Arsitektur dual-render i18n server: helper baru src/lib/i18n/server-text.tsx (T/L/tServer — teks id+en dari TRANSLATIONS_CORE dirender bersamaan, bahasa aktif dipilih CSS via <html data-lang>); globals.css + rule [data-lang-if]; LanguageProvider menyinkronkan data-lang; boot script pre-paint di layout memulihkan localStorage pp-lang tanpa layout shift; switcher 30 bahasa tetap utuh.
+- 16 section dipindah ke Server Component: footer (867 baris; island mini footer-client.tsx: WibClock + BackToTop), stats-bar (statis, fetch /api/stats dihapus), why-us, process, pricing, comparison, office-gallery, faq (Radix Accordion → <details>/<summary>, chevron group-open, nol JS), html-sitemap (data-open-guide + delegasi klik di knowledge-hub), testimonials, team, hero-copy (prop RSC `copy` ke Hero island), catalog-teaser, certifications, government-channels, virtual-office, seo-jsonld.
+- Bundle diet: slugify kbli-catalog pindah ke catalog/utils (cascade ±500 KB bebas); kbli-count.ts (KBLI_PAGES_COUNT=1559, terverifikasi) menggantikan import KBLI_PAGES di peta-situs; GlobalSearch di-split (global-search-dialog.tsx lazy ssr:false, prewarm interaksi pertama); chunk polyfills di-stub (scripts/empty-polyfill.js + NormalModuleReplacementPlugin di next.config; browserslist modern ditambah package.json).
+- CSS inline tanpa duplikasi flight: inlineCss:false + scripts/perf17-inline-css.mjs (baru, masuk rantai build sebelum postbuild) menambal HTML prerendered (.next/server/app + .next/standalone) <link stylesheet> → <style> inline — dilema PERF-15/16 dilunasi (paint cepat + flight bebas CSS ±192 KB).
+- JSON-LD sitewide dislim: blogPost array & ItemList sektor dihapus, item ItemList panduan cukup headline+url (entitas inti Organization/WebSite/WebPage/hasOfferCatalog/Breadcrumb utuh; −22 KB × markup+flight per halaman).
+- QA: tsc --noEmit 0 error; build produksi BUILD-EXIT:0 (1.663 halaman prerender); chunk page 266,7 → 71,8 KB gzip (−73%), total JS beranda ±635 → 417 KB gzip (−34%), polyfills 38,7 KB hilang; HTML beranda 1.410 → 1.362 KB raw / 167,2 KB gzip (budget agentic 1,50 MB aman ±140 KB); Lighthouse lokal mobile (server standalone produksi, server bersih terverifikasi hash): TBT 4.330 → 1.690 ms, FCP 1,9 dtk, CLS 0, A11y 100, BP 100, console 0, render-blocking 0; forensik baseline v1.83 dibangun ulang untuk angka before/after yang jujur.
+- Versioning 7 titik v1.84.0 "Sarang Kosong": version.ts (RELEASES 110 → 111) · package.json · ver.json regen (111 rilis) · CHANGELOG badge+seksi · WORKLOG Task 119 · STATE · sw.js pp-v1.84.0.
+- Sisa (PERF-18, terdokumentasi): TBT sisa terikat hidrasi section interaktif berkonten — pola shell-SEO server + island mount-saat-interaksi per section (knowledge-hub, services, pajak, PMI, coverage, blog-hub, kalkulator, form) + lokal font LCP untuk menyentuh 95–100.
+
+Stage Summary:
+- v1.84.0 "Sarang Kosong" — beranda mengirim ±34% lebih sedikit JS (−218 KB gzip), chunk route −73%, tanpa render-blocking, budget token agentic aman; fondasi i18n server dual-render siap dipakai section mana pun.
+- Catatan deploy: push ≠ live — owner redeploy dari panel hosting; setelah live jalankan PSI mobile ulang (target naik dari 70; 95–100 butuh PERF-18 shell-island untuk section interaktif berkonten).

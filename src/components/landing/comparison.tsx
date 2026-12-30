@@ -1,13 +1,12 @@
-"use client";
-
+// PERF-17 (v1.84.0): "use client" DIHAPUS — tabel perbandingan kini
+// server component (nol JS). Judul pakai T() dual-render id+en via CSS.
 import { Reveal } from "@/components/motion/reveal";
 import { CheckCircle2, XCircle, Trophy } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { COMPARISON } from "@/lib/seo-content";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 
 export function Comparison() {
-  const { t } = useLanguage();
   return (
     <section id="perbandingan" className="cv-fold py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20" aria-label="Perbandingan layanan">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,11 +16,11 @@ export function Comparison() {
             Perbandingan Jujur
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("compT1")}{" "}
-            <span className="text-gradient-brand">{t("compTHigh")}</span>
+            <T k="compT1"/>{" "}
+            <span className="text-gradient-brand"><T k="compTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("compSub")}
+            <T k="compSub"/>
           </p>
         </div>
 

@@ -212,6 +212,18 @@ export default function RootLayout({
             __html: THEME_INIT_SCRIPT,
           }}
         />
+        {/* PERF-17: pemulihan bahasa tersimpan SEBELUM paint — memasang
+            data-lang di <html> dari localStorage pp-lang sehingga teks
+            dua bahasa pada section server component (dual-render id+en
+            via CSS [data-lang-if]) langsung tampil bahasa yang benar di
+            paint pertama tanpa layout shift. Default (tanpa localStorage)
+            tetap Indonesia — konsisten dengan PERF-14 (kunjungan pertama
+            tidak pernah swap bahasa). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var l=localStorage.getItem("pp-lang");if(l&&l==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}`,
+          }}
+        />
         {/* RESOURCE HINTS — PERF-16 (v1.81.0): preconnect ke
             googletagmanager.com & clarity.ms DIHAPUS. Insight PSI
             "Origin yang dihubungkan sebelumnya — prakoneksi yang tidak

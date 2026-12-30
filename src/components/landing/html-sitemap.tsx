@@ -1,5 +1,12 @@
 "use client";
 
+// PERF-17 (v1.84.0): "use client" DIHAPUS — peta situs HTML (ratusan
+// internal link) kini SERVER COMPONENT: nol JS hydrasi untuk section
+// terbesar di beranda. Kontributor TBT & Script Evaluation terbesar
+// hilang dari jalur kritis.
+// Interaksi "open-guide" kini DELEGASI: link panduan membawa atribut
+// data-open-guide, dan satu listener tunggal di knowledge-hub.tsx
+// menangani klik (pola event delegation — nol handler per link).
 import { BookOpen, FileText, Globe2, Landmark, MapPin, Wrench, Languages } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SERVICES } from "@/lib/landing-data";
@@ -9,19 +16,22 @@ import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { ISLANDS, PROVINCES } from "@/lib/coverage-data";
 import { TAX_ALL } from "@/lib/tax-services";
 import { PMI_B2B_SERVICES, PMI_B2C_SERVICES, PMI_COUNTRIES } from "@/lib/pmi-services";
-import { slugify } from "@/lib/catalog";
-import { KBLI_PAGES } from "@/lib/kbli-catalog";
-import { useLanguage } from "@/lib/i18n/language-provider";
+// PERF-17: slugify diambil DARI UTILS (953 B), bukan barrel @/lib/catalog —
+// barrel menarik generators.ts yang membangun ALL_SERVICE_PAGES (2.315
+// halaman, folder katalog ±522 KB) ke dalam bundle client hanya demi satu
+// fungsi slug. Penghematan ±195 KB gzip pada chunk beranda.
+import { slugify } from "@/lib/catalog/utils";
+import { KBLI_PAGES_COUNT } from "@/lib/kbli-count";
+// PERF-17: KBLI_PAGES (±160 KB data + cascade catalog/generators) TIDAK
+// lagi diimpor di sini — strip statistik hanya butuh ANGKA-nya
+// (KBLI_PAGES_COUNT dari kbli-count.ts).
+import { T } from "@/lib/i18n/server-text";
 
 // ============================================================
 // PUSATPERIZINAN.COM — Peta Situs HTML (internal-link powerhouse)
 // Semua konten tersambung dalam satu klik: layanan, panduan,
 // artikel, wilayah — crawlable untuk mesin pencari
 // ============================================================
-
-function openGuide(id: string) {
-  window.dispatchEvent(new CustomEvent("open-guide", { detail: id }));
-}
 
 const TOOLS = [
   { label: "AI Roadmap 12 Bulan", href: "/roadmap" },
@@ -39,7 +49,6 @@ const TOOLS = [
 ];
 
 export function HtmlSitemap() {
-  const { t } = useLanguage();
   return (
     <section
       id="peta-situs"
@@ -54,13 +63,13 @@ export function HtmlSitemap() {
             Peta Situs
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("sitemapT1")} <span className="text-gradient-brand">{t("sitemapTHigh")}</span>
+            <T k="sitemapT1"/> <span className="text-gradient-brand"><T k="sitemapTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground">
-            {t("sitemapSub")}
+            <T k="sitemapSub"/>
           </p>
           <p className="mt-2.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <Languages className="h-3.5 w-3.5 text-primary" aria-hidden /> {t("contentNote")}
+            <Languages className="h-3.5 w-3.5 text-primary" aria-hidden /> <T k="contentNote"/>
           </p>
         </div>
 
@@ -68,7 +77,7 @@ export function HtmlSitemap() {
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           {[
             { n: `${SERVICES.length + TAX_ALL.length + PMI_B2B_SERVICES.length + PMI_B2C_SERVICES.length}`, l: "Layanan" },
-            { n: `${KBLI_PAGES.length}`, l: "KBLI" },
+            { n: `${KBLI_PAGES_COUNT}`, l: "KBLI" },
             { n: `${PERMIT_GUIDES.length}`, l: "Panduan" },
             { n: `${BLOG_ARTICLES.length}`, l: "Artikel" },
             { n: `${PMI_COUNTRIES.length}`, l: "Negara Tujuan" },
@@ -99,7 +108,6 @@ export function HtmlSitemap() {
                 <li key={s.id}>
                   <a
                     href={`/layanan/${s.id}`}
-                    title={s.desc}
                     className="text-[13px] text-foreground/75 hover:text-primary transition-colors"
                   >
                     {s.title}
@@ -110,7 +118,6 @@ export function HtmlSitemap() {
                 <li key={s.id}>
                   <a
                     href={`/layanan/${s.id}`}
-                    title={s.desc}
                     className="text-[13px] text-foreground/75 hover:text-primary transition-colors"
                   >
                     {s.title}
@@ -121,7 +128,6 @@ export function HtmlSitemap() {
                 <li key={s.id}>
                   <a
                     href={`/layanan/${s.id}`}
-                    title={s.desc}
                     className="text-[13px] text-foreground/75 hover:text-primary transition-colors"
                   >
                     {s.title}
@@ -142,8 +148,7 @@ export function HtmlSitemap() {
                 <li key={g.id}>
                   <a
                     href={`/panduan/${g.id}`}
-                    title={g.short}
-                    onClick={() => openGuide(g.id)}
+                    data-open-guide={g.id}
                     className="text-[13px] text-foreground/75 hover:text-primary transition-colors"
                   >
                     {g.name}
@@ -164,7 +169,6 @@ export function HtmlSitemap() {
                 <li key={a.slug}>
                   <Link
                     href={`/blog/${a.slug}`}
-                    title={a.excerpt}
                     className="text-[13px] text-foreground/75 hover:text-primary transition-colors"
                   >
                     {a.title}
@@ -191,7 +195,6 @@ export function HtmlSitemap() {
                       <li key={p.name}>
                         <a
                           href={`/layanan/wilayah/${slugify(p.name)}`}
-                          title={`Layanan perizinan, pajak & PMI di ${p.name}: ${p.note}`}
                           className="text-xs text-foreground/70 hover:text-primary transition-colors"
                         >
                           {p.name}

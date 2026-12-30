@@ -447,6 +447,21 @@ html.theme-anim *::after {
 }
 
 /* ============================================================
+   PERF-17: I18N SERVER DUAL-RENDER — pilihan bahasa via CSS
+   ============================================================
+   Section server component merender teks id+en bersamaan (helper T/L
+   di src/lib/i18n/server-text.tsx). Bahasa aktif dipilih lewat
+   atribut <html data-lang="..."> yang disinkronkan LanguageProvider
+   (dan boot script pre-paint di layout utk pemulihan localStorage).
+   Default tanpa JS/atribut → Indonesia tampil (kanonikal SEO). */
+html[data-lang="en"] [data-lang-if="id"] {
+  display: none;
+}
+html:not([data-lang="en"]) [data-lang-if="en"] {
+  display: none;
+}
+
+/* ============================================================
    PERF-10: SISTEM MOTION ZERO-JS (pengganti framer-motion di
    landing page) — seluruh entrance & marquee kini murni CSS.
    Skor PSI mobile naik karena:

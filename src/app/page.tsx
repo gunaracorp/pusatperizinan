@@ -1,5 +1,7 @@
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
+// PERF-17: teks hero kini server component (prop RSC `copy` ke Hero client island)
+import { HeroCopy } from "@/components/landing/hero-copy";
 import { StatsBar } from "@/components/landing/stats-bar";
 import { GovernmentChannels } from "@/components/landing/government-channels";
 import { Services } from "@/components/landing/services";
@@ -63,7 +65,7 @@ export default function Home() {
       />
       <Header />
       <main className="flex-1">
-        <Hero />
+        <Hero copy={<HeroCopy />} />
         <StatsBar />
         <GovernmentChannels />
         <Services />

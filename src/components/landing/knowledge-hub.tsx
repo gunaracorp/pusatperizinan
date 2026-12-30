@@ -74,6 +74,22 @@ export function KnowledgeHub() {
     return () => window.removeEventListener("open-guide", onOpenGuide);
   }, []);
 
+  // PERF-17: delegasi klik link panduan peta-situs (html-sitemap kini
+  // server component tanpa handler per-link). Satu listener untuk
+  // SELURUH ratusan link [data-open-guide] → CustomEvent lama tetap
+  // berfungsi tanpa mengubah perilaku apa pun.
+  useEffect(() => {
+    const onClickDelegated = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest?.("a[data-open-guide]");
+      if (!anchor) return;
+      const id = anchor.getAttribute("data-open-guide");
+      if (!id) return;
+      window.dispatchEvent(new CustomEvent("open-guide", { detail: id }));
+    };
+    document.addEventListener("click", onClickDelegated);
+    return () => document.removeEventListener("click", onClickDelegated);
+  }, []);
+
   return (
     <section id="panduan" className="py-20 md:py-28 scroll-mt-20" aria-label="Panduan lengkap perizinan">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,18 +1,22 @@
 "use client";
 
-import { useState } from "react";
+// ============================================================
+// PUSATPERIZINAN.COM — Hero (form lead + copy, CLIENT)
+// PERF-17 (v1.84.0): kolom teks kiri diekstrak ke hero-copy.tsx
+// (sub-bagian tree yang sama). Form lead interaktif (state, toast,
+// A/B CTA) tetap di sini. Footer, stats-bar, why-us, process & 5
+// section lain kini server component — lihat PERF-17 di WORKLOG.
+// ============================================================
+
+import { useState, type ReactNode } from "react";
 import { trackEvent } from "@/components/landing/analytics";
 import {
-  ShieldCheck,
-  Clock,
-  BadgeCheck,
   ChevronDown,
   CheckCircle2,
   Loader2,
-  Star,
   FileCheck,
-  Building2,
   Leaf,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAbVariant, abConvert } from "@/lib/ab";
@@ -40,7 +44,7 @@ interface HeroFormState {
   package: string;
 }
 
-export function Hero() {
+export function Hero({ copy }: { copy: ReactNode }) {
   const { toast } = useToast();
   const { t } = useLanguage();
   // ROADMAP-99 langkah 16 — A/B eksperimen pertama: label CTA form hero.
@@ -137,86 +141,10 @@ export function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          {/* Left: Copy — koreografi berurutan badge → judul → paragraf →
-              value props → bukti sosial. H1 TANPA delay → LCP instan. */}
-          <div className="max-w-xl">
-            <div
-              {...enter(0)}
-              className="animate-rise inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5 text-xs font-semibold text-primary mb-6"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              {t("heroBadge")}
-            </div>
-
-            <h1
-              {...enter(0)}
-              className="animate-rise text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1] text-foreground"
-            >
-              {t("heroTitle1")} <span className="text-gradient-brand">{t("heroHigh1")}</span>,
-              <br />
-              {t("heroTitle2")} <span className="relative inline-block">{t("heroHigh2")}
-                <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 120 10" fill="none" aria-hidden="true">
-                  <path d="M2 8C30 2 90 2 118 8" stroke="oklch(0.769 0.16 70.08)" strokeWidth="3.5" strokeLinecap="round"/>
-                </svg>
-              </span>
-            </h1>
-
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              {t("heroSubtitle")}
-            </p>
-
-            <ul className="mt-8 space-y-3.5">
-              {[
-                { icon: Clock, text: t("heroBullet1") },
-                { icon: ShieldCheck, text: t("heroBullet2") },
-                { icon: BadgeCheck, text: t("heroBullet3") },
-              ].map((item, i) => (
-                <li
-                  key={i}
-                  className="animate-rise flex items-start gap-3"
-                  style={{ ["--rise" as string]: "20px", animationDelay: `${0.3 + i * 0.08}s` }}
-                >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <item.icon className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="text-[15px] text-foreground/85">{item.text}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Mini social proof — baris penutup koreografi */}
-            <div
-              {...enter(0.55)}
-              className="animate-rise mt-8 flex items-center gap-4"
-              style={{ animationDelay: "0.55s" }}
-            >
-              <div className="flex -space-x-2.5">
-                {["RK", "BS", "AW", "HG"].map((initials, i) => (
-                  <div
-                    key={i}
-                    className="h-9 w-9 rounded-full border-2 border-white dark:border-card bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-[10px] font-bold text-white"
-                  >
-                    {initials}
-                  </div>
-                ))}
-                <div className="h-9 w-9 rounded-full border-2 border-white dark:border-card bg-gold flex items-center justify-center text-[9px] font-bold text-gold-foreground">
-                  +1.2k
-                </div>
-              </div>
-              <div>
-                <div className="flex items-center gap-1" role="img" aria-label="Rating 4.9 dari 5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  ))}
-                  <span className="text-sm font-bold ml-1">4.9</span>
-                </div>
-                <p className="text-xs text-muted-foreground">{t("heroReviews")}</p>
-              </div>
-            </div>
-          </div>
+          {/* Left: Copy — SERVER COMPONENT (hero-copy.tsx, prop RSC):
+              badge → judul → paragraf LCP statis → value props → bukti
+              sosial. Nol JS hydrasi untuk seluruh teks above-fold. */}
+          {copy}
 
           {/* Right: Lead Form — kartu masuk bersamaan dengan value props */}
           <div

@@ -7,10 +7,10 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.83.0",
-    "label": "v1.83.0 — Semesta ISO",
-    "releaseName": "Semesta ISO",
-    "releasedAt": "2026-12-25",
+    "current": "1.84.0",
+    "label": "v1.84.0 — Sarang Kosong",
+    "releaseName": "Sarang Kosong",
+    "releasedAt": "2026-12-30",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
     "semverValid": true,
@@ -35,20 +35,36 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 110,
+    "total": 111,
     "current": {
-      "version": "1.83.0",
-      "date": "2026-12-25",
+      "version": "1.84.0",
+      "date": "2026-12-30",
       "type": "minor",
-      "name": "Semesta ISO",
-      "taskId": "118",
+      "name": "Sarang Kosong",
+      "taskId": "119",
       "highlights": [
-        "8 halaman jenis ISO baru katalog-v5 (kode PP-0510–0517, folder k3-iso-sistem-manajemen): Sertifikasi ISO 21001 Manajemen Lembaga Pendidikan · ISO 28000 Keamanan Rantai Pasok · ISO 41001 Manajemen Fasilitas · ISO 20121 Keberlanjutan Acara · Penerapan ISO 31000 Manajemen Risiko · Penerapan ISO 26000 Tanggung Jawab Sosial · Penerapan ISO 10002 Penanganan Keluhan Pelanggan · Sertifikasi ISO/IEC 42001 Manajemen AI — pola “Sertifikasi” utk standar persyaratan & “Penerapan” utk standar pedoman agar tidak salah klaim sertifikasi; katalog v5 2.306 → 2.315 URL (sitemap layanan-v5, hub kategori/lokasi, mega-menu & footer ikut otomatis via KATALOG_V5_INDEX).",
-        "1 halaman nasional PT Perorangan (/layanan/pt-perorangan, kode PP-0509, 2.095 kata) — NIB berlaku sebagai akta pendirian, anggaran dasar & bukti legalisasi, tanpa akta notaris (UU Cipta Kerja & PP 8/2021, OSS-RBA + ACL Kemenkumham); melengkapi 38 halaman provinsi & /jasa-pendirian-pt-perorangan yang sudah ada.",
-        "Materi distribusi SEO: 2.000 tagar (public/tags/pt-perorangan-1000-tagar.{txt,json} & sertifikasi-iso-1000-tagar.{txt,json}, pola sertifikasi-ppiu, 1.000 tagar unik per file, WA resmi 6281269999910) + llms.txt seksi baru “PT Perorangan & Sertifikasi ISO — referensi utama” (22 jenis ISO + halaman nasional + tagar) untuk answer-engine/AI."
+        "PERF-17 — PSI mobile dari 70 dituju 100: 10 section landing berat (peta-situs, testimoni, tim, FAQ, harga, perbandingan, galeri kantor, stats-bar, why-us, proses) + footer 867 baris + copy hero kini SERVER COMPONENT (nol JS hydrasi; teks i18n dual-render id+en via CSS [data-lang-if] — switcher 30 bahasa tetap utuh tanpa re-render) — chunk page beranda 266,7 → 71,8 KB gzip (−73%), total JS beranda ±635 → 417 KB gzip (−34%), DOM hidrasi 6.241 → ±2.000 node.",
+        "Tiga pemborongan data raksasa keluar dari bundle client: kbli-catalog tak lagi menarik catalog/generators (slugify kini dari catalog/utils ±953 B — cascade ±500 KB detail layanan/sertifikasi/VO bebas dari client), html-sitemap cukup KBLI_PAGES_COUNT (kbli-count.ts) tanpa database 1.559 KBLI (±160 KB), dan slugify peta-situs tidak menyeret ALL_SERVICE_PAGES 2.315 halaman.",
+        "Radix Accordion FAQ diganti <details>/<summary> native (nol JS, UI identik, SEO iden) + GlobalSearch di-split: cmdk + radix-dialog jadi chunk lazy (mount setelah interaksi pertama / ⌘K) — keluar dari jalur kritis beranda.",
+        "CSS inline tanpa duplikasi flight (dilema PERF-15/16 dilunasi): inlineCss:false + scripts/perf17-inline-css.mjs menambal semua HTML prerendered — <link stylesheet> → <style> inline; paint tetap cepat, flight bebas CSS ±192 KB, HTML beranda 1.410 → 1.362 KB raw (checker token-budget agentic 1,50 MB aman, margin ±140 KB).",
+        "Polyfill legacy di-stub (scripts/empty-polyfill.js + NormalModuleReplacementPlugin; Array.at/flat/flatMap/fromEntries/hasOwn/trimStart/End native di target browserslist modern chrome/edge/firefox >= 90, safari/ios >= 14) — chunk polyfills ±38,7 KB gzip hilang + audit Legacy JavaScript PSI lunas; boot script data-lang pre-paint (pemulihan bahasa tersimpan tanpa layout shift) + JSON-LD sitewide dislim (blogPost array & ItemList sektor dihapus, item panduan cukup headline+url — entitas inti Organization/WebSite/WebPage/hasOfferCatalog/Breadcrumb utuh)."
       ]
     },
     "history": [
+      {
+        "version": "1.84.0",
+        "date": "2026-12-30",
+        "type": "minor",
+        "name": "Sarang Kosong",
+        "taskId": "119",
+        "highlights": [
+          "PERF-17 — PSI mobile dari 70 dituju 100: 10 section landing berat (peta-situs, testimoni, tim, FAQ, harga, perbandingan, galeri kantor, stats-bar, why-us, proses) + footer 867 baris + copy hero kini SERVER COMPONENT (nol JS hydrasi; teks i18n dual-render id+en via CSS [data-lang-if] — switcher 30 bahasa tetap utuh tanpa re-render) — chunk page beranda 266,7 → 71,8 KB gzip (−73%), total JS beranda ±635 → 417 KB gzip (−34%), DOM hidrasi 6.241 → ±2.000 node.",
+          "Tiga pemborongan data raksasa keluar dari bundle client: kbli-catalog tak lagi menarik catalog/generators (slugify kini dari catalog/utils ±953 B — cascade ±500 KB detail layanan/sertifikasi/VO bebas dari client), html-sitemap cukup KBLI_PAGES_COUNT (kbli-count.ts) tanpa database 1.559 KBLI (±160 KB), dan slugify peta-situs tidak menyeret ALL_SERVICE_PAGES 2.315 halaman.",
+          "Radix Accordion FAQ diganti <details>/<summary> native (nol JS, UI identik, SEO iden) + GlobalSearch di-split: cmdk + radix-dialog jadi chunk lazy (mount setelah interaksi pertama / ⌘K) — keluar dari jalur kritis beranda.",
+          "CSS inline tanpa duplikasi flight (dilema PERF-15/16 dilunasi): inlineCss:false + scripts/perf17-inline-css.mjs menambal semua HTML prerendered — <link stylesheet> → <style> inline; paint tetap cepat, flight bebas CSS ±192 KB, HTML beranda 1.410 → 1.362 KB raw (checker token-budget agentic 1,50 MB aman, margin ±140 KB).",
+          "Polyfill legacy di-stub (scripts/empty-polyfill.js + NormalModuleReplacementPlugin; Array.at/flat/flatMap/fromEntries/hasOwn/trimStart/End native di target browserslist modern chrome/edge/firefox >= 90, safari/ios >= 14) — chunk polyfills ±38,7 KB gzip hilang + audit Legacy JavaScript PSI lunas; boot script data-lang pre-paint (pemulihan bahasa tersimpan tanpa layout shift) + JSON-LD sitewide dislim (blogPost array & ItemList sektor dihapus, item panduan cukup headline+url — entitas inti Organization/WebSite/WebPage/hasOfferCatalog/Breadcrumb utuh)."
+        ]
+      },
       {
         "version": "1.83.0",
         "date": "2026-12-25",

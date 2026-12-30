@@ -1,9 +1,12 @@
-"use client";
-
+// PERF-17 (v1.84.0): "use client" DIHAPUS — Footer v6 kini SERVER
+// COMPONENT. ±850 baris JSX statis (mega-grid SEO, ticker, legal)
+// keluar dari bundle client & hidrasi beranda. Dua interaksi mini
+// (jam WIB live + back-to-top) diekstrak ke footer-client.tsx;
+// LanguageSwitcher tetap client island; teks i18n pakai T()
+// dual-render id+en via CSS [data-lang-if].
 import Link from "next/link";
 import {
   Activity,
-  ArrowUp,
   Award,
   Briefcase,
   Building2,
@@ -22,11 +25,12 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { APP_VERSION, RELEASE_NAME, RELEASE_DATE, PLATFORM_STATS } from "@/lib/version";
 import { WHATSAPP_DISPLAY } from "@/lib/landing-data";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T, tServer } from "@/lib/i18n/server-text";
 import { LanguageSwitcher } from "@/components/landing/language-switcher";
+import { BackToTop, WibClock } from "@/components/landing/footer-client";
 import { SUPPORT_SYSTEM_URL } from "@/lib/site";
 
 // ============================================================
@@ -188,38 +192,14 @@ const TICKER_ITEMS = [
   "API Ekspor Impor",
 ];
 
-/** Format ribuan gaya Indonesia tanpa Intl (aman hydration SSR/client). */
+/** Format ribuan gaya Indonesia tanpa Intl (aman server). */
 function formatIdNumber(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-/** Jam WIB live — null di server (anti hydration mismatch), berdetak 1 dtk di client. */
-function useWibClock(): string | null {
-  const [time, setTime] = useState<string | null>(null);
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      const wib = new Date(now.getTime() + (now.getTimezoneOffset() + 7 * 60) * 60_000);
-      setTime(
-        `${String(wib.getHours()).padStart(2, "0")}:${String(wib.getMinutes()).padStart(2, "0")}:${String(wib.getSeconds()).padStart(2, "0")}`
-      );
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return time;
 }
 
 const WA_CTA_HREF =
   "https://wa.me/6281269999910?text=" +
   encodeURIComponent("Halo PusatPerizinan.com, saya mau konsultasi gratis.");
-
-/** Back-to-top yang hormat prefers-reduced-motion. */
-function scrollToTop(): void {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-}
 
 function FooterLinkColumn({
   ariaLabel,
@@ -229,7 +209,7 @@ function FooterLinkColumn({
   children,
 }: {
   ariaLabel: string;
-  title: string;
+  title: ReactNode;
   icon?: typeof Globe;
   links: { label: string; href: string }[];
   children?: ReactNode;
@@ -341,8 +321,11 @@ const FOOTER_STYLES = `
 `;
 
 export function Footer() {
-  const { t } = useLanguage();
-  const wibTime = useWibClock();
+  // Tahun hak cipta dirender server (tahun build rilis — bukan tahun
+  // browser; konsisten antar pengunjung & anti hydration mismatch).
+  const year = String(new Date().getFullYear());
+  const rightsId = tServer("footerRights").replace("{year}", year);
+  const rightsEn = tServer("footerRights", "en").replace("{year}", year);
 
   return (
     <footer className="relative mt-auto overflow-hidden bg-[oklch(0.175_0.025_165)] text-emerald-50/90">
@@ -464,7 +447,7 @@ export function Footer() {
                 title="Waktu Indonesia Barat (UTC+7)"
               >
                 <Clock className="h-3 w-3 text-amber-400" aria-hidden="true" />
-                <span className="tabular-nums">{wibTime ?? "--:--:--"}</span>
+                <WibClock />
                 WIB
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-emerald-100/70">
@@ -546,10 +529,10 @@ export function Footer() {
                 <span className="text-amber-400">.com</span>
               </span>
             </a>
-            <p className="mt-4 text-sm leading-relaxed text-emerald-100/70">{t("footerTagline")}</p>
+            <p className="mt-4 text-sm leading-relaxed text-emerald-100/70"><T k="footerTagline"/></p>
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-3">
               <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
-              <p className="text-xs text-emerald-100/80">{t("footerVerified")}</p>
+              <p className="text-xs text-emerald-100/80"><T k="footerVerified"/></p>
             </div>
             {/* Language switcher — 30 bahasa dunia */}
             <div className="mt-4 [&_[role=combobox]]:border-white/15 [&_[role=combobox]]:bg-white/5 [&_[role=combobox]]:text-emerald-50 [&_[role=combobox]]:hover:bg-white/10 [&_[role=combobox]]:shadow-none">
@@ -677,7 +660,7 @@ export function Footer() {
 
           <FooterLinkColumn
             ariaLabel="Perusahaan"
-            title={t("footerColCompany")}
+            title={<T k="footerColCompany"/>}
             icon={Building2}
             links={COMPANY_LINKS.slice(0, 8)}
           >
@@ -703,7 +686,7 @@ export function Footer() {
             <div className="flex items-center gap-2">
               <PhoneCall className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white">
-                {t("footerColContact")}
+                <T k="footerColContact"/>
               </h3>
             </div>
             <div
@@ -722,7 +705,7 @@ export function Footer() {
                   <span>
                     WhatsApp {WHATSAPP_DISPLAY}
                     <br />
-                    <span className="text-xs text-emerald-200/50">{t("footerHours")}</span>
+                    <span className="text-xs text-emerald-200/50"><T k="footerHours"/></span>
                   </span>
                 </a>
               </li>
@@ -736,7 +719,7 @@ export function Footer() {
                   Indonesia Stock Exchange Building, Lantai 5
                   <br />
                   SCBD Lot 13, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190
-                  <span className="block text-xs text-emerald-200/50 mt-0.5">{t("footerNote")}</span>
+                  <span className="block text-xs text-emerald-200/50 mt-0.5"><T k="footerNote"/></span>
                 </span>
               </li>
             </ul>
@@ -769,7 +752,8 @@ export function Footer() {
         <div className="mt-12 pt-7 border-t border-white/10 space-y-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <p className="text-xs text-emerald-100/50 text-center lg:text-left">
-              {t("footerRights").replace("{year}", String(new Date().getFullYear()))}
+              <span data-lang-if="id">{rightsId}</span>
+              <span data-lang-if="en">{rightsEn}</span>
             </p>
             <nav
               aria-label="Tautan legal"
@@ -834,15 +818,7 @@ export function Footer() {
                 <Tag className="h-3 w-3 text-emerald-400" aria-hidden="true" />
                 pusatperizinan.com · v{APP_VERSION}
               </a>
-              <button
-                type="button"
-                onClick={scrollToTop}
-                aria-label="Kembali ke atas"
-                title="Kembali ke atas"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-emerald-100/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/40 hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
+              <BackToTop />
             </div>
           </div>
           {/* Support system credit — PT Top Konsultan Internasional */}
@@ -855,7 +831,7 @@ export function Footer() {
             >
               <Globe className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <span className="text-xs leading-relaxed tracking-wide text-emerald-100/85">
-                {t("footerMade")}
+                <T k="footerMade"/>
               </span>
             </a>
           </div>

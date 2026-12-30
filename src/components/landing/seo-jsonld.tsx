@@ -28,8 +28,8 @@ import { SERVICES } from "@/lib/landing-data";
 import { TAX_ALL } from "@/lib/tax-services";
 import { PMI_B2B_SERVICES, PMI_B2C_SERVICES, PMI_COUNTRIES } from "@/lib/pmi-services";
 import { FOUNDER, TEAM } from "@/lib/team-data";
-import { PERMIT_GUIDES, SECTOR_GUIDES } from "@/lib/seo-content";
-import { BLOG_ARTICLES } from "@/lib/blog-content";
+import { PERMIT_GUIDES } from "@/lib/seo-content";
+
 import { LANGUAGES } from "@/lib/i18n/languages";
 import {
   SITE_URL,
@@ -242,6 +242,9 @@ export function SeoJsonLd() {
   };
 
   // 3. ItemList panduan izin (knowledge hub)
+  // PERF-17 (v1.84.0): item DISLIM — cukup headline + url (item deskripsi
+  // lengkap duplikatif di 12.000 halaman; halaman /panduan/* punya
+  // Article schema sendiri). Hemat ±3 KB × 2 (markup + flight).
   const guideSchema = {
     "@type": "ItemList",
     "@id": `${SITE_URL}/#guides`,
@@ -254,53 +257,14 @@ export function SeoJsonLd() {
       item: {
         "@type": "Article",
         headline: `Panduan Lengkap ${g.name} Indonesia`,
-        description: g.short,
-        articleSection: "Perizinan Usaha",
-        author: { "@id": `${SITE_URL}/#organization` },
-        about: { "@type": "Thing", name: g.name },
+        url: `${SITE_URL}/panduan/${g.id}`,
       },
     })),
   };
 
-  // 4. ItemList sektor
-  const sectorSchema = {
-    "@type": "ItemList",
-    "@id": `${SITE_URL}/#sectors`,
-    name: "Perizinan per Bidang Usaha",
-    itemListElement: SECTOR_GUIDES.map((s, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      item: {
-        "@type": "Article",
-        headline: `Izin Usaha ${s.name} — Lengkap & Terkini`,
-        description: s.desc,
-      },
-    })),
-  };
-
-  // 5. Blog + BlogPosting (content hub — 13 artikel panduan)
-  const blogSchema = {
-    "@type": "Blog",
-    "@id": `${SITE_URL}/#blog`,
-    name: "Blog PusatPerizinan.com — Wawasan Perizinan Usaha",
-    description:
-      "Artikel mendalam seputar perizinan usaha Indonesia: NIB, PT, PMA, halal, BPOM, PBG/SLF, tambang (RKAB), travel umroh/haji (PPIU/PPIH), IATA, dan izin usaha Arab Saudi (MISA).",
-    url: `${SITE_URL}/blog`,
-    inLanguage: "id-ID",
-    publisher: { "@id": `${SITE_URL}/#organization` },
-    blogPost: BLOG_ARTICLES.map((a) => ({
-      "@type": "BlogPosting",
-      headline: a.title,
-      description: a.excerpt,
-      datePublished: a.publishedAt,
-      dateModified: a.updatedAt,
-      articleSection: a.category,
-      keywords: a.keywords.join(", "),
-      author: { "@type": "Person", name: a.author, jobTitle: a.authorRole },
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${a.slug}` },
-    })),
-  };
+  // 4. ItemList sektor — DIHAPUS dari graph sitewide (PERF-17):
+  // duplikat hasOfferCatalog + panduan di setiap halaman; daftar sektor
+  // tetap tersaji HTML (knowledge-hub tab sektor) dan halaman /industri.
 
   // 6. BreadcrumbList
   const breadcrumbSchema = {
@@ -343,8 +307,6 @@ export function SeoJsonLd() {
       websiteSchema,
       webpageSchema,
       guideSchema,
-      sectorSchema,
-      blogSchema,
       breadcrumbSchema,
     ],
   };

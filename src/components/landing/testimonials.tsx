@@ -1,5 +1,8 @@
 "use client";
 
+// PERF-17 (v1.84.0): "use client" DIHAPUS — grid testimoni kini server
+// component (nol JS; data slice ringan tetap dari testimonials-featured).
+// Judul pakai T() dual-render id+en via CSS.
 import { Reveal } from "@/components/motion/reveal";
 import { Star, Quote, BadgeCheck, ThumbsUp, CalendarDays, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +15,7 @@ import Link from "next/link";
 // digenerate dari sumber kebenaran yang sama.
 import { FEATURED_TESTIMONIALS, RATING_STATS } from "@/lib/testimonials-featured";
 import { fmtDateID } from "@/lib/format";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 
 function initialsOf(name: string): string {
   return name
@@ -34,7 +37,6 @@ function Stars({ rating }: { rating: number }) {
 }
 
 export function Testimonials() {
-  const { t } = useLanguage();
   const featured = FEATURED_TESTIMONIALS;
   const stats = RATING_STATS;
 
@@ -46,10 +48,10 @@ export function Testimonials() {
             Testimoni Klien Terverifikasi
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("testiT1")} <span className="text-gradient-brand">{t("testiTHigh")}</span>
+            <T k="testiT1"/> <span className="text-gradient-brand"><T k="testiTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("testiSub")}
+            <T k="testiSub"/>
           </p>
         </div>
 

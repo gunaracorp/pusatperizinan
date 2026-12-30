@@ -13,7 +13,7 @@ import type { KbliRisk, KbliRaw } from "./kbli-database";
 import { KBLI2025_ITEMS, KBLI2025_SECTIONS, KBLI2025_TOTAL } from "./kbli2025-data";
 import { MARKET_BANDS, marketPosition, BENCH_SURVEI_BULAN } from "./kbli-harga-pasar";
 import type { MarketTierBand, MarketPosition } from "./kbli-harga-pasar";
-import { slugify } from "./catalog/generators";
+import { slugify } from "./catalog/utils"; // PERF-17: utils (953 B), bukan generators (cascade ±500 KB ke bundle client)
 import { CURRENT_YEAR } from "@/lib/site";
 
 export interface KbliFaq {

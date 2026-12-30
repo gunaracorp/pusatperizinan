@@ -6,6 +6,12 @@
 // ============================================================
 
 import type { NextConfig } from "next";
+import path from "path";
+
+// PERF-17: webpack module di-require lewat CJS (menghindari kebutuhan
+// @types/webpack) untuk penggantian polyfill legacy.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const webpackCjs: any = require("webpack");
 
 // NEXT_CPU_COUNT is an application-defined build variable (not a built-in
 // Next.js environment variable). Default to 2 on constrained builders and
@@ -182,21 +188,22 @@ const nextConfig: NextConfig = {
     // render-blocking sekali per browser (cache immutable selanjutnya).
     // Item checker agent-readiness "Page fits a reasonable token budget
     // — trim inline scripts, styles" langsung terbantu ±480 KB/halaman.
-    // PERF-16 (v1.81.0 "Zona Hijau", Task 114): inlineCss KEMBALI ke true
-    // sesuai rencana fallback yang sudah ditulis di PERF-15 — laporan PSI
-    // 22/12 pasca-deploy membuktikan regresi LCP yang tak terima:
-    //   • "Render-blocking requests — est savings 240 ms" (2 file CSS:
-    //     3,7 KB + 34 KB gzip, latensi chain kritis maks 2.244 ms)
-    //   • "LCP breakdown: element render delay 1.830 ms" — LCP (subjudul
-    //     hero, SSR) menunggu kedua CSS selesai sebelum boleh melukis.
-    // Mitigasi biaya inline yang dulu membuat flip balik (PERF-15):
-    //   1. CSS DIEDIT dulu: 29 ui komponen mati dikecualikan dari scan
-    //      (@source not) → gzip CSS 34 → ±27,5 KB; HTML +inline ≈ +55 KB
-    //      gzip (style + flight) vs +62 KB sebelumnya.
-    //   2. HTML beranda tetap ±1,4 MB raw (vs 1,50 MB dulu) — masih di
-    //      bawah titik checker agent-readiness yang dulu gagal.
-    // CSS eksternal tetap ada utk client navigation (Next kelola sendiri).
-    inlineCss: true,
+    // PERF-11 (v1.36.0) → PERF-15 (v1.79.0) → PERF-16 (v1.81.0) →
+    // PERF-17 (v1.84.0): inlineCss KEMBALI KE FALSE — dengan MEKANISME
+    // BARU yang melunasi dilema PERF-15/16 sekali untuk selamanya:
+    //   • PERF-15 (false): CSS eksternal → flight bersih, TAPI render
+    //     delay LCP 1.830 ms (hosting full-buffer: link CSS baru
+    //     terlihat setelah seluruh HTML selesai diunduh).
+    //   • PERF-16 (true): paint cepat, TAPI string CSS (±192 KB)
+    //     TERDUPLIKASI di flight setiap halaman → HTML beranda 1,78 MB,
+    //     melewati titik gagal checker token-budget agentic 1,50 MB.
+    //   • PERF-17 (false + scripts/perf17-inline-css.mjs): next build
+    //     menghasilkan flight BEBAS CSS; script post-build menambal
+    //     SEMUA HTML prerendered — <link stylesheet> → <style> inline.
+    //     Paint tetap diblokir CSS inline (LCP cepat tanpa unduhan
+    //     kedua), flight ramping, HTML beranda < 1,50 MB. Menang di
+    //     ketiga sisi tanpa trade-off.
+    inlineCss: false,
     // PERF-11: lucide-react diimpor di puluhan komponen; tanpa optimasi,
     // tree-shaking kurang agresif (chunk 240KB). Dengan opsi ini impornya
     // di-transform jadi per-icon sehingga bundle ikut mengecil.
@@ -216,6 +223,20 @@ const nextConfig: NextConfig = {
   webpack: (config, { dev }) => {
     if (!dev && process.env.PP_BUILD_CACHE !== "1") {
       config.cache = false;
+    }
+    // PERF-17 (v1.84.0): polyfill-module Next.js (Array.at/flat/flatMap,
+    // Object.fromEntries/hasOwn, trimStart/trimEnd — ±38,7 KB gzip)
+    // DI-STUB. Semua fitur tersebut native di target browserslist modern
+    // (chrome/edge/firefox >= 90, safari/ios >= 14, android >= 90) —
+    // melunasi insight PSI "JavaScript Versi Lama" dan memangkas
+    // Script Evaluation di jalur kritis. Lihat scripts/empty-polyfill.js.
+    if (!dev) {
+      config.plugins.push(
+        new webpackCjs.NormalModuleReplacementPlugin(
+          /polyfill-module\.js$/,
+          path.resolve(__dirname, "scripts/empty-polyfill.js")
+        )
+      );
     }
     return config;
   },

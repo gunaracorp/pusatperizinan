@@ -1,14 +1,13 @@
-"use client";
-
+// PERF-17 (v1.84.0): "use client" DIHAPUS — section 4 langkah proses kini
+// server component (nol JS). Judul pakai T() dual-render id+en via CSS.
 import { MessagesSquare, FileText, Cog, PartyPopper } from "lucide-react";
 import { Reveal, STAGGER } from "@/components/motion/reveal";
 import { PROCESS_STEPS } from "@/lib/landing-data";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 
 const STEP_ICONS = [MessagesSquare, FileText, Cog, PartyPopper];
 
 export function Process() {
-  const { t } = useLanguage();
   return (
     <section id="cara-kerja" className="py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,10 +16,10 @@ export function Process() {
             Cara Kerja
           </span>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("processT1")} <span className="text-gradient-brand">{t("processTHigh")}</span>
+            <T k="processT1"/> <span className="text-gradient-brand"><T k="processTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("processSub")}
+            <T k="processSub"/>
           </p>
         </div>
 

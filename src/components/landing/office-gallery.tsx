@@ -1,5 +1,3 @@
-"use client";
-
 // ============================================================
 // PUSATPERIZINAN.COM — Galeri Kantor Resmi (BERANDA)
 // ============================================================
@@ -7,20 +5,23 @@
 // Bandung — sinyal E-E-A-T "perusahaan nyata berstandar
 // internasional", bukan alamat virtual.
 //
+// PERF-17 (v1.84.0): "use client" DIHAPUS — kini SERVER COMPONENT.
+//   Caption/chip/heading dual-render id+en via CSS [data-lang-if];
+//   attribute alt memakai teks Indonesia (kanonikal SEO). Reveal
+//   tetap jalan (children server). Nol JS hydrasi untuk 5 foto kantor.
+//
 // Design system Task 6:
-//   • Animasi compositor-only (framer whileInView once, transform &
-//     opacity saja) — hormat prefers-reduced-motion via MotionProvider
+//   • Animasi compositor-only (transform & opacity saja) — hormat
+//     prefers-reduced-motion
 //   • Hover scale 1.03 transform-only, aspect ratio terkunci
 //     (height fix + object-cover) → nol layout shift (CLS aman)
 //   • next/image + sizes responsif → optimizer Next.js menyajikan
 //     WebP/AVIF
-//   • i18n inline bilingual id/en (fallback id untuk 28 bahasa lain)
 // ============================================================
 
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowRight, MapPin } from "lucide-react";
-import { useLanguage } from "@/lib/i18n/language-provider";
 
 const HALF_SIZES = "(max-width: 768px) 100vw, (max-width: 1280px) 58vw, 700px";
 
@@ -73,6 +74,17 @@ const PHOTOS: OfficePhoto[] = [
   },
 ];
 
+/** Chip/caption dual-render id+en tanpa JS. */
+function Dual({ id, en }: { id: string; en: string }) {
+  if (id === en) return <>{id}</>;
+  return (
+    <>
+      <span data-lang-if="id">{id}</span>
+      <span data-lang-if="en">{en}</span>
+    </>
+  );
+}
+
 function OfficeFigure({
   photo,
   index,
@@ -86,7 +98,6 @@ function OfficeFigure({
   sizes: string;
   heightClass: string;
 }) {
-  const { lang } = useLanguage();
   return (
     <Reveal
       as="figure"
@@ -96,7 +107,7 @@ function OfficeFigure({
     >
       <Image
         src={photo.src}
-        alt={lang === "en" ? photo.alt.en : photo.alt.id}
+        alt={photo.alt.id}
         width={2000}
         height={1333}
         sizes={sizes}
@@ -104,16 +115,13 @@ function OfficeFigure({
       />
       <figcaption className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
         <MapPin className="h-3 w-3" aria-hidden="true" />
-        {lang === "en" ? photo.chip.en : photo.chip.id}
+        <Dual id={photo.chip.id} en={photo.chip.en} />
       </figcaption>
     </Reveal>
   );
 }
 
 export function OfficeGallery() {
-  const { lang } = useLanguage();
-  const en = lang === "en";
-
   return (
     <section id="kantor" className="py-20 md:py-28 scroll-mt-20" aria-labelledby="kantor-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,25 +130,23 @@ export function OfficeGallery() {
           className="mx-auto max-w-2xl text-center"
         >
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-300">
-            {en ? "Our Offices" : "Kantor Resmi Kami"}
+            <Dual id="Kantor Resmi Kami" en="Our Offices" />
           </p>
           <h2 id="kantor-heading" className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {en ? (
-              <>
-                Real Offices in Jakarta & Bandung,{" "}
-                <span className="text-gradient-brand">Not a Virtual Address</span>
-              </>
-            ) : (
-              <>
-                Kantor Nyata di Jakarta & Bandung,{" "}
-                <span className="text-gradient-brand">Bukan Alamat Virtual</span>
-              </>
-            )}
+            <span data-lang-if="id">
+              Kantor Nyata di Jakarta & Bandung,{" "}
+              <span className="text-gradient-brand">Bukan Alamat Virtual</span>
+            </span>
+            <span data-lang-if="en">
+              Real Offices in Jakarta &amp; Bandung,{" "}
+              <span className="text-gradient-brand">Not a Virtual Address</span>
+            </span>
           </h2>
           <p className="mt-4 text-muted-foreground leading-relaxed">
-            {en
-              ? "Head office at Indonesia Stock Exchange Building, SCBD Jakarta — with a branch office in Bandung. Every permit is handled from a real, professional workspace you can visit by appointment."
-              : "Kantor pusat di Indonesia Stock Exchange Building, SCBD Jakarta — dengan kantor cabang di Bandung. Setiap izin dikerjakan dari ruang kerja profesional yang nyata dan bisa Anda kunjungi dengan appointment."}
+            <Dual
+              id="Kantor pusat di Indonesia Stock Exchange Building, SCBD Jakarta — dengan kantor cabang di Bandung. Setiap izin dikerjakan dari ruang kerja profesional yang nyata dan bisa Anda kunjungi dengan appointment."
+              en="Head office at Indonesia Stock Exchange Building, SCBD Jakarta — with a branch office in Bandung. Every permit is handled from a real, professional workspace you can visit by appointment."
+            />
           </p>
         </Reveal>
 
@@ -191,7 +197,7 @@ export function OfficeGallery() {
             href="/tentang-kami"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
           >
-            {en ? "Get to know our company" : "Kenali perusahaan kami lebih dekat"}
+            <Dual id="Kenali perusahaan kami lebih dekat" en="Get to know our company" />
             <ArrowRight
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
@@ -199,9 +205,10 @@ export function OfficeGallery() {
           </a>
           <span className="hidden sm:block h-4 w-px bg-border" aria-hidden="true" />
           <p className="text-xs text-muted-foreground">
-            {en
-              ? "Office visits by appointment — book via WhatsApp"
-              : "Kunjungan kantor dengan appointment — jadwalkan via WhatsApp"}
+            <Dual
+              id="Kunjungan kantor dengan appointment — jadwalkan via WhatsApp"
+              en="Office visits by appointment — book via WhatsApp"
+            />
           </p>
         </Reveal>
       </div>

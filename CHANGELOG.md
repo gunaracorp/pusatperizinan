@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.83.0_Semesta_ISO-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.84.0_Sarang_Kosong-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-110_(0.1.0_%E2%86%92_1.83.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-117_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.84.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-111_(0.1.0_%E2%86%92_1.84.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-118_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.85.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.83.0 — "Semesta ISO"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.84.0 — "Sarang Kosong"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -414,6 +414,24 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-84-0"></a>
+
+## ⚡ [1.84.0] — 2026-12-30 — ⚡ "Sarang Kosong — 16 Section Jadi Server Component, Chunk Beranda −73%" (Task 119)
+
+**PERF-17 — kilas balik dilema yang diwarisi:** PSI mobile macet di 70 dengan TBT 2.150 ms (Script Evaluation 2.068 ms) karena 35 dari 40 komponen landing berstatus `"use client"` — seluruh beranda (6.241 node DOM) di-hydrate di Moto G Power. Task ini mengosongkan "sarang": konten statis pindah ke Server Component, data raksasa keluar dari bundle, interaksi nyata tetap client.
+
+- **16 section → server component** (nol JS hydrasi, teks i18n dual-render id+en via CSS `[data-lang-if]` — switcher 30 bahasa tetap utuh tanpa satu baris re-render): footer 867 baris (2 island mini: jam WIB + back-to-top), stats-bar (angka statis, fetch /api/stats dihapus), why-us, proses, harga, perbandingan, galeri kantor, FAQ (Radix Accordion → `<details>/<summary>` native — UI identik, nol JS), peta-situs (handler `open-guide` per-link → delegasi satu listener di knowledge-hub), testimoni, tim, hero-copy (prop RSC `copy` ke island form hero), + 5 yang sudah server sebelumnya (catalog-teaser, certifications, kanal-resmi, virtual-office, seo-jsonld).
+- **Hasil bundle beranda:** chunk page 266,7 → 71,8 KB gzip (−73%) · total JS ±635 → 417 KB gzip (−34%) · chunk polyfills ±38,7 KB DIHAPUS (stub `scripts/empty-polyfill.js` — target browserslist modern; melunasi audit "JavaScript Versi Lama") · cmdk + radix-dialog pencarian jadi chunk lazy (mount setelah interaksi pertama / ⌘K).
+- **Tiga pemborongan data:** (1) `kbli-catalog` tidak lagi menarik `catalog/generators` — `slugify` kini dari `catalog/utils` ±953 B, cascade ±500 KB (detail layanan, sertifikasi, virtual office) bebas dari client; (2) html-sitemap cukup `KBLI_PAGES_COUNT` (`kbli-count.ts`) tanpa database 1.559 KBLI ±160 KB; (3) barrel `@/lib/catalog` (ALL_SERVICE_PAGES 2.315 halaman) tidak terseret bundle.
+- **CSS inline tanpa duplikasi flight** — dilema PERF-15/16 dilunasi permanen: `inlineCss:false` + `scripts/perf17-inline-css.mjs` (rantai build) menambal seluruh HTML prerendered `<link stylesheet>` → `<style>` inline; paint tetap diblokir CSS inline (LCP cepat, tanpa unduhan kedua — pelajaran PSI 22/12 dihormati) sementara flight payload bebas string CSS ±192 KB → HTML beranda 1.410 → **1.362 KB raw** (checker token-budget agentic 1,50 MB aman, margin ±140 KB; gzip 181,8 → 167,2 KB).
+- **i18n server dual-render:** helper `src/lib/i18n/server-text.tsx` (`T`/`L`/`tServer`) merender teks id+en bersamaan; `LanguageProvider` menyinkronkan `<html data-lang>`; boot script pre-paint memulihkan bahasa tersimpan dari localStorage tanpa layout shift (konsisten PERF-14 — kunjungan pertama selalu Indonesia).
+- **JSON-LD sitewide dislim** (PERF-17, −22 KB × markup+flight): array `blogPost` & ItemList sektor dihapus dari graph (duplikat di 12.000 halaman; /blog & /panduan punya skema sendiri), item ItemList panduan cukup headline+url — entitas inti Organization + hasOfferCatalog + WebSite + WebPage + BreadcrumbList utuh.
+- **QA:** `tsc --noEmit` 0 error · build produksi BUILD-EXIT:0 (PP_PRERENDER_LIMIT=120, PP_SKIP_DISK_GUARD=1, 1.663 halaman prerender) · Lighthouse lokal mobile: TBT 4.330 → 1.690 ms, CLS 0, A11y 100, BP 100, console 0 · server produksi standalone diverifikasi (chunk hash served = disk, CSS ter-inline, 0 render-blocking).
+- Versioning 7 titik v1.84.0: `version.ts` (APP_VERSION "Sarang Kosong", RELEASES 110 → 111) · `package.json` · `scripts/ver.json` regen ("111 rilis") · badge & entri dokumen ini · WORKLOG Task 119 · STATE (baris versi) · `sw.js` pp-v1.84.0.
+- **PERF-18 (peta jalan 95–100):** sisa TBT terikat hidrasi section interaktif berkonten (knowledge-hub, services, pajak, PMI, coverage, blog-hub, kalkulator, form) — pola berikutnya: SEO shell server + island interaktif mount-saat-interaksi (pola PERF-02/16 yang terbukti) per section, plus font LCP lokal.
+
+---
+
 <a id="v1-83-0"></a>
 
 ## 🌐 [1.83.0] — 2026-12-25 — 🌐 "Semesta ISO — 8 Jenis ISO Baru + PT Perorangan Nasional + 2.000 Tagar" (Task 118)

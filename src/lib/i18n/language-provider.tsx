@@ -97,11 +97,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Sinkronkan <html lang/dir> + persist setiap kali bahasa berubah
   // (persist di-skip sampai deteksi awal selesai — lihat catatan ready)
+  // PERF-17: data-lang ikut disinkronkan — selector CSS [data-lang-if]
+  // pada section server component membaca atribut ini (dual-render id+en).
   useEffect(() => {
     const meta = LANG_MAP[lang];
     const root = document.documentElement;
     root.lang = lang;
     root.dir = meta?.rtl ? "rtl" : "ltr";
+    root.dataset.lang = lang;
     if (!ready) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);

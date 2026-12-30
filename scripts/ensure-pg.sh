@@ -46,8 +46,8 @@ if [ "$FRESH" = "1" ]; then
   $PGBIN/pg_ctl -D .pgdata stop -m fast >/dev/null 2>&1
   echo "CREATE DATABASE pusatperizinan;" | $PGBIN/postgres --single -D .pgdata postgres >/dev/null 2>&1
   $PGBIN/pg_ctl -D .pgdata -l .pgdata/postgres.log -o "-p 5432 -c listen_addresses=127.0.0.1" start >/dev/null 2>&1
-  bunx prisma db init >> .pgdata-init.log 2>&1
-  bunx prisma db sign >> .pgdata-init.log 2>&1
+  npx prisma db init >> .pgdata-init.log 2>&1
+  npx prisma db sign >> .pgdata-init.log 2>&1
   echo "[ensure-pg] Database pusatperizinan + skema 14 model diinisialisasi"
 fi
 

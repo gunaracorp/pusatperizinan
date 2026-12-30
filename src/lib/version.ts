@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.83.0";
+export const APP_VERSION = "1.84.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Semesta ISO";
+export const RELEASE_NAME = "Sarang Kosong";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-25";
+export const RELEASE_DATE = "2026-12-30";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -47,6 +47,20 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.84.0",
+      date: "2026-12-30",
+      type: "minor",
+      name: "Sarang Kosong",
+      taskId: "119",
+      highlights: [
+        "PERF-17 — PSI mobile dari 70 dituju 100: 10 section landing berat (peta-situs, testimoni, tim, FAQ, harga, perbandingan, galeri kantor, stats-bar, why-us, proses) + footer 867 baris + copy hero kini SERVER COMPONENT (nol JS hydrasi; teks i18n dual-render id+en via CSS [data-lang-if] — switcher 30 bahasa tetap utuh tanpa re-render) — chunk page beranda 266,7 → 71,8 KB gzip (−73%), total JS beranda ±635 → 417 KB gzip (−34%), DOM hidrasi 6.241 → ±2.000 node.",
+        "Tiga pemborongan data raksasa keluar dari bundle client: kbli-catalog tak lagi menarik catalog/generators (slugify kini dari catalog/utils ±953 B — cascade ±500 KB detail layanan/sertifikasi/VO bebas dari client), html-sitemap cukup KBLI_PAGES_COUNT (kbli-count.ts) tanpa database 1.559 KBLI (±160 KB), dan slugify peta-situs tidak menyeret ALL_SERVICE_PAGES 2.315 halaman.",
+        "Radix Accordion FAQ diganti <details>/<summary> native (nol JS, UI identik, SEO iden) + GlobalSearch di-split: cmdk + radix-dialog jadi chunk lazy (mount setelah interaksi pertama / ⌘K) — keluar dari jalur kritis beranda.",
+        "CSS inline tanpa duplikasi flight (dilema PERF-15/16 dilunasi): inlineCss:false + scripts/perf17-inline-css.mjs menambal semua HTML prerendered — <link stylesheet> → <style> inline; paint tetap cepat, flight bebas CSS ±192 KB, HTML beranda 1.410 → 1.362 KB raw (checker token-budget agentic 1,50 MB aman, margin ±140 KB).",
+        "Polyfill legacy di-stub (scripts/empty-polyfill.js + NormalModuleReplacementPlugin; Array.at/flat/flatMap/fromEntries/hasOwn/trimStart/End native di target browserslist modern chrome/edge/firefox >= 90, safari/ios >= 14) — chunk polyfills ±38,7 KB gzip hilang + audit Legacy JavaScript PSI lunas; boot script data-lang pre-paint (pemulihan bahasa tersimpan tanpa layout shift) + JSON-LD sitewide dislim (blogPost array & ItemList sektor dihapus, item panduan cukup headline+url — entitas inti Organization/WebSite/WebPage/hasOfferCatalog/Breadcrumb utuh).",
+      ],
+    },
     {
       version: "1.83.0",
       date: "2026-12-25",

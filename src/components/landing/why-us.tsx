@@ -1,5 +1,7 @@
-"use client";
-
+// PERF-17 (v1.84.0): "use client" DIHAPUS — section 100% statis kini server
+// component: nol JS hydrasi untuk 6 kartu keunggulan. Judul memakai T()
+// (dual-render id+en via CSS [data-lang-if], lihat server-text.tsx);
+// RevealScale tetap jalan — client wrapper dengan children server.
 import {
   ShieldCheck,
   Clock,
@@ -9,7 +11,7 @@ import {
   MapPinned,
 } from "lucide-react";
 import { RevealScale, STAGGER } from "@/components/motion/reveal";
-import { useLanguage } from "@/lib/i18n/language-provider";
+import { T } from "@/lib/i18n/server-text";
 
 const REASONS = [
   {
@@ -45,7 +47,6 @@ const REASONS = [
 ];
 
 export function WhyUs() {
-  const { t } = useLanguage();
   return (
     <section id="keunggulan" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -54,10 +55,10 @@ export function WhyUs() {
             Kenapa PusatPerizinan?
           </span>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
-            {t("whyT1")} <span className="text-gradient-brand">{t("whyTHigh")}</span>
+            <T k="whyT1"/> <span className="text-gradient-brand"><T k="whyTHigh"/></span>
           </h2>
           <p className="mt-4 text-muted-foreground text-lg">
-            {t("whySub")}
+            <T k="whySub"/>
           </p>
         </div>
 
