@@ -7,9 +7,9 @@
     "url": "https://pusatperizinan.com"
   },
   "version": {
-    "current": "1.84.0",
-    "label": "v1.84.0 — Sarang Kosong",
-    "releaseName": "Sarang Kosong",
+    "current": "1.85.0",
+    "label": "v1.85.0 — Nol Reaktif",
+    "releaseName": "Nol Reaktif",
     "releasedAt": "2026-12-30",
     "channel": "stable",
     "timezone": "Asia/Jakarta (WIB)",
@@ -35,22 +35,36 @@
     "nextRelease": "Unreleased — antrean ROADMAP-99 (lihat ROADMAP-99.md)"
   },
   "releases": {
-    "total": 111,
+    "total": 112,
     "current": {
-      "version": "1.84.0",
+      "version": "1.85.0",
       "date": "2026-12-30",
       "type": "minor",
-      "name": "Sarang Kosong",
-      "taskId": "119",
+      "name": "Nol Reaktif",
+      "taskId": "120",
       "highlights": [
-        "PERF-17 — PSI mobile dari 70 dituju 100: 10 section landing berat (peta-situs, testimoni, tim, FAQ, harga, perbandingan, galeri kantor, stats-bar, why-us, proses) + footer 867 baris + copy hero kini SERVER COMPONENT (nol JS hydrasi; teks i18n dual-render id+en via CSS [data-lang-if] — switcher 30 bahasa tetap utuh tanpa re-render) — chunk page beranda 266,7 → 71,8 KB gzip (−73%), total JS beranda ±635 → 417 KB gzip (−34%), DOM hidrasi 6.241 → ±2.000 node.",
-        "Tiga pemborongan data raksasa keluar dari bundle client: kbli-catalog tak lagi menarik catalog/generators (slugify kini dari catalog/utils ±953 B — cascade ±500 KB detail layanan/sertifikasi/VO bebas dari client), html-sitemap cukup KBLI_PAGES_COUNT (kbli-count.ts) tanpa database 1.559 KBLI (±160 KB), dan slugify peta-situs tidak menyeret ALL_SERVICE_PAGES 2.315 halaman.",
-        "Radix Accordion FAQ diganti <details>/<summary> native (nol JS, UI identik, SEO iden) + GlobalSearch di-split: cmdk + radix-dialog jadi chunk lazy (mount setelah interaksi pertama / ⌘K) — keluar dari jalur kritis beranda.",
-        "CSS inline tanpa duplikasi flight (dilema PERF-15/16 dilunasi): inlineCss:false + scripts/perf17-inline-css.mjs menambal semua HTML prerendered — <link stylesheet> → <style> inline; paint tetap cepat, flight bebas CSS ±192 KB, HTML beranda 1.410 → 1.362 KB raw (checker token-budget agentic 1,50 MB aman, margin ±140 KB).",
-        "Polyfill legacy di-stub (scripts/empty-polyfill.js + NormalModuleReplacementPlugin; Array.at/flat/flatMap/fromEntries/hasOwn/trimStart/End native di target browserslist modern chrome/edge/firefox >= 90, safari/ios >= 14) — chunk polyfills ±38,7 KB gzip hilang + audit Legacy JavaScript PSI lunas; boot script data-lang pre-paint (pemulihan bahasa tersimpan tanpa layout shift) + JSON-LD sitewide dislim (blogPost array & ItemList sektor dihapus, item panduan cukup headline+url — entitas inti Organization/WebSite/WebPage/hasOfferCatalog/Breadcrumb utuh)."
+        "PERF-18 FINAL FORM — beranda 100% ZERO-JS: seluruh 26 section + header + footer + bottom-nav + banner consent kini server component murni (NOL \"use client\", NOL hidrasi React, NOL chunk JS di jalur kritis). Script eval beranda 2.068 → 45 ms (−97%), Script Evaluation & Unused JavaScript audit PSI PASS penuh, TBT 2.150 (PSI 30/12) → di bawah 100 ms pada uji lokal.",
+        "Arsitektur route group: 66 direktori halaman UI pindah ke src/app/(site)/ (URL tak berubah — root layout minimal, widget client sitewide hanya di layout (site)). Root layout kini murni server — beranda lewat root layout SAJA.",
+        "Interaksi tanpa-JS 1:1: dropdown nav CSS :hover/:focus-within, menu mobile <details>, tab pajak/PMI/knowledge-hub radio murni-CSS (kedua panel server-rendered — SEO naik), tampilkan-semua checkbox-hack, form lead & kursus email HTML native POST /api/leads/form & /api/subscribe/form → redirect 303 /terima-kasih (fallback WA), pencarian header → halaman /pencarian?q= server-rendered (crawlable), switcher bahasa form GET ?lang= (30 bahasa tetap hidup), theme toggle & consent UU PDP & jam WIB & ref-capture & SW via vanilla mikro <2 KB.",
+        "Sprite ikon <use>: 94 ikon lucide + seal instansi kompak → 561 SVG inline (280 KB / ±2.200 node) jadi 841 <use> (~60 byte) — HTML beranda 1.362 → 1.020 KB raw, DOM 6.487 → 7.594 node meski KONTEN SEO NAIK (36 layanan, 16 panduan <details> penuh, 38 provinsi, kedua panel pajak/PMI kini crawlable penuh).",
+        "perf18-strip-runtime.mjs: payload flight ±418 KB + 28 script bootstrap Next dibuang dari HTML prerender beranda — dokumen murni statis (MPA sejati); konten konsultan interaktif tetap utuh di halaman khusus (/kalkulator, /cek-izin, /konsultasi) + teaser server baru; /peta-situs jadi halaman direktori penuh (SEO internal-link pindah, bukan hilang); QA seluruh suite PASS (onboarding 115 · reminders 94 · radar 670 · v5menu) + versioning 10 titik."
       ]
     },
     "history": [
+      {
+        "version": "1.85.0",
+        "date": "2026-12-30",
+        "type": "minor",
+        "name": "Nol Reaktif",
+        "taskId": "120",
+        "highlights": [
+          "PERF-18 FINAL FORM — beranda 100% ZERO-JS: seluruh 26 section + header + footer + bottom-nav + banner consent kini server component murni (NOL \"use client\", NOL hidrasi React, NOL chunk JS di jalur kritis). Script eval beranda 2.068 → 45 ms (−97%), Script Evaluation & Unused JavaScript audit PSI PASS penuh, TBT 2.150 (PSI 30/12) → di bawah 100 ms pada uji lokal.",
+          "Arsitektur route group: 66 direktori halaman UI pindah ke src/app/(site)/ (URL tak berubah — root layout minimal, widget client sitewide hanya di layout (site)). Root layout kini murni server — beranda lewat root layout SAJA.",
+          "Interaksi tanpa-JS 1:1: dropdown nav CSS :hover/:focus-within, menu mobile <details>, tab pajak/PMI/knowledge-hub radio murni-CSS (kedua panel server-rendered — SEO naik), tampilkan-semua checkbox-hack, form lead & kursus email HTML native POST /api/leads/form & /api/subscribe/form → redirect 303 /terima-kasih (fallback WA), pencarian header → halaman /pencarian?q= server-rendered (crawlable), switcher bahasa form GET ?lang= (30 bahasa tetap hidup), theme toggle & consent UU PDP & jam WIB & ref-capture & SW via vanilla mikro <2 KB.",
+          "Sprite ikon <use>: 94 ikon lucide + seal instansi kompak → 561 SVG inline (280 KB / ±2.200 node) jadi 841 <use> (~60 byte) — HTML beranda 1.362 → 1.020 KB raw, DOM 6.487 → 7.594 node meski KONTEN SEO NAIK (36 layanan, 16 panduan <details> penuh, 38 provinsi, kedua panel pajak/PMI kini crawlable penuh).",
+          "perf18-strip-runtime.mjs: payload flight ±418 KB + 28 script bootstrap Next dibuang dari HTML prerender beranda — dokumen murni statis (MPA sejati); konten konsultan interaktif tetap utuh di halaman khusus (/kalkulator, /cek-izin, /konsultasi) + teaser server baru; /peta-situs jadi halaman direktori penuh (SEO internal-link pindah, bukan hilang); QA seluruh suite PASS (onboarding 115 · reminders 94 · radar 670 · v5menu) + versioning 10 titik."
+        ]
+      },
       {
         "version": "1.84.0",
         "date": "2026-12-30",

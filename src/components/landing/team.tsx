@@ -1,4 +1,4 @@
-"use client";
+import { I } from "@/components/icons/icons";
 
 // ============================================================
 // PUSATPERIZINAN.COM — Section Tim Konsultan
@@ -10,8 +10,6 @@
 //   Nol hydrasi untuk 6 kartu tim; Reveal tetap jalan (children server).
 // ============================================================
 
-import { Reveal } from "@/components/motion/reveal";
-import { BadgeCheck, Crown, ShieldCheck } from "lucide-react";
 import { FOUNDER, TEAM, type LocalizedText, type TeamMember } from "@/lib/team-data";
 
 /** Teks dual-render utk LocalizedText {id, en} — tanpa JS. */
@@ -53,17 +51,14 @@ function Avatar({ initials, featured }: { initials: string; featured?: boolean }
 
 function MemberCard({ member, featured = false, index = 0 }: { member: TeamMember; featured?: boolean; index?: number }) {
   return (
-    <Reveal
-      as="article"
-      y={24}
-      delay={(index % 3) * 0.08}
+    <article
       className={`glass-card group relative overflow-hidden rounded-2xl p-6 ${
         featured ? "md:col-span-2 ring-1 ring-amber-400/30" : ""
       }`}
     >
       {featured && (
         <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-500">
-          <Crown className="h-3.5 w-3.5" aria-hidden="true" />
+          <I n="Crown" className="h-3.5 w-3.5" aria-hidden="true" />
           <Dual v={{ id: "Pendiri", en: "Founder" }} />
         </span>
       )}
@@ -77,7 +72,7 @@ function MemberCard({ member, featured = false, index = 0 }: { member: TeamMembe
             <Dual v={member.title} />
           </p>
           <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+            <I n="ShieldCheck" className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
             {member.credentials}
           </p>
         </div>
@@ -91,18 +86,18 @@ function MemberCard({ member, featured = false, index = 0 }: { member: TeamMembe
             key={f}
             className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
           >
-            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <I n="BadgeCheck" className="h-3.5 w-3.5" aria-hidden="true" />
             <DualChip id={f} en={member.focus.en[i]} />
           </li>
         ))}
       </ul>
-    </Reveal>
+    </article>
   );
 }
 
 export function TeamSection() {
   return (
-    <section id="tim" className="py-20 md:py-28 scroll-mt-20">
+    <section id="tim" className="cv-fold py-20 md:py-28 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-300">

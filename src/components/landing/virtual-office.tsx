@@ -1,13 +1,5 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Building2,
-  CheckCircle2,
-  Mail,
-  MapPin,
-  PhoneCall,
-  Star,
-} from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import {
   VO_PACKAGES,
@@ -29,14 +21,14 @@ export function VirtualOfficeSection() {
   return (
     <section
       id="virtual-office"
-      className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-[oklch(0.23_0.03_165)] to-emerald-900 text-emerald-50"
+      className="cv-fold relative overflow-hidden bg-gradient-to-b from-emerald-950 via-[oklch(0.23_0.03_165)] to-emerald-900 text-emerald-50"
       aria-labelledby="vo-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <Badge className="mb-4 bg-gold/15 text-gold border border-gold/30 hover:bg-gold/20">
-            <Star className="h-3.5 w-3.5 mr-1" aria-hidden /> Baru · 48 Lokasi Premium
+            <I n="Star" className="h-3.5 w-3.5 mr-1" aria-hidden /> Baru · 48 Lokasi Premium
           </Badge>
           <h2 id="vo-heading" className="text-3xl md:text-4xl font-extrabold tracking-tight">
             Virtual Office — Alamat Bisnis di{" "}
@@ -74,7 +66,7 @@ export function VirtualOfficeSection() {
               <ul className="mt-4 space-y-1.5 text-sm">
                 {p.features.slice(0, 3).map((f) => (
                   <li key={f} className="flex items-start gap-2">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-gold" aria-hidden />
+                    <I n="CheckCircle2" className="h-4 w-4 shrink-0 mt-0.5 text-gold" aria-hidden />
                     <span className="leading-snug text-emerald-100/90">{f}</span>
                   </li>
                 ))}
@@ -85,7 +77,7 @@ export function VirtualOfficeSection() {
                 rel="noopener noreferrer"
                 className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#0B7A3B] px-5 py-3 font-semibold text-white shadow-md transition-all hover:brightness-105 min-h-[44px]"
               >
-                <PhoneCall className="h-4 w-4" aria-hidden />
+                <I n="PhoneCall" className="h-4 w-4" aria-hidden />
                 Ambil Paket
               </a>
             </article>
@@ -95,15 +87,15 @@ export function VirtualOfficeSection() {
         {/* Keunggulan mini */}
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {[
-            { icon: Building2, t: "Gedung nyata & resepsionis 24/7" },
-            { icon: Mail, t: "Surat diterima + notifikasi WhatsApp" },
-            { icon: CheckCircle2, t: "Diterima NIB, PKP, bank & marketplace" },
+            { icon: "Building2", t: "Gedung nyata & resepsionis 24/7" },
+            { icon: "Mail", t: "Surat diterima + notifikasi WhatsApp" },
+            { icon: "CheckCircle2", t: "Diterima NIB, PKP, bank & marketplace" },
           ].map((f) => (
             <div
               key={f.t}
               className="flex items-center gap-2.5 rounded-xl border border-emerald-100/15 bg-emerald-50/5 px-4 py-3 text-sm"
             >
-              <f.icon className="h-4.5 w-4.5 shrink-0 text-gold" aria-hidden />
+              <I n={f.icon} className="h-4.5 w-4.5 shrink-0 text-gold" />
               <span className="text-emerald-100/90">{f.t}</span>
             </div>
           ))}
@@ -112,7 +104,7 @@ export function VirtualOfficeSection() {
         {/* Lokasi premium */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
           <span className="flex items-center gap-1.5 text-sm font-semibold text-emerald-100/70">
-            <MapPin className="h-4 w-4 text-gold" aria-hidden />
+            <I n="MapPin" className="h-4 w-4 text-gold" aria-hidden />
             Lokasi premium:
           </span>
           {premium.map((l) => (
@@ -139,7 +131,7 @@ export function VirtualOfficeSection() {
             className="inline-flex items-center gap-2 rounded-xl bg-gold px-7 py-3.5 font-bold text-emerald-950 shadow-lg transition-all hover:brightness-105 min-h-[44px]"
           >
             Lihat Semua Paket & 48 Lokasi
-            <ArrowRight className="h-5 w-5" aria-hidden />
+            <I n="ArrowRight" className="h-5 w-5" aria-hidden />
           </Link>
           <span className="text-sm text-emerald-100/70">
             {cities.length} kota · 6 paket · garansi uang kembali 100%

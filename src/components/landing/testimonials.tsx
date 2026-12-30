@@ -1,10 +1,8 @@
-"use client";
 
 // PERF-17 (v1.84.0): "use client" DIHAPUS — grid testimoni kini server
 // component (nol JS; data slice ringan tetap dari testimonials-featured).
 // Judul pakai T() dual-render id+en via CSS.
-import { Reveal } from "@/components/motion/reveal";
-import { Star, Quote, BadgeCheck, ThumbsUp, CalendarDays, ArrowRight } from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -30,7 +28,7 @@ function Stars({ rating }: { rating: number }) {
   return (
     <div className="flex gap-0.5" role="img" aria-label={`Rating ${rating} dari 5 bintang`}>
       {[...Array(rating)].map((_, j) => (
-        <Star key={j} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
+        <I n="Star" key={j} className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
       ))}
     </div>
   );
@@ -79,24 +77,19 @@ export function Testimonials() {
               className="group inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-all hover:brightness-110 min-h-[44px]"
             >
               Semua Testimoni
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              <I n="ArrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
         </div>
 
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {featured.map((t, i) => (
-            <Reveal
-              key={t.id}
-              className="min-w-0"
-              y={20}
-              delay={(i % 3) * 0.08}
-            >
+            <div key={t.id} className="min-w-0">
               <Card className="h-full border-border/70 hover:shadow-lg hover:border-primary/20 transition-all duration-300">
                 <CardContent className="p-6 flex flex-col h-full">
                   <div className="flex items-center justify-between">
                     <Stars rating={t.rating} />
-                    <Quote className="h-5 w-5 text-primary/20" aria-hidden="true" />
+                    <I n="Quote" className="h-5 w-5 text-primary/20" aria-hidden="true" />
                   </div>
                   <p className="mt-4 text-sm text-foreground/85 leading-relaxed flex-1 break-words [overflow-wrap:anywhere]">
                     &ldquo;{t.content.length > 240 ? `${t.content.slice(0, 240).trimEnd()}…` : t.content}&rdquo;
@@ -106,7 +99,7 @@ export function Testimonials() {
                       {t.service}
                     </Badge>
                     <span className="flex items-center gap-1">
-                      <CalendarDays className="h-3 w-3" aria-hidden />
+                      <I n="CalendarDays" className="h-3 w-3" aria-hidden />
                       {fmtDateID(t.date)}
                     </span>
                   </div>
@@ -119,19 +112,19 @@ export function Testimonials() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-bold flex items-center gap-1.5 truncate">
                         {t.name}
-                        <BadgeCheck className="h-3.5 w-3.5 text-primary shrink-0" aria-label="Klien terverifikasi" />
+                        <I n="BadgeCheck" className="h-3.5 w-3.5 text-primary shrink-0" aria-label="Klien terverifikasi" />
                       </p>
                       <p className="text-xs text-muted-foreground truncate">
                         {t.role}, {t.company} • {t.city}
                       </p>
                     </div>
                     <span className="flex items-center gap-1 text-[11px] text-muted-foreground shrink-0" aria-label={`${t.helpful} orang menilai membantu`}>
-                      <ThumbsUp className="h-3 w-3" aria-hidden /> {t.helpful}
+                      <I n="ThumbsUp" className="h-3 w-3" aria-hidden /> {t.helpful}
                     </span>
                   </div>
                 </CardContent>
               </Card>
-            </Reveal>
+            </div>
           ))}
         </div>
 
@@ -141,7 +134,7 @@ export function Testimonials() {
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             Baca {stats.total} testimoni lengkap per kategori layanan
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            <I n="ArrowRight" className="h-4 w-4" aria-hidden />
           </Link>
         </div>
       </div>

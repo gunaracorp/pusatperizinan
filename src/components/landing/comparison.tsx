@@ -1,7 +1,6 @@
 // PERF-17 (v1.84.0): "use client" DIHAPUS — tabel perbandingan kini
 // server component (nol JS). Judul pakai T() dual-render id+en via CSS.
-import { Reveal } from "@/components/motion/reveal";
-import { CheckCircle2, XCircle, Trophy } from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import { COMPARISON } from "@/lib/seo-content";
 import { T } from "@/lib/i18n/server-text";
@@ -12,7 +11,7 @@ export function Comparison() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <Badge variant="outline" className="rounded-full border-gold/40 bg-gold/10 text-gold-foreground font-semibold px-4 py-1">
-            <Trophy className="h-3.5 w-3.5 mr-1.5" />
+            <I n="Trophy" className="h-3.5 w-3.5 mr-1.5" />
             Perbandingan Jujur
           </Badge>
           <h2 className="mt-5 text-3xl md:text-4xl font-extrabold tracking-tight">
@@ -24,10 +23,7 @@ export function Comparison() {
           </p>
         </div>
 
-        <Reveal
-          y={20}
-          className="mt-12 overflow-hidden rounded-2xl border border-border/70 shadow-lg bg-card"
-        >
+        <div className="mt-12 overflow-hidden rounded-2xl border border-border/70 shadow-lg bg-card">
           <div className="overflow-x-auto scrollbar-thin">
             <table className="w-full text-sm min-w-[640px]">
               <thead>
@@ -54,13 +50,13 @@ export function Comparison() {
                     <td className="px-5 py-4 font-semibold text-foreground/90">{row.feature}</td>
                     <td className="px-5 py-4">
                       <span className="flex items-start gap-2 text-foreground/85">
-                        <CheckCircle2 className="h-4.5 w-4.5 shrink-0 text-primary mt-0.5" />
+                        <I n="CheckCircle2" className="h-4.5 w-4.5 shrink-0 text-primary mt-0.5" />
                         {row.us}
                       </span>
                     </td>
                     <td className="px-5 py-4">
                       <span className="flex items-start gap-2 text-muted-foreground">
-                        <XCircle className="h-4.5 w-4.5 shrink-0 text-stone-400 mt-0.5" />
+                        <I n="XCircle" className="h-4.5 w-4.5 shrink-0 text-stone-400 mt-0.5" />
                         {row.others}
                       </span>
                     </td>
@@ -69,7 +65,7 @@ export function Comparison() {
               </tbody>
             </table>
           </div>
-        </Reveal>
+        </div>
 
         <p className="mt-4 text-center text-xs text-muted-foreground">
           Perbandingan berdasarkan informasi publik di website penyedia jasa perizinan Indonesia per awal 2025.

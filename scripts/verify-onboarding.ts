@@ -220,8 +220,8 @@ async function main() {
   ok(existsSync("src/app/api/unsubscribe/route.ts"), "rute unsubscribe ada");
   const unsubSrc = readFileSync("src/app/api/unsubscribe/route.ts", "utf8");
   ok(unsubSrc.includes("/berhenti-kursus?ok=1") && unsubSrc.includes("307"), "unsubscribe redirect halaman konfirmasi (anti enumerasi)");
-  ok(existsSync("src/app/berhenti-kursus/page.tsx"), "halaman /berhenti-kursus ada");
-  const bkSrc = readFileSync("src/app/berhenti-kursus/page.tsx", "utf8");
+  ok(existsSync("src/app/(site)/berhenti-kursus/page.tsx"), "halaman /berhenti-kursus ada");
+  const bkSrc = readFileSync("src/app/(site)/berhenti-kursus/page.tsx", "utf8");
   ok(bkSrc.includes("index: false") && bkSrc.includes("follow: false"), "/berhenti-kursus noindex/nofollow");
   const onbSrc = readFileSync("src/lib/onboarding.ts", "utf8");
   ok(onbSrc.includes("RESEND_API_KEY") && onbSrc.includes("api.resend.com/emails"), "pengirim Resend env-gated");

@@ -24,6 +24,8 @@ export interface TaxServiceItem {
   id: string;
   title: string;
   desc: string;
+  /** Nama lucide (PascalCase) untuk sprite <use> server-rendered — PERF-18 */
+  iconName?: string;
   icon: LucideIcon;
   price: string;
   duration: string;
@@ -39,7 +41,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-npwp-op",
     title: "NPWP Pribadi 16 Digit & NITKU",
     desc: "Daftar NPWP baru, konversi NPWP 15→16 digit berbasis NIK (PER-6/PJ/2024), NITKU usaha, aktivasi EFIN & akun Coretax DJP.",
-    icon: User,
+    icon: User, iconName: "User",
     price: "Mulai Rp 195rb",
     duration: "1-3 hari kerja",
     popular: true,
@@ -54,7 +56,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-spt-op",
     title: "Lapor SPT Tahunan Orang Pribadi",
     desc: "Penyusunan & pelaporan SPT 1770/1770S/1770SS via e-Filing Coretax — termasuk skema final 0,5% UU HPP untuk omzet ≤ Rp500 juta.",
-    icon: FileText,
+    icon: FileText, iconName: "FileText",
     price: "Mulai Rp 325rb",
     duration: "1-3 hari kerja",
     popular: true,
@@ -69,7 +71,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-spt-masa-op",
     title: "SPT Masa PPh (21/23/4(2)) & e-Bupot",
     desc: "Hitung, potong, buat bukti potong digital (e-Bupot Coretax format PER-11/PJ/2025) dan lapor SPT Masa bulanan — untuk karyawan, tenaga ahli, dan pemotong pajak.",
-    icon: Receipt,
+    icon: Receipt, iconName: "Receipt",
     price: "Mulai Rp 520rb/bln",
     duration: "Berkelanjutan",
     features: [
@@ -83,7 +85,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-pkp-op",
     title: "Pengukuhan PKP Orang Pribadi (SPPKP)",
     desc: "Pengukuhan Pengusaha Kena Pajak untuk usaha pribadi — wajib saat omzet > Rp4,8 M/tahun (PMK 164/2023), termasuk penanganan PKP divergence.",
-    icon: Percent,
+    icon: Percent, iconName: "Percent",
     price: "Mulai Rp 1,95jt",
     duration: "2-4 minggu",
     features: [
@@ -97,7 +99,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-sengketa",
     title: "Keberatan, Banding & Pengadilan Pajak",
     desc: "Kuasa pajak untuk keberatan ke DJP, banding & Peninjauan Kembali di Pengadilan Pajak, serta pengurangan/pendewasaan pajak (Pasal 17B KUP).",
-    icon: Gavel,
+    icon: Gavel, iconName: "Gavel",
     price: "Mulai Rp 13jt",
     duration: "6-18 bulan",
     features: [
@@ -111,7 +113,7 @@ export const TAX_SERVICES_PERSONAL: TaxServiceItem[] = [
     id: "tax-aset",
     title: "Konsultasi Aset, Warisan & BPHTB",
     desc: "Perencanaan pajak kepemilikan aset pribadi: properti, saham, bisnis keluarga — efisiensi PPh final pengalihan hak (2,5%) & BPHTB (5%).",
-    icon: Scale,
+    icon: Scale, iconName: "Scale",
     price: "Mulai Rp 650rb/sesi",
     duration: "1-4 minggu",
     features: [
@@ -131,7 +133,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-npwp-badan",
     title: "NPWP Badan & Setup Coretax",
     desc: "Pendaftaran NPWP badan 16 digit + NITKU per cabang, sinkronisasi NIB-OSS, aktivasi EFIN, sertifikat elektronik & akun Coretax perusahaan.",
-    icon: Building,
+    icon: Building, iconName: "Building",
     price: "Mulai Rp 520rb",
     duration: "1-3 hari kerja",
     popular: true,
@@ -146,7 +148,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-pkp-badan",
     title: "Pengukuhan PKP Badan & e-Faktur",
     desc: "Pengukuhan PKP wajib/sukarela, aktivasi faktur pajak Coretax, dan resolusi PKP divergence agar pengukuhan tidak dicabut.",
-    icon: Percent,
+    icon: Percent, iconName: "Percent",
     price: "Mulai Rp 1,95jt",
     duration: "2-4 minggu",
     features: [
@@ -160,7 +162,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-spt-masa-badan",
     title: "Paket SPT Masa Bulanan (PPN + PPh)",
     desc: "Langganan pelaporan pajak bulanan: SPT Masa PPN (e-Faktur) + seluruh SPT Masa PPh 21/23/4(2)/25, e-Billing MPN, dan rekonsiliasi transaksi.",
-    icon: Receipt,
+    icon: Receipt, iconName: "Receipt",
     price: "Mulai Rp 975rb/bln",
     duration: "Berkelanjutan",
     popular: true,
@@ -175,7 +177,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-spt-tahunan-badan",
     title: "SPT Tahunan Badan (1771) & Fiskal",
     desc: "Penyusunan SPT Tahunan PPh Badan dengan rekonsiliasi komersial vs fiskal, Formulir TP, hingga opsi SPT auditan bersama KAP.",
-    icon: FileText,
+    icon: FileText, iconName: "FileText",
     price: "Mulai Rp 3,25jt",
     duration: "3-10 hari kerja",
     features: [
@@ -189,7 +191,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-umkm",
     title: "Pajak UMKM PPh Final 0,5%",
     desc: "Pengurusan PPh final 0,5% dari omzet (PP 55/2022): orang pribadi s/d 2028, badan s/d TA 2025 — plus skema 1770-UU HPP dan transisi tarif umum.",
-    icon: HandCoins,
+    icon: HandCoins, iconName: "HandCoins",
     price: "Mulai Rp 650rb/bln",
     duration: "Berkelanjutan",
     popular: true,
@@ -204,7 +206,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-transfer-pricing",
     title: "Transfer Pricing & Dokumen TP",
     desc: "Penyusunan Formulir TP, Master File & Local File (wajib bila transaksi afiliasi > Rp10 M), benchmarking studi sebanding, dan pembelaan audit TP.",
-    icon: Scale,
+    icon: Scale, iconName: "Scale",
     price: "Mulai Rp 19,5jt",
     duration: "2-6 minggu",
     features: [
@@ -218,7 +220,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-audit",
     title: "Pendampingan Pemeriksaan & SP2DK",
     desc: "Pendampingan penuh saat SP2DK, pemeriksaan lapangan, respons SPHP, hingga penyelesaian STP/SKPKB — meminimalkan koreksi & sanksi bunga 17A.",
-    icon: ShieldAlert,
+    icon: ShieldAlert, iconName: "ShieldAlert",
     price: "Mulai Rp 9,75jt",
     duration: "1-6 bulan",
     features: [
@@ -232,7 +234,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-restitusi",
     title: "Restitusi Pajak & Pengembalian",
     desc: "Klaim pengembalian kelebihan bayar PPh/PPN (Nihil Lebih Bayar) termasuk skema pengembalian pendahuluan bagi Wajib Pajak berkinerja kepatuhan tinggi.",
-    icon: RefreshCcw,
+    icon: RefreshCcw, iconName: "RefreshCcw",
     price: "Mulai Rp 13jt",
     duration: "3-12 bulan",
     features: [
@@ -246,7 +248,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-daerah",
     title: "Pajak Daerah & Retribusi (HKPD)",
     desc: "Kepatuhan & advisory pajak daerah pasca UU 1/2022: PBB-P2, BPHTB, PBJT, PBJK — termasuk keberatan & litigasi sengketa pajak daerah.",
-    icon: Landmark,
+    icon: Landmark, iconName: "Landmark",
     price: "Mulai Rp 1,95jt",
     duration: "1-4 minggu",
     features: [
@@ -260,7 +262,7 @@ export const TAX_SERVICES_CORPORATE: TaxServiceItem[] = [
     id: "tax-planning",
     title: "Tax Planning & Advisory Korporasi",
     desc: "Perencanaan pajak korporasi: struktur grup usaha, efisiensi tarif 22%/19% (tercatat), insentif tax allowance/holiday, retainer advisory bulanan.",
-    icon: Settings2,
+    icon: Settings2, iconName: "Settings2",
     price: "Mulai Rp 9,75jt",
     duration: "2-4 minggu",
     features: [

@@ -9,7 +9,7 @@ export function CatalogTeaser() {
   const featured = BUNDLES.slice(0, 3);
 
   return (
-    <section id="katalog" className="bg-white py-16 md:py-20" aria-labelledby="katalog-heading">
+    <section id="katalog" className="cv-fold bg-white py-16 md:py-20" aria-labelledby="katalog-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-800">

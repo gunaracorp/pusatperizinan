@@ -75,3 +75,29 @@ export function L({ id, en }: { id: ReactNode; en?: ReactNode }) {
     </>
   );
 }
+
+/** <TR k="blogSub" n="8"/> — dual-render + penggantian placeholder.
+ *  Setiap pasangan [k, v] dipakai untuk .replaceAll("{k}", v) pada
+ *  nilai terjemahan id & en (dua-duanya di-render bersamaan). */
+export function TR({
+  k,
+  map,
+}: {
+  k: TKey;
+  map: Record<string, string | number>;
+}) {
+  const apply = (s: string) =>
+    Object.entries(map).reduce(
+      (acc, [p, v]) => acc.replaceAll(`{${p}}`, String(v)),
+      s
+    );
+  const id = apply(val("id", k));
+  const en = apply(val("en", k));
+  if (id === en) return <>{id}</>;
+  return (
+    <>
+      <span data-lang-if="id">{id}</span>
+      <span data-lang-if="en">{en}</span>
+    </>
+  );
+}

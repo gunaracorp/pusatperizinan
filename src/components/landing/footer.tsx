@@ -5,32 +5,11 @@
 // LanguageSwitcher tetap client island; teks i18n pakai T()
 // dual-render id+en via CSS [data-lang-if].
 import Link from "next/link";
-import {
-  Activity,
-  Award,
-  Briefcase,
-  Building2,
-  Clock,
-  Flame,
-  Globe,
-  LifeBuoy,
-  Mail,
-  MapPin,
-  MessageCircle,
-  PhoneCall,
-  ShieldCheck,
-  Sparkles,
-  Star,
-  Tag,
-  Wrench,
-  Zap,
-} from "lucide-react";
 import { type ReactNode } from "react";
+import { I } from "@/components/icons/icons";
 import { APP_VERSION, RELEASE_NAME, RELEASE_DATE, PLATFORM_STATS } from "@/lib/version";
 import { WHATSAPP_DISPLAY } from "@/lib/landing-data";
 import { T, tServer } from "@/lib/i18n/server-text";
-import { LanguageSwitcher } from "@/components/landing/language-switcher";
-import { BackToTop, WibClock } from "@/components/landing/footer-client";
 import { SUPPORT_SYSTEM_URL } from "@/lib/site";
 
 // ============================================================
@@ -210,14 +189,14 @@ function FooterLinkColumn({
 }: {
   ariaLabel: string;
   title: ReactNode;
-  icon?: typeof Globe;
+  icon?: string;
   links: { label: string; href: string }[];
   children?: ReactNode;
 }) {
   return (
     <nav aria-label={ariaLabel}>
       <div className="flex items-center gap-2">
-        {Icon && <Icon className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />}
+        {Icon && <I n={Icon} className="h-4 w-4 shrink-0 text-emerald-400/90" />}
         <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white">{title}</h3>
       </div>
       <div
@@ -368,7 +347,7 @@ export function Footer() {
                 title={`Rilis "${RELEASE_NAME}" — ${RELEASE_DATE} (WIB) · GET /api/version`}
                 className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-300/[0.07] px-4 py-1.5 transition-colors hover:border-amber-300/50"
               >
-                <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+                <I n="Sparkles" className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
                 <span className="animate-shimmer text-[11px] font-bold uppercase tracking-[0.2em]">
                   Platform Perizinan Terlengkap Indonesia
                 </span>
@@ -393,33 +372,33 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="animate-pulse-ring inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-3 text-sm font-bold text-emerald-950 shadow-[0_8px_24px_-8px_rgba(16,185,129,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:animate-none"
                 >
-                  <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                  <I n="PhoneCall" className="h-4 w-4" aria-hidden="true" />
                   Konsultasi Gratis Sekarang
                 </a>
                 <a
                   href="/cek-izin"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-sm font-semibold text-emerald-100 transition-colors duration-200 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white"
                 >
-                  <Activity className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  <I n="Activity" className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                   Cek Izin AI
                 </a>
               </div>
 
               <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-emerald-100/65">
                 <li className="inline-flex items-center gap-1.5">
-                  <Star className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+                  <I n="Star" className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
                   Rating 4,9/5 dari klien
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <I n="ShieldCheck" className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
                   Garansi 100% (karena kesalahan kami)
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <Zap className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+                  <I n="Zap" className="h-3.5 w-3.5 shrink-0 text-amber-400" aria-hidden="true" />
                   Respons WA &lt; 15 menit
                 </li>
                 <li className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
+                  <I n="Clock" className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
                   AI RIZKI online 24/7
                 </li>
               </ul>
@@ -446,12 +425,12 @@ export function Footer() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-emerald-100/75"
                 title="Waktu Indonesia Barat (UTC+7)"
               >
-                <Clock className="h-3 w-3 text-amber-400" aria-hidden="true" />
-                <WibClock />
+                <I n="Clock" className="h-3 w-3 text-amber-400" aria-hidden="true" />
+                <span id="pp-wib" className="tabular-nums">--:--:--</span>
                 WIB
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-emerald-100/70">
-                <MessageCircle className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                <I n="MessageCircle" className="h-3 w-3 text-emerald-400" aria-hidden="true" />
                 AI RIZKI aktif 24/7
               </span>
             </div>
@@ -531,19 +510,37 @@ export function Footer() {
             </a>
             <p className="mt-4 text-sm leading-relaxed text-emerald-100/70"><T k="footerTagline"/></p>
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-4 py-3">
-              <ShieldCheck className="h-5 w-5 text-emerald-400 shrink-0" />
+              <I n="ShieldCheck" className="h-5 w-5 text-emerald-400 shrink-0" />
               <p className="text-xs text-emerald-100/80"><T k="footerVerified"/></p>
             </div>
             {/* Language switcher — 30 bahasa dunia */}
             <div className="mt-4 [&_[role=combobox]]:border-white/15 [&_[role=combobox]]:bg-white/5 [&_[role=combobox]]:text-emerald-50 [&_[role=combobox]]:hover:bg-white/10 [&_[role=combobox]]:shadow-none">
-              <LanguageSwitcher />
+              <form action="/" method="get" className="flex items-center" aria-label="Ganti bahasa">
+                  <select name="lang" aria-label="Pilih bahasa" className="h-9 rounded-full border border-border/80 bg-background shadow-sm pl-3 pr-2 text-xs font-semibold">
+                    <option value="id">ID</option>
+                    <option value="en">EN</option>
+                    <option value="ar">AR</option>
+                    <option value="zh">ZH</option>
+                    <option value="es">ES</option>
+                    <option value="fr">FR</option>
+                    <option value="hi">HI</option>
+                    <option value="ja">JA</option>
+                    <option value="ko">KO</option>
+                    <option value="pt">PT</option>
+                    <option value="ru">RU</option>
+                    <option value="th">TH</option>
+                    <option value="tr">TR</option>
+                    <option value="vi">VI</option>
+                  </select>
+                  <noscript><button type="submit" className="ml-1 text-xs font-bold">OK</button></noscript>
+                </form>
             </div>
           </div>
 
           <FooterLinkColumn
             ariaLabel="Layanan populer"
             title="Layanan Populer"
-            icon={Briefcase}
+            icon="Briefcase"
             links={SERVICE_LINKS.slice(0, 10)}
           >
             <li>
@@ -559,7 +556,7 @@ export function Footer() {
           <FooterLinkColumn
             ariaLabel="Sertifikasi dan korporasi"
             title="Sertifikasi & Korporasi"
-            icon={Award}
+            icon="Award"
             links={SERVICE_LINKS.slice(10, 22)}
           >
             <li>
@@ -575,7 +572,7 @@ export function Footer() {
           {/* Wilayah: provinsi + kota paling dicari */}
           <nav aria-label="Wilayah layanan">
             <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />
+              <I n="MapPin" className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white">Wilayah &amp; Kota</h3>
             </div>
             <div
@@ -619,7 +616,7 @@ export function Footer() {
             <FooterLinkColumn
               ariaLabel="Negara tujuan PMI"
               title="Kerja Luar Negeri"
-              icon={Globe}
+              icon="Globe"
               links={COUNTRY_LINKS.slice(0, 6)}
             >
               <li>
@@ -634,7 +631,7 @@ export function Footer() {
             <FooterLinkColumn
               ariaLabel="Alat gratis dan pintasan"
               title="Alat & Pintasan"
-              icon={Wrench}
+              icon="Wrench"
               links={TOOL_LINKS.slice(0, 8)}
             >
               <li>
@@ -654,14 +651,14 @@ export function Footer() {
           <FooterLinkColumn
             ariaLabel="Alat gratis lanjutan"
             title="Alat Lanjutan"
-            icon={Zap}
+            icon="Zap"
             links={TOOL_LINKS.slice(8)}
           />
 
           <FooterLinkColumn
             ariaLabel="Perusahaan"
             title={<T k="footerColCompany"/>}
-            icon={Building2}
+            icon="Building2"
             links={COMPANY_LINKS.slice(0, 8)}
           >
             <li>
@@ -677,14 +674,14 @@ export function Footer() {
           <FooterLinkColumn
             ariaLabel="Bantuan dan dukungan"
             title="Bantuan & Dukungan"
-            icon={LifeBuoy}
+            icon="LifeBuoy"
             links={COMPANY_LINKS.slice(8)}
           />
 
           {/* Kontak */}
           <div>
             <div className="flex items-center gap-2">
-              <PhoneCall className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />
+              <I n="PhoneCall" className="h-4 w-4 shrink-0 text-emerald-400/90" aria-hidden="true" />
               <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-white">
                 <T k="footerColContact"/>
               </h3>
@@ -701,7 +698,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-start gap-2.5 text-sm text-emerald-100/70 hover:text-emerald-300 transition-colors"
                 >
-                  <PhoneCall className="h-4 w-4 mt-0.5 shrink-0" />
+                  <I n="PhoneCall" className="h-4 w-4 mt-0.5 shrink-0" />
                   <span>
                     WhatsApp {WHATSAPP_DISPLAY}
                     <br />
@@ -710,11 +707,11 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-2.5 text-sm text-emerald-100/70">
-                <Mail className="h-4 w-4 mt-0.5 shrink-0" />
+                <I n="Mail" className="h-4 w-4 mt-0.5 shrink-0" />
                 halo@pusatperizinan.com
               </li>
               <li className="flex items-start gap-2.5 text-sm text-emerald-100/70">
-                <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
+                <I n="MapPin" className="h-4 w-4 mt-0.5 shrink-0" />
                 <span>
                   Indonesia Stock Exchange Building, Lantai 5
                   <br />
@@ -729,7 +726,7 @@ export function Footer() {
         {/* LAPISAN 4 — Trending searches (chip semantik GSC) */}
         <div className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
           <div className="flex items-center gap-2">
-            <Flame className="h-4 w-4 text-amber-400" aria-hidden="true" />
+            <I n="Flame" className="h-4 w-4 text-amber-400" aria-hidden="true" />
             <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200/90">
               Paling Dicari Minggu Ini
             </h3>
@@ -815,10 +812,17 @@ export function Footer() {
                 title={`Rilis "${RELEASE_NAME}" — ${RELEASE_DATE} (WIB) · riwayat lengkap via GET /api/version`}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-white/[0.05] px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-200/90 transition-colors hover:border-emerald-400/50 hover:bg-white/10 hover:text-white"
               >
-                <Tag className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                <I n="Tag" className="h-3 w-3 text-emerald-400" aria-hidden="true" />
                 pusatperizinan.com · v{APP_VERSION}
               </a>
-              <BackToTop />
+              <a
+                href="#"
+                aria-label="Kembali ke atas"
+                title="Kembali ke atas"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-emerald-100/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/40 hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <I n="ChevronUp" className="h-4 w-4" />
+              </a>
             </div>
           </div>
           {/* Support system credit — PT Top Konsultan Internasional */}
@@ -829,7 +833,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="inline-flex max-w-full items-center justify-center gap-2.5 rounded-full border border-emerald-400/20 bg-white/[0.04] px-5 py-2.5 text-center shadow-[0_0_24px_-8px_rgba(16,185,129,0.35)] transition-colors hover:border-emerald-400/50 hover:bg-white/10"
             >
-              <Globe className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+              <I n="Globe" className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
               <span className="text-xs leading-relaxed tracking-wide text-emerald-100/85">
                 <T k="footerMade"/>
               </span>
@@ -837,7 +841,14 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+    
+          {/* PERF-18: jam WIB + detail kini vanilla (nol React) */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `(function(){try{var el=document.getElementById("pp-wib");if(!el)return;var tick=function(){var n=new Date();var w=new Date(n.getTime()+(n.getTimezoneOffset()+420)*60000);el.textContent=String(w.getHours()).padStart(2,"0")+":"+String(w.getMinutes()).padStart(2,"0")+":"+String(w.getSeconds()).padStart(2,"0");};tick();setInterval(tick,1000);}catch(e){}})();`,
+            }}
+          />
+</footer>
   );
 }
 

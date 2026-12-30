@@ -1,3 +1,4 @@
+import { I } from "@/components/icons/icons";
 // ============================================================
 // PUSATPERIZINAN.COM — Stats Bar (BERANDA)
 // PERF-17 (v1.84.0): "use client" DIHAPUS — kini SERVER COMPONENT.
@@ -9,7 +10,6 @@
 //   • Label pakai T() dual-render id+en via CSS [data-lang-if].
 // ============================================================
 
-import { Users, FileCheck2, MapPin, Building, ThumbsUp, Zap } from "lucide-react";
 import { T, type TKey } from "@/lib/i18n/server-text";
 
 const CLIENTS = 1247;
@@ -25,19 +25,19 @@ function formatNumber(n: number): string {
 }
 
 interface StatItem {
-  icon: typeof Users;
+  icon: string;
   label: TKey;
   value: string;
 }
 
 export function StatsBar() {
   const items: StatItem[] = [
-    { icon: Users, label: "statClients", value: formatNumber(CLIENTS) },
-    { icon: FileCheck2, label: "statPermits", value: formatNumber(PERMITS_PROCESSED) },
-    { icon: MapPin, label: "statProvinces", value: `${PROVINCES}` },
-    { icon: Building, label: "statCities", value: `${REGENCIES_CITIES}` },
-    { icon: ThumbsUp, label: "statSatisfaction", value: `${SATISFACTION}%` },
-    { icon: Zap, label: "statAvgTime", value: `${AVG_PROCESSING_HOURS}j` },
+    { icon: "Users", label: "statClients", value: formatNumber(CLIENTS) },
+    { icon: "FileCheck2", label: "statPermits", value: formatNumber(PERMITS_PROCESSED) },
+    { icon: "MapPin", label: "statProvinces", value: `${PROVINCES}` },
+    { icon: "Building", label: "statCities", value: `${REGENCIES_CITIES}` },
+    { icon: "ThumbsUp", label: "statSatisfaction", value: `${SATISFACTION}%` },
+    { icon: "Zap", label: "statAvgTime", value: `${AVG_PROCESSING_HOURS}j` },
   ];
 
   return (
@@ -51,7 +51,7 @@ export function StatsBar() {
                  hormat prefers-reduced-motion via media query global */
               className={`animate-fade-up reveal-${i + 1} flex flex-col items-center gap-1.5 py-6 px-3`}
             >
-              <item.icon className="h-5 w-5 text-primary mb-0.5" aria-hidden="true" />
+              <I n={item.icon} className="h-5 w-5 text-primary mb-0.5" />
               <span className="text-2xl font-extrabold tracking-tight text-foreground tabular-nums">
                 {item.value}
               </span>

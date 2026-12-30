@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Landmark, ShieldCheck } from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import { INSTITUTIONS } from "@/lib/institutions";
 import { InstitutionSeal } from "@/components/institutions/institution-seal";
@@ -40,7 +40,7 @@ export function GovernmentChannels() {
     <section
       id="kanal-resmi"
       aria-labelledby="kanal-resmi-heading"
-      className="border-y bg-card/40 py-16 md:py-20 scroll-mt-20 overflow-hidden"
+      className="cv-fold border-y bg-card/40 py-16 md:py-20 scroll-mt-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
@@ -48,7 +48,7 @@ export function GovernmentChannels() {
             variant="outline"
             className="rounded-full border-primary/30 bg-primary/5 text-primary font-semibold px-4 py-1"
           >
-            <Landmark className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+            <I n="Landmark" className="mr-1.5 h-3.5 w-3.5" aria-hidden />
             Kanal Resmi Pemerintah
           </Badge>
           <h2
@@ -95,7 +95,7 @@ export function GovernmentChannels() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 text-center">
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-primary" aria-hidden />
+            <I n="ShieldCheck" className="h-4 w-4 text-primary" aria-hidden />
             Jalur resmi pemerintah 100%
           </span>
           <span>
@@ -110,7 +110,7 @@ export function GovernmentChannels() {
           className="group mt-6 inline-flex items-center gap-1.5 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:brightness-110 min-h-[44px]"
         >
           Lihat Direktori 20 Kanal Resmi
-          <ArrowRight
+          <I n="ArrowRight"
             className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
             aria-hidden
           />

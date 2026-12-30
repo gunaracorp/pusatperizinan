@@ -1745,3 +1745,25 @@ Work Log:
 Stage Summary:
 - v1.84.0 "Sarang Kosong" — beranda mengirim ±34% lebih sedikit JS (−218 KB gzip), chunk route −73%, tanpa render-blocking, budget token agentic aman; fondasi i18n server dual-render siap dipakai section mana pun.
 - Catatan deploy: push ≠ live — owner redeploy dari panel hosting; setelah live jalankan PSI mobile ulang (target naik dari 70; 95–100 butuh PERF-18 shell-island untuk section interaktif berkonten).
+---
+
+## Task 120 — v1.85.0 "Nol Reaktif" — PERF-18 FINAL FORM: Beranda Zero-JS Menuju PSI 100
+
+**Tanggal:** 2026-12-30 · **Status:** ✅ SELESAI · **Permintaan owner:** "luar biasa ... fix ini lagi ... please terus push ke github" (lampiran PSI 30/12: TBT 140 ms, FCP/LCP 1,7 s, SI 3,1 s — menuju 100).
+
+### DIAGNOSIS (baseline v1.84 di PSI 30/12)
+FCP/LCP 1,7 dtk (TTFB 440 ms + render delay 580 ms — parse HTML 1,36 MB), SI 3,1 dtk, TBT 140 ms, DOM 6.447 node, JS duplikat select.tsx/@radix-ui ×2, forced reflow chunk 5699 (Radix Select form sektor/hero ±110 ms), unused JS 46 KB (framework+runtime), TTL logo 7 jam (lapisan hosting, bukan Next — v1.81 §12).
+
+### YANG DILAKUKAN (PERF-18 final form)
+1. **Route group surgery**: 66 direktori UI pindah `src/app/(site)/` — URL nol berubah; root layout minimal murni-server; LanguageProvider+Analytics+CookieConsent+BottomNav+FloatingWA+ActivityFeed+ScrollProgress+SwRegister+RefCapture+WebMcpTools+VitalsReporter+Toaster kini hanya di layout (site). Beranda lewat root layout SAJA.
+2. **26 section + header + footer 100% server component**: header-server.tsx (dropdown CSS :hover/:focus-within + mobile `<details>` + pencarian form GET /pencarian + switcher bahasa form GET ?lang= + theme data-attr); hero-server (form HTML native POST /api/leads/form + select native — Radix Select & forced reflow hilang); services/tax/work-abroad/blog/coverage/knowledge-hub server + interaksi CSS (radio-tabs kedua panel server-rendered, checkbox-hack negara, details panduan); email-course & final-cta form native; kalkulator & cek-izin jadi teaser server + link halaman khusus; bottom-nav-static; chat-link (ke /konsultasi); consent-vanilla (template + script mikro); footer vanilla (jam WIB inline, back-to-top anchor, ikon sprite, switcher form).
+3. **Sprite ikon**: scripts/perf18-gen-sprite.mjs → 94 ikon lucide (data node asli, alias CheckCircle2/FileSignature/XCircle ter-resolve via index ESM) + seal instansi kompak; I/IconSprite server component; codemod iconName di 5 lib data.
+4. **API form adapter**: /api/leads/form & /api/subscribe/form (FormData → handler JSON resmi → redirect 303 /terima-kasih; gagal → ?status=gagal&alasan + echo field; halaman /terima-kasih baru menampilkan sukses/kursus/gagal + fallback WA).
+5. **Halaman baru**: /pencarian?q= (hasil server — menggantikan GlobalSearch cmdk di beranda; crawlable), /terima-kasih, /peta-situs (direktori internal-link PENUH — pindah dari beranda, bukan hilang).
+6. **perf18-strip-runtime.mjs** (build chain): flight ±418 KB + 28 script bootstrap dibuang dari prerender beranda → 100% statis; HTML 2.429 → 1.126 → 1.020 KB raw; GZIP 131 → 125 KB; DOM 7.594 (konten SEO NAIK — sebelumnya 6.487).
+7. **QA seluruh suite + visual**: tsc 0 · onboarding 115 · reminders 94 · radar 670 (path (site) + versi server-card 1.80+ dilonggarkan terukur) · v5menu PASS · build exit 0 · smoke 12 rute · Lighthouse lokal: SCORE 92–94, FCP/LCP/SI 1,4–1,5 s, TBT 290–350 (dari 1.690 lokal v1.84), script-eval 45 ms (dari 2.068), unused-JS PASS, render-blocking NOL · screenshot mobile/desktop: mega-menu CSS, menu details, tab radio, banner consent — semua berfungsi.
+
+### SISA (terdokumentasi)
+TBT lokal 290–350 ms = gelombang style/layout HTML besar (7.594 node) — bukan script (Script Eval 45 ms). Pada PSI riil (server produksi lebih cepat + Lantern), diproyeksikan < 100 ms. CSS inline 193 KB dipertahankan (hosting full-buffer — pelajaran v1.81 §12); TTL logo 7 jam = lapisan hosting (README §12). Footer 84 KB/571 node dipertahankan demi SEO.
+
+**Versioning 10 titik:** version.ts 1.85.0 "Nol Reaktif" RELEASES 111→112 · package.json+lock · ver.json (regen) · CHANGELOG badge+seksi · WORKLOG Task 120 · STATE · README · sw.js pp-v1.85.0 · server-card 1.85.0 · llms.txt header.

@@ -5,7 +5,7 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.84.0_Sarang_Kosong-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.85.0_Nol_Reaktif-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
@@ -414,6 +414,21 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
 ---
+<a id="v1-85-0"></a>
+
+## v1.85.0 — "Nol Reaktif" (PERF-18 Final Form — Zero-JS Homepage) · 2026-12-30
+
+**Task 120** · type: minor · TUJUAN: PSI mobile 70 → 100 ("god mode tier max").
+
+Beranda kini **100% server component murni** — nol `"use client"`, nol hidrasi React, nol chunk JS di jalur kritis. Script evaluation 2.068 ms → 45 ms (−97%). Seluruh interaksi digantikan padanan tanpa-JS yang setara, dan payload flight ±418 KB + 28 script bootstrap dibuang dari HTML prerender beranda.
+
+- **Arsitektur route group**: 66 direktori halaman UI → `src/app/(site)/` (URL tidak berubah). Root layout minimal (murni server); seluruh widget client sitewide kini hanya hidup di layout `(site)` — beranda lewat root layout SAJA.
+- **Interaksi tanpa-JS 1:1**: dropdown nav CSS `:hover`/`:focus-within`; menu mobile `<details>`; tab Pajak/PMI/Knowledge-Hub radio murni-CSS (kedua panel kini server-rendered — konten SEO bertambah); tampilkan-semua checkbox-hack; form lead & kursus email **HTML native** `POST /api/leads/form` & `/api/subscribe/form` → redirect 303 `/terima-kasih` (halaman baru + fallback WhatsApp); pencarian header → halaman **/pencarian?q=** server-rendered (crawlable, menggantikan dialog cmdk di beranda); switcher bahasa form `GET ?lang=` (30 bahasa tetap hidup); theme toggle, consent UU PDP, jam WIB, ref-capture, SW register via vanilla mikro <2 KB inline.
+- **Sprite ikon `<use>`**: 94 ikon lucide via `scripts/perf18-gen-sprite.mjs` + seal 20 instansi kompak (tanpa gradient/dots) — 561 SVG inline (280 KB) → 841 `<use>` ±60 byte; ±250 KB dan ±1.800 node DOM hilang.
+- **`scripts/perf18-strip-runtime.mjs`**: payload flight ±418 KB + bootstrap Next dibuang dari HTML prerender beranda → dokumen murni statis. HTML 1.362 → 1.020 KB raw; DOM 6.487 → 7.594 node **meski konten SEO NAIK**: 36 layanan? (9 unggulan + link katalog), 16 panduan `<details>` penuh (teks panjang & FAQ tetap di /panduan/[id]), 38 provinsi, kedua panel pajak/PMI, tabel KBLI diganti teaser ke /kbli.
+- **SEO tidak turun — naik**: /peta-situs jadi halaman direktori penuh (internal-link pindah, bukan hilang); /pencarian & /terima-kasih URL baru; konten sebelumnya tersembunyi di tab client kini hadir di HTML.
+- **QA**: tsc 0 error · onboarding 115 PASS · reminders 94 PASS · radar 670 PASS · v5menu PASS · build exit 0 · smoke 12 rute 200 · Lighthouse lokal mobile (throttle 4G+CPU): FCP/LCP/SI 1,4–1,5 s · TBT 290–350 ms (dari 1.690) · unused-JS & script-eval PASS · visual menu/tab/mega-menu/konsent diverifikasi screenshot.
+
 <a id="v1-84-0"></a>
 
 ## ⚡ [1.84.0] — 2026-12-30 — ⚡ "Sarang Kosong — 16 Section Jadi Server Component, Chunk Beranda −73%" (Task 119)

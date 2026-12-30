@@ -12,12 +12,7 @@
 // Teks pakai T() dual-render id+en via CSS [data-lang-if].
 // ============================================================
 
-import {
-  ShieldCheck,
-  Clock,
-  BadgeCheck,
-  Star,
-} from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { T } from "@/lib/i18n/server-text";
 
 export function HeroCopy() {
@@ -52,9 +47,9 @@ export function HeroCopy() {
 
       <ul className="mt-8 space-y-3.5">
         {[
-          { icon: Clock, text: <T k="heroBullet1" /> },
-          { icon: ShieldCheck, text: <T k="heroBullet2" /> },
-          { icon: BadgeCheck, text: <T k="heroBullet3" /> },
+          { icon: "Clock", text: <T k="heroBullet1" /> },
+          { icon: "ShieldCheck", text: <T k="heroBullet2" /> },
+          { icon: "BadgeCheck", text: <T k="heroBullet3" /> },
         ].map((item, i) => (
           <li
             key={i}
@@ -62,7 +57,7 @@ export function HeroCopy() {
             style={{ ["--rise" as string]: "20px", animationDelay: `${0.3 + i * 0.08}s` }}
           >
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <item.icon className="h-3.5 w-3.5" />
+              <I n={item.icon} className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] text-foreground/85">{item.text}</span>
           </li>
@@ -90,7 +85,7 @@ export function HeroCopy() {
         <div>
           <div className="flex items-center gap-1" role="img" aria-label="Rating 4.9 dari 5">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+              <I n="Star" key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
             ))}
             <span className="text-sm font-bold ml-1">4.9</span>
           </div>

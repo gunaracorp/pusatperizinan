@@ -1,3 +1,4 @@
+import { I } from "@/components/icons/icons";
 // ============================================================
 // PUSATPERIZINAN.COM — Galeri Kantor Resmi (BERANDA)
 // ============================================================
@@ -20,8 +21,6 @@
 // ============================================================
 
 import Image from "next/image";
-import { Reveal } from "@/components/motion/reveal";
-import { ArrowRight, MapPin } from "lucide-react";
 
 const HALF_SIZES = "(max-width: 768px) 100vw, (max-width: 1280px) 58vw, 700px";
 
@@ -99,10 +98,7 @@ function OfficeFigure({
   heightClass: string;
 }) {
   return (
-    <Reveal
-      as="figure"
-      y={24}
-      delay={(index % 2) * 0.08}
+    <figure
       className={`group relative overflow-hidden rounded-2xl border border-border/70 shadow-sm ${className ?? ""}`}
     >
       <Image
@@ -114,21 +110,18 @@ function OfficeFigure({
         className={`${heightClass} w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]`}
       />
       <figcaption className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-sm">
-        <MapPin className="h-3 w-3" aria-hidden="true" />
+        <I n="MapPin" className="h-3 w-3" aria-hidden="true" />
         <Dual id={photo.chip.id} en={photo.chip.en} />
       </figcaption>
-    </Reveal>
+    </figure>
   );
 }
 
 export function OfficeGallery() {
   return (
-    <section id="kantor" className="py-20 md:py-28 scroll-mt-20" aria-labelledby="kantor-heading">
+    <section id="kantor" className="cv-fold py-20 md:py-28 scroll-mt-20" aria-labelledby="kantor-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal
-          y={24}
-          className="mx-auto max-w-2xl text-center"
-        >
+        <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 dark:text-emerald-300">
             <Dual id="Kantor Resmi Kami" en="Our Offices" />
           </p>
@@ -148,7 +141,7 @@ export function OfficeGallery() {
               en="Head office at Indonesia Stock Exchange Building, SCBD Jakarta — with a branch office in Bandung. Every permit is handled from a real, professional workspace you can visit by appointment."
             />
           </p>
-        </Reveal>
+        </div>
 
         {/* Grid editorial asimetris — 2 baris pasangan + banner fasade */}
         <div className="mt-12 grid gap-4 md:grid-cols-12">
@@ -189,16 +182,13 @@ export function OfficeGallery() {
           />
         </div>
 
-        <Reveal
-          y={16}
-          className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center"
-        >
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">
           <a
             href="/tentang-kami"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
           >
             <Dual id="Kenali perusahaan kami lebih dekat" en="Get to know our company" />
-            <ArrowRight
+            <I n="ArrowRight"
               className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
             />
@@ -210,7 +200,7 @@ export function OfficeGallery() {
               en="Office visits by appointment — book via WhatsApp"
             />
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

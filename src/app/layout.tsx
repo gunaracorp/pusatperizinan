@@ -1,20 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
 import { SeoJsonLd } from "@/components/landing/seo-jsonld";
-import { Analytics } from "@/components/landing/analytics";
-import { FloatingWhatsApp } from "@/components/landing/floating-whatsapp";
-import { ActivityFeed } from "@/components/landing/activity-feed";
-import { CookieConsent } from "@/components/landing/cookie-consent";
-import { BottomNav } from "@/components/landing/bottom-nav";
-import { SwRegister } from "@/components/seo/sw-register";
-import { RefCapture } from "@/components/seo/ref-capture";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init";
-import { ScrollProgress } from "@/components/seo/scroll-progress";
-import VitalsReporter from "@/components/seo/vitals-reporter";
-import { WebMcpTools } from "@/components/webmcp/webmcp-tools";
-import { LanguageProvider } from "@/lib/i18n/language-provider";
 import { SITE_URL, LEGAL_ENTITY } from "@/lib/site";
 
 const geistSans = Geist({
@@ -221,7 +209,7 @@ export default function RootLayout({
             tidak pernah swap bahasa). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var l=localStorage.getItem("pp-lang");if(l&&l==="en")document.documentElement.setAttribute("data-lang","en")}catch(e){}`,
+            __html: `try{var q=new URLSearchParams(location.search).get("lang");var l=(q||localStorage.getItem("pp-lang")||"").toLowerCase();if(l){if(q)try{localStorage.setItem("pp-lang",l)}catch(e){}document.documentElement.setAttribute("data-lang",l);if(["ar","fa","ur","he"].indexOf(l)>=0)document.documentElement.setAttribute("dir","rtl")}}catch(e){}`,
           }}
         />
         {/* RESOURCE HINTS — PERF-16 (v1.81.0): preconnect ke
@@ -292,48 +280,22 @@ export default function RootLayout({
             tanpa keputusan → tanpa script pihak ketiga (fail-closed).
             Data layer stub di <head> tetap: event trackEvent() yang
             lebih dulu antre & replay otomatis saat script aktif. */}
-        <LanguageProvider>
-          {/* ROADMAP-99 langkah 56 (WCAG AA): skip-link keyboard-first —
-              target #konten-utama; terlihat saat focus, tak mengganggu visual. */}
-          <a
-            href="#konten-utama"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground focus:shadow-lg"
-          >
-            Langsung ke konten utama
-          </a>
-          {/* v1.60.0 — bar progres baca di puncak halaman (GPU, ringan). */}
-          <ScrollProgress />
-          <div id="konten-utama" tabIndex={-1}>
-            {children}
-          </div>
-          <SeoJsonLd />
-          <Analytics />
-          <VitalsReporter />
-          <Toaster />
-          {/* ROADMAP-99 langkah 5: Floating WhatsApp CTA sitewide —
-              komponen menyembunyikan dirinya di /, /admin, /webmaster,
-              /checkout (lihat floating-whatsapp.tsx). */}
-          <FloatingWhatsApp />
-          {/* ROADMAP-99 langkah 46: Live activity feed (data nyata
-              ter-anonimkan; sembunyi di /, /admin, /webmaster, /checkout). */}
-          <ActivityFeed />
-          {/* ROADMAP-99 langkah 72: banner persetujuan cookie UU PDP —
-              keputusan pengunjung menentukan pemuatan analytics. */}
-          <CookieConsent />
-          {/* ROADMAP-99 langkah 60: bottom navigation mobile (sembunyi
-              sendiri di /checkout, /admin, /webmaster). */}
-          <BottomNav />
-          {/* ROADMAP-99 langkah 57: PWA offline shell — SW hanya
-              terdaftar di production build. */}
-          <SwRegister />
-          {/* ROADMAP-99 langkah 77: tangkap ?ref=KODE afiliator —
-              atribusi 90 hari di perangkat, tak merender apa pun. */}
-          <RefCapture />
-          {/* Task 109 (v1.76.0 "Kilat"): WebMCP — daftarkan tool baca-saja
-              HANYA bila browser mendukung navigator.modelContext; browser
-              lain no-op total (progressive enhancement, tanpa console error). */}
-          <WebMcpTools />
-        </LanguageProvider>
+        {/* ROADMAP-99 langkah 56 (WCAG AA): skip-link keyboard-first —
+            target #konten-utama; terlihat saat focus, tak mengganggu visual. */}
+        <a
+          href="#konten-utama"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-primary-foreground focus:shadow-lg"
+        >
+          Langsung ke konten utama
+        </a>
+        <div id="konten-utama" tabIndex={-1}>
+          {children}
+        </div>
+        {/* PERF-18 (v1.85.0): seluruh widget client sitewide (LanguageProvider,
+            Analytics, CookieConsent, BottomNav, dll.) pindah ke layout grup
+            (site)/ — beranda kini lewat root layout ini SAJA: nol komponen
+            client, nol chunk React, nol hidrasi di jalur kritis PSI. */}
+        <SeoJsonLd />
       </body>
     </html>
   );

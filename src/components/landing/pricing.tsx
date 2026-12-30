@@ -1,18 +1,17 @@
 // PERF-17 (v1.84.0): "use client" DIHAPUS — section harga kini server
 // component (nol JS). Judul pakai T() dual-render id+en via CSS.
 // Button asChild + <a> tanpa handler → aman server.
-import { Check, Sparkles, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Reveal, RevealScale, STAGGER } from "@/components/motion/reveal";
 import { PRICING } from "@/lib/landing-data";
 import { cn } from "@/lib/utils";
 import { T } from "@/lib/i18n/server-text";
 
 export function Pricing() {
   return (
-    <section id="harga" className="py-20 md:py-28 scroll-mt-20">
+    <section id="harga" className="cv-fold py-20 md:py-28 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <Badge variant="outline" className="rounded-full border-primary/30 bg-primary/5 text-primary font-semibold px-4 py-1">
@@ -28,9 +27,8 @@ export function Pricing() {
 
         <div className="mt-14 grid lg:grid-cols-3 gap-6 items-stretch max-w-5xl mx-auto">
           {PRICING.map((tier, i) => (
-            <RevealScale
+            <div
               key={tier.name}
-              delay={i * STAGGER}
               className={cn(tier.highlight && "lg:-mt-4 lg:mb-[-1rem]")}
             >
               <Card
@@ -52,7 +50,7 @@ export function Pricing() {
                     </div>
                     {tier.highlight && (
                       <Badge className="rounded-full bg-primary text-primary-foreground font-bold text-[10px] px-3 py-1 shadow-md">
-                        <Sparkles className="h-3 w-3 mr-1" />
+                        <I n="Sparkles" className="h-3 w-3 mr-1" />
                         PALING POPULER
                       </Badge>
                     )}
@@ -79,7 +77,7 @@ export function Pricing() {
                             tier.highlight ? "bg-primary/15 text-primary" : "bg-muted text-primary"
                           )}
                         >
-                          <Check className="h-3 w-3" strokeWidth={3} />
+                          <I n="Check" className="h-3 w-3" strokeWidth={3} />
                         </span>
                         <span className="text-foreground/85 leading-snug">{feature}</span>
                       </li>
@@ -104,18 +102,18 @@ export function Pricing() {
                   </Button>
                 </CardContent>
               </Card>
-            </RevealScale>
+            </div>
           ))}
         </div>
 
         {/* Guarantee strip */}
-        <Reveal delay={0.15} className="mt-12 mx-auto max-w-3xl rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/5 via-transparent to-gold/5 p-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-          <ShieldCheck className="h-8 w-8 text-primary shrink-0" />
+        <div className="mt-12 mx-auto max-w-3xl rounded-2xl border border-primary/25 bg-gradient-to-r from-primary/5 via-transparent to-gold/5 p-5 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+          <I n="ShieldCheck" className="h-8 w-8 text-primary shrink-0" />
           <p className="text-sm md:text-[15px] font-medium text-foreground/85">
             <strong className="text-primary">Garansi PusatPerizinan:</strong> Izin gagal terbit karena kesalahan proses kami?{" "}
             <strong>Dana 100% kembali</strong> — tertulis resmi di kontrak kerja sama.
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

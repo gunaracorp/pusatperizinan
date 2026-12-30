@@ -34,7 +34,7 @@
 [![ROADMAP 99](https://img.shields.io/badge/ROADMAP-99_PERFECT-7C3AED?style=for-the-badge&logo=github&logoColor=white)](./ROADMAP-99.md)
 [![Motion](https://img.shields.io/badge/Design-Motion_%2B_Reduced_Motion-059669?style=for-the-badge&logo=framer&logoColor=white)](#design-motion)
 
-[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.84.0-059669?style=flat-square)](./src/lib/version.ts)
+[![Versi](https://img.shields.io/badge/Versi-aplikasi_1.85.0-059669?style=flat-square)](./src/lib/version.ts)
 [![Bahasa](https://img.shields.io/badge/Antarmuka-30_bahasa-0F766E?style=flat-square)](./src/lib/i18n/languages.ts)
 [![Model Data](https://img.shields.io/badge/Model_Data-38-7C3AED?style=flat-square)](./src/prisma/contract.prisma)
 [![Dashboard](https://img.shields.io/badge/Dashboard-pusatperizinan.web.id-2563EB?style=flat-square)](https://github.com/gunaracorp/pusatperizinan.web.id)
@@ -101,7 +101,7 @@
 
 ### Identitas teknis utama
 
-- **Versi aplikasi:** 1.84.0 ("Sarang Kosong": PERF-17 — 16 section landing jadi server component, chunk page beranda 266,7 → 71,8 KB gzip −73%, total JS −34%, polyfill legacy di-stub, CSS inline tanpa duplikasi flight, i18n dual-render server; riwayat v1.83.0 "Semesta ISO": SEO ISO & PT Perorangan — 8 jenis ISO baru katalog-v5 (ISO 21001/28000/41001/20121/31000/26000/10002/42001, kode PP-0510–0517) + halaman nasional PT Perorangan (PP-0509) + 2.000 tagar (pt-perorangan & sertifikasi-iso) + seksi referensi baru di llms.txt; katalog v5 2.306 → 2.315 URL. Riwayat v1.82.2 "Lancah" (PERF-16 PSI TBT/LCP): [CHANGELOG §1.82.2](./CHANGELOG.md).
+- **Versi aplikasi:** 1.85.0 ("Nol Reaktif": PERF-18 — beranda 100% zero-JS (server component murni, nol hidrasi React), route group (site), sprite ikon <use> 94 ikon + seal kompak, flight ±418 KB & 28 script bootstrap dibuang dari prerender (perf18-strip-runtime), form native POST + halaman /pencarian & /terima-kasih & /peta-situs baru; riwayat v1.84.0 "Sarang Kosong": PERF-17 — 16 section landing jadi server component, chunk page beranda 266,7 → 71,8 KB gzip −73%, total JS −34%, polyfill legacy di-stub, CSS inline tanpa duplikasi flight, i18n dual-render server; riwayat v1.83.0 "Semesta ISO": SEO ISO & PT Perorangan — 8 jenis ISO baru katalog-v5 (ISO 21001/28000/41001/20121/31000/26000/10002/42001, kode PP-0510–0517) + halaman nasional PT Perorangan (PP-0509) + 2.000 tagar (pt-perorangan & sertifikasi-iso) + seksi referensi baru di llms.txt; katalog v5 2.306 → 2.315 URL. Riwayat v1.82.2 "Lancah" (PERF-16 PSI TBT/LCP): [CHANGELOG §1.82.2](./CHANGELOG.md).
 - **Framework:** Next.js App Router dengan TypeScript.
 - **Output Node.js:** <code>output: "standalone"</code> untuk menjalankan <code>node .next/standalone/server.js</code>.
 - **Data aplikasi:** kode saat ini menggunakan Prisma ORM 8 Release Candidate dan adapter PostgreSQL. Konfigurasi database produksi, impor data lama, serta kredensial hosting harus diverifikasi terpisah; jangan mengasumsikan data produksi otomatis telah berpindah.

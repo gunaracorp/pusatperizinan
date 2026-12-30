@@ -12,7 +12,7 @@
 // ============================================================
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { I } from "@/components/icons/icons";
 import { Badge } from "@/components/ui/badge";
 import { FAQS } from "@/lib/landing-data";
 import { T } from "@/lib/i18n/server-text";
@@ -26,7 +26,7 @@ export function Faq() {
   const viewAllEn = faqUiT("en", "allFaqCta") || viewAllId;
 
   return (
-    <section id="faq" className="py-20 md:py-28 scroll-mt-20">
+    <section id="faq" className="cv-fold py-20 md:py-28 scroll-mt-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <Badge variant="outline" className="rounded-full border-primary/30 bg-primary/5 text-primary font-semibold px-4 py-1">
@@ -48,7 +48,7 @@ export function Faq() {
             >
               <summary className="flex w-full items-center justify-between gap-4 cursor-pointer list-none text-left font-semibold text-[15px] py-4 hover:text-primary [&::-webkit-details-marker]:hidden">
                 {faq.q}
-                <ChevronDown
+                <I n="ChevronDown"
                   className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
                 />
@@ -68,7 +68,7 @@ export function Faq() {
           >
             <span data-lang-if="id">{viewAllId}</span>
             <span data-lang-if="en">{viewAllEn}</span>
-            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
+            <I n="ArrowRight" className="h-4 w-4 rtl:rotate-180" aria-hidden />
           </Link>
         </div>
       </div>

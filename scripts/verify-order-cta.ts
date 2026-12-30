@@ -110,7 +110,7 @@ if (totalCombos === LAYANAN_500.length) {
 // ------------------------------------------------------------
 console.log("\n2) Halaman detail v1 ([slug]/page.tsx) — blok bundle terpasang");
 // ------------------------------------------------------------
-const v1Page = readFile("src/app/[slug]/page.tsx");
+const v1Page = readFile("src/app/(site)/[slug]/page.tsx");
 if (v1Page.includes("Sering Diambil Bersama — Paket Hemat 10%")) {
   ok('judul blok "Sering Diambil Bersama — Paket Hemat 10%" ada');
 } else fail("judul blok bundle tidak ditemukan di [slug]/page.tsx");

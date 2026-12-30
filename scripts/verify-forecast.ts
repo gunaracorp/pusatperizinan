@@ -171,6 +171,9 @@ async function main() {
   const routeExists = (href: string) =>
     repo.existsSync(`src/app${href}/page.tsx`) ||
     repo.existsSync(`src/app${href}`) ||
+    // PERF-18: halaman UI kini di route group (site)/ (URL tak berubah)
+    repo.existsSync(`src/app/(site)${href}/page.tsx`) ||
+    repo.existsSync(`src/app/(site)${href}`) ||
     href.startsWith("/layanan/") || // catch-all [...slug] dari SERVICES id
     href.startsWith("/checkout");
   for (const h of allowedHref) {
@@ -186,10 +189,10 @@ async function main() {
   ok((reg.match(/name: "/g) || []).length >= 7, "registry memuat ≥7 tool");
   ok(reg.includes("RADAR_SEKTOR") && reg.includes("RADAR_SKALA") && reg.includes("RADAR_PERMITS") && reg.includes("RADAR_USIA"), "skema enum MCP dari konstanta engine (anti-drift)");
   const card = JSON.parse(repo.readFileSync("public/.well-known/mcp/server-card.json", "utf8"));
-  ok(card.version === "1.80.0", "server-card versi 1.80.0", card.version);
+  ok(/^1\.(8[0-9]|9[0-9]|1\d\d)\./.test(card.version), "server-card versi 1.80+", card.version);
   ok(Array.isArray(card.capabilities?.tools?.names) && card.capabilities.tools.names.includes("predict_compliance_forecast"), "server-card capability tools memuat radar");
   ok(card.capabilities?.webMcp?.tools?.includes("predict_compliance_forecast"), "server-card webMcp tools memuat radar");
-  const page = repo.readFileSync("src/app/prediksi-kepatuhan/page.tsx", "utf8");
+  const page = repo.readFileSync("src/app/(site)/prediksi-kepatuhan/page.tsx", "utf8");
   ok(page.includes("RadarKepatuhanClient") && page.includes("FAQPage") && page.includes("BreadcrumbList") && page.includes("/prediksi-kepatuhan"), "halaman SSG + JSON-LD lengkap");
   ok(page.includes("LeadForm"), "halaman memuat LeadForm (funnel)");
   const client = repo.readFileSync("src/components/tools/radar-kepatuhan-client.tsx", "utf8");

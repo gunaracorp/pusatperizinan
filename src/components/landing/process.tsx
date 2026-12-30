@@ -1,15 +1,14 @@
 // PERF-17 (v1.84.0): "use client" DIHAPUS — section 4 langkah proses kini
 // server component (nol JS). Judul pakai T() dual-render id+en via CSS.
-import { MessagesSquare, FileText, Cog, PartyPopper } from "lucide-react";
-import { Reveal, STAGGER } from "@/components/motion/reveal";
+import { I } from "@/components/icons/icons";
 import { PROCESS_STEPS } from "@/lib/landing-data";
 import { T } from "@/lib/i18n/server-text";
 
-const STEP_ICONS = [MessagesSquare, FileText, Cog, PartyPopper];
+const STEP_ICONS = ["MessagesSquare", "FileText", "Cog", "PartyPopper"];
 
 export function Process() {
   return (
-    <section id="cara-kerja" className="py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
+    <section id="cara-kerja" className="cv-fold py-20 md:py-28 bg-secondary/40 border-y scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="inline-block rounded-full border border-primary/30 bg-primary/5 text-primary text-xs font-semibold px-4 py-1">
@@ -31,14 +30,13 @@ export function Process() {
             {PROCESS_STEPS.map((step, i) => {
               const Icon = STEP_ICONS[i];
               return (
-                <Reveal
+                <div
                   key={step.step}
-                  delay={i * STAGGER}
                   className="relative text-center"
                 >
                   <div className="relative inline-flex">
                     <div className="h-[72px] w-[72px] rounded-2xl bg-gradient-to-br from-primary to-emerald-700 text-primary-foreground shadow-xl shadow-primary/25 flex items-center justify-center rotate-3">
-                      <Icon className="h-8 w-8" aria-hidden="true" />
+                      <I n={Icon} className="h-8 w-8" />
                     </div>
                     <div className="absolute -top-2 -right-2 h-7 w-7 rounded-full bg-gold text-gold-foreground text-sm font-extrabold flex items-center justify-center shadow-md border-2 border-white dark:border-card">
                       {step.step}
@@ -48,7 +46,7 @@ export function Process() {
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed max-w-[280px] mx-auto">
                     {step.desc}
                   </p>
-                </Reveal>
+                </div>
               );
             })}
           </div>

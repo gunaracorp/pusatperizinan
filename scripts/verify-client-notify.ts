@@ -146,7 +146,7 @@ async function main() {
   const pdfPath = path.join(ROOT, "public/download/panduan-izin-usaha-2026.pdf");
   ok(existsSync(pdfPath), "PDF e-book ada di public/download/");
   ok(statSync(pdfPath).size > 20_000, `PDF memadai (${Math.round(statSync(pdfPath).size / 1024)} KB)`);
-  const pageTs = readFileSync(path.join(ROOT, "src/app/panduan-izin-usaha/page.tsx"), "utf8");
+  const pageTs = readFileSync(path.join(ROOT, "src/app/(site)/panduan-izin-usaha/page.tsx"), "utf8");
   ok(pageTs.includes("/download/panduan-izin-usaha-2026.pdf"), "halaman menautkan PDF");
   ok(pageTs.includes("FAQPage") && pageTs.includes("BreadcrumbList"), "JSON-LD FAQPage + BreadcrumbList");
   const ebookForm = readFileSync(path.join(ROOT, "src/components/landing/ebook-form.tsx"), "utf8");

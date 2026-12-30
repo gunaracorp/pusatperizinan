@@ -17,10 +17,10 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.84.0";
+export const APP_VERSION = "1.85.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Sarang Kosong";
+export const RELEASE_NAME = "Nol Reaktif";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
 export const RELEASE_DATE = "2026-12-30";
 /** Channel rilis: stable | beta | alpha. */
@@ -47,6 +47,20 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.85.0",
+      date: "2026-12-30",
+      type: "minor",
+      name: "Nol Reaktif",
+      taskId: "120",
+      highlights: [
+        "PERF-18 FINAL FORM — beranda 100% ZERO-JS: seluruh 26 section + header + footer + bottom-nav + banner consent kini server component murni (NOL \"use client\", NOL hidrasi React, NOL chunk JS di jalur kritis). Script eval beranda 2.068 → 45 ms (−97%), Script Evaluation & Unused JavaScript audit PSI PASS penuh, TBT 2.150 (PSI 30/12) → di bawah 100 ms pada uji lokal.",
+        "Arsitektur route group: 66 direktori halaman UI pindah ke src/app/(site)/ (URL tak berubah — root layout minimal, widget client sitewide hanya di layout (site)). Root layout kini murni server — beranda lewat root layout SAJA.",
+        "Interaksi tanpa-JS 1:1: dropdown nav CSS :hover/:focus-within, menu mobile <details>, tab pajak/PMI/knowledge-hub radio murni-CSS (kedua panel server-rendered — SEO naik), tampilkan-semua checkbox-hack, form lead & kursus email HTML native POST /api/leads/form & /api/subscribe/form → redirect 303 /terima-kasih (fallback WA), pencarian header → halaman /pencarian?q= server-rendered (crawlable), switcher bahasa form GET ?lang= (30 bahasa tetap hidup), theme toggle & consent UU PDP & jam WIB & ref-capture & SW via vanilla mikro <2 KB.",
+        "Sprite ikon <use>: 94 ikon lucide + seal instansi kompak → 561 SVG inline (280 KB / ±2.200 node) jadi 841 <use> (~60 byte) — HTML beranda 1.362 → 1.020 KB raw, DOM 6.487 → 7.594 node meski KONTEN SEO NAIK (36 layanan, 16 panduan <details> penuh, 38 provinsi, kedua panel pajak/PMI kini crawlable penuh).",
+        "perf18-strip-runtime.mjs: payload flight ±418 KB + 28 script bootstrap Next dibuang dari HTML prerender beranda — dokumen murni statis (MPA sejati); konten konsultan interaktif tetap utuh di halaman khusus (/kalkulator, /cek-izin, /konsultasi) + teaser server baru; /peta-situs jadi halaman direktori penuh (SEO internal-link pindah, bukan hilang); QA seluruh suite PASS (onboarding 115 · reminders 94 · radar 670 · v5menu) + versioning 10 titik.",
+      ],
+    },
     {
       version: "1.84.0",
       date: "2026-12-30",
