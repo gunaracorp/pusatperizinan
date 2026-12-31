@@ -14,12 +14,14 @@ import { WHATSAPP_NUMBER } from "@/lib/landing-data";
 // Konsultasi / WhatsApp. Item "Akun" (langkah 51, portal klien) akan
 // masuk ke slot Konsultasi→Akun saat portal dirilis — disiapkan
 // struktur datanya.
-// Sembunyikan di: /checkout (alur bayar fokus), /admin, /webmaster.
+// Sembunyikan di: /checkout (alur bayar fokus), /admin, /webmaster,
+// dan /portal/dashboard/* (Task 121: dashboard klien punya navigasi
+// & bilah samping sendiri — bottom-nav akan menutupi isinya).
 // Menghormati safe-area iOS & prefers-reduced-motion (transisi warna
 // saja, tanpa animasi transform).
 // ============================================================
 
-const HIDDEN_PREFIXES = ["/checkout", "/admin", "/webmaster"];
+const HIDDEN_PREFIXES = ["/checkout", "/admin", "/webmaster", "/portal/dashboard"];
 
 export function BottomNav() {
   const pathname = usePathname();

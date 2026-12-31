@@ -1767,3 +1767,54 @@ FCP/LCP 1,7 dtk (TTFB 440 ms + render delay 580 ms — parse HTML 1,36 MB), SI 3
 TBT lokal 290–350 ms = gelombang style/layout HTML besar (7.594 node) — bukan script (Script Eval 45 ms). Pada PSI riil (server produksi lebih cepat + Lantern), diproyeksikan < 100 ms. CSS inline 193 KB dipertahankan (hosting full-buffer — pelajaran v1.81 §12); TTL logo 7 jam = lapisan hosting (README §12). Footer 84 KB/571 node dipertahankan demi SEO.
 
 **Versioning 10 titik:** version.ts 1.85.0 "Nol Reaktif" RELEASES 111→112 · package.json+lock · ver.json (regen) · CHANGELOG badge+seksi · WORKLOG Task 120 · STATE · README · sw.js pp-v1.85.0 · server-card 1.85.0 · llms.txt header.
+
+
+---
+
+## Task 121 — v1.86.0 "Kokpit" — Portal Klien Jadi Dashboard: Padanan Widget & Halaman AdminLTE v4 + Gentelella
+
+**Tanggal:** 2026-12-31 · **Status:** ✅ SELESAI · **Permintaan owner:** "tolong maksimalkan websiteku dengan menambahkan fitur2 dari repository diatas … keluarkan semua super idea dan kemampuan brilliantmu terapkan di websitesku updates ke github" (referensi: AdminLTE v4 — adminlte.io/themes/v4 · Gentelella — github.com/ColorlibHQ/gentelella).
+
+### KEPUTUSAN ARSITEKTUR
+- Kedua referensi adalah template admin berbasis Bootstrap + jQuery. Situs ini Next.js/React/Tailwind — template itu **tidak dipasang**; widget dan halamannya **diadaptasi** menjadi komponen React tanpa dependency baru (kebiasaan proyek: zero-dependency, lihat client-auth) dan **tanpa perubahan skema Prisma** (hash kontrak tidak bergerak).
+- Sasaran = **Portal Klien** `/portal/dashboard/*` — satu-satunya permukaan dashboard di repo ini; `/admin` tetap menerus ke pusatperizinan.web.id (mandat Task 75 "pisahkan publik vs admin"). Daftar menu AdminLTE v4 dan 60 halaman Gentelella diambil langsung dari sumbernya (menu demo AdminLTE + `git ls-tree` Gentelella) lalu dipetakan — bukan dari ingatan.
+- Prinsip proyek dipegang: progres yang tampil ke klien **selalu turunan data server** (Order + OrderEvent), tidak ada angka buatan.
+
+### PEMETAAN TEMPLATE → IMPLEMENTASI
+| Sumber | Diadaptasi menjadi |
+|---|---|
+| AdminLTE Widgets: Small Box, Info Box, Cards (+card-tools) | `ui/small-box.tsx`, `ui/info-box.tsx`, `ui/dashboard-card.tsx` |
+| AdminLTE UI Elements: Timeline, Callout | `ui/timeline.tsx`, `ui/callout.tsx` |
+| AdminLTE Layout Options: Sidebar Mini, Fixed Sidebar | Bilah samping portal + mode ringkas (`data-pp-mini`, skrip pre-paint) |
+| AdminLTE Navbar: notifications, user menu; Control Sidebar | Menu notifikasi, menu akun, panel pengaturan tampilan (Sheet kanan) |
+| AdminLTE Pages: Profile, Settings, Invoice; Error 500 | `/profil`, `/pengaturan`, `/invoice/[orderNo]`, `src/app/error.tsx` + `global-error.tsx` |
+| AdminLTE Tables: Data Tables; Gentelella tables_dynamic (export) | `orders-table.tsx` + `lib/portal/csv.ts` |
+| Gentelella form_wizards, form_validation (strength meter), index (sparkline) | `ui/stepper.tsx`, `ui/password-strength.tsx`, sparkline SVG di `small-box` |
+| Gentelella theme.html, chat popup, fixed_sidebar | Panel tampilan, `ChatWidgetLazy` di portal, bilah samping tetap |
+
+### YANG DILAKUKAN
+1. **Logika murni `src/lib/portal/`** (9 berkas): `types`, `progress` (stepper turunan OrderEvent — CATATAN tidak memajukan), `stats`, `status` (label + filter), `notifications` (progres + tagihan tertunda), `csv` (BOM, `;`, angka murni, anti formula-injection), `password-strength`, `activity` (ember bulanan WIB), `format`, `account-rules`, `load-portal` (loader server + `requirePortalUser`, dibungkus `cache()` React).
+2. **7 komponen UI** di `src/components/ui/` (lihat tabel).
+3. **Cangkang + 6 halaman**: `layout.tsx` (guard sesi, noindex, `<Script>` pre-paint tampilan), Beranda, `orders`, `orders/[orderNo]`, `invoice/[orderNo]`, `profil`, `pengaturan`.
+4. **API `PATCH /api/portal/profile`** + registri rate-limit tier `write`.
+5. **Formulir masuk/daftar**: meter kekuatan password, lihat/sembunyikan password, tautan pemulihan via WhatsApp.
+6. **Halaman error 500** global (sebelumnya tidak ada).
+7. **CSS**: 4 komponen shadcn (`table`, `sheet`, `dropdown-menu`, `switch`) dikeluarkan dari `@source not` karena kini dipakai; aturan cangkang portal + cetak invoice. Widget situs (bottom-nav, WhatsApp melayang, activity feed) disembunyikan di `/portal/dashboard/*`.
+8. **Diuji `npm run test:portal`** (`scripts/verify-portal.ts`, 92 asersi).
+
+### QA (angka nyata)
+- tsc 0 error · eslint 0 error/0 warning (seluruh file berubah).
+- test:portal **92 PASS / 0 FAIL** · test:forecast 670/0 · test:reminders 94/0 · test:onboarding SEMUA PASS · test:v5menu PASS · verify-roadmap PASS.
+- Build produksi smoke (PP_PRERENDER_LIMIT=100) exit 0 (1.668 halaman). **Beranda sebelum → sesudah** (build pembanding di mesin yang sama): skrip 8 → 8 (nol JS baru), CSS sebaris 203.133 → 214.254 (+11.121 byte), HTML 1.046.518 → 1.057.624 byte mentah (+1,06%), gzip 128.361 → 129.836 (+1,1%).
+- Server produksi: `/api/version` 1.86.0 (113 rilis); cookie `Secure HttpOnly SameSite=lax`; halaman portal `Cache-Control: private, no-cache, no-store` + `robots noindex, nofollow`; tanpa sesi → 307 `/portal`; invoice/detail pesanan nomor lain → 404.
+- API profil: tanpa sesi 401 · password lama salah 403 · validasi nama/password · ganti nama & password tersedia (login password lama 401, baru 200) · rate-limit 429 · 2 baris AuditLog.
+- Browser (agent-browser): login formulir, meter password, mode gelap, sidebar ringkas + padat (tersimpan di localStorage), panel tampilan, tabel (tab/cari/urut/tanggal), invoice cetak 1 halaman PDF, halaman 500 (rute uji sementara, dihapus), ponsel 390 px tanpa gulir horizontal; konsol 0 error di beranda + 5 halaman portal (produksi).
+- Perbaikan saat QA: sparkline SVG memakai `fill-*` (bukan `bg-*`), `<script>` mentah di layout diganti `<Script>` Next.js (peringatan React saat navigasi client), `countUnseen` membandingkan waktu (bukan teks), `aria-sort` dipindah ke `<th>`.
+
+### CATATAN JUJUR / BATASAN
+- Fitur admin internal template (mailbox, kanban, file manager, galeri, kalender, peta, e-commerce, manajemen pengguna, RTL, lockscreen, 2FA) **tidak** dibawa ke repo ini — tempatnya dashboard terpisah atau butuh kanal OTP.
+- Token sesi portal stateless: ganti password **tidak** mengeluarkan sesi lain yang sudah terbuka (dinyatakan di UI).
+- Invoice = bukti pesanan, **bukan faktur pajak**.
+- Dikirim sebagai **cabang + Pull Request** (bukan push langsung ke `main`) agar owner bisa meninjau sebelum masuk produksi.
+
+**Versioning 10 titik:** version.ts 1.86.0 "Kokpit" RELEASES 112→113 · package.json+lock · ver.json (regen 113) · CHANGELOG (badge + entri + ladder 111–113) · WORKLOG Task 121 · STATE (versi + seksi 4, arsip 4q) · README (badge + rantai + peta rute + API + QA) · ROADMAP-99 footer · sw.js pp-v1.86.0 · server-card 1.86.0 · llms.txt.

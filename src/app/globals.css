@@ -21,7 +21,7 @@
    tidak ikut discan. */
 @source "../**/*.{ts,tsx}";
 
-/* PERF-16 (v1.81.0 — diet CSS lanjutan): 29 komponen ui (shadcn) TIDAK
+/* PERF-16 (v1.81.0 — diet CSS lanjutan): 25 komponen ui (shadcn) TIDAK
    PERNAH diimpor di luar src/components/ui (terverifikasi rg alias +
    path relatif; chain internal command→dialog & toaster→toast tetap
    hidup). Kelas-kelas di file-file ini tetap di-scan Tailwind dan
@@ -40,7 +40,6 @@
 @source not "../components/ui/collapsible.tsx";
 @source not "../components/ui/context-menu.tsx";
 @source not "../components/ui/drawer.tsx";
-@source not "../components/ui/dropdown-menu.tsx";
 @source not "../components/ui/form.tsx";
 @source not "../components/ui/hover-card.tsx";
 @source not "../components/ui/input-otp.tsx";
@@ -50,11 +49,8 @@
 @source not "../components/ui/radio-group.tsx";
 @source not "../components/ui/resizable.tsx";
 @source not "../components/ui/scroll-area.tsx";
-@source not "../components/ui/sheet.tsx";
 @source not "../components/ui/sidebar.tsx";
 @source not "../components/ui/sonner.tsx";
-@source not "../components/ui/switch.tsx";
-@source not "../components/ui/table.tsx";
 @source not "../components/ui/toggle.tsx";
 @source not "../components/ui/toggle-group.tsx";
 @source not "../components/ui/tooltip.tsx";
@@ -917,4 +913,26 @@ input.css-tab-radio {
 .cc-host.cc-visible { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .mnav[open] > div { animation: none; }
+}
+
+/* ============================================================
+   8. PORTAL KLIEN — cangkang dashboard (Task 121, v1.86.0)
+   Padanan "Layout Options" AdminLTE v4 (sidebar mini) + panel
+   tema Gentelella. Preferensi diterapkan sebagai atribut pada
+   <html> oleh skrip pre-paint (lihat _components/appearance.ts)
+   sehingga tidak ada kedipan saat halaman dimuat.
+   ============================================================ */
+:root { --pp-sb-w: 16rem; }
+[data-pp-mini="1"] { --pp-sb-w: 4.5rem; }
+[data-pp-mini="1"] .pp-sidebar-label { display: none; }
+[data-pp-mini="1"] .pp-nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+/* Jarak isi kartu — "tampilan padat" mempersempit (default 1.25rem). */
+.pp-card-body { padding: 1.25rem; }
+[data-pp-compact="1"] .pp-card-body { padding: 0.875rem; }
+
+/* Cetak invoice portal: dokumen memakai warna asli (bukan mode gelap). */
+@media print {
+  .pp-invoice, .pp-invoice * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pp-invoice { break-inside: avoid; }
+  .pp-invoice a[href]::after { content: none; }
 }

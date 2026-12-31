@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.85.0";
+export const APP_VERSION = "1.86.0";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Nol Reaktif";
+export const RELEASE_NAME = "Kokpit";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-30";
+export const RELEASE_DATE = "2026-12-31";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -47,6 +47,20 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.86.0",
+      date: "2026-12-31",
+      type: "minor",
+      name: "Kokpit",
+      taskId: "121",
+      highlights: [
+        "PORTAL KLIEN JADI DASHBOARD (padanan AdminLTE v4 + Gentelella, tanpa dependency baru & tanpa perubahan skema): dari satu daftar pesanan menjadi cangkang dashboard /portal/dashboard/* — bilah samping (mode ringkas ikon saja), bilah atas (breadcrumb, mode gelap, menu notifikasi, menu akun), panel pengaturan tampilan, chat langsung AI RIZKI.",
+        "Widget: kotak KPI Small Box + Info Box + sparkline SVG (ikonik AdminLTE/Gentelella), stepper progres pesanan, linimasa, callout, kartu dengan alat lipat & perbesar, meter kekuatan password — 7 komponen UI baru di src/components/ui yang bisa dipakai ulang.",
+        "Halaman baru: Beranda dashboard (ringkasan, pesanan berjalan, linimasa terbaru, perlu tindakan, aksi cepat, bantuan) · Pesanan (tab status, cari, rentang tanggal, urut, halaman, EKSPOR CSV) · Detail pesanan · Invoice siap cetak/PDF (bukan faktur pajak) · Profil (ubah nama) · Pengaturan (ganti password + tampilan + data & privasi).",
+        "Keamanan: seluruh progres dan angka TURUNAN dari Order + OrderEvent (tanpa data buatan); invoice/detail pesanan milik nomor lain → 404; API baru PATCH /api/portal/profile (tier rate-limit write, password lama wajib, jejak AuditLog); CSV anti formula-injection; halaman error 500 (src/app/error.tsx + global-error.tsx) — sebelumnya tidak ada sama sekali.",
+        "QA: npm run test:portal 92 PASS/0 FAIL · tsc 0 error · eslint 0 masalah · build produksi exit 0 · verifikasi browser nyata (login, tabel, mode gelap, sidebar mini, cetak invoice 1 halaman, halaman 500, mobile tanpa gulir horizontal).",
+      ],
+    },
     {
       version: "1.85.0",
       date: "2026-12-30",

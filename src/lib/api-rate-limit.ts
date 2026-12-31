@@ -130,6 +130,8 @@ const ROUTE_TIERS: Record<string, ApiTier> = {
   "/api/portal/register": "write",
   "/api/portal/login": "write",
   "/api/portal/me": "read",
+  // Task 121 (v1.86.0): ubah nama / ganti password portal — tulisan sensitif.
+  "/api/portal/profile": "write",
   "/api/order/track": "read",
   "/api/payment/config": "read",
   "/api/payment/service-resolve": "read",

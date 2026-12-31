@@ -17,6 +17,8 @@ import { trackEvent } from "@/components/landing/analytics";
 //   - "/webmaster*"  → panel webmaster internal
 //   - "/checkout*"   → jalur pembayaran fokus (noindex) — WA sudah ada
 //                      di dalam checkout itu sendiri
+//   - "/portal/dashboard*" → dashboard klien (Task 121) punya chat
+//                      langsung & kartu bantuan sendiri
 // URL kontekstual dibangun SAAT KLIK (bukan state/effect — bebas
 // hydration mismatch & lint react-hooks/set-state-in-effect):
 // pesan chat otomatis menyertakan URL halaman aktif supaya tim tahu
@@ -28,7 +30,7 @@ import { trackEvent } from "@/components/landing/analytics";
 // ============================================================
 
 const HIDDEN_EXACT = new Set<string>(["/"]);
-const HIDDEN_PREFIXES = ["/admin", "/webmaster", "/checkout"];
+const HIDDEN_PREFIXES = ["/admin", "/webmaster", "/checkout", "/portal/dashboard"];
 
 export function FloatingWhatsApp() {
   const pathname = usePathname();
