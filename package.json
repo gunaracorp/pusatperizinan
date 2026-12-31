@@ -1,6 +1,6 @@
 {
   "name": "pusatperizinan",
-  "version": "1.85.0",
+  "version": "1.86.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
@@ -37,6 +37,7 @@
     "test:client-notify": "tsx scripts/verify-client-notify.ts",
     "test:mcp": "bash scripts/verify-mcp-endpoint.sh",
     "test:forecast": "tsx scripts/verify-forecast.ts",
+    "test:portal": "tsx scripts/verify-portal.ts",
     "gen:sprite": "node scripts/perf18-gen-sprite.mjs"
   },
   "dependencies": {

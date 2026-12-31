@@ -5,19 +5,19 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.85.0_Nol_Reaktif-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-83-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.86.0_Kokpit-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-86-0)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
 
-![Total Rilis](https://img.shields.io/badge/Total_Rilis-111_(0.1.0_%E2%86%92_1.84.0)-059669?style=flat-square)
-![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-118_task-059669?style=flat-square)
-![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.85.0_(Unreleased)-f59e0b?style=flat-square)
+![Total Rilis](https://img.shields.io/badge/Total_Rilis-113_(0.1.0_%E2%86%92_1.86.0)-059669?style=flat-square)
+![Entri Worklog](https://img.shields.io/badge/Entri_Worklog-121_task-059669?style=flat-square)
+![Rilis Berikutnya](https://img.shields.io/badge/Rilis_Berikutnya-v1.87.0_(Unreleased)-f59e0b?style=flat-square)
 ![Zona Waktu](https://img.shields.io/badge/Zona_Waktu-Asia%2FJakarta_(WIB)-059669?style=flat-square)
 
 <br>
 
-**📆 `pusatperizinan.com` → sekarang berjalan di `v1.84.0 — "Sarang Kosong"`**
+**📆 `pusatperizinan.com` → sekarang berjalan di `v1.86.0 — "Kokpit"`**
 
 <sub>Versi terlihat hidup di: footer setiap halaman (11.898 URL) · <a href="/api/version"><code>GET /api/version</code></a> · <code>package.json</code> · JSON-LD <code>softwareVersion</code> · dokumen ini</sub>
 
@@ -37,7 +37,7 @@
 | Sumber kebenaran | [`WORKLOG.md`](./WORKLOG.md) (rekam jejak 1:1) · `src/lib/version.ts` (data mesin) · `package.json` (runtime) |
 | Ritme | **1 task/permintaan user = 1 nomor versi baru** — fitur → `MINOR`, perbaikan → `PATCH`, perombakan arah produk → `MAJOR` |
 | Presisi tanggal | Era `0.x` (Sesi 1–2) direkonstruksi dari metadata file & jejak invoice (`INV-20261021`) → presisi bulan; era `1.x` → presisi hari (terverifikasi) |
-| Rilis berikutnya | **`v1.84.0`** — diisi dari kerja ROADMAP-99 lanjutan |
+| Rilis berikutnya | **`v1.87.0`** — diisi dari kerja ROADMAP-99 lanjutan |
 
 > 🔗 Navigasi cepat: **[Tabel Lengkap Rilis](#ladder)** · **[Aturan Versioning](#aturan)** · **[WORKLOG.md](./WORKLOG.md)** · **[README.md](./README.md)** · **[ROADMAP-99.md](./ROADMAP-99.md)**
 
@@ -413,6 +413,44 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
 
+---
+<a id="v1-86-0"></a>
+
+## 🧭 v1.86.0 — "Kokpit" (Portal Klien Jadi Dashboard — padanan AdminLTE v4 + Gentelella) · 2026-12-31
+
+**Task 121** · type: minor · TUJUAN: atas permintaan owner — *"maksimalkan websiteku dengan menambahkan fitur-fitur dari repository di atas"* (AdminLTE v4 · adminlte.io/themes/v4 dan Gentelella · github.com/ColorlibHQ/gentelella). Kedua template admin (Bootstrap) itu diadaptasi ke stack situs ini (Next.js/React/Tailwind/shadcn) — **tanpa Bootstrap, tanpa jQuery, tanpa dependency baru, tanpa perubahan skema Prisma**. Sasarannya adalah **Portal Klien** `/portal/dashboard/*`: satu-satunya permukaan dashboard di repo ini (`/admin` tetap menerus ke pusatperizinan.web.id, arsitektur Task 75).
+
+### ✨ Added
+- **Cangkang dashboard portal** (`src/app/(site)/portal/dashboard/layout.tsx` + `_components/portal-shell.tsx`) — padanan *layout* AdminLTE (sidebar + navbar + control sidebar): bilah samping tetap dengan **mode ringkas ikon saja** (*Sidebar Mini*), bilah atas (breadcrumb, mode gelap, **menu notifikasi** berlencana jumlah belum-dilihat, menu akun), **panel pengaturan tampilan** dari kanan, **chat langsung** (widget AI RIZKI yang sudah ada), dan laci navigasi di ponsel. Pengaman sesi & noindex dipusatkan di layout (`requirePortalUser`).
+- **7 komponen UI baru yang bisa dipakai ulang** (`src/components/ui/`): `small-box` (Small Box AdminLTE + sparkline SVG ala Gentelella), `info-box` (Info Box), `timeline` (Timeline), `callout` (Callout), `stepper` (Form Wizard Gentelella), `dashboard-card` (kartu dengan alat *lipat* & *perbesar*, status lipat tersimpan per perangkat), `password-strength` (password strength meter Gentelella).
+- **Beranda dashboard** `/portal/dashboard`: sapaan, 4 kotak KPI (total, lunas + nilai, menunggu bayar, sedang dikerjakan), 2 Info Box (pesanan selesai, aktivitas 12 bulan), **pesanan berjalan dengan stepper**, **linimasa terbaru**, **perlu tindakan** (tagihan tertunda + tombol bayar), **aksi cepat** (6 tautan ke halaman situs), bantuan.
+- **Tabel pesanan** `/portal/dashboard/orders` — padanan *Data Tables*: tab status berhitung, pencarian, rentang tanggal, urut per kolom (tanggal/layanan/jumlah), halaman, dan **Ekspor CSV** (`lib/portal/csv.ts`: BOM UTF-8, pemisah `;` untuk Excel Indonesia, nilai Rupiah sebagai angka, **anti formula-injection**).
+- **Detail pesanan** `/orders/[orderNo]` (stepper + linimasa lengkap + rincian + tindakan) dan **Invoice siap cetak** `/invoice/[orderNo]` (penjual `LEGAL_ENTITY`, pembeli, rincian, status LUNAS/BELUM DIBAYAR, total & sisa; saat mencetak seluruh cangkang dashboard disembunyikan — 1 halaman PDF). Nomor dokumen = nomor pesanan resmi; dokumen dinyatakan **bukan faktur pajak**.
+- **Profil** `/profil` (ubah nama; nomor WhatsApp terkunci karena menjadi kunci penghubung pesanan) dan **Pengaturan** `/pengaturan` (ganti password + meter kekuatan, tampilan, data & privasi).
+- **API `PATCH /api/portal/profile`** — ubah nama / ganti password; aturan validasi murni di `lib/portal/account-rules.ts`.
+- **Halaman error 500** — `src/app/error.tsx` + `src/app/global-error.tsx` (padanan *Error 500* AdminLTE & `page_500` Gentelella). Sebelumnya repo tidak punya batas error sama sekali.
+- **Halaman masuk/daftar portal**: meter kekuatan password saat daftar, tombol lihat/sembunyikan password, tautan pemulihan via WhatsApp.
+- **Logika portal murni & teruji** di `src/lib/portal/*` (progres, statistik, notifikasi, CSV, kekuatan password, aktivitas bulanan, format) + **`npm run test:portal`** (`scripts/verify-portal.ts`).
+
+### 🔒 Security
+- **Nol data buatan**: setiap angka, langkah stepper, dan notifikasi diturunkan dari `Order` + `OrderEvent` milik klien (`deriveOrderProgress`, `computePortalStats`, `buildPortalNotifications`). Tahap `CATATAN` tidak memajukan progres.
+- **Kepemilikan dijaga di kueri**: invoice/detail memakai `loadPortalOrder(phone, orderNo)` — pesanan nomor lain → **404** (terverifikasi).
+- `PATCH /api/portal/profile`: tier rate-limit `write` (429 setelah batas), **password lama wajib** dan diverifikasi scrypt (salah → 403), field asing (`phone`, `passwordHash`, `role`) diabaikan, jejak `AuditLog` (tanpa PII di ringkasan).
+- Semua halaman portal: `robots noindex, nofollow` + `Cache-Control: private, no-cache, no-store`; cookie sesi `Secure` + `HttpOnly` + `SameSite=Lax`.
+- Widget situs (bottom-nav, WhatsApp melayang, activity feed) disembunyikan di `/portal/dashboard/*` agar tidak menutupi dashboard.
+
+### 📝 Catatan jujur (batasan)
+- **Fitur template yang sengaja TIDAK dibawa ke repo ini**: mailbox, kanban, file manager, galeri, kalender, peta, e-commerce (produk/checkout), manajemen pengguna, RTL, lockscreen, 2FA — semuanya adalah fitur **admin internal** (tempatnya dashboard terpisah pusatperizinan.web.id) atau memerlukan kanal baru (OTP). Yang dibawa adalah yang bermakna untuk **klien**.
+- **Ganti password tidak mengeluarkan sesi lain** yang sudah terbuka: token sesi portal bersifat stateless (HMAC), tidak ada daftar sesi di server — dinyatakan apa adanya di UI. Password baru berlaku untuk login berikutnya.
+- **Dampak pada beranda**: nol JavaScript baru (jumlah skrip tetap 8). CSS sebaris bertambah 203.133 → 214.254 byte mentah karena empat komponen shadcn (`table`, `sheet`, `dropdown-menu`, `switch`) diaktifkan kembali dari daftar `@source not` + utilitas komponen baru → HTML beranda 1.046.518 → 1.057.624 byte mentah (+1,06%), gzip 128.361 → 129.836 (+1,1%).
+- Preferensi tampilan (mode gelap, sidebar ringkas, tampilan padat) tersimpan di `localStorage` perangkat, bukan di akun.
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` pada seluruh file berubah **0 error / 0 warning**.
+- `npm run test:portal` **92 PASS / 0 FAIL** · `test:forecast` 670/0 · `test:reminders` 94/0 · `test:onboarding` SEMUA PASS · `test:v5menu` PASS · `verify-roadmap` PASS.
+- Build produksi (smoke, `PP_PRERENDER_LIMIT=100`): **exit 0**, 1.668 halaman; server produksi: `/api/version` → 1.86.0 (113 rilis), 6 rute portal 200 dengan sesi, 404 pesanan nomor lain, 307 tanpa sesi; **konsol browser 0 error** di beranda + 5 halaman portal.
+- Browser nyata (agent-browser): login lewat formulir, meter kekuatan password, mode gelap, sidebar ringkas + tampilan padat tersimpan, panel tampilan, tabel (tab → 1 baris, cari → 1 baris, urut jumlah naik/turun, saring tanggal → 3 baris), invoice tercetak **1 halaman PDF**, halaman 500 tampil dari rute uji sementara (lalu dihapus), tampilan ponsel 390 px tanpa gulir horizontal.
+- Versioning 10 titik: `version.ts` (1.86.0 "Kokpit", RELEASES 112 → 113) · `package.json` + lockfile · `scripts/ver.json` (regen, 113 rilis) · CHANGELOG (badge, entri ini, ladder 111–113) · WORKLOG Task 121 · STATE · README (badge, rantai versi, peta rute, API, QA) · ROADMAP-99 footer · `sw.js` pp-v1.86.0 · server-card 1.86.0 · llms.txt.
 ---
 <a id="v1-85-0"></a>
 
@@ -2301,11 +2339,14 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (110)
+## 🪜 Tabel Lengkap Rilis (113)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
-| 110 | **[1.83.0](#v1-83-0)** | 2026-12-25 | minor | Semesta ISO — 8 Jenis ISO Baru + PT Perorangan Nasional + 2.000 Tagar | Task 118 | **🟢 AKTIF — versi berjalan** |
+| 113 | **[1.86.0](#v1-86-0)** | 2026-12-31 | minor | Kokpit — Portal Klien Jadi Dashboard (padanan AdminLTE v4 + Gentelella) | Task 121 | **🟢 AKTIF — versi berjalan** |
+| 112 | **[1.85.0](#v1-85-0)** | 2026-12-30 | minor | Nol Reaktif — Beranda Zero-JS 100% Server Component | Task 120 | ✅ Rilis |
+| 111 | **[1.84.0](#v1-84-0)** | 2026-12-30 | minor | Sarang Kosong — 16 Section Jadi Server Component, Chunk Beranda −73% | Task 119 | ✅ Rilis |
+| 110 | **[1.83.0](#v1-83-0)** | 2026-12-25 | minor | Semesta ISO — 8 Jenis ISO Baru + PT Perorangan Nasional + 2.000 Tagar | Task 118 | ✅ Rilis |
 | 109 | **[1.82.2](#v1-82-2)** | 2026-12-25 | patch | Lancah — PERF-16 PSI TBT/LCP Dilunasi | Task 117 | ✅ Rilis |
 | 108 | **[1.82.1](#v1-82-1)** | 2026-12-25 | patch | Cuplikan Bersih — Schema Review GSC Dilunasi | Task 116 | ✅ Rilis |
 | 107 | **[1.82.0](#v1-82-0)** | 2026-12-25 | minor | Perpustakaan — Batch Konten UMKM Blog | Task 115 | ✅ Rilis |

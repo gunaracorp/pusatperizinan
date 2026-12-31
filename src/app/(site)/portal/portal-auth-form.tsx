@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogIn, UserPlus, Loader2 } from "lucide-react";
+import { LogIn, UserPlus, Loader2, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PasswordStrengthMeter } from "@/components/ui/password-strength";
+import { CONTACT } from "@/lib/site";
 
 // ============================================================
 // Form login/daftar portal klien (langkah 51) — dua tab, satu komponen.
 // Panggil /api/portal/login atau /api/portal/register lalu router.refresh
 // (server component /portal akan me-redirect ke dashboard saat sesi valid).
+// Task 121 (v1.86.0) — padanan halaman auth AdminLTE v4 / Gentelella:
+// meter kekuatan password saat daftar + tombol lihat/sembunyikan password
+// + tautan bantuan "lupa password" (via WhatsApp — akun berbasis nomor,
+// tidak ada kanal email untuk pemulihan mandiri).
 // ============================================================
 
 type Mode = "login" | "register";
@@ -19,6 +25,7 @@ export function PortalAuthForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
+  const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -103,17 +110,30 @@ export function PortalAuthForm() {
         <label htmlFor="pp-pass" className="mb-1 block text-xs font-bold text-foreground/80">
           Password {mode === "register" ? "* (min. 8 karakter)" : "*"}
         </label>
-        <input
-          id="pp-pass"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          minLength={8}
-          autoComplete={mode === "register" ? "new-password" : "current-password"}
-          placeholder="••••••••"
-          className="w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
-        />
+        <div className="relative">
+          <input
+            id="pp-pass"
+            type={showPass ? "text" : "password"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            minLength={8}
+            maxLength={128}
+            autoComplete={mode === "register" ? "new-password" : "current-password"}
+            placeholder="••••••••"
+            className="w-full rounded-xl border border-input bg-card px-3.5 py-2.5 pr-11 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPass((v) => !v)}
+            aria-label={showPass ? "Sembunyikan password" : "Tampilkan password"}
+            aria-pressed={showPass}
+            className="absolute top-1/2 right-2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            {showPass ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+          </button>
+        </div>
+        {mode === "register" && <PasswordStrengthMeter password={password} className="mt-2" />}
       </div>
 
       {error && (
@@ -126,6 +146,20 @@ export function PortalAuthForm() {
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : mode === "login" ? <LogIn className="h-4 w-4" aria-hidden /> : <UserPlus className="h-4 w-4" aria-hidden />}
         {busy ? "Memproses…" : mode === "login" ? "Masuk ke Portal" : "Buat Akun & Masuk"}
       </Button>
+
+      {mode === "login" && (
+        <p className="text-center text-xs text-muted-foreground">
+          Lupa password?{" "}
+          <a
+            href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent("Halo PusatPerizinan, saya lupa password portal klien dan ingin memulihkan akses akun.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary hover:underline"
+          >
+            Pemulihan via WhatsApp
+          </a>
+        </p>
+      )}
     </form>
   );
 }

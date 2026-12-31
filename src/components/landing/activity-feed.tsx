@@ -36,12 +36,13 @@ export function ActivityFeed() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Jangan tampil di jalur transaksi & panel internal
+    // Jangan tampil di jalur transaksi, panel internal & dashboard klien
     const p = window.location.pathname;
     if (
       p.startsWith("/checkout") ||
       p.startsWith("/admin") ||
       p.startsWith("/webmaster") ||
+      p.startsWith("/portal/dashboard") ||
       p === "/"
     ) {
       return;
