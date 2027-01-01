@@ -1818,3 +1818,24 @@ TBT lokal 290–350 ms = gelombang style/layout HTML besar (7.594 node) — buka
 - Dikirim sebagai **cabang + Pull Request** (bukan push langsung ke `main`) agar owner bisa meninjau sebelum masuk produksi.
 
 **Versioning 10 titik:** version.ts 1.86.0 "Kokpit" RELEASES 112→113 · package.json+lock · ver.json (regen 113) · CHANGELOG (badge + entri + ladder 111–113) · WORKLOG Task 121 · STATE (versi + seksi 4, arsip 4q) · README (badge + rantai + peta rute + API + QA) · ROADMAP-99 footer · sw.js pp-v1.86.0 · server-card 1.86.0 · llms.txt.
+
+
+---
+
+## Task 122 — v1.86.1 "Baja Segar" — Penyegaran Dependensi (Next.js 16.5.3; Prisma Tetap RC)
+
+**Agent:** Z.ai Code (main agent) · **Mandat owner:** "tolong install repo https://github.com/gunaracorp/pusatperizinan dan https://github.com/gunaracorp/pusatperizinan.web.id, lalu upgrade apa yang belum di upgrade dan test login pusatperizinan.web.id pastikan tidak ada bug satupun dan push ke github lagi perubahannya"
+
+**Task:** Di repo situs publik ini — pasang, ukur baseline, segarkan dependensi yang aman terverifikasi, dan catat dengan jujur apa yang sengaja TIDAK dinaikkan beserta alasannya.
+
+**Work Log:**
+- Instalasi `npm ci` (1.120 paket) + `.env` sandbox (DATABASE_URL PostgreSQL embedded) → baseline: tsc 0 · eslint 0 · db:verify OK · db:smoke PASS · test:portal 92/0 · test:forecast 670/0 · test:reminders 94/0 · test:onboarding SEMUA PASS · test:v5menu PASS · test:followup PASS · verify-prisma-contract PASS.
+- `npm outdated`: 55 paket usang (13 mayor · 14 minor · 28 patch). Keputusan: semua yang **dalam rentang semver** (`npm update`) + lompatan terarah `next` 16.5.2 → 16.5.3 (pinned), `sharp` ^0.35.6, `@types/node` 26.6.12, `@types/react` 19.3.4. 13 lompatan MAYOR (recharts 3, eslint 10, TypeScript 7, lucide 1.x, mdxeditor 5, …) **tidak** dilakukan dalam task ini — masing-masing butuh migrasi & uji UI sendiri; dicatat sebagai antrean di STATE §4.
+- `allowScripts`: npm 11 kini menegakkan daftar ini (skrip `@swc/core@1.16.32` semula "not yet covered") → disetujui lewat `npm install-scripts approve @swc/core`, entri usang `sharp@0.34.5` dihapus.
+- `npm run lint` pasca-upgrade menemukan 1 error: `@typescript-eslint/no-require-imports` pada `require("webpack")` di `next.config.ts` (konfigurasi aturan eslint-config-next 16.5.3) dan 1 direktif `eslint-disable` usang → direktif diganti ke aturan yang benar; perilaku build identik (tidak mengubah cara webpack dimuat di config produksi 4.600+ halaman).
+- Prisma: dicoba `prisma@8.0.2` + `@prisma/orm-postgres@8.0.1` → `prisma.config.ts` gagal dievaluasi (`pg` tidak ditemukan: di versi stabil `pg`, `@types/pg` dan 4 paket `@prisma/orm-*` menjadi peerDependency, sementara `.npmrc` memakai `legacy-peer-deps=true`); setelah `pg` ditambahkan, `prisma contract emit`/`db verify` menolak artefak RC (`CONTRACT.FORMAT_VERSION_MISSING`: rc menulis `schemaVersion`, stabil `formatVersion`) dan menunjuk panduan `skills/prisma-8/upgrading/app` — **rantai 10 langkah rc.20 → … → rc.30 → 8.0** dengan skrip pada basis data dan aturan deploy serentak. Karena DB dipakai bersama dua aplikasi produksi, **Prisma dikembalikan ke pin RC** (`npm i --save-exact prisma@8.0.0-rc.27 @prisma/orm-postgres@8.0.0-rc.20`; db:verify hijau, hash kontrak a99726f5… tidak berubah) dan migrasinya direncanakan sebagai task tersendiri di STATE §4.
+- QA pasca-upgrade: tsc 0 · eslint 0 · db:verify/db:smoke OK · seluruh test:* di atas tetap hijau · build smoke `PP_PRERENDER_LIMIT=100` exit 0 · server produksi `/api/version` → 1.86.1.
+- Repo saudara pusatperizinan.web.id: dependensi yang sama + audit & perbaikan gerbang login (Task 123, v1.6.1 "Gembok Hidup") dijelaskan di WORKLOG repo tersebut.
+
+**Stage Summary:**
+- v1.86.1 "Baja Segar" — dependensi situs publik disegarkan dengan aman (Next 16.5.3 + 40-an paket dalam rentang semver), seluruh QA hijau, nol perubahan fitur/skema. Prisma sengaja tetap di RC: lompatan ke stabil adalah migrasi basis data produksi 10 langkah yang butuh keputusan owner, backup, dan latihan. Token GitHub yang ditempel owner di chat WAJIB di-revoke setelah push.

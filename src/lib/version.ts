@@ -17,12 +17,12 @@ export const APP_TAGLINE =
   "Konsultan Perizinan, Perpajakan & Penempatan PMI #1 Indonesia";
 
 /** Versi berjalan — tanpa prefiks "v" (SemVer murni). */
-export const APP_VERSION = "1.86.0";
+export const APP_VERSION = "1.86.1";
 
 /** Nama rilis berjalan. */
-export const RELEASE_NAME = "Kokpit";
+export const RELEASE_NAME = "Baja Segar";
 /** Tanggal rilis berjalan (WIB — Asia/Jakarta). */
-export const RELEASE_DATE = "2026-12-31";
+export const RELEASE_DATE = "2027-01-02";
 /** Channel rilis: stable | beta | alpha. */
 export const RELEASE_CHANNEL = "stable" as const;
 
@@ -47,6 +47,18 @@ export interface ReleaseEntry {
  * Sumber: CHANGELOG.md (1:1 dengan WORKLOG.md).
  */
 export const RELEASES: ReleaseEntry[] = [
+    {
+      version: "1.86.1",
+      date: "2027-01-02",
+      type: "patch",
+      name: "Baja Segar",
+      taskId: "122",
+      highlights: [
+        "PENYEGARAN DEPENDENSI (atas permintaan owner: \"install kedua repo, upgrade apa yang belum di-upgrade\") — nol perubahan fitur & nol perubahan skema: Next.js 16.5.2 → 16.5.3 (pinned), sharp 0.34 → 0.35.6, @types/node 26.6.12, @types/react 19.3.4, serta pembaruan dalam rentang semver (radix-ui ×20, @sentry/nextjs, @tanstack/react-query, react-hook-form, next-intl, zustand, tsx, bun-types, tw-animate-css, eslint-config-next). allowScripts disinkronkan (@swc/core 1.16.32; entri usang dihapus) karena npm 11 kini menegakkannya.",
+        "Prisma DIPERTAHANKAN di 8.0.0-rc.27 / @prisma/orm-postgres 8.0.0-rc.20: versi stabil (8.0.2 / 8.0.1) ada, namun lompatan rc.20 → 8.0 adalah rantai migrasi 10 langkah dengan skrip pada basis data produksi yang dipakai bersama dua aplikasi (format kontrak schemaVersion → formatVersion, pg & @prisma/orm-* menjadi peerDependency) — direncanakan sebagai task tersendiri dengan backup & latihan; panduan resmi ada di paket (npx prisma skills sync).",
+        "QA pasca-upgrade: tsc 0 · eslint 0 (satu direktif eslint usang di next.config.ts diperbaiki) · db:verify & db:smoke OK · test:portal 92/0 · forecast 670/0 · reminders 94/0 · onboarding/v5menu/followup PASS · build smoke PP_PRERENDER_LIMIT=100 exit 0. Di dashboard saudara (pusatperizinan.web.id v1.6.1) gerbang login diaudit & diperbaiki (bug 'sesi beku', tombol Keluar, anti login-CSRF)."
+      ],
+    },
     {
       version: "1.86.0",
       date: "2026-12-31",
