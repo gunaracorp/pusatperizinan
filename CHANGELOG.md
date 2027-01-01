@@ -431,7 +431,7 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 
 ### 🧪 QA
 - `tsc --noEmit` **0 error** · `eslint` **0 error / 0 warning** · `db:verify` OK (hash kontrak tidak berubah) · `db:smoke` PASS · `test:portal` 92/0 · `test:forecast` 670/0 · `test:reminders` 94/0 · `test:onboarding` SEMUA PASS · `test:v5menu` PASS · `test:followup` PASS · `verify-prisma-contract` PASS.
-- Build smoke produksi `PP_PRERENDER_LIMIT=100` **exit 0**; server produksi menyajikan `/api/version` → 1.86.1 (114 rilis).
+- Build lokal: `next build --webpack --experimental-build-mode compile` **exit 0** (disk sandbox ±10 GB tidak muat build prerender penuh). Build produksi PENUH (`npm run build` dengan seluruh skrip pasca-build) + server standalone produksi siap (`/api/version` 200) **diverifikasi oleh CI GitHub** pada commit `main` 1dc986f — 4 check hijau (Prisma 8 PostgreSQL validation + Lighthouse CI). `src/lib/version.ts`: 1.86.1, 114 entri rilis.
 - Di repo saudara **pusatperizinan.web.id v1.6.1** (Task 123): gerbang login diaudit menyeluruh dan diperbaiki (bug kritis "sesi beku", tombol Keluar tak terjangkau di laptop, anti login-CSRF, anti enumerasi timing) — dikunci `npm run test:login` 78 PASS + CI.
 
 ---
