@@ -10,7 +10,7 @@ import path from "path";
 
 // PERF-17: webpack module di-require lewat CJS (menghindari kebutuhan
 // @types/webpack) untuk penggantian polyfill legacy.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const webpackCjs: any = require("webpack");
 
 // NEXT_CPU_COUNT is an application-defined build variable (not a built-in

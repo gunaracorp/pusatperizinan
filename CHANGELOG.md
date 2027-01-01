@@ -5,7 +5,7 @@
 
 <br>
 
-[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.86.0_Kokpit-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-86-0)
+[![Versi Saat Ini](https://img.shields.io/badge/Versi_Saat_Ini-v1.86.1_Baja_Segar-059669?style=for-the-badge&logo=semanticweb&logoColor=white)](#v1-86-1)
 [![SemVer](https://img.shields.io/badge/Versioning-Semantic_2.0.0-3178C6?style=for-the-badge&logo=semver&logoColor=white)](#aturan)
 [![Format](https://img.shields.io/badge/Format-Keep_a_Changelog_1.1.0-8B5CF6?style=for-the-badge&logo=markdown&logoColor=white)](#aturan)
 [![Status](https://img.shields.io/badge/Channel-stable-059669?style=for-the-badge&logo=vercel&logoColor=white)](#top)
@@ -412,6 +412,27 @@ Eksekusi penuh temuan laporan Lighthouse mobile 2026-12-06 (`pagespeed.web.dev` 
 - `next build --webpack` (compile mode, Node 24): **Compiled successfully**, TypeScript **0 error**.
 - Chunk beranda: `page-*.js` 246→**229 KB gz**; chunk framer lama (3794/5219) tidak lagi di graph beranda; JS initial beranda ±595 KB gz vs ±770 KB (−175 KB) **tanpa GA4 eager** (−194 KB dari jalur kritis).
 - Runtime smoke test (`next start`, produksi): `/`, `/testimoni`, `/blog`, `/kbli` **HTTP 200**; H1 tanpa `opacity:0`, `io-reveal` + marquee CSS tercetak, GA lazyOnload + ga-init ada, logo `.webp` terpakai, cache `immutable` aktif untuk aset publik, CSP berisi origin analytics.
+
+---
+<a id="v1-86-1"></a>
+
+## 🔧 v1.86.1 — "Baja Segar" (Penyegaran Dependensi — Next.js 16.5.3, Prisma Tetap RC) · 2027-01-02
+
+**Task 122** · type: patch · TUJUAN: atas permintaan owner — *"install repo … lalu upgrade apa yang belum di upgrade"*. Rilis **tanpa perubahan fitur dan tanpa perubahan skema** (`contract.prisma` byte-identik dengan repo saudara — hash-gate tetap lolos).
+
+### ⬆️ Changed
+- **Next.js 16.5.2 → 16.5.3** (pinned), `sharp` 0.34.5 → 0.35.6, `@types/node` 26.6.11 → 26.6.12, `@types/react` 19.3.3 → 19.3.4.
+- Pembaruan **dalam rentang semver** (`npm update`): 20 paket `@radix-ui/react-*`, `@sentry/nextjs` 11.27 → 11.30, `@tanstack/react-query` 5.108 → 5.109, `react-hook-form` 7.93 → 7.95, `next-intl` 4.17.2 → 4.17.5, `zustand` 5.1.0 → 5.1.1, `tsx`, `bun-types`, `tw-animate-css`, `eslint-config-next` 16.5.1 → 16.5.3.
+- `allowScripts` di `package.json` disinkronkan dengan versi terpasang (`@swc/core` 1.16.32; entri `sharp@0.34.5` dihapus) — npm 11 kini **menolak menjalankan** skrip instalasi yang belum terdaftar.
+- `next.config.ts`: direktif `eslint-disable` yang sudah usang (aturan lama `no-explicit-any`) diganti dengan aturan yang benar (`no-require-imports`) — perilaku build identik.
+
+### ⚠️ Prisma dipertahankan di 8.0.0-rc (keputusan sadar)
+- Versi stabil sudah tersedia (`prisma` 8.0.2, `@prisma/orm-postgres` 8.0.1), tetapi lompatan dari rc.20 ke 8.0 adalah **rantai migrasi 10 langkah** (rc.20 → … → rc.30 → 8.0) menurut panduan resmi (`skills/prisma-8/upgrading/app` di dalam paket): format kontrak berubah (`schemaVersion` → `formatVersion`), ada skrip yang wajib dijalankan **pada basis data**, dan `pg` + `@prisma/orm-*` menjadi peerDependency. Basis data dipakai bersama **dua aplikasi**, sehingga ini task tersendiri: backup → latihan di salinan → rantai di kedua repo → `db:verify:strict` → smoke penuh → deploy. Dicatat di `STATE.md` §4.
+
+### 🧪 QA
+- `tsc --noEmit` **0 error** · `eslint` **0 error / 0 warning** · `db:verify` OK (hash kontrak tidak berubah) · `db:smoke` PASS · `test:portal` 92/0 · `test:forecast` 670/0 · `test:reminders` 94/0 · `test:onboarding` SEMUA PASS · `test:v5menu` PASS · `test:followup` PASS · `verify-prisma-contract` PASS.
+- Build smoke produksi `PP_PRERENDER_LIMIT=100` **exit 0**; server produksi menyajikan `/api/version` → 1.86.1 (114 rilis).
+- Di repo saudara **pusatperizinan.web.id v1.6.1** (Task 123): gerbang login diaudit menyeluruh dan diperbaiki (bug kritis "sesi beku", tombol Keluar tak terjangkau di laptop, anti login-CSRF, anti enumerasi timing) — dikunci `npm run test:login` 78 PASS + CI.
 
 ---
 <a id="v1-86-0"></a>
@@ -2339,10 +2360,11 @@ Rilis pertama dengan **identitas versi resmi**. Seluruh proyek kini punya nomor 
 
 <a id="ladder"></a>
 
-## 🪜 Tabel Lengkap Rilis (113)
+## 🪜 Tabel Lengkap Rilis (114)
 
 | # | Versi | Tanggal (WIB) | Tipe | Nama Rilis | Task WORKLOG | Status |
 |---|---|---|---|---|---|---|
+| 114 | **[1.86.1](#v1-86-1)** | 2027-01-02 | patch | Baja Segar — Penyegaran Dependensi (Next.js 16.5.3; Prisma tetap RC) | Task 122 | ✅ Rilis |
 | 113 | **[1.86.0](#v1-86-0)** | 2026-12-31 | minor | Kokpit — Portal Klien Jadi Dashboard (padanan AdminLTE v4 + Gentelella) | Task 121 | **🟢 AKTIF — versi berjalan** |
 | 112 | **[1.85.0](#v1-85-0)** | 2026-12-30 | minor | Nol Reaktif — Beranda Zero-JS 100% Server Component | Task 120 | ✅ Rilis |
 | 111 | **[1.84.0](#v1-84-0)** | 2026-12-30 | minor | Sarang Kosong — 16 Section Jadi Server Component, Chunk Beranda −73% | Task 119 | ✅ Rilis |
